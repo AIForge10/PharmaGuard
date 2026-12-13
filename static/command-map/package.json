@@ -2,6 +2,7 @@
   "name": "pharmaguard-command-map",
   "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
   "description": "Custom UI for the PharmaGuard 3D command map (React Three Fiber in jira:globalPage).",
   "scripts": {
     "start": "echo \"TODO(P1): pick bundler (e.g. Vite) and add dev script\"",

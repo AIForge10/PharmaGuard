@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "PharmaGuard: Forge app that turns an FDA drug shortage into a policy-checked, solver-optimized transfer plan in JSM, Jira and Confluence.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=22"
   },

@@ -1,6 +1,8 @@
 PharmaGuard
 Copyright 2026 the PharmaGuard team (P1-P4)
 
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
 This product includes data and one rule derived from Backfill, an open-source
 project licensed under the Apache License, Version 2.0:
   - Archived FDA drug shortage records (2014-2026), exported for our demo formulary

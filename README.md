@@ -58,7 +58,8 @@ PharmaGuard/
 ├── .githooks/                   commit-msg (strip agent trailers), pre-push (block agent commits)
 ├── .github/                     CODEOWNERS, PR/issue templates, CI: block agent contributors
 ├── CLAUDE.md, AGENTS.md, .cursorrules, .github/copilot-instructions.md   Rules for AI coding tools
-└── NOTICE                       Backfill (Apache 2.0) credit
+├── LICENSE                      Apache License 2.0
+└── NOTICE                       Attributions (Backfill, Apache 2.0)
 ```
 
 ## Getting started (every teammate)
@@ -91,5 +92,9 @@ Agent instruction files (`CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copi
 `.claude/settings.json` (attribution off) tell the tools not to add attribution in the first place.
 The list of agent names lives in one place: `.githooks/agent-patterns.sh`.
 
+## License
+Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions.
+
 ## Credits
-Built on [Backfill](NOTICE) (Apache 2.0) for archived FDA shortage history and one supplier rule. Everything else built after Oct 27, 2026.
+Built on Backfill (Apache 2.0) for archived FDA shortage history and one supplier rule; see [NOTICE](NOTICE).
+Everything else built after Oct 27, 2026.
