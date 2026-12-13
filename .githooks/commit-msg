@@ -1,0 +1,11 @@
+#!/bin/sh
+# Removes AI-agent co-author trailers and "Generated with <agent>" lines from every
+# commit message, so tools like Claude Code, Copilot, Cursor, Aider or Codex never
+# get listed as GitHub contributors. Human Co-authored-by lines are kept.
+. "$(git rev-parse --show-toplevel)/.githooks/agent-patterns.sh"
+msg_file="$1"
+tmp="$(mktemp)"
+grep -v -i -E "^[[:space:]]*co-authored-by:.*(${AGENT_PATTERN})" "$msg_file" \
+  | grep -v -i -E "generated (with|by).*(${AGENT_PATTERN})" > "$tmp" || true
+cat "$tmp" > "$msg_file"
+rm -f "$tmp"

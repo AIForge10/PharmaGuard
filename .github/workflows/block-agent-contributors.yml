@@ -1,0 +1,32 @@
+# Server-side guard: fails a PR or push if any commit would list an AI agent or bot
+# as a GitHub contributor. Make this a required status check on `main`
+# (Settings > Branches > Branch protection) so such commits can never merge.
+name: Block agent contributors
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check commit authors and Co-authored-by trailers
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            sh scripts/check-agent-commits.sh "$PR_BASE..$PR_HEAD"
+          elif [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            sh scripts/check-agent-commits.sh "$AFTER"
+          else
+            sh scripts/check-agent-commits.sh "$BEFORE..$AFTER"
+          fi

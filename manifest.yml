@@ -1,0 +1,72 @@
+# PharmaGuard Forge manifest: BLUEPRINT, not yet deployable.
+# Owner: P2 (app setup, scopes, install link). Other owners request module/scope changes via PR.
+#
+# RULE (plan, platform rule 11): lock scopes by the Dec 16 gate. A scope change after
+# that is a new major version and goes back through Marketplace approval.
+# Validate every change with: forge lint
+#
+# TODO(P2): run `forge register` to fill app.id, then uncomment modules as they get built.
+
+app:
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  runtime:
+    name: nodejs22.x   # TODO(P2): confirm the current Forge runtime at deploy time
+
+modules:
+  # ---- P1 · 3D command map (Custom UI) ---------------------------------------
+  jira:globalPage:
+    - key: pharmaguard-command-map
+      title: PharmaGuard
+      resource: command-map
+      resolver:
+        function: resolver
+      # Alternative: global:fullPage (Preview). jira:fullPage has been removed.
+
+  # ---- Shared backend entry point --------------------------------------------
+  function:
+    - key: resolver
+      handler: index.resolver          # src/index.js wires P2/P3/P4 handlers
+    # TODO(P2): one function entry per Rovo action handler
+    # TODO(P3): fda-refresh function for the scheduled trigger
+
+  # ---- P2 · Rovo agent, actions, MCP, skill ------------------------------------
+  # rovo:agent:
+  #   - key: pharmaguard-agent
+  #     name: PharmaGuard
+  #     description: Drug-shortage operations agent (operations only, never clinical decisions)
+  #     prompt: resource:agent-prompt;prompt.md
+  #     conversationStarters:
+  #       - Which hospital runs out next?
+  #     actions: [days-of-supply, find-transfer, check-policy, approve-plan]
+  # action:
+  #   - key: days-of-supply        # also exposed through rovo:mcp
+  #   - key: find-transfer         # also exposed through rovo:mcp
+  #   - key: check-policy
+  #   - key: approve-plan          # uses Rovo's confirmation card as the approval step
+  # rovo:mcp:                      # Preview, up to 50 action keys. Built after Dec 16 gate.
+  # rovo:skill:                    # points at skills/shortage-playbook/SKILL.md
+  # rovo:agentConnector:           # Could. Decision by Dec 14; needs a hosted service through Feb 3, 2027
+
+  # ---- P3 · scheduled openFDA refresh -----------------------------------------
+  # scheduledTrigger:
+  #   - key: fda-refresh
+  #     function: fda-refresh
+  #     interval: hour
+
+resources:
+  - key: command-map
+    path: static/command-map/build
+  # - key: agent-prompt
+  #   path: src/p2-rovo/agent
+
+permissions:
+  scopes:
+    - storage:app
+    # TODO(P2, with P4 by Dec 13): final list. Expected areas:
+    #   Jira read/write work items, JSM incidents, project creation (seed),
+    #   Confluence read/write pages, read:graph:* per Teamwork Graph object type (P4 tells P2 on Dec 13)
+  external:
+    fetch:
+      backend:
+        - address: api.fda.gov
+          inScopeEUD: false     # no customer data sent; keeps data-residency eligibility

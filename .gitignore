@@ -1,0 +1,27 @@
+# Dependencies & builds
+node_modules/
+static/command-map/build/
+static/command-map/dist/
+.forge/
+coverage/
+*.log
+npm-debug.log*
+
+# Secrets: openFDA key etc. live in Forge variables (forge variables set --encrypt), never in git
+.env
+.env.*
+!.env.example
+
+# Python (P3 data jobs)
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/backfill-archive/raw/
+
+# OS / editors / local tools
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.nodeterm/
+.claude/settings.local.json

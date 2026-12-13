@@ -1,0 +1,13 @@
+# Submission checklist (all, by Dec 21)
+- [ ] Install link from Atlassian's sharing flow, tested on a site none of us administers
+- [ ] Testing instructions: seed, trigger, tour, settings off by default
+- [ ] Cached FDA snapshot bundled and tested with network off
+- [ ] In-app + write-up note: hospital data synthetic, no clinical decisions
+- [ ] Remote agent service (if any) monitored and paid through Feb 3, 2027
+- [ ] Video < 5 min, public on YouTube, royalty-free music, no third-party trademarks
+- [ ] Devpost names Apps for Specialized Industries + all four bonus prizes with materials
+- [ ] Marketplace listing submitted by Dec 20, ticket link saved
+- [ ] Testing instructions for MCP tools + Teamwork Graph (org admin, external MCP)
+- [ ] Backfill credited in repo, README, Devpost with Apache 2.0 notice; written OK from non-team authors
+- [ ] `forge deploy -e production`, sharing on, openFDA key as encrypted production variable, then install link
+- [ ] Submitted Dec 21

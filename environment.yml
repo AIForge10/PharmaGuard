@@ -1,0 +1,23 @@
+# PharmaGuard dev environment (conda). One env for the whole team.
+#   Create:  conda env create -f environment.yml
+#   Update:  conda env update -f environment.yml --prune
+#   Use:     conda activate pharmaguard
+# Then run: sh scripts/setup-env.sh  (installs the Forge CLI and npm deps inside this env)
+#
+# Node.js: the Forge app (backend functions + Custom UI map) is JavaScript.
+# Python:  only for P3's offline data jobs (Backfill export, FDA snapshot prep).
+#          Python never ships inside the Forge app.
+name: pharmaguard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - nodejs=22          # match app.runtime in manifest.yml (nodejs22.x)
+  - pip
+  - git
+  # P3 data jobs
+  - pandas
+  - requests
+  - python-dotenv
+  - jsonschema         # validate data/ files against docs/data-contracts.md schemas
+  - ipykernel          # optional: notebooks for the drill data check

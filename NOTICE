@@ -1,0 +1,14 @@
+PharmaGuard
+Copyright 2026 the PharmaGuard team (P1-P4)
+
+This product includes data and one rule derived from Backfill, an open-source
+project licensed under the Apache License, Version 2.0:
+  - Archived FDA drug shortage records (2014-2026), exported for our demo formulary
+    -> data/backfill-archive/
+  - Supplier availability rule, ported to JavaScript
+    -> src/p3-data-solver/scout/supplier-check.js
+Backfill's own NOTICE and license text are kept with the exported data in
+data/backfill-archive/.
+
+TODO(P3): add the Backfill repository URL and its original NOTICE text.
+Everything else in PharmaGuard was built after Oct 27, 2026.

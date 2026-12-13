@@ -1,0 +1,43 @@
+# Each folder has one owner; PRs touching it request that owner's review.
+# TODO: replace the placeholders with real GitHub usernames (e.g. @alice) before pushing.
+# Placeholders contain "_" so they can never match a real GitHub account.
+
+# Shared / app-wide (P2 owns setup; any change needs the owner + one more person)
+*                         @REPLACE_P2_GITHUB_USER
+/manifest.yml             @REPLACE_P2_GITHUB_USER
+/src/index.js             @REPLACE_P2_GITHUB_USER
+/src/shared/              @REPLACE_P2_GITHUB_USER @REPLACE_P3_GITHUB_USER
+/docs/data-contracts.md   @REPLACE_P3_GITHUB_USER @REPLACE_P1_GITHUB_USER
+
+# P1 · 3D map
+/static/command-map/                    @REPLACE_P1_GITHUB_USER
+/tests/p1-map/                          @REPLACE_P1_GITHUB_USER
+/launch/video/shot-list.md              @REPLACE_P1_GITHUB_USER
+
+# P2 · Rovo agents
+/src/p2-rovo/                           @REPLACE_P2_GITHUB_USER
+/skills/                                @REPLACE_P2_GITHUB_USER
+/data/policies/                         @REPLACE_P2_GITHUB_USER
+/tests/p2-rovo/                         @REPLACE_P2_GITHUB_USER
+
+# P3 · Data and solver
+/src/p3-data-solver/                    @REPLACE_P3_GITHUB_USER
+/static/command-map/src/p3-xray/        @REPLACE_P3_GITHUB_USER
+/data/fda-snapshot/                     @REPLACE_P3_GITHUB_USER
+/data/backfill-archive/                 @REPLACE_P3_GITHUB_USER
+/scripts/data/                          @REPLACE_P3_GITHUB_USER
+/tests/p3-data-solver/                  @REPLACE_P3_GITHUB_USER
+/launch/devpost/                        @REPLACE_P3_GITHUB_USER
+/NOTICE                                 @REPLACE_P3_GITHUB_USER
+
+# P4 · Atlassian records and launch
+/src/p4-records/                        @REPLACE_P4_GITHUB_USER
+/static/command-map/src/p4-panels/      @REPLACE_P4_GITHUB_USER
+/data/seed/                             @REPLACE_P4_GITHUB_USER
+/tests/p4-records/                      @REPLACE_P4_GITHUB_USER
+/launch/marketplace/                    @REPLACE_P4_GITHUB_USER
+/launch/video/script-and-narration.md   @REPLACE_P4_GITHUB_USER
+
+# Agent-attribution guards: keep everyone in the loop
+/.githooks/                             @REPLACE_P1_GITHUB_USER @REPLACE_P2_GITHUB_USER @REPLACE_P3_GITHUB_USER @REPLACE_P4_GITHUB_USER
+/.github/workflows/                     @REPLACE_P1_GITHUB_USER @REPLACE_P2_GITHUB_USER @REPLACE_P3_GITHUB_USER @REPLACE_P4_GITHUB_USER

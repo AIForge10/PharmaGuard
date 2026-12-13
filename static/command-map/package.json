@@ -1,0 +1,12 @@
+{
+  "name": "pharmaguard-command-map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom UI for the PharmaGuard 3D command map (React Three Fiber in jira:globalPage).",
+  "scripts": {
+    "start": "echo \"TODO(P1): pick bundler (e.g. Vite) and add dev script\"",
+    "build": "echo \"TODO(P1): add build script that outputs to ./build\" && mkdir -p build"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
