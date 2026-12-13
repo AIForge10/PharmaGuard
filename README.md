@@ -57,7 +57,7 @@ PharmaGuard/
 ├── docs/                        Plan PDF, architecture, gates, hand-offs, contracts, platform rules, risks
 ├── .githooks/                   commit-msg (strip agent trailers), pre-push (block agent commits)
 ├── .github/                     CODEOWNERS, PR/issue templates, CI: block agent contributors
-├── CLAUDE.md, AGENTS.md, .cursorrules, .github/copilot-instructions.md   Rules for AI coding tools
+├── AGENTS.md                    Rules for every AI coding tool (also .claude/CLAUDE.md, .github/copilot-instructions.md)
 ├── LICENSE                      Apache License 2.0
 └── NOTICE                       Attributions (Backfill, Apache 2.0)
 ```
@@ -88,7 +88,7 @@ contributor**. Three layers enforce it:
 2. **`.githooks/pre-push`** refuses to push commits whose author or committer is an agent or bot.
 3. **CI `Block agent contributors`** checks every PR and push to `main`. Make it a required check in branch protection.
 
-Agent instruction files (`CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md`) and
+Agent instruction files (`AGENTS.md`, `.claude/CLAUDE.md`, `.github/copilot-instructions.md`) and
 `.claude/settings.json` (attribution off) tell the tools not to add attribution in the first place.
 The list of agent names lives in one place: `.githooks/agent-patterns.sh`.
 

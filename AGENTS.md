@@ -1,6 +1,6 @@
 # Instructions for AI coding agents (Codex, Cursor, Aider, Gemini, Jules, Devin, others)
 
-See README.md and docs/ for the project. Claude-specific notes live in CLAUDE.md; the rules below apply to every agent.
+See README.md and docs/ for the project. Claude Code reads this file through .claude/CLAUDE.md; the rules below apply to every agent.
 
 ## Git rules for AI agents (mandatory)
 
