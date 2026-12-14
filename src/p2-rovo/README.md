@@ -5,20 +5,22 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 
 | Folder / file | What goes there |
 | --- | --- |
-| `agent/prompt.md` | Agent prompt |
+| `agent/` | Notes; the prompt itself is inline in `manifest.yml` |
 | `actions/` | One file per Rovo action (keep each under ~10 s, read from storage) |
 | `approval/` | approve-plan: confirmation card + map button, calls P4 writers |
 | `verifier/` | Policy & Evidence Verifier with citations |
 | `mcp/` | rovo:mcp notes |
 | `agent-connector/` | Dec 14 test + decision |
+| `spike/` | SPIKE-ONLY synthetic network + temporary days-of-supply view; delete when P4's seed and P3's model land |
+| `safety.js` | Synthetic / safety notice every answer carries |
 | `/skills/shortage-playbook/` | Open-source SKILL.md |
 | `/data/policies/` | Sample hospital policies (Markdown → Confluence pages via P4's seed) |
 | `/tests/p2-rovo/` | Tests |
 
 ## Tasks (days)
 - [ ] App setup, scopes, install link (0.75)
-- [ ] Rovo agent (1)
-- [ ] Actions (2)
+- [x] Rovo agent (1): `pharmaguard-agent` with safety-line prompt (first version)
+- [ ] Actions (2): `who-runs-out-next` and `days-of-supply` done on spike data; `find-transfer`, `check-policy`, `approve-plan` to do
 - [ ] Approval flow (1)
 - [ ] Policy Verifier with citations (1.5)
 - [ ] rovo:mcp tools (0.5)
@@ -36,3 +38,15 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 ## Hand-offs
 - In: Teamwork Graph scopes from P4 (Dec 13); writer functions from P4 (Dec 15)
 - Out: policy pages to P4 (Dec 14); approve function to P1 (Dec 15)
+
+## Status and next steps (branch `p2/app-setup`)
+Done: manifest with the agent, two GET actions and every planned scope (validated offline with Forge's validator);
+action tests (`npm test`, 4 passing).
+
+Next, in order:
+1. `forge login` → `forge register` (fills `app.id`) → `forge deploy` → `forge install` on your demo site (`forge site provision`)
+2. In Rovo chat on the demo site, ask the agent "Which hospital runs out next?": this is the Dec 13 "one Rovo action runs" check
+3. `forge contributors add` for P1, P3, P4 (Dec 13 deliverable)
+4. Draft the four sample policies in `data/policies/` and hand them to P4 (**due Dec 14**)
+5. Decide `rovo:agentConnector` (**due Dec 14**)
+6. Confirm the scope list with P4 (Teamwork Graph) and P1 (`read:chat:rovo` for `rovo.open()`) before the Dec 16 lock

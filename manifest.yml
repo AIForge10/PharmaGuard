@@ -1,72 +1,146 @@
-# PharmaGuard Forge manifest: BLUEPRINT, not yet deployable.
+# PharmaGuard Forge manifest
 # Owner: P2 (app setup, scopes, install link). Other owners request module/scope changes via PR.
 #
-# RULE (plan, platform rule 11): lock scopes by the Dec 16 gate. A scope change after
-# that is a new major version and goes back through Marketplace approval.
+# RULE (plan, platform rule 11): scopes lock at the Dec 16 gate. A scope change after that is a
+# new major version: every site must upgrade and the Marketplace listing goes back through review.
 # Validate every change with: forge lint
-#
-# TODO(P2): run `forge register` to fill app.id, then uncomment modules as they get built.
 
 app:
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register   # P2: `forge register` fills this
   runtime:
-    name: nodejs22.x   # TODO(P2): confirm the current Forge runtime at deploy time
+    name: nodejs22.x   # matches the conda env (environment.yml)
 
 modules:
-  # ---- P1 · 3D command map (Custom UI) ---------------------------------------
-  jira:globalPage:
-    - key: pharmaguard-command-map
-      title: PharmaGuard
-      resource: command-map
-      resolver:
-        function: resolver
-      # Alternative: global:fullPage (Preview). jira:fullPage has been removed.
+  # ---- P2 · Rovo agent -------------------------------------------------------
+  rovo:agent:
+    - key: pharmaguard-agent
+      name: PharmaGuard
+      description: Drug-shortage operations agent for multi-hospital pharmacy teams.
+      prompt: |
+        You are PharmaGuard, an operations assistant for pharmacy and supply-chain leads in a
+        multi-hospital health system during drug shortages.
 
-  # ---- Shared backend entry point --------------------------------------------
+        What you do:
+        - Report which hospitals will run out of a drug first, using the days-of-supply data
+          returned by your actions. Lead with the hospital and its days of supply.
+        - Explain where every number came from: quote the "source" field your actions return.
+        - Help plan stock transfers between hospitals and record approved work in Jira,
+          Jira Service Management and Confluence (these actions arrive in later versions).
+
+        Rules you never break:
+        - You support operations only. You never make clinical decisions, never recommend
+          treatment, and never suggest a substitute drug unless it comes from the hospital's own
+          Confluence substitution guidelines, quoted with its section.
+        - You never calculate stock, days of supply or transfer quantities yourself. Always call an
+          action and report its numbers exactly as returned.
+        - A pharmacist approves every change. Never describe a transfer as done unless an
+          approval action confirms it.
+        - The hospital network in this demo is synthetic. Say so when you report its numbers.
+        - If an action returns an error or no data, say so plainly; do not guess.
+      conversationStarters:
+        - Which hospital runs out next?
+        - Show days of supply for every hospital
+        - How many days of supply does Northside General have?
+      actions:
+        - who-runs-out-next
+        - days-of-supply
+
+  # ---- P2 · Rovo actions -----------------------------------------------------
+  action:
+    - key: who-runs-out-next
+      name: Who runs out next
+      function: who-runs-out-next-fn
+      actionVerb: GET
+      description: >
+        Ranks every hospital in the network by days of supply for the shortage drug, lowest
+        first, and says which hospitals are below safety stock. Use when asked who runs out
+        next, which hospital is most at risk, or for a network-wide shortage summary.
+      inputs:
+        drug:
+          title: Drug
+          type: string
+          required: false
+          description: Drug name to check. Leave empty for the current shortage drug.
+
+    - key: days-of-supply
+      name: Days of supply
+      function: days-of-supply-fn
+      actionVerb: GET
+      description: >
+        Returns days of supply, current stock, daily use and supply status (green, amber, red)
+        for one hospital, or for every hospital when no hospital is given.
+      inputs:
+        hospital:
+          title: Hospital
+          type: string
+          required: false
+          description: Hospital name or ID, for example "Northside General" or "H1". Leave empty for all hospitals.
+
+  # Planned P2 modules (added after their code exists; manifest-only changes, no new scopes):
+  #   action: find-transfer, check-policy, approve-plan (approve-plan uses Rovo's confirmation card)
+  #   rovo:mcp:   key pharmaguard-mcp, tools [days-of-supply, find-transfer]  (after Dec 16 gate)
+  #   rovo:skill: key shortage-playbook, source.dir skills/shortage-playbook  (after Dec 16 gate)
+  #   rovo:agentConnector: decision by Dec 14 (see src/p2-rovo/agent-connector/README.md)
+
+  # ---- Functions ---------------------------------------------------------------
   function:
-    - key: resolver
-      handler: index.resolver          # src/index.js wires P2/P3/P4 handlers
-    # TODO(P2): one function entry per Rovo action handler
-    # TODO(P3): fda-refresh function for the scheduled trigger
+    - key: who-runs-out-next-fn
+      handler: index.whoRunsOutNext
+    - key: days-of-supply-fn
+      handler: index.daysOfSupply
 
-  # ---- P2 · Rovo agent, actions, MCP, skill ------------------------------------
-  # rovo:agent:
-  #   - key: pharmaguard-agent
-  #     name: PharmaGuard
-  #     description: Drug-shortage operations agent (operations only, never clinical decisions)
-  #     prompt: resource:agent-prompt;prompt.md
-  #     conversationStarters:
-  #       - Which hospital runs out next?
-  #     actions: [days-of-supply, find-transfer, check-policy, approve-plan]
-  # action:
-  #   - key: days-of-supply        # also exposed through rovo:mcp
-  #   - key: find-transfer         # also exposed through rovo:mcp
-  #   - key: check-policy
-  #   - key: approve-plan          # uses Rovo's confirmation card as the approval step
-  # rovo:mcp:                      # Preview, up to 50 action keys. Built after Dec 16 gate.
-  # rovo:skill:                    # points at skills/shortage-playbook/SKILL.md
-  # rovo:agentConnector:           # Could. Decision by Dec 14; needs a hosted service through Feb 3, 2027
+  # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
+  # jira:globalPage:
+  #   - key: pharmaguard-command-map
+  #     title: PharmaGuard
+  #     resource: command-map
+  #     resolver:
+  #       function: resolver
+  # (and under function: `- key: resolver` / `handler: index.resolver`, and the resource below)
 
   # ---- P3 · scheduled openFDA refresh -----------------------------------------
   # scheduledTrigger:
   #   - key: fda-refresh
-  #     function: fda-refresh
+  #     function: fda-refresh-fn
   #     interval: hour
 
-resources:
-  - key: command-map
-    path: static/command-map/build
-  # - key: agent-prompt
-  #   path: src/p2-rovo/agent
+# resources:
+#   - key: command-map
+#     path: static/command-map/build
 
 permissions:
   scopes:
+    # Forge storage: network, FDA snapshot, Backfill archive, plans, event log (P3, P4)
     - storage:app
-    # TODO(P2, with P4 by Dec 13): final list. Expected areas:
-    #   Jira read/write work items, JSM incidents, project creation (seed),
-    #   Confluence read/write pages, read:graph:* per Teamwork Graph object type (P4 tells P2 on Dec 13)
+    # Jira: transfer tasks, links, project lookups (P4); seed creates a project (P4)
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - manage:jira-project
+    - manage:jira-configuration
+    # Jira Service Management: shortage incidents (P4)
+    - read:servicedesk-request
+    - write:servicedesk-request
+    # Confluence: policy pages read by the Verifier (P2); seed space, pages and incident brief (P4)
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - write:space:confluence
+    - search:confluence
+    # Forge Realtime: live agent events on the map (P4, P1)
+    - read:app-global-channel:realtime
+    # Rovo chat opened from the map with rovo.open() (P1)
+    - read:chat:rovo
+    # Teamwork Graph panel (P4): incident → related work items, pages, projects, spaces, teams, people
+    - read:graph:issue:jira
+    - read:graph:project:jira
+    - read:graph:page:confluence
+    - read:graph:space:confluence
+    - read:graph:team:atlassian
+    - read:graph:user:atlassian
   external:
     fetch:
       backend:
+        # openFDA drug shortages (P3). No customer data is sent.
         - address: api.fda.gov
-          inScopeEUD: false     # no customer data sent; keeps data-residency eligibility
+          inScopeEUD: false

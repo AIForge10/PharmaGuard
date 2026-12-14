@@ -1,3 +1,16 @@
 // Owner: P2 · shared wiring
-// Purpose: Forge entry point. Exports the resolver (map → backend) and every action / trigger handler from p2-rovo, p3-data-solver and p4-records. Wiring only, no logic.
-// TODO(P2): not implemented yet. See the README.md in this area.
+// Forge entry point: re-exports every handler named in manifest.yml (`handler: index.<name>`).
+// Wiring only, no logic. Each owner adds their exports in their own section.
+
+// ---- P2 · Rovo actions ----
+export { whoRunsOutNext } from './p2-rovo/actions/who-runs-out-next.js';
+export { daysOfSupply } from './p2-rovo/actions/days-of-supply.js';
+
+// ---- P3 · data and solver ----
+// (fda-refresh scheduled trigger, solver: added by P3)
+
+// ---- P4 · Atlassian records ----
+// (seed, incidents, tasks, brief writers: added by P4)
+
+// ---- P1 · command map resolver ----
+// (resolver for jira:globalPage: added when the map is wired)
