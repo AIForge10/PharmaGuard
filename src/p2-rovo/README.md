@@ -26,7 +26,7 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - [ ] rovo:mcp tools (0.5)
 - [ ] rovo:skill and SKILL.md (0.5)
 - [ ] rovo:agentConnector test (1)
-- [ ] Sample Confluence policies (1)
+- [x] Sample Confluence policies (1): four drafts in `data/policies/`, handed to P4
 - [ ] Testing own part (0.5)
 
 ## Gates
@@ -47,6 +47,6 @@ Next, in order:
 1. `forge login` → `forge register` (fills `app.id`) → `forge deploy` → `forge install` on your demo site (`forge site provision`)
 2. In Rovo chat on the demo site, ask the agent "Which hospital runs out next?": this is the Dec 13 "one Rovo action runs" check
 3. `forge contributors add` for P1, P3, P4 (Dec 13 deliverable)
-4. Draft the four sample policies in `data/policies/` and hand them to P4 (**due Dec 14**)
+4. ~~Draft the four sample policies~~ done; tell P4 they're ready (see `data/policies/README.md`)
 5. Decide `rovo:agentConnector` (**due Dec 14**)
 6. Confirm the scope list with P4 (Teamwork Graph) and P1 (`read:chat:rovo` for `rovo.open()`) before the Dec 16 lock

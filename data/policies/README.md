@@ -1,0 +1,30 @@
+# Sample hospital policies (P2)
+
+Four **synthetic sample policies** for the fictional Sample Valley Health Network. P4's seed button publishes them as
+Confluence pages on the judge's site; P2's Policy Verifier reads those pages and cites them.
+
+| File | Policy ID | What it controls |
+| --- | --- | --- |
+| [01-transfer-rules.md](01-transfer-rules.md) | PG-TR | Safety stock (3 days), donor floor, lead time, whole cases, approvals |
+| [02-cold-chain-limits.md](02-cold-chain-limits.md) | PG-CC | Temperature classes, courier limits, **Appendix A route table** |
+| [03-controlled-substances.md](03-controlled-substances.md) | PG-CS | Controlled substances never enter automated plans |
+| [04-substitution-guidelines.md](04-substitution-guidelines.md) | PG-SUB | The only substitution/conservation options the agent may mention |
+
+## Format rules (keep these when editing)
+- The **"SAMPLE POLICY"** banner stays at the top of every page (plan: synthetic content, clearly labelled).
+- Sections are numbered (`2.2`, `3.2`) so citations read "PG-CC §3.2".
+- Each page ends with a **Rules table** (`Rule ID | Section | Applies to | Condition | Effect`). The Verifier
+  applies these deterministically; the prose is what it quotes back to the pharmacist.
+
+## Demo moments these pages drive
+| Demo step | Rule | Result |
+| --- | --- | --- |
+| Policy (0:50–1:30) | CC-3.2 | Route **H4 Hillcrest → H2 Riverside** (4 h, standard courier) is blocked for cold-chain reasons |
+| Solver (1:30–2:30) | TR-2.1, TR-2.2 | Donors keep ≥ 3 days of supply; matches the solver's safety-stock target `S = 3` |
+| Ask Rovo / substitutions | SUB-1.2, SUB-2.1 | Agent may mention 500 mL bags with pharmacist approval, nothing else |
+
+## Hand-off to P4 (due Dec 14)
+- Publish the four pages in the seeded Confluence space, under one parent page (suggested title: "PharmaGuard Sample Policies").
+- **`data/seed/` must use the same route transit times and vehicles as PG-CC Appendix A**, and the same hospital
+  IDs and names (H1–H5), or the cold-chain block won't appear in the demo.
+- Use a 12-bag case size for sodium chloride 0.9% 1000 mL (PG-TR §2.4).
