@@ -9,7 +9,7 @@ Checked against Atlassian docs and the official rules in December 2026 (see the 
 5. **openFDA needs a free API key** (120,000 requests/day). Encrypted Forge variable, `api.fda.gov` egress with `inScopeEUD: false`, refreshed on a schedule into Forge storage, never per click.
 6. **Forge Realtime is GA**: pushes each agent event to the open map.
 7. **Host the map in `jira:globalPage` or `global:fullPage` (Preview)**; `jira:fullPage` is removed. Bundle R3F and models inside the app.
-8. **`rovo:agentConnector`** needs a service hosted through Feb 3, 2027. Decide by Dec 14.
+8. **`rovo:agentConnector`** needs a service hosted through Feb 3, 2027. **No-go, decided Dec 14** (`src/p2-rovo/agent-connector/README.md`).
 9. **`rovo:mcp` + `rovo:skill`**: up to 50 action keys; outside MCP clients need an admin to turn on external MCP (testing instructions must say so). Publish SKILL.md open source.
 10. **`requestTeamworkGraph()` (Preview)** runs as the user, needs `read:graph` scopes per object type, install needs an org admin; empty results may mean missing scope or rate limit, so treat empty as unknown and retry. No raw Cypher.
 11. **Lock scopes by Dec 16**: a scope change is a new major version and re-enters Marketplace approval.

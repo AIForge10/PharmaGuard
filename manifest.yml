@@ -80,7 +80,7 @@ modules:
   #   action: find-transfer, check-policy, approve-plan (approve-plan uses Rovo's confirmation card)
   #   rovo:mcp:   key pharmaguard-mcp, tools [days-of-supply, find-transfer]  (after Dec 16 gate)
   #   rovo:skill: key shortage-playbook, source.dir skills/shortage-playbook  (after Dec 16 gate)
-  #   rovo:agentConnector: decision by Dec 14 (see src/p2-rovo/agent-connector/README.md)
+  # rovo:agentConnector: NO-GO (Dec 14), see src/p2-rovo/agent-connector/README.md
 
   # ---- Functions ---------------------------------------------------------------
   function:

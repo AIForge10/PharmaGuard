@@ -32,7 +32,7 @@ PharmaGuard/
 ├── src/                         Forge backend functions
 │   ├── index.js                 Wiring only: exports every handler
 │   ├── shared/                  Storage keys, event log, JSON Schema contracts
-│   ├── p2-rovo/                 P2: agent prompt, actions, approval, Policy Verifier, MCP, agentConnector
+│   ├── p2-rovo/                 P2: agent, actions, approval, Policy Verifier, MCP (agentConnector: no-go)
 │   ├── p3-data-solver/          P3: Scout (openFDA), archive, days of supply, LP solver, X-ray data
 │   └── p4-records/              P4: seed, JSM incidents, Jira tasks, Confluence brief, Realtime
 ├── static/command-map/          Custom UI (React Three Fiber) in jira:globalPage

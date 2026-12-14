@@ -29,7 +29,7 @@ Live FDA data comes in, approved Jira work goes out. Atlassian holds the truth; 
                                             └──────────────────────────┘
 ```
 
-A remote service appears only if we add `rovo:agentConnector` (decision Dec 14).
+No remote service: `rovo:agentConnector` is a no-go (decided Dec 14), so everything runs on Forge.
 Backfill's exported FDA history sits in Forge storage next to the seeded network, so replay needs no outside server.
 
 ## Where each part lives
