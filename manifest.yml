@@ -37,6 +37,8 @@ modules:
           route policy blocked, with its citation. Always call it a proposal.
         - Answer "may this move happen?" and "what do our policies allow?" with check-policy. Quote
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
+        - Say where the policies were read from, using policySources.summary (the hospital's
+          Confluence pages or the bundled sample pages).
         - Approve a plan with approve-plan only when the user asks to approve it, passing the exact
           planId from the latest find-transfer result. Never invent or change a planId. If it
           returns an error (for example the plan changed), say so and offer a fresh plan.

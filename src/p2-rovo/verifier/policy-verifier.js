@@ -7,7 +7,7 @@
 //   guardrails / requirements / notChecked   what the pharmacist must still see or do
 // Deterministic: the pages decide which rules are on and the numbers in them; this code knows how to apply each
 // rule ID. A rule ID it doesn't know is listed in notChecked, never silently skipped. No LLM does arithmetic here.
-import { loadPolicyPages } from './policy-source.js';
+import { loadBundledPolicyPages } from './policy-source.js';
 
 const NUM = '(-?\\d+(?:\\.\\d+)?)';
 const round1 = (n) => Math.round(n * 10) / 10;
@@ -57,7 +57,7 @@ function evidence({ rule, page }) {
   };
 }
 
-export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages = loadPolicyPages() }) {
+export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages = loadBundledPolicyPages() }) {
   const rules = new Map();
   for (const page of pages) for (const rule of page.rules) rules.set(rule.ruleId, { rule, page });
 

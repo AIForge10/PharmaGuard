@@ -5,13 +5,13 @@ import { readFileSync } from 'node:fs';
 import { renderPolicyPages, GENERATED_PATH } from '../../scripts/build-policy-pages.mjs';
 import { POLICY_PAGES } from '../../src/p2-rovo/verifier/policy-pages.generated.js';
 import { parsePolicyMarkdown } from '../../src/p2-rovo/verifier/parse-policy.js';
-import { loadPolicyPages } from '../../src/p2-rovo/verifier/policy-source.js';
+import { loadBundledPolicyPages } from '../../src/p2-rovo/verifier/policy-source.js';
 import { expandRoutes, verifyPolicies } from '../../src/p2-rovo/verifier/policy-verifier.js';
 import { networkInput } from '../../src/p2-rovo/spike/supply-view.js';
 import { DEMO_ROUTES, SAFETY_STOCK_DAYS } from '../../src/p2-rovo/spike/demo-network.js';
 import { checkPolicy, findTransfer } from '../../src/index.js';
 
-const page = (id) => loadPolicyPages().find((p) => p.policyId === id);
+const page = (id) => loadBundledPolicyPages().find((p) => p.policyId === id);
 const sortRoutes = (rs) => rs.map((r) => `${r.from}>${r.to}:${r.transitHours}:${r.vehicle}`).sort();
 
 test('bundled policy pages match data/policies (run `npm run build:policies` if this fails)', () => {
@@ -19,7 +19,7 @@ test('bundled policy pages match data/policies (run `npm run build:policies` if 
 });
 
 test('parser reads policy IDs, sections, rules and the route table', () => {
-  assert.deepEqual(loadPolicyPages().map((p) => p.policyId), ['PG-TR', 'PG-CC', 'PG-CS', 'PG-SUB']);
+  assert.deepEqual(loadBundledPolicyPages().map((p) => p.policyId), ['PG-TR', 'PG-CC', 'PG-CS', 'PG-SUB']);
   const cc = page('PG-CC');
   assert.deepEqual(cc.rules.map((r) => r.ruleId), ['CC-2.3', 'CC-3.2', 'CC-3.3', 'CC-3.4']);
   assert.match(cc.sections['3.2'], /2 hours or less/);

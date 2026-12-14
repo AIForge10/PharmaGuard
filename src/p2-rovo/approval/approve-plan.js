@@ -13,6 +13,7 @@ import { SYNTHETIC_NOTICE } from '../safety.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { planIdFor } from './plan-id.js';
 import { PENDING_WRITERS } from './record-writers.js';
+import { loadPolicies } from '../verifier/policy-source.js';
 
 function policyViolations(legs, verification) {
   const blocked = new Map(verification.blockedMoves.map((m) => [routeKey(m.from, m.to), m]));
@@ -31,12 +32,13 @@ function policyViolations(legs, verification) {
   return problems;
 }
 
-export async function approvePlan({ planId, approverAccountId, channel, store, writers = PENDING_WRITERS, now = () => new Date().toISOString() }) {
+export async function approvePlan({ planId, approverAccountId, channel, store, writers = PENDING_WRITERS, load = loadPolicies, now = () => new Date().toISOString() }) {
   if (!planId) return { approved: false, error: 'Which plan? Give the plan ID that find-transfer returned (for example TP-1a2b3c4d).' };
   if (!approverAccountId) return { approved: false, error: 'Approval needs a signed-in user; PharmaGuard could not tell who is approving.' };
 
   const input = networkInput();
-  const verification = verifyPolicies(input);
+  const policies = await load();
+  const verification = verifyPolicies({ ...input, pages: policies.pages });
   const plan = proposeTransfers({ ...input, verification });
   if (plan.error) return { approved: false, error: plan.error };
   const currentId = planIdFor(input.drug.id, plan.legs);
@@ -68,6 +70,7 @@ export async function approvePlan({ planId, approverAccountId, channel, store, w
       .filter((m) => plan.legs.some((l) => l.to === m.to))
       .map(({ from, to, citation, reason }) => ({ from, to, citation, reason })),
     planner: plan.planner,
+    policySources: policies.sources.map(({ policyId, from, source }) => ({ policyId, from, source })),
     records: { status: 'not-started' },
   };
 
