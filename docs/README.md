@@ -3,6 +3,7 @@
 | File | What it holds | Owner |
 | --- | --- | --- |
 | [PharmaGuard-Codegeist-2026-Build-Plan.pdf](PharmaGuard-Codegeist-2026-Build-Plan.pdf) | The full build plan (source of truth) | All |
+| [forge-setup.md](forge-setup.md) | Forge login, Developer Space, your own environment, deploying; P1 global page | P2 |
 | [architecture.md](architecture.md) | Parts, connections, where code lives | P2 |
 | [schedule-and-gates.md](schedule-and-gates.md) | Phases, gates, per-person gate deliverables | All |
 | [handoffs.md](handoffs.md) | Who blocks whom, and by when | All |

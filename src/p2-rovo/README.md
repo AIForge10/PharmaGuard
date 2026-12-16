@@ -30,7 +30,7 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - [ ] Testing own part (0.5)
 
 ## Gates
-- **Dec 13:** app created with all planned scopes, teammates added as Forge contributors; one Rovo action runs on a demo site; policy pages drafted
+- **Dec 13:** app created with all planned scopes, teammates invited to the Developer Space; one Rovo action runs on a demo site; policy pages drafted
 - **Dec 16:** agent answers "who runs out next?"; Verifier cites sections; approval calls P4's writers; **scopes locked**
 - **Dec 18:** rovo:mcp + rovo:skill
 - **Dec 21:** MCP testing instructions, production install link
@@ -41,12 +41,13 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 
 ## Status and next steps (branch `p2/app-setup`)
 Done: manifest with the agent, two GET actions and every planned scope (validated offline with Forge's validator);
-action tests (`npm test`, 4 passing).
+action tests (`npm test`, 4 passing); app registered in the PharmaGuard Developer Space, `app.id` set, `forge lint`
+clean, deployed to `development` (Dec 16).
 
 Next, in order:
-1. `forge login` → `forge register` (fills `app.id`) → `forge deploy` → `forge install` on your demo site (`forge site provision`)
+1. ~~`forge login` → `forge register` → `forge deploy`~~ done; `forge install -e development` on the demo site (`forge site provision` if needed)
 2. In Rovo chat on the demo site, ask the agent "Which hospital runs out next?": this is the Dec 13 "one Rovo action runs" check
-3. `forge contributors add` for P1, P3, P4 (Dec 13 deliverable)
+3. Invite P1, P3, P4 to the PharmaGuard Developer Space (developer.atlassian.com/console). CLI 16 dropped `forge contributors`; see `docs/forge-setup.md`
 4. ~~Draft the four sample policies~~ done; tell P4 they're ready (see `data/policies/README.md`)
 5. ~~Decide `rovo:agentConnector`~~ no-go, recorded in `agent-connector/README.md`
 6. Confirm the scope list with P4 (Teamwork Graph) and P1 (`read:chat:rovo` for `rovo.open()`) before the Dec 16 lock
