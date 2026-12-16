@@ -15,6 +15,7 @@ Confluence pages on the judge's site; P2's Policy Verifier reads those pages and
 - Sections are numbered (`2.2`, `3.2`) so citations read "PG-CC §3.2".
 - Each page ends with a **Rules table** (`Rule ID | Section | Applies to | Condition | Effect`). The Verifier
   applies these deterministically; the prose is what it quotes back to the pharmacist.
+- After any edit, run `npm run build:policies` so the app bundles the new text (`npm test` fails until you do).
 
 ## Demo moments these pages drive
 | Demo step | Rule | Result |

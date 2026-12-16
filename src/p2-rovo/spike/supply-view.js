@@ -1,7 +1,7 @@
 // Owner: P2 · Rovo agents
 // SPIKE-ONLY: temporary days-of-supply view used by the first actions.
 // Replace with P3's model (src/p3-data-solver/model/days-of-supply.js) once it exists.
-import { DEMO_DRUG, DEMO_HOSPITALS, SAFETY_STOCK_DAYS, SPIKE_SOURCE } from './demo-network.js';
+import { DEMO_DRUG, DEMO_HOSPITALS, DEMO_ROUTES, SAFETY_STOCK_DAYS, SPIKE_SOURCE } from './demo-network.js';
 
 const round1 = (n) => Math.round(n * 10) / 10;
 
@@ -35,4 +35,9 @@ export function findHospital(query) {
   if (!query) return undefined;
   const q = String(query).trim().toLowerCase();
   return DEMO_HOSPITALS.find((h) => h.id.toLowerCase() === q || h.name.toLowerCase().includes(q));
+}
+
+// Everything the Policy Verifier and the transfer planner need about the network, in one object.
+export function networkInput() {
+  return { drug: DEMO_DRUG, hospitals: networkSupply(), routes: DEMO_ROUTES };
 }

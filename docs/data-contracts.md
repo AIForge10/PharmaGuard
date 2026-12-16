@@ -9,7 +9,7 @@ JSON Schemas live in `src/shared/contracts/`; validate sample files with the con
 | Stock & daily use per hospital per drug | P4 (seed) / P3 | P1, P3 | `inventory.schema.json` | TODO |
 | Shortage record (live or archived) | P3 (Scout) | P1, P2, P4 | `shortage.schema.json` | TODO |
 | Days of supply per hospital | P3 (model) | P1, P2 | `days-of-supply.schema.json` | TODO |
-| Blocked moves with policy citation | P2 (Verifier) | P3 (solver), P3 X-ray | `blocked-move.schema.json` | TODO |
+| Blocked moves with policy citation | P2 (Verifier) | P3 (solver), P3 X-ray | `blocked-move.schema.json` | Draft (P2, Dec 16): needs P3 review |
 | Transfer plan (legs, totals, do-nothing vs optimized) | P3 (solver) | P1, P2, P4 | `transfer-plan.schema.json` | TODO |
 | Archive date index (Time Machine) | P3 | P1 | `archive-index.schema.json` | TODO |
 | Agent event (Realtime + event log) | All workers | P1, P4 | `agent-event.schema.json` | TODO |

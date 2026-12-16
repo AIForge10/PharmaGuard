@@ -20,9 +20,9 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 ## Tasks (days)
 - [ ] App setup, scopes, install link (0.75)
 - [x] Rovo agent (1): `pharmaguard-agent` with safety-line prompt (first version)
-- [ ] Actions (2): `who-runs-out-next` and `days-of-supply` done on spike data; `find-transfer`, `check-policy`, `approve-plan` to do
+- [ ] Actions (2): `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy` done; `approve-plan` waits on P4's writers
 - [ ] Approval flow (1)
-- [ ] Policy Verifier with citations (1.5)
+- [x] Policy Verifier with citations (1.5): reads the bundled sample pages; Confluence source after P4's seed
 - [ ] rovo:mcp tools (0.5)
 - [ ] rovo:skill and SKILL.md (0.5)
 - [x] rovo:agentConnector decision: **no-go** (Dec 14); its 1 day moves to the Verifier and approval flow
@@ -39,15 +39,23 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - In: Teamwork Graph scopes from P4 (Dec 13); writer functions from P4 (Dec 15)
 - Out: policy pages to P4 (Dec 14); approve function to P1 (Dec 15)
 
-## Status and next steps (branch `p2/app-setup`)
-Done: manifest with the agent, two GET actions and every planned scope (validated offline with Forge's validator);
-action tests (`npm test`, 4 passing); app registered in the PharmaGuard Developer Space, `app.id` set, `forge lint`
-clean, deployed to `development` (Dec 16).
+## Status and next steps (branch `p2/actions`)
+Done (Dec 16):
+- App registered in the PharmaGuard Developer Space, deployed to `development`, installed on the demo site.
+- Actions `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy` (all GET, `forge lint` clean).
+- **Policy Verifier** (`verifier/`): reads the four policy pages; their Rules tables and PG-CC Appendix A decide
+  what is blocked, with citations ("PG-CC §3.2") and quoted text. Output contract:
+  `src/shared/contracts/blocked-move.schema.json` (draft, needs P3 review).
+- `find-transfer` uses a **spike planner** (`spike/greedy-plan.js`) until P3's LP solver lands; same inputs.
+- 17 tests (`npm test`).
+
+How the policy pages get in: `data/policies/*.md` → `npm run build:policies` → `verifier/policy-pages.generated.js`
+(a test fails if you edit a policy and forget to rebuild). After P4's seed, `verifier/policy-source.js` switches to
+reading the Confluence pages; the parser and output stay the same.
 
 Next, in order:
-1. ~~`forge login` → `forge register` → `forge deploy`~~ done; `forge install -e development` on the demo site (`forge site provision` if needed)
-2. In Rovo chat on the demo site, ask the agent "Which hospital runs out next?": this is the Dec 13 "one Rovo action runs" check
-3. Invite P1, P3, P4 to the PharmaGuard Developer Space (developer.atlassian.com/console). CLI 16 dropped `forge contributors`; see `docs/forge-setup.md`
-4. ~~Draft the four sample policies~~ done; tell P4 they're ready (see `data/policies/README.md`)
-5. ~~Decide `rovo:agentConnector`~~ no-go, recorded in `agent-connector/README.md`
-6. Confirm the scope list with P4 (Teamwork Graph) and P1 (`read:chat:rovo` for `rovo.open()`) before the Dec 16 lock
+1. Invite P1, P3, P4 to the PharmaGuard Developer Space (developer.atlassian.com/console); see `docs/forge-setup.md`
+2. P3 reviews `blocked-move.schema.json`; swap the spike planner for P3's solver when it exists
+3. `approve-plan` (CREATE action, Rovo's confirmation card) once P4's writers exist (due Dec 15)
+4. Read policies from Confluence after P4's seed (`verifier/policy-source.js`)
+5. `rovo:mcp` (days-of-supply, find-transfer) and `rovo:skill` after the Dec 16 gate

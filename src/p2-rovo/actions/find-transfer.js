@@ -1,3 +1,54 @@
 // Owner: P2 · Rovo agents
-// Purpose: Rovo action: proposes a transfer plan by calling P3's solver. Also an MCP tool.
-// TODO(P2): not implemented yet. See the README.md in this area.
+// Rovo action `find-transfer`: proposes a transfer plan that keeps every hospital at safety stock, inside the policy
+// rules (the Verifier runs first; the planner never uses a blocked move). Read-only (actionVerb GET): it proposes,
+// it never records anything. Approval and records come from approve-plan. Planned as an MCP tool too.
+import { networkInput, findHospital } from '../spike/supply-view.js';
+import { proposeTransfers } from '../spike/greedy-plan.js';
+import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
+import { SYNTHETIC_NOTICE } from '../safety.js';
+
+export async function findTransfer(payload = {}) {
+  const input = networkInput();
+  const verification = verifyPolicies(input);
+  const plan = proposeTransfers({ ...input, verification });
+  if (plan.error) return { error: plan.error, problems: verification.problems };
+
+  let { legs } = plan;
+  let focus;
+  if (payload.hospital) {
+    focus = findHospital(payload.hospital);
+    if (!focus) return { error: `No hospital matches "${payload.hospital}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
+    legs = legs.filter((l) => l.to === focus.id || l.from === focus.id);
+  }
+
+  const recipients = new Set(plan.legs.map((l) => l.to));
+  const blockedNearby = verification.blockedMoves
+    .filter((m) => (focus ? m.to === focus.id : recipients.has(m.to)))
+    .map(({ from, to, ruleId, citation, reason, quote }) => ({ from, to, ruleId, citation, reason, quote }));
+  const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
+
+  const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
+  const answer = legs.length
+    ? `Proposed plan, not yet approved: ${summary.join('; ')}.${blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : ''} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.`
+    : focus
+      ? `No transfer to or from ${focus.name} is needed or possible in the current plan.`
+      : 'No hospital is below safety stock, so no transfer is needed.';
+
+  return {
+    answer,
+    status: 'proposed',
+    drug: input.drug.name,
+    legs,
+    outcome: plan.outcome,
+    shortfalls: plan.shortfalls,
+    blockedMovesAvoided: blockedNearby,
+    rules: {
+      safetyStockDays: verification.parameters.safetyStockDays?.citation,
+      caseSize: verification.parameters.caseSize?.citation,
+      donorFloor: verification.donorLimits[0]?.citation,
+    },
+    approvalRequired: approval ? { text: approval.text, citation: approval.citation } : null,
+    source: `${plan.planner}; days of supply from ${input.hospitals[0]?.source}`,
+    notice: SYNTHETIC_NOTICE,
+  };
+}

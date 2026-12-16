@@ -24,13 +24,18 @@ modules:
         - Report which hospitals will run out of a drug first, using the days-of-supply data
           returned by your actions. Lead with the hospital and its days of supply.
         - Explain where every number came from: quote the "source" field your actions return.
-        - Help plan stock transfers between hospitals and record approved work in Jira,
-          Jira Service Management and Confluence (these actions arrive in later versions).
+        - Propose stock transfers with find-transfer. Present each leg (units, cases, donor,
+          recipient, transit time, vehicle), the days of supply with and without the plan, and any
+          route policy blocked, with its citation. Always call it a proposal.
+        - Answer "may this move happen?" and "what do our policies allow?" with check-policy. Quote
+          the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
+        - Recording approved transfers in Jira, Jira Service Management and Confluence arrives in a
+          later version. Until then, say approval is not available in chat yet.
 
         Rules you never break:
         - You support operations only. You never make clinical decisions, never recommend
-          treatment, and never suggest a substitute drug unless it comes from the hospital's own
-          Confluence substitution guidelines, quoted with its section.
+          treatment, and never suggest a substitute unless check-policy returns it under
+          "allowances", quoted with its citation and the approval it needs.
         - You never calculate stock, days of supply or transfer quantities yourself. Always call an
           action and report its numbers exactly as returned.
         - A pharmacist approves every change. Never describe a transfer as done unless an
@@ -40,10 +45,13 @@ modules:
       conversationStarters:
         - Which hospital runs out next?
         - Show days of supply for every hospital
-        - How many days of supply does Northside General have?
+        - Propose a transfer plan
+        - Can Hillcrest Regional send stock to Riverside Medical Center?
       actions:
         - who-runs-out-next
         - days-of-supply
+        - find-transfer
+        - check-policy
 
   # ---- P2 · Rovo actions -----------------------------------------------------
   action:
@@ -79,8 +87,44 @@ modules:
           description: Hospital name or ID, for example "Northside General" or "H1". Leave
             empty for all hospitals.
 
+    - key: find-transfer
+      name: Find transfer
+      function: find-transfer-fn
+      actionVerb: GET
+      description: >
+        Proposes transfers that bring hospitals below safety stock back up, using
+        only moves policy allows, in whole cases, never taking a donor below safety
+        stock. Use to plan or find transfers. It proposes only; it records nothing.
+      inputs:
+        hospital:
+          title: Hospital
+          type: string
+          required: false
+          description: Show only the legs to or from this hospital (name or ID). Leave
+            empty for the whole network.
+
+    - key: check-policy
+      name: Check policy
+      function: check-policy-fn
+      actionVerb: GET
+      description: >
+        Checks moves against the hospital's policy pages and returns what is
+        blocked or allowed, with citations. Give a donor and recipient to check one
+        move, or neither to list all blocked moves, donor limits and substitutions.
+      inputs:
+        from:
+          title: Donor hospital
+          type: string
+          required: false
+          description: Hospital that would send stock (name or ID).
+        to:
+          title: Recipient hospital
+          type: string
+          required: false
+          description: Hospital that would receive stock (name or ID).
+
   # Planned P2 modules (added after their code exists; manifest-only changes, no new scopes):
-  #   action: find-transfer, check-policy, approve-plan (approve-plan uses Rovo's confirmation card)
+  #   action: approve-plan (uses Rovo's confirmation card; needs P4's writers)
   #   rovo:mcp:   key pharmaguard-mcp, tools [days-of-supply, find-transfer]  (after Dec 16 gate)
   #   rovo:skill: key shortage-playbook, source.dir skills/shortage-playbook  (after Dec 16 gate)
   # rovo:agentConnector: NO-GO (Dec 14), see src/p2-rovo/agent-connector/README.md
@@ -91,6 +135,10 @@ modules:
       handler: index.whoRunsOutNext
     - key: days-of-supply-fn
       handler: index.daysOfSupply
+    - key: find-transfer-fn
+      handler: index.findTransfer
+    - key: check-policy-fn
+      handler: index.checkPolicy
   # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
   # jira:globalPage:
   #   - key: pharmaguard-command-map
