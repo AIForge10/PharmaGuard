@@ -1,0 +1,112 @@
+// Owner: P4 · Records and launch
+// In-memory Atlassian site + Forge KVS for P4 tests. Implements only the endpoints P4 calls.
+export function memoryKv() {
+  const data = new Map();
+  return {
+    data,
+    async get(k) {
+      return data.has(k) ? structuredClone(data.get(k)) : undefined;
+    },
+    async set(k, v) {
+      data.set(k, structuredClone(v));
+    },
+    async delete(k) {
+      data.delete(k);
+    },
+  };
+}
+
+export function fakeSite(opts = {}) {
+  const site = {
+    calls: [],
+    spaces: [],
+    pages: [],
+    projects: [],
+    issues: [],
+    links: [],
+    comments: [],
+    issueTypes: [
+      { id: '1', name: 'Sub-task', subtask: true },
+      { id: '2', name: 'Task', subtask: false },
+      { id: '3', name: '[System] Incident', subtask: false },
+    ],
+    rejectTemplates: [],
+    projectCreateStatus: null, // e.g. 403
+    labelsHidden: false,
+    failIssueCreateAfter: Infinity, // number of successful issue creates before failing
+    noRelatesLink: false,
+    ...opts,
+  };
+
+  const route = (strings, ...vals) => {
+    let s = strings[0];
+    vals.forEach((v, i) => (s += encodeURIComponent(String(v)) + strings[i + 1]));
+    return s;
+  };
+  const resp = (status, data) => ({ ok: status >= 200 && status < 300, status, data });
+
+  async function handle(product, path, { method = 'GET', body } = {}) {
+    site.calls.push(`${product} ${method} ${path}`);
+    const url = new URL(`https://site${path}`);
+    const p = url.pathname;
+    const q = url.searchParams;
+    let m;
+    if (product === 'confluence') {
+      if (method === 'GET' && p === '/wiki/api/v2/spaces') return resp(200, { results: site.spaces.filter((s) => s.key === q.get('keys')) });
+      if (method === 'POST' && p === '/wiki/api/v2/spaces') {
+        const sp = { id: String(100 + site.spaces.length), key: body.key, name: body.name, homepageId: '900' };
+        site.spaces.push(sp);
+        return resp(200, sp);
+      }
+      if (method === 'GET' && p === '/wiki/api/v2/pages') {
+        return resp(200, { results: site.pages.filter((x) => x.spaceId === q.get('space-id') && x.title === q.get('title')) });
+      }
+      if (method === 'POST' && p === '/wiki/api/v2/pages') {
+        if (body.body?.representation !== 'storage') return resp(400, { errors: [{ title: 'bad representation' }] });
+        const pg = { id: String(5000 + site.pages.length), ...body, _links: { webui: `/spaces/PGPOL/pages/${5000 + site.pages.length}` } };
+        site.pages.push(pg);
+        return resp(200, pg);
+      }
+    }
+    if (product === 'jira') {
+      if (method === 'GET' && p === '/rest/api/3/serverInfo') return resp(200, { baseUrl: 'https://demo.atlassian.net' });
+      if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/project\/([^/]+)$/))) {
+        const pr = site.projects.find((x) => x.key === m[1]);
+        return pr ? resp(200, pr) : resp(404, { errorMessages: ['No project could be found'] });
+      }
+      if (method === 'POST' && p === '/rest/api/3/project') {
+        if (site.projectCreateStatus) return resp(site.projectCreateStatus, { errorMessages: ['You do not have permission'] });
+        if (!body.leadAccountId) return resp(400, { errors: { leadAccountId: 'required' } });
+        if (site.rejectTemplates.includes(body.projectTemplateKey)) return resp(400, { errors: { projectTemplateKey: 'invalid' } });
+        site.projects.push({ id: '10001', key: body.key, name: body.name, projectTypeKey: body.projectTypeKey });
+        return resp(201, { id: 10001, key: body.key });
+      }
+      if (method === 'GET' && /^\/rest\/api\/3\/issue\/createmeta\/[^/]+\/issuetypes$/.test(p)) return resp(200, { issueTypes: site.issueTypes });
+      if (method === 'POST' && p === '/rest/api/3/issue') {
+        if (site.labelsHidden && body.fields.labels) return resp(400, { errors: { labels: "Field 'labels' cannot be set." } });
+        if (site.issues.length >= site.failIssueCreateAfter) return resp(500, { errorMessages: ['Jira is having a moment'] });
+        const n = site.issues.length + 1;
+        const is = { id: String(20000 + n), key: `${body.fields.project.key}-${n}`, fields: body.fields, status: 'new' };
+        site.issues.push(is);
+        return resp(201, { id: is.id, key: is.key });
+      }
+      if (method === 'POST' && p === '/rest/api/3/issueLink') {
+        if (site.noRelatesLink) return resp(404, { errorMessages: ["No issue link type with name 'Relates' found."] });
+        site.links.push(body);
+        return resp(201, null);
+      }
+      if (method === 'POST' && (m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)\/comment$/))) {
+        site.comments.push({ key: m[1], body: body.body });
+        return resp(201, { id: String(site.comments.length) });
+      }
+      if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)$/))) {
+        const is = site.issues.find((x) => x.key === m[1]);
+        return is ? resp(200, { key: is.key, fields: { status: { statusCategory: { key: is.status } } } }) : resp(404, { errorMessages: ['Issue does not exist'] });
+      }
+    }
+    return resp(500, { message: `fake site: unhandled ${product} ${method} ${p}` });
+  }
+
+  const client = { route, jira: (path, o) => handle('jira', path, o), confluence: (path, o) => handle('confluence', path, o) };
+  return { site, client };
+}

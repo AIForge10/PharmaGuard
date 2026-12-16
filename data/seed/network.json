@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "networkName": "Sample Valley Health Network (synthetic)",
+  "source": "Synthetic seed network (data/seed/network.json). Not real hospitals.",
+  "safetyStockDays": 3,
+  "hospitals": [
+    { "id": "H1", "name": "Northside General", "type": "hospital", "beds": 420, "pos": { "x": -6, "z": -4 } },
+    { "id": "H2", "name": "Riverside Medical Center", "type": "hospital", "beds": 310, "pos": { "x": 6, "z": -5 } },
+    { "id": "H3", "name": "Lakeview Community Hospital", "type": "hospital", "beds": 260, "pos": { "x": -3, "z": 6 } },
+    { "id": "H4", "name": "Hillcrest Regional", "type": "hospital", "beds": 380, "pos": { "x": 9, "z": 5 } },
+    { "id": "H5", "name": "Eastbrook Children's Hospital", "type": "hospital", "beds": 150, "pos": { "x": 1, "z": -10 } }
+  ],
+  "depot": { "id": "D1", "name": "Central Pharmacy Depot", "type": "depot", "pos": { "x": 0, "z": 0 } },
+  "suppliers": [
+    { "id": "S1", "name": "Supplier A", "type": "supplier", "pos": { "x": -14, "z": -12 } },
+    { "id": "S2", "name": "Supplier B", "type": "supplier", "pos": { "x": 14, "z": -12 } },
+    { "id": "S3", "name": "Supplier C", "type": "supplier", "pos": { "x": 0, "z": 15 } }
+  ],
+  "routes": [
+    { "from": "H3", "to": "H1", "transitHours": 1.5, "vehicle": "tc-van", "bothWays": false },
+    { "from": "H3", "to": "H2", "transitHours": 2.5, "vehicle": "tc-van", "bothWays": false },
+    { "from": "H4", "to": "H1", "transitHours": 3.0, "vehicle": "tc-van", "bothWays": false },
+    { "from": "H4", "to": "H2", "transitHours": 4.0, "vehicle": "standard-courier", "bothWays": false },
+    { "from": "H5", "to": "H1", "transitHours": 1.0, "vehicle": "standard-courier", "bothWays": false },
+    { "from": "H5", "to": "H2", "transitHours": 1.5, "vehicle": "standard-courier", "bothWays": false },
+    { "from": "H1", "to": "H2", "transitHours": 1.0, "vehicle": "standard-courier", "bothWays": true },
+    { "from": "H3", "to": "H4", "transitHours": 2.0, "vehicle": "tc-van", "bothWays": true },
+    { "from": "H3", "to": "H5", "transitHours": 2.0, "vehicle": "standard-courier", "bothWays": true },
+    { "from": "H4", "to": "H5", "transitHours": 3.5, "vehicle": "tc-van", "bothWays": true }
+  ]
+}

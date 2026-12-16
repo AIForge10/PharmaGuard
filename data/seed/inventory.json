@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "source": "Synthetic seed inventory (data/seed/inventory.json). Not real stock levels.",
+  "drugs": [
+    {
+      "id": "iv-sodium-chloride-0-9-1000ml",
+      "name": "Sodium chloride 0.9% injection, 1000 mL bag",
+      "shortName": "IV saline 0.9% 1 L",
+      "fdaGenericName": "Sodium Chloride",
+      "unit": "bag",
+      "caseSize": 12,
+      "temperatureClass": "CRT",
+      "controlled": false,
+      "demoShortage": true
+    }
+  ],
+  "stock": [
+    { "hospitalId": "H1", "drugId": "iv-sodium-chloride-0-9-1000ml", "stockUnits": 120, "dailyUseUnits": 80 },
+    { "hospitalId": "H2", "drugId": "iv-sodium-chloride-0-9-1000ml", "stockUnits": 90, "dailyUseUnits": 60 },
+    { "hospitalId": "H3", "drugId": "iv-sodium-chloride-0-9-1000ml", "stockUnits": 900, "dailyUseUnits": 70 },
+    { "hospitalId": "H4", "drugId": "iv-sodium-chloride-0-9-1000ml", "stockUnits": 1400, "dailyUseUnits": 100 },
+    { "hospitalId": "H5", "drugId": "iv-sodium-chloride-0-9-1000ml", "stockUnits": 260, "dailyUseUnits": 40 }
+  ]
+}

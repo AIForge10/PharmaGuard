@@ -13,7 +13,7 @@ export { approvePlanAction, approvePlanForResolver } from './p2-rovo/actions/app
 // (fda-refresh scheduled trigger, solver: added by P3)
 
 // ---- P4 · Atlassian records ----
-// (seed, incidents, tasks, brief writers: added by P4)
+export { recordApprovedPlan, P4_WRITERS, P4_RESOLVER_FUNCTIONS, p4DevWebtrigger } from './p4-records/handlers.js';
 
 // ---- P1 · command map resolver ----
 // (resolver for jira:globalPage: added when the map is wired)

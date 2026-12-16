@@ -4,35 +4,54 @@ Owns: seed button, JSM incidents, linked Jira tasks, Confluence incident brief, 
 guided tour, Teamwork Graph panel, Marketplace account + listing + security questionnaire, video script + narration.
 Branch prefix: `p4/`.
 
-| Folder / file | What goes there |
-| --- | --- |
-| `seed/` | Seed demo hospital network |
-| `jsm/` | Shortage incidents |
-| `jira/` | Transfer tasks |
-| `confluence/` | Incident brief, supplier escalation draft |
-| `realtime/` | Forge Realtime publishing |
-| `/static/command-map/src/p4-panels/` | Seed button, guided tour, live feed, Teamwork Graph panel (UI) |
-| `/data/seed/` | Seed data spec + JSON |
-| `/launch/marketplace/` | Listing, privacy policy, support, security questionnaire |
-| `/launch/video/script-and-narration.md` | Video script |
-| `/tests/p4-records/` | Tests |
+| File | What it does | Status |
+| --- | --- | --- |
+| `seed/seed-network.js` | Seed: network into storage, Confluence space + policy pages, JSM project, issue types. Idempotent, resumable | ✅ |
+| `jsm/shortage-incident.js` | One open JSM shortage incident per drug | ✅ |
+| `jira/transfer-tasks.js` | One Jira task per approved leg, linked to the incident; comment on the incident | ✅ |
+| `confluence/incident-brief.js` | Confluence incident brief for an approved plan | ✅ |
+| `record-approved-plan.js` | `recordApprovedPlan(approval)`: the P2 → P4 hand-off. Saves progress, so retries never duplicate | ✅ |
+| `handlers.js` | Forge entry points: `recordApprovedPlan`, `P4_WRITERS`, `P4_RESOLVER_FUNCTIONS`, `p4DevWebtrigger` | ✅ |
+| `forge-client.js` | The only file that calls `@forge/api` / `@forge/kvs`; everything else is tested with a fake site | ✅ |
+| `realtime/publish-event.js` | Live feed over Forge Realtime | Dec 18 |
+| `confluence/supplier-escalation.js` | Could, cut first | cut |
+| `/static/command-map/src/p4-panels/seed/SeedButton.jsx` | Seed + Trigger shortage panel | ✅ (needs P1's page) |
 
-## Tasks (days)
-- [ ] Seed button (1.5)
-- [ ] JSM incidents and linked Jira tasks (1.5)
-- [ ] Confluence incident brief (0.5)
-- [ ] Live agent feed through Forge Realtime (1)
-- [ ] Guided tour (1)
-- [ ] Teamwork Graph panel (1.5)
-- [ ] Marketplace account, listing, security questionnaire (2)
-- [ ] Video script and narration (1)
+Tests: `npm test` (`tests/p4-records/`).
+
+## Hand-offs
+- **P2:** `src/p2-rovo/actions/approve-plan.js` passes `writers: P4_WRITERS`, so Rovo approvals and the map's Approve
+  button now write the incident, tasks and brief. `approval.records` holds
+  `{ status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }`.
+- **P1:** register P4's resolver functions on the global page's resolver:
+  ```js
+  import { P4_RESOLVER_FUNCTIONS } from './index.js';
+  for (const [name, fn] of Object.entries(P4_RESOLVER_FUNCTIONS)) resolver.define(name, fn);
+  ```
+  `p4.seedDemo` (call until `done`), `p4.seedStatus`, `p4.network` (hospitals with `pos`, routes, stock), `p4.triggerShortage`.
+- **P3:** the Trigger shortage button calls `p4.triggerShortage` with `{ drugId, source, fdaStatus, recordDate, fdaUrl, supply }`
+  from the Scout. Without a payload it opens the demo drug's incident.
+
+## Testing on your own site before the map exists (dev only)
+Add this to `manifest.yml` **locally, on your `p4-dev` deploys only. Never commit it** (anyone with the URL could run it):
+```yaml
+  webtrigger:
+    - key: p4-dev-webtrigger
+      function: p4-dev-webtrigger-fn
+      response:
+        type: dynamic
+  # and under function:
+    - key: p4-dev-webtrigger-fn
+      handler: index.p4DevWebtrigger
+```
+Then `forge deploy -e p4-dev`, `forge install -e p4-dev --upgrade`, and get the URL with `forge webtrigger -e p4-dev`.
+- `<url>?action=seed&lead=<your accountId>`: run until `"done": true`. Your accountId is the last part of your
+  Atlassian profile URL.
+- `<url>?action=incident`: opens PGS-1.
+- In Rovo chat on the same site: "Propose a transfer plan", then "approve it". The answer reports the incident, tasks
+  and brief.
 
 ## Gates
-- **Dec 13:** seed data spec written; first JSM incident created from code; Marketplace vendor account opened
 - **Dec 16:** seed works on a fresh site; approved plans write incidents, tasks, brief; identity verification done
 - **Dec 18:** live feed, guided tour, Teamwork Graph panel; listing submitted on the frozen build (by Dec 20 latest)
 - **Dec 21:** narration recorded; final fresh-site test
-
-## Hand-offs
-- Out: graph scopes to P2 (**Dec 13**); writer functions to P2 (**Dec 15**)
-- In: policy pages from P2 (Dec 14)
