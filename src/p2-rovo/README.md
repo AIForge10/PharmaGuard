@@ -21,10 +21,10 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - [ ] App setup, scopes, install link (0.75)
 - [x] Rovo agent (1): `pharmaguard-agent` with safety-line prompt (first version)
 - [x] Actions (2): `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy`, `approve-plan`
-- [ ] Approval flow (1): approval saved and policy-checked (`approval/`); Jira/JSM/Confluence records wait on P4
+- [ ] Approval flow (1): approval saved, policy-checked, behind Rovo's confirmation card (`approval/`); Jira/JSM/Confluence records wait on P4
 - [x] Policy Verifier with citations (1.5): reads the bundled sample pages; Confluence source after P4's seed
-- [ ] rovo:mcp tools (0.5)
-- [ ] rovo:skill and SKILL.md (0.5)
+- [x] rovo:mcp tools (0.5): `pharmaguard-mcp` with 4 read-only tools (`mcp/README.md`)
+- [x] rovo:skill and SKILL.md (0.5): `shortage-playbook`, linked to the agent
 - [x] rovo:agentConnector decision: **no-go** (Dec 14); its 1 day moves to the Verifier and approval flow
 - [x] Sample Confluence policies (1): four drafts in `data/policies/`, handed to P4
 - [ ] Testing own part (0.5)
@@ -39,7 +39,7 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - In: Teamwork Graph scopes from P4 (Dec 13); writer functions from P4 (Dec 15)
 - Out: policy pages to P4 (Dec 14); approve function to P1 (Dec 15)
 
-## Status and next steps (branch `p2/satyabrata-approval-flow`)
+## Status and next steps (branch `p2/satyabrata-mcp-skill`)
 Done (Dec 16):
 - App registered in the PharmaGuard Developer Space, deployed to `development`, installed on the demo site.
 - Actions `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy` (all GET, `forge lint` clean).
@@ -49,7 +49,9 @@ Done (Dec 16):
 - `find-transfer` uses a **spike planner** (`spike/greedy-plan.js`) until P3's LP solver lands; same inputs.
 - **Approval flow** (`approval/`, Dec 16): `approve-plan` (CREATE) approves a plan ID from `find-transfer`, refuses stale
   plans and blocked moves, saves the approval once in Forge storage and hands it to P4. P1 gets `approvePlanForResolver`.
-- 23 tests (`npm test`).
+- **MCP + skill** (Dec 16): `rovo:mcp` exposes the four read-only actions; `rovo:skill` `shortage-playbook` is linked
+  to the agent; `app.rovo` metadata added. Judges' MCP steps in `launch/testing-instructions.md`.
+- 26 tests (`npm test`).
 
 How the policy pages get in: `data/policies/*.md` → `npm run build:policies` → `verifier/policy-pages.generated.js`
 (a test fails if you edit a policy and forget to rebuild). After P4's seed, `verifier/policy-source.js` switches to
@@ -60,4 +62,5 @@ Next, in order:
 2. P3 reviews `blocked-move.schema.json`; swap the spike planner for P3's solver when it exists
 3. Connect P4's `recordApprovedPlan` in `approval/record-writers.js` once it exists (was due Dec 15)
 4. Read policies from Confluence after P4's seed (`verifier/policy-source.js`)
-5. `rovo:mcp` (days-of-supply, find-transfer) and `rovo:skill` after the Dec 16 gate
+5. Try the MCP server from an outside client once external MCP is switched on for the site (`mcp/README.md`)
+6. Friendlier `source` labels in answers (they show file paths today)
