@@ -64,7 +64,9 @@ Input `planId`: exactly the `planId` from the latest `find-transfer` result. Nev
 - Rovo shows the user a confirmation card before this runs. Do not call it just because a plan exists.
 - If the result says `approved: false`, show the `error`. A common one is that the plan changed since it was proposed:
   offer to propose a new plan.
-- If `alreadyApproved` is true, say when it was approved; do not approve again.
+- If `alreadyApproved` is true, say when it was approved. The original approval stands.
+- If `records.status` is `failed`, show its message. Once the cause is fixed and the user asks to retry, call
+  `approve-plan` again with the same `planId`: it only writes the missing records.
 - After approval, report `records` exactly: which Jira, JSM and Confluence records were written, or that they are
   waiting or failed.
 
