@@ -6,9 +6,9 @@
 # Validate every change with: forge lint
 
 app:
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register   # P2: `forge register` fills this
+  id: ari:cloud:ecosystem::app/6269ff1d-b395-46c1-95bf-6dfcd83342f0
   runtime:
-    name: nodejs22.x   # matches the conda env (environment.yml)
+    name: nodejs22.x
 
 modules:
   # ---- P2 · Rovo agent -------------------------------------------------------
@@ -52,9 +52,10 @@ modules:
       function: who-runs-out-next-fn
       actionVerb: GET
       description: >
-        Ranks every hospital in the network by days of supply for the shortage drug, lowest
-        first, and says which hospitals are below safety stock. Use when asked who runs out
-        next, which hospital is most at risk, or for a network-wide shortage summary.
+        Ranks every hospital in the network by days of supply for the shortage
+        drug, lowest first, and says which hospitals are below safety stock. Use
+        when asked who runs out next, which hospital is most at risk, or for a
+        network-wide shortage summary.
       inputs:
         drug:
           title: Drug
@@ -67,14 +68,16 @@ modules:
       function: days-of-supply-fn
       actionVerb: GET
       description: >
-        Returns days of supply, current stock, daily use and supply status (green, amber, red)
-        for one hospital, or for every hospital when no hospital is given.
+        Returns days of supply, current stock, daily use and supply status
+        (green, amber, red) for one hospital, or for every hospital when no
+        hospital is given.
       inputs:
         hospital:
           title: Hospital
           type: string
           required: false
-          description: Hospital name or ID, for example "Northside General" or "H1". Leave empty for all hospitals.
+          description: Hospital name or ID, for example "Northside General" or "H1". Leave
+            empty for all hospitals.
 
   # Planned P2 modules (added after their code exists; manifest-only changes, no new scopes):
   #   action: find-transfer, check-policy, approve-plan (approve-plan uses Rovo's confirmation card)
@@ -88,7 +91,6 @@ modules:
       handler: index.whoRunsOutNext
     - key: days-of-supply-fn
       handler: index.daysOfSupply
-
   # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
   # jira:globalPage:
   #   - key: pharmaguard-command-map
@@ -104,9 +106,9 @@ modules:
   #     function: fda-refresh-fn
   #     interval: hour
 
-# resources:
-#   - key: command-map
-#     path: static/command-map/build
+  # resources:
+  #   - key: command-map
+  #     path: static/command-map/build
 
 permissions:
   scopes:
