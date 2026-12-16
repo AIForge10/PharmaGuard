@@ -7,10 +7,20 @@ import { proposeTransfers } from '../spike/greedy-plan.js';
 import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
+import { loadPolicies } from '../verifier/policy-source.js';
 
-export async function findTransfer(payload = {}) {
+export async function findTransfer(payload = {}, context, { load = loadPolicies } = {}) {
   const input = networkInput();
-  const verification = verifyPolicies(input);
+  const policies = await load();
+  const verification = verifyPolicies({ ...input, pages: policies.pages });
+  // Fail closed: never propose a plan while a policy rule could not be read.
+  if (verification.problems.length) {
+    return {
+      error: `No plan: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}`,
+      problems: verification.problems,
+      policySources: { summary: policies.summary, policies: policies.sources },
+    };
+  }
   const plan = proposeTransfers({ ...input, verification });
   if (plan.error) return { error: plan.error, problems: verification.problems };
 
@@ -51,6 +61,7 @@ export async function findTransfer(payload = {}) {
       donorFloor: verification.donorLimits[0]?.citation,
     },
     approvalRequired: approval ? { text: approval.text, citation: approval.citation } : null,
+    policySources: { summary: policies.summary, policies: policies.sources },
     source: `${plan.planner}; days of supply from ${input.hospitals[0]?.source}`,
     notice: SYNTHETIC_NOTICE,
   };

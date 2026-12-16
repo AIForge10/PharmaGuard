@@ -22,7 +22,7 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - [x] Rovo agent (1): `pharmaguard-agent` with safety-line prompt (first version)
 - [x] Actions (2): `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy`, `approve-plan`
 - [ ] Approval flow (1): approval saved, policy-checked, behind Rovo's confirmation card (`approval/`); Jira/JSM/Confluence records wait on P4
-- [x] Policy Verifier with citations (1.5): reads the bundled sample pages; Confluence source after P4's seed
+- [x] Policy Verifier with citations (1.5): reads the Confluence policy pages, falls back to the bundled samples per policy
 - [x] rovo:mcp tools (0.5): `pharmaguard-mcp` with 4 read-only tools (`mcp/README.md`)
 - [x] rovo:skill and SKILL.md (0.5): `shortage-playbook`, linked to the agent
 - [x] rovo:agentConnector decision: **no-go** (Dec 14); its 1 day moves to the Verifier and approval flow
@@ -39,7 +39,7 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - In: Teamwork Graph scopes from P4 (Dec 13); writer functions from P4 (Dec 15)
 - Out: policy pages to P4 (Dec 14); approve function to P1 (Dec 15)
 
-## Status and next steps (branch `p2/satyabrata-mcp-skill`)
+## Status and next steps (branch `p2/satyabrata-confluence-policies`)
 Done (Dec 16):
 - App registered in the PharmaGuard Developer Space, deployed to `development`, installed on the demo site.
 - Actions `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy` (all GET, `forge lint` clean).
@@ -51,16 +51,21 @@ Done (Dec 16):
   plans and blocked moves, saves the approval once in Forge storage and hands it to P4. P1 gets `approvePlanForResolver`.
 - **MCP + skill** (Dec 16): `rovo:mcp` exposes the four read-only actions; `rovo:skill` `shortage-playbook` is linked
   to the agent; `app.rovo` metadata added. Judges' MCP steps in `launch/testing-instructions.md`.
-- 26 tests (`npm test`).
+- **Confluence policies** (Dec 16): the Verifier reads each policy page from Confluence by title (`verifier/policy-source.js`,
+  `verifier/storage-format.js`), falls back to the bundled sample per policy, and every answer says which. Publish the
+  samples with `npm run publish:policies` (see `scripts/publish-sample-policies.mjs`).
+- **Review fixes for PR #6** (Dec 16): policy pages are read only from the trusted space (`PGPOL`, or `POLICY_SPACE_KEY`;
+  development uses `PG`), and fail closed: a page missing a rule or with an unreadable number is not used, the answer
+  starts with a warning, and `find-transfer` / `approve-plan` refuse to plan on unreadable rules.
+- 57 tests (`npm test`, P2 + P4).
 
-How the policy pages get in: `data/policies/*.md` → `npm run build:policies` → `verifier/policy-pages.generated.js`
-(a test fails if you edit a policy and forget to rebuild). After P4's seed, `verifier/policy-source.js` switches to
-reading the Confluence pages; the parser and output stay the same.
+How the policy pages get in: `data/policies/*.md` is the source. `npm run build:policies` bundles it as the fallback
+(a test fails if you forget); `npm run publish:policies` or P4's seed puts it in Confluence, where hospitals edit it.
+The app must also be installed in Confluence on the site (`forge install -p Confluence -s <site> -e development`).
 
 Next, in order:
 1. Invite P1, P3, P4 to the PharmaGuard Developer Space (developer.atlassian.com/console); see `docs/forge-setup.md`
 2. P3 reviews `blocked-move.schema.json`; swap the spike planner for P3's solver when it exists
 3. Connect P4's `recordApprovedPlan` in `approval/record-writers.js` once it exists (was due Dec 15)
-4. Read policies from Confluence after P4's seed (`verifier/policy-source.js`)
-5. Try the MCP server from an outside client once external MCP is switched on for the site (`mcp/README.md`)
-6. Friendlier `source` labels in answers (they show file paths today)
+4. Try the MCP server from an outside client once external MCP is switched on for the site (`mcp/README.md`)
+5. Friendlier `source` labels in answers (they show file paths today)

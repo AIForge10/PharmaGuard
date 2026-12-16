@@ -98,3 +98,72 @@ test("P4's writers receive the saved approval and their result is stored", async
   assert.equal(received.status, 'approved');
   assert.equal(store.data.get(`approval:${planId}`).records.incident.key, 'SHORT-1');
 });
+
+test('approving again after the records failed retries the writers and keeps the original approval', async () => {
+  const store = memoryStore();
+  const planId = await current();
+  const received = [];
+  let fail = true;
+  const writers = {
+    recordApprovedPlan: async (approval) => {
+      received.push(structuredClone(approval));
+      if (fail) throw new Error('This site has not been seeded yet.');
+      return { status: 'written', incident: { key: 'PGS-1' }, message: 'Recorded on incident PGS-1.' };
+    },
+  };
+  const approve = (approverAccountId, at) => approvePlan({ planId, approverAccountId, channel: 'map', store, writers, now: () => at });
+
+  assert.equal((await approve('acc-1', '2026-12-16T10:00:00.000Z')).records.status, 'failed');
+  const stillFailing = await approve('acc-2', '2026-12-16T10:00:05.000Z');
+  assert.equal(stillFailing.records.status, 'failed');
+  assert.match(stillFailing.answer, /not been seeded/, 'a failed retry is reported, not hidden');
+
+  fail = false;
+  const retried = await approve('acc-2', '2026-12-16T10:05:00.000Z');
+  assert.equal(retried.alreadyApproved, true);
+  assert.equal(retried.records.status, 'written');
+  assert.match(retried.answer, /already approved on 2026-12-16T10:00:00\.000Z\. Recorded on incident PGS-1/);
+  assert.equal(received[2].approvedBy, 'acc-1');
+  assert.deepEqual(received[2].legs, received[0].legs);
+
+  const saved = store.data.get(`approval:${planId}`);
+  assert.equal(saved.records.incident.key, 'PGS-1');
+  assert.equal(saved.approvedBy, 'acc-1');
+  assert.equal(saved.approvedAt, '2026-12-16T10:00:00.000Z');
+
+  await approve('acc-3', '2026-12-16T10:06:00.000Z');
+  assert.equal(received.length, 3, 'records already written are not written again');
+});
+
+test("a plan approved before P4's writers existed gets its records on the next approval", async () => {
+  const store = memoryStore();
+  const planId = await current();
+  await approvePlan({ planId, approverAccountId: 'acc', channel: 'rovo', store, now: NOW });
+  assert.equal(store.data.get(`approval:${planId}`).records.status, 'waiting-for-p4');
+  const writers = { recordApprovedPlan: async () => ({ status: 'written', incident: { key: 'PGS-1' } }) };
+  await approvePlan({ planId, approverAccountId: 'acc', channel: 'rovo', store, writers, now: NOW });
+  assert.equal(store.data.get(`approval:${planId}`).records.status, 'written');
+});
+
+test('a second click waits while records are being written, but a write that was cut off is retried', async () => {
+  const store = memoryStore();
+  const planId = await current();
+  let calls = 0;
+  let finish;
+  const slow = { recordApprovedPlan: () => { calls += 1; return new Promise((resolve) => { finish = resolve; }); } };
+  const first = approvePlan({ planId, approverAccountId: 'acc', channel: 'map', store, writers: slow, now: NOW });
+  while (!finish) await new Promise((resolve) => setImmediate(resolve));
+
+  const second = await approvePlan({ planId, approverAccountId: 'acc', channel: 'map', store, writers: slow, now: () => '2026-12-16T10:00:10.000Z' });
+  assert.equal(calls, 1);
+  assert.equal(second.records.status, 'writing');
+  assert.match(second.answer, /still being written/);
+
+  // Same stored state, two minutes later: the first call never came back (function timeout).
+  const writers = { recordApprovedPlan: async () => { calls += 1; return { status: 'written' }; } };
+  const later = await approvePlan({ planId, approverAccountId: 'acc', channel: 'map', store, writers, now: () => '2026-12-16T10:02:00.000Z' });
+  assert.equal(calls, 2);
+  assert.equal(later.records.status, 'written');
+  finish({ status: 'written' });
+  await first;
+});

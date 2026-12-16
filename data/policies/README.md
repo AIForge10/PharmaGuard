@@ -26,6 +26,15 @@ Confluence pages on the judge's site; P2's Policy Verifier reads those pages and
 
 ## Hand-off to P4 (due Dec 14)
 - Publish the four pages in the seeded Confluence space, under one parent page (suggested title: "PharmaGuard Sample Policies").
+- **Keep each page title exactly as its `# ` heading** (for example "Cold-Chain and Temperature Limits for Drug Transport"):
+  the Verifier finds the pages by title. Build the page body with `markdownToStorage()` from
+  `src/p2-rovo/verifier/storage-format.js`; `scripts/publish-sample-policies.mjs` shows the whole flow.
+- **One trusted space.** PharmaGuard reads policy pages only from the space P4's seed creates (`PGPOL`,
+  `src/p4-records/config.js`), or the space in the Forge variable `POLICY_SPACE_KEY` (the development site uses `PG`).
+  Same-title pages anywhere else are ignored.
+- **Pages must stay complete.** A page that is missing a rule, or whose number can't be read (e.g. `transit > 2 h`
+  edited to `transit is too long`), is not used: PharmaGuard falls back to the bundled sample for that policy and every
+  answer starts with a warning naming the page. Fix the page and it is used again.
 - **`data/seed/` must use the same route transit times and vehicles as PG-CC Appendix A**, and the same hospital
   IDs and names (H1–H5), or the cold-chain block won't appear in the demo.
 - Use a 12-bag case size for sodium chloride 0.9% 1000 mL (PG-TR §2.4).

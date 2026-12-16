@@ -5,20 +5,29 @@
 import { networkInput, findHospital } from '../spike/supply-view.js';
 import { expandRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
+import { loadPolicies } from '../verifier/policy-source.js';
 
 const brief = ({ ruleId, citation, quote, reason }) => ({ ruleId, citation, reason, quote });
 
-export async function checkPolicy(payload = {}) {
+export async function checkPolicy(payload = {}, context, { load = loadPolicies } = {}) {
   const input = networkInput();
-  const v = verifyPolicies(input);
+  const policies = await load();
+  const v = verifyPolicies({ ...input, pages: policies.pages });
+  const policySources = { summary: policies.summary, policies: policies.sources };
+  // Policy pages PharmaGuard could not use, or rules it could not read, lead every answer.
+  const alerts = [...(policies.warnings ?? []), ...v.problems];
+  const warn = (text) => (alerts.length ? `Warning: ${alerts.join(' ')} ${text}` : text);
   const { from, to } = payload;
 
   if (!from && !to) {
     const routes = v.blockedMoves.map((m) => `${m.from} → ${m.to} (${m.citation})`);
     return {
-      answer: routes.length
-        ? `${routes.length} move(s) blocked by policy: ${routes.join('; ')}.`
-        : 'No move in the network is blocked by policy.',
+      answer: warn(
+        routes.length
+          ? `${routes.length} move(s) blocked by policy: ${routes.join('; ')}.`
+          : 'No move in the network is blocked by policy.',
+      ),
+      policySources,
       blockedMoves: v.blockedMoves,
       donorLimits: v.donorLimits.map(({ hospitalId, hospitalName, maxDonateUnits, floorUnits, citation }) => ({
         hospitalId,
@@ -66,13 +75,16 @@ export async function checkPolicy(payload = {}) {
 
   return {
     allowed,
-    answer: allowed
-      ? `${donor.name} → ${recipient.name} is allowed: ${route.transitHours} h by ${vehicleLabel(route.vehicle)}, up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
-      : `${donor.name} → ${recipient.name} is not allowed. ${reasons.join(' ')}`,
+    answer: warn(
+      allowed
+        ? `${donor.name} → ${recipient.name} is allowed: ${route.transitHours} h by ${vehicleLabel(route.vehicle)}, up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
+        : `${donor.name} → ${recipient.name} is not allowed. ${reasons.join(' ')}`,
+    ),
     route,
     blockedBy,
     donorLimit: limit ? { maxDonateUnits: limit.maxDonateUnits, floorUnits: limit.floorUnits, citation: limit.citation } : null,
     requirements: v.requirements.map(brief),
+    policySources,
     notice: SYNTHETIC_NOTICE,
   };
 }

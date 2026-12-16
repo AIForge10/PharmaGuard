@@ -9,6 +9,10 @@ button (P1). A pharmacist approves a **plan ID** (`TP-xxxxxxxx`) that `find-tran
    twice. The approving user always comes from Forge's `context`, never from the inputs.
 4. Hand the saved approval to P4's writers and store what they return under `records`.
 
+**Retry:** approving the same plan ID again keeps the original approver and time. If `records.status` isn't `written`,
+it runs step 4 again with the saved approval, so a failed write (or a site seeded later) can be finished. While a write
+is in progress (`writing`, under a minute old) it doesn't start a second one. P4's writers must be safe to re-run.
+
 | File | What it does |
 | --- | --- |
 | `approve-plan.js` | The steps above (`approvePlan`); storage and writers are passed in, so it's tested without Forge |
@@ -30,7 +34,7 @@ Export from `src/p4-records/` (through `src/index.js`):
 recordApprovedPlan(approval) → { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }
 ```
 then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the approval stays saved with
-`records.status = 'failed'`.
+`records.status = 'failed'`, and approving the plan again calls it again with the same approval.
 
 ## Approval record (`approval:<planId>`)
 ```js
@@ -43,7 +47,7 @@ then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the app
   approvalRule: { citation: 'PG-TR §5.1', quote },
   blockedMovesAvoided: [{ from, to, citation, reason }],
   planner: '<which planner made the plan>',
-  records: { status: 'waiting-for-p4' | 'written' | 'failed', ...whatever P4 returns }
+  records: { status: 'writing' | 'waiting-for-p4' | 'written' | 'failed', ...whatever P4 returns }
 }
 ```
 
