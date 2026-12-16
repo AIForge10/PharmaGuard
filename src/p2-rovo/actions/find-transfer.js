@@ -6,6 +6,7 @@ import { networkInput, findHospital } from '../spike/supply-view.js';
 import { proposeTransfers } from '../spike/greedy-plan.js';
 import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
+import { planIdFor } from '../approval/plan-id.js';
 
 export async function findTransfer(payload = {}) {
   const input = networkInput();
@@ -26,10 +27,11 @@ export async function findTransfer(payload = {}) {
     .filter((m) => (focus ? m.to === focus.id : recipients.has(m.to)))
     .map(({ from, to, ruleId, citation, reason, quote }) => ({ from, to, ruleId, citation, reason, quote }));
   const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
+  const planId = plan.legs.length ? planIdFor(input.drug.id, plan.legs) : null;
 
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
   const answer = legs.length
-    ? `Proposed plan, not yet approved: ${summary.join('; ')}.${blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : ''} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.`
+    ? `Proposed plan ${planId}${focus ? ' (whole-network plan; showing ' + focus.name + ')' : ''}, not yet approved: ${summary.join('; ')}.${blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : ''} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.`
     : focus
       ? `No transfer to or from ${focus.name} is needed or possible in the current plan.`
       : 'No hospital is below safety stock, so no transfer is needed.';
@@ -37,6 +39,7 @@ export async function findTransfer(payload = {}) {
   return {
     answer,
     status: 'proposed',
+    planId,
     drug: input.drug.name,
     legs,
     outcome: plan.outcome,

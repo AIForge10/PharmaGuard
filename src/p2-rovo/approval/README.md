@@ -1,0 +1,54 @@
+# Approval flow (P2)
+
+One approval path for both entry points: Rovo chat (`approve-plan` action, actionVerb CREATE) and the map's Approve
+button (P1). A pharmacist approves a **plan ID** (`TP-xxxxxxxx`) that `find-transfer` returned.
+
+1. Recompute the current plan. If its ID differs from the one being approved (stock or policy changed), refuse.
+2. Re-check every leg with the Policy Verifier: no blocked move, no donor below its floor.
+3. Save the approval once in Forge storage (`approval:<planId>`, `FAIL_IF_EXISTS`), so two clicks can't approve
+   twice. The approving user always comes from Forge's `context`, never from the inputs.
+4. Hand the saved approval to P4's writers and store what they return under `records`.
+
+| File | What it does |
+| --- | --- |
+| `approve-plan.js` | The steps above (`approvePlan`); storage and writers are passed in, so it's tested without Forge |
+| `plan-id.js` | Deterministic plan ID from the drug and legs |
+| `record-writers.js` | The P2 → P4 seam (placeholder until P4's Coordinator is connected) |
+| `kvs-store.js` | `@forge/kvs` behind `{ get, set }` |
+| `../actions/approve-plan.js` | Rovo handler `approvePlanAction` and P1's `approvePlanForResolver` |
+
+## For P1: the Approve button
+`approvePlanForResolver` is exported from `src/index.js`. In the map's resolver:
+```js
+resolver.define('approvePlan', approvePlanForResolver);
+```
+From the map, `invoke('approvePlan', { planId })`. Show `answer`; when `approved` is false, show `error`.
+
+## For P4: the record writers
+Export from `src/p4-records/` (through `src/index.js`):
+```js
+recordApprovedPlan(approval) → { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }
+```
+then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the approval stays saved with
+`records.status = 'failed'`.
+
+## Approval record (`approval:<planId>`)
+```js
+{
+  planId: 'TP-1a2b3c4d', status: 'approved',
+  drugId, drugName,
+  legs: [{ from, fromName, to, toName, units, cases, transitHours, vehicle }],
+  outcome: [{ hospitalId, hospitalName, daysOfSupplyDoNothing, daysOfSupplyWithPlan }],
+  approvedBy: '<Atlassian accountId>', approvedAt: '<ISO time>', channel: 'rovo' | 'map',
+  approvalRule: { citation: 'PG-TR §5.1', quote },
+  blockedMovesAvoided: [{ from, to, citation, reason }],
+  planner: '<which planner made the plan>',
+  records: { status: 'waiting-for-p4' | 'written' | 'failed', ...whatever P4 returns }
+}
+```
+
+## Live-site result (Dec 16)
+Tested on the development install (one-atlas-gkxd): "Propose a transfer plan" returned TP-6a6acb7d with the
+PG-CC §3.2 block, and "approve it" saved the approval (`approvedAt` 2026-12-16T11:53:34Z), cited PG-TR §5.1 and
+reported the records as waiting for P4. Still to note: whether Rovo showed a confirmation card before running the
+CREATE action.

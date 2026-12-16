@@ -18,6 +18,7 @@
     "test": "node --test \"tests/**/*.test.mjs\"",
     "check:agents": "sh scripts/check-agent-commits.sh HEAD"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@forge/kvs": "^2.1.5"
+  }
 }

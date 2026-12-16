@@ -7,6 +7,7 @@ export { whoRunsOutNext } from './p2-rovo/actions/who-runs-out-next.js';
 export { daysOfSupply } from './p2-rovo/actions/days-of-supply.js';
 export { findTransfer } from './p2-rovo/actions/find-transfer.js';
 export { checkPolicy } from './p2-rovo/actions/check-policy.js';
+export { approvePlanAction, approvePlanForResolver } from './p2-rovo/actions/approve-plan.js';
 
 // ---- P3 · data and solver ----
 // (fda-refresh scheduled trigger, solver: added by P3)
