@@ -45,6 +45,34 @@ function readNumber(text, pattern) {
   return m ? Number(m[1]) : undefined;
 }
 
+// Rules whose numbers PharmaGuard reads from the page. Shared with the loader, which refuses a Confluence page whose
+// number can't be read (fail closed), and used below to fill in `parameters`.
+export const PARAMETER_RULES = {
+  'TR-2.1': { name: 'safetyStockDays', field: 'effect', pattern: `safetyStockDays\\s*=\\s*${NUM}` },
+  'TR-2.4': { name: 'caseSize', field: 'condition', pattern: `multiple of\\s+${NUM}` },
+  'TR-3.2': { name: 'handlingHours', field: 'condition', pattern: `\\+\\s*${NUM}` },
+  'TR-4.2': { name: 'minExpiryDays', field: 'condition', pattern: `within\\s+${NUM}\\s+days` },
+  'CC-3.2': { name: 'courierMaxTransitHours', field: 'condition', pattern: `transit\\s*>\\s*${NUM}\\s*h` },
+  'CC-3.4': { name: 'weatherLimitsC', field: 'condition', pattern: `<\\s*${NUM}\\s*°C.*>\\s*${NUM}\\s*°C` },
+};
+
+// Why a policy page can't be trusted, compared with the bundled sample of the same policy (empty = fine).
+// Missing rules or unreadable numbers would otherwise switch a safety rule off without anyone noticing.
+export function policyPageIssues(page, baseline) {
+  const issues = [];
+  if (page.policyId !== baseline.policyId) issues.push(`is not policy ${baseline.policyId}`);
+  const present = new Set(page.rules.map((r) => r.ruleId));
+  const missing = baseline.rules.map((r) => r.ruleId).filter((id) => !present.has(id));
+  if (missing.length) issues.push(`is missing rule ${missing.join(', ')}`);
+  for (const rule of page.rules) {
+    const spec = PARAMETER_RULES[rule.ruleId];
+    if (spec && readNumber(rule[spec.field], spec.pattern) === undefined) {
+      issues.push(`has no readable number in ${rule.ruleId} ("${rule[spec.field]}")`);
+    }
+  }
+  return issues;
+}
+
 function evidence({ rule, page }) {
   return {
     ruleId: rule.ruleId,
@@ -83,12 +111,13 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
     if (entry && !result.rulesChecked.includes(ruleId)) result.rulesChecked.push(ruleId);
     return entry;
   };
-  const param = (ruleId, name, text, pattern) => {
+  const param = (ruleId) => {
     const entry = use(ruleId);
     if (!entry) return undefined;
-    const value = readNumber(entry.rule[text], pattern);
+    const { name, field, pattern } = PARAMETER_RULES[ruleId];
+    const value = readNumber(entry.rule[field], pattern);
     if (value === undefined) {
-      result.problems.push(`${ruleId}: could not read ${name} from "${entry.rule[text]}".`);
+      result.problems.push(`${ruleId}: could not read ${name} from "${entry.rule[field]}".`);
       return undefined;
     }
     result.parameters[name] = { value, ...evidence(entry) };
@@ -96,15 +125,15 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
   };
 
   // ---- Parameters (PG-TR) ----
-  const safetyStockDays = param('TR-2.1', 'safetyStockDays', 'effect', `safetyStockDays\\s*=\\s*${NUM}`);
-  const handlingHours = param('TR-3.2', 'handlingHours', 'condition', `\\+\\s*${NUM}`);
-  param('TR-4.2', 'minExpiryDays', 'condition', `within\\s+${NUM}\\s+days`);
+  const safetyStockDays = param('TR-2.1');
+  const handlingHours = param('TR-3.2');
+  param('TR-4.2');
   const caseRule = rules.get('TR-2.4');
   const caseSize =
     caseRule && namesDrug(caseRule.rule.appliesTo, drug)
-      ? param('TR-2.4', 'caseSize', 'condition', `multiple of\\s+${NUM}`)
+      ? param('TR-2.4')
       : (handled.add('TR-2.4'), undefined);
-  const courierLimit = param('CC-3.2', 'courierMaxTransitHours', 'condition', `transit\\s*>\\s*${NUM}\\s*h`);
+  const courierLimit = param('CC-3.2');
 
   // ---- Route rules ----
   const hospitalById = new Map(hospitals.map((h) => [h.hospitalId, h]));
@@ -141,11 +170,16 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
     if (cc32 && courierLimit !== undefined && drug.temperatureClass === 'CRT' && courier && r.transitHours > courierLimit) {
       block(r, cc32, `Standard courier for ${r.transitHours} h; room-temperature products may use the courier only up to ${courierLimit} h.`);
     }
+    if (cc32 && courierLimit === undefined && drug.temperatureClass === 'CRT' && courier) {
+      block(r, cc32, `The courier limit in ${cc32.rule.ruleId} could not be read, so courier routes stay blocked until the policy page is fixed.`);
+    }
     const forecast = forecastByRoute?.[routeKey(r.from, r.to)];
     if (cc34 && forecast !== undefined) {
       weatherChecked = true;
-      const m = cc34.rule.condition.match(new RegExp(`<\\s*${NUM}\\s*°C.*>\\s*${NUM}\\s*°C`));
-      if (m && courier && (forecast < Number(m[1]) || forecast > Number(m[2]))) {
+      const m = cc34.rule.condition.match(new RegExp(PARAMETER_RULES['CC-3.4'].pattern, 'i'));
+      if (!m && courier) {
+        block(r, cc34, 'The weather limits in CC-3.4 could not be read, so courier routes with a forecast stay blocked.');
+      } else if (m && courier && (forecast < Number(m[1]) || forecast > Number(m[2]))) {
         block(r, cc34, `Forecast ${forecast} °C on this route needs a temperature-controlled van.`);
       }
     }
@@ -155,6 +189,9 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
       if (r.transitHours + handlingHours > deadline) {
         block(r, tr32, `Arrives in ${r.transitHours + handlingHours} h (transit + handling), but ${recipient.hospitalName} runs out in ${round1(deadline)} h.`);
       }
+    }
+    if (tr32 && handlingHours === undefined) {
+      block(r, tr32, 'The handling time in TR-3.2 could not be read, so arrival in time cannot be checked; the route stays blocked.');
     }
   }
   if (cc34 && !weatherChecked) {

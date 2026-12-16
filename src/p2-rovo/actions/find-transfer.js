@@ -13,6 +13,14 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies 
   const input = networkInput();
   const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
+  // Fail closed: never propose a plan while a policy rule could not be read.
+  if (verification.problems.length) {
+    return {
+      error: `No plan: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}`,
+      problems: verification.problems,
+      policySources: { summary: policies.summary, policies: policies.sources },
+    };
+  }
   const plan = proposeTransfers({ ...input, verification });
   if (plan.error) return { error: plan.error, problems: verification.problems };
 

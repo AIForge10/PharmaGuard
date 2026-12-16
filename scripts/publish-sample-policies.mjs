@@ -43,6 +43,7 @@ async function ask(question, { hidden = false, fallback = '' } = {}) {
 
 const env = process.env;
 const CONFLUENCE_SITE = env.CONFLUENCE_SITE || (await ask('Site address: ', { fallback: 'one-atlas-gkxd.atlassian.net' }));
+// The app reads policies only from its trusted space: POLICY_SPACE_KEY (development: PG) or P4's seeded PGPOL.
 const CONFLUENCE_SPACE_KEY = env.CONFLUENCE_SPACE_KEY || (await ask('Confluence space key: ', { fallback: 'PG' }));
 const CONFLUENCE_EMAIL = env.CONFLUENCE_EMAIL || (await ask('Your Atlassian email: '));
 const CONFLUENCE_API_TOKEN = env.CONFLUENCE_API_TOKEN || (await ask('Your API token (hidden while you paste): ', { hidden: true }));

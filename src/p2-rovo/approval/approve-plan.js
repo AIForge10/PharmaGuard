@@ -76,6 +76,9 @@ export async function approvePlan({ planId, approverAccountId, channel, store, w
   const input = networkInput();
   const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
+  if (verification.problems.length) {
+    return { approved: false, error: `Refusing to approve: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}` };
+  }
   const plan = proposeTransfers({ ...input, verification });
   if (plan.error) return { approved: false, error: plan.error };
   const currentId = planIdFor(input.drug.id, plan.legs);

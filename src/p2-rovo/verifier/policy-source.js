@@ -1,17 +1,24 @@
 // Owner: P2 · Rovo agents
 // Where the Verifier gets its policy pages.
-//   1. Confluence first: for each policy, the page with the same title as the sample page (for example
-//      "Cold-Chain and Temperature Limits for Drug Transport"), read as the app (scope read:page:confluence).
-//      P4's seed and scripts/publish-sample-policies.mjs publish pages with these titles.
-//   2. Bundled fallback, per policy: the sample page from data/policies/ when the Confluence page is missing,
-//      unreadable or has no Rules table for that policy ID. Every result says which source each policy came from.
-// So a hospital that edits its Confluence policy page changes what PharmaGuard blocks.
+//   1. Confluence first, from ONE trusted space only: the space P4's seed creates (PGPOL, src/p4-records/config.js),
+//      or the space named by the Forge variable POLICY_SPACE_KEY. Pages with the same title in any other space are
+//      ignored, so a copy in a personal or test space can't change what PharmaGuard blocks.
+//   2. A Confluence page is used only if it is complete: it is the right policy, still has every rule the bundled
+//      sample has, and every number PharmaGuard enforces can be read (policyPageIssues). Otherwise that policy fails
+//      closed to the bundled sample, and the summary carries a warning saying why.
+//   3. Bundled fallback, per policy, when the page is missing or Confluence can't be reached.
+// So a hospital that edits its Confluence policy page changes what PharmaGuard blocks, but a broken edit can't
+// silently switch a safety rule off.
 import api, { route } from '@forge/api';
 import { POLICY_PAGES } from './policy-pages.generated.js';
 import { parsePolicyMarkdown } from './parse-policy.js';
 import { storageToMarkdown } from './storage-format.js';
+import { policyPageIssues } from './policy-verifier.js';
+import { CONFLUENCE_SPACE } from '../../p4-records/config.js';
 
 const CONFLUENCE_TIMEOUT_MS = 3000; // Rovo actions must finish in ~10 s
+
+export const policySpaceKey = () => process.env.POLICY_SPACE_KEY || CONFLUENCE_SPACE.key;
 
 let bundled;
 
@@ -23,26 +30,39 @@ export function loadBundledPolicyPages() {
   return bundled;
 }
 
-// Latest current page with this exact title, or null.
-export async function fetchConfluencePage(title) {
-  const res = await api
-    .asApp()
-    .requestConfluence(route`/wiki/api/v2/pages?title=${title}&body-format=storage&status=current&limit=10`, {
-      headers: { Accept: 'application/json' },
-    });
+async function asAppRequest(path) {
+  const res = await api.asApp().requestConfluence(path, { headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`Confluence returned HTTP ${res.status}`);
-  const data = await res.json();
-  const page = (data.results ?? [])
-    .filter((p) => p.title === title)
-    .sort((a, b) => String(b.version?.createdAt ?? '').localeCompare(String(a.version?.createdAt ?? '')))[0];
-  if (!page) return null;
-  const base = data._links?.base ?? '';
-  return {
-    id: page.id,
-    title: page.title,
-    body: page.body?.storage?.value ?? '',
-    version: page.version?.number,
-    url: page._links?.webui ? `${base}${page._links.webui}` : undefined,
+  return res.json();
+}
+
+// Returns fetchPage(title) → the current page with exactly this title in the trusted space, or null.
+// The space is looked up once per fetcher. `request` is injectable for tests.
+export function confluencePageFetcher({ spaceKey = policySpaceKey(), request = asAppRequest } = {}) {
+  let spaceId;
+  const space = () => {
+    spaceId ??= request(route`/wiki/api/v2/spaces?keys=${spaceKey}`).then((data) => {
+      const found = (data.results ?? []).find((s) => s.key === spaceKey);
+      if (!found) throw new Error(`no Confluence space with key ${spaceKey}`);
+      return String(found.id);
+    });
+    return spaceId;
+  };
+  return async (title) => {
+    const id = await space();
+    const data = await request(route`/wiki/api/v2/pages?space-id=${id}&title=${title}&body-format=storage&status=current&limit=10`);
+    // Belt and braces: never trust a page from another space, even if the API returned one.
+    const page = (data.results ?? []).find((p) => p.title === title && String(p.spaceId) === id);
+    if (!page) return null;
+    const base = data._links?.base ?? '';
+    return {
+      id: page.id,
+      title: page.title,
+      spaceKey,
+      body: page.body?.storage?.value ?? '',
+      version: page.version?.number,
+      url: page._links?.webui ? `${base}${page._links.webui}` : undefined,
+    };
   };
 }
 
@@ -58,20 +78,23 @@ async function withTimeout(promise, ms) {
   }
 }
 
-export async function loadPolicies({ fetchPage = fetchConfluencePage, timeoutMs = CONFLUENCE_TIMEOUT_MS } = {}) {
+export async function loadPolicies({ fetchPage = confluencePageFetcher(), timeoutMs = CONFLUENCE_TIMEOUT_MS } = {}) {
   const results = await Promise.all(
     loadBundledPolicyPages().map(async (fallback) => {
-      const use = (note) => ({ page: fallback, from: 'bundled', note });
+      const use = (note, warning) => ({ page: fallback, from: 'bundled', note, warning });
       try {
         const found = await withTimeout(fetchPage(fallback.title), timeoutMs);
-        if (!found) return use('No Confluence page with this title; using the bundled sample page.');
+        if (!found) return use('No Confluence page with this title in the policy space; using the bundled sample page.');
         const parsed = parsePolicyMarkdown(storageToMarkdown(found.body, found.title));
-        if (parsed.policyId !== fallback.policyId || parsed.rules.length === 0) {
-          return use(`Confluence page "${found.title}" has no ${fallback.policyId} Rules table; using the bundled sample page.`);
+        const issues = policyPageIssues(parsed, fallback);
+        if (issues.length) {
+          const why = `Confluence page "${found.title}" ${issues.join('; ')}, so PharmaGuard used the bundled sample ${fallback.policyId} instead. Fix the page to use it.`;
+          return use(why, why);
         }
         const where = found.url ? ` ${found.url}` : '';
+        const space = found.spaceKey ? ` in space ${found.spaceKey}` : '';
         return {
-          page: { ...parsed, source: `Confluence page "${found.title}" (version ${found.version ?? '?'})${where}` },
+          page: { ...parsed, source: `Confluence page "${found.title}"${space} (version ${found.version ?? '?'})${where}` },
           from: 'confluence',
         };
       } catch (err) {
@@ -80,13 +103,21 @@ export async function loadPolicies({ fetchPage = fetchConfluencePage, timeoutMs 
     }),
   );
   const pages = results.map((r) => r.page);
-  const sources = results.map((r) => ({ policyId: r.page.policyId, from: r.from, source: r.page.source, ...(r.note ? { note: r.note } : {}) }));
+  const sources = results.map((r) => ({
+    policyId: r.page.policyId,
+    from: r.from,
+    source: r.page.source,
+    ...(r.note ? { note: r.note } : {}),
+    ...(r.warning ? { warning: r.warning } : {}),
+  }));
   const fromConfluence = sources.filter((s) => s.from === 'confluence').length;
-  const summary =
+  const warnings = sources.filter((s) => s.warning).map((s) => s.warning);
+  const base =
     fromConfluence === sources.length
       ? 'All policies read from Confluence.'
       : fromConfluence === 0
-        ? 'Policies read from the bundled sample pages (none found in Confluence).'
+        ? 'Policies read from the bundled sample pages (none usable in Confluence).'
         : `${fromConfluence} of ${sources.length} policies read from Confluence; the rest from the bundled sample pages.`;
-  return { pages, sources, summary };
+  const summary = warnings.length ? `${base} Warning: ${warnings.join(' ')}` : base;
+  return { pages, sources, summary, warnings };
 }

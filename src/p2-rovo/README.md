@@ -54,7 +54,10 @@ Done (Dec 16):
 - **Confluence policies** (Dec 16): the Verifier reads each policy page from Confluence by title (`verifier/policy-source.js`,
   `verifier/storage-format.js`), falls back to the bundled sample per policy, and every answer says which. Publish the
   samples with `npm run publish:policies` (see `scripts/publish-sample-policies.mjs`).
-- 32 tests (`npm test`).
+- **Review fixes for PR #6** (Dec 16): policy pages are read only from the trusted space (`PGPOL`, or `POLICY_SPACE_KEY`;
+  development uses `PG`), and fail closed: a page missing a rule or with an unreadable number is not used, the answer
+  starts with a warning, and `find-transfer` / `approve-plan` refuse to plan on unreadable rules.
+- 57 tests (`npm test`, P2 + P4).
 
 How the policy pages get in: `data/policies/*.md` is the source. `npm run build:policies` bundles it as the fallback
 (a test fails if you forget); `npm run publish:policies` or P4's seed puts it in Confluence, where hospitals edit it.
