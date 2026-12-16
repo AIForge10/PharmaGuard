@@ -32,7 +32,7 @@ PharmaGuard/
 ├── src/                         Forge backend functions
 │   ├── index.js                 Wiring only: exports every handler
 │   ├── shared/                  Storage keys, event log, JSON Schema contracts
-│   ├── p2-rovo/                 P2: agent prompt, actions, approval, Policy Verifier, MCP, agentConnector
+│   ├── p2-rovo/                 P2: agent, actions, approval, Policy Verifier, MCP (agentConnector: no-go)
 │   ├── p3-data-solver/          P3: Scout (openFDA), archive, days of supply, LP solver, X-ray data
 │   └── p4-records/              P4: seed, JSM incidents, Jira tasks, Confluence brief, Realtime
 ├── static/command-map/          Custom UI (React Three Fiber) in jira:globalPage
@@ -76,8 +76,8 @@ forge site provision                       # your own demo site with Jira, Confl
 git switch -c p1/command-map               # use your own prefix: p1/ p2/ p3/ p4/
 ```
 
-P2 does first-time app setup (`forge register`, scopes, adding teammates as Forge contributors); everyone else
-then runs `forge deploy` and `forge install` against their own demo site.
+P2 has registered the app in the **PharmaGuard Developer Space**. Accept P2's invite, create your own environment
+and deploy to it: see [docs/forge-setup.md](docs/forge-setup.md). Never run `forge register` or `forge create` again.
 
 ## AI tools and the contributor list
 

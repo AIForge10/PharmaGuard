@@ -6,7 +6,7 @@
 | Judges doubt the numbers | "Where did 3.2 days come from?" | X-ray traces every number to solver inputs and policy sections |
 | openFDA slow or rate-limited | Trigger takes more than a few seconds | Fall back to the cached snapshot automatically |
 | Clinical safety concerns | Feedback asks if it decides treatment | Substitutes only from Confluence guidelines, pharmacist approves every change, no patient data |
-| Remote agent service goes down | Uptime alert | Core runs on Forge; JSM assignment is optional |
+| ~~Remote agent service goes down~~ | n/a | Removed: `rovo:agentConnector` is a no-go (Dec 14), no remote service |
 | Judge site has no JSM | Seed can't create the JSM project | Fall back to a Jira project |
 | Commercial tools exist | Testers compare us | Pitch agents, citations, Atlassian workflow |
 | Marketplace submission stalls | Form asks for privacy policy/support contact | Identity verification by Dec 14; listing, privacy policy, support page drafted by Dec 16 |
@@ -18,7 +18,7 @@
 ## Cut order (first to go)
 1. Supplier escalation drafts
 2. Transfer arc polish
-3. JSM assignment via `rovo:agentConnector`
+3. ~~JSM assignment via `rovo:agentConnector`~~ (already cut: no-go Dec 14)
 4. Teamwork Graph panel
 5. Free scrubbing on the Time Machine (one preset replay always stays)
 

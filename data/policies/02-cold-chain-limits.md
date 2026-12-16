@@ -1,6 +1,71 @@
-# SAMPLE POLICY: cold chain limits
+# Cold-Chain and Temperature Limits for Drug Transport
 
-> Sample hospital policy written for the PharmaGuard demo. Not real clinical guidance.
+> **SAMPLE POLICY. Synthetic content written for the PharmaGuard demo.** It describes a fictional health
+> network and is not real clinical, legal or regulatory guidance. Storage and transport limits for any real
+> product come from its manufacturer's labelling and the hospital's own policy.
 
-Owner: P2 (draft by Dec 13, hand to P4 by Dec 14).
-TODO(P2): numbered sections so the Verifier can cite "Section N.N".
+| Field | Value |
+| --- | --- |
+| Policy ID | PG-CC |
+| Network | Sample Valley Health Network (synthetic) |
+| Owner | Network Director of Pharmacy (sample role) |
+| Applies to | Every inter-hospital transfer made under PG-TR |
+| Related policies | PG-TR Inter-Hospital Drug Transfer Policy |
+
+## 1. Purpose
+
+1.1 This policy keeps transferred drugs inside their labelled temperature range from the donor's shelf to the recipient's shelf.
+
+1.2 A transfer that cannot meet this policy is not permitted, even if it would prevent a stock-out. The shortage team then looks for another route or donor.
+
+## 2. Temperature classes
+
+2.1 **Controlled room temperature (CRT):** stored at 20–25 °C, with brief excursions between 15 °C and 30 °C allowed. Large-volume IV solutions, including sodium chloride 0.9% 1000 mL bags, are CRT products. They must not freeze.
+
+2.2 **Refrigerated:** stored at 2–8 °C. Refrigerated products travel only in validated cold boxes with a temperature logger.
+
+2.3 **Frozen:** frozen products are not transferred between network hospitals under this policy.
+
+## 3. Transport rules
+
+3.1 **Vehicles.** Each route in Appendix A is served by either a temperature-controlled (TC) van or the standard courier, which has no temperature control.
+
+3.2 **Standard courier limit.** CRT products may travel by standard courier only when the transit time is **2 hours or less**. Longer transits must use a temperature-controlled van.
+
+3.3 **Refrigerated products** always travel in a temperature-controlled van or a validated cold box, whatever the transit time.
+
+3.4 **Weather.** When the forecast outside temperature along a route is below 10 °C or above 30 °C, every transfer on that route uses a temperature-controlled van.
+
+3.5 **Excursions.** If a temperature logger shows an excursion outside the allowed range, the receiving pharmacist quarantines the product and records the excursion on the transfer's Jira task.
+
+## 4. Records
+
+4.1 Each transfer task records the vehicle type, departure and arrival times, and the logger file for refrigerated products.
+
+## 5. Rules table
+
+| Rule ID | Section | Applies to | Condition | Effect |
+| --- | --- | --- | --- | --- |
+| CC-2.3 | 2.3 | Frozen products | Always | Block every route |
+| CC-3.2 | 3.2 | CRT products (incl. sodium chloride 0.9% 1000 mL) | Route vehicle = standard courier and transit > 2 h | Block the route |
+| CC-3.3 | 3.3 | Refrigerated products | Route vehicle = standard courier | Block the route |
+| CC-3.4 | 3.4 | All products | Forecast outside temperature < 10 °C or > 30 °C and vehicle = standard courier | Block the route |
+
+## Appendix A. Network routes (sample)
+
+Transit times and vehicles for the synthetic network. The seed data (`data/seed/`) must use the same values.
+
+| Route | Transit (h) | Vehicle | CRT allowed under 3.2 |
+| --- | --- | --- | --- |
+| H3 Lakeview → H1 Northside | 1.5 | TC van | Yes |
+| H3 Lakeview → H2 Riverside | 2.5 | TC van | Yes |
+| H4 Hillcrest → H1 Northside | 3.0 | TC van | Yes |
+| H4 Hillcrest → H2 Riverside | 4.0 | Standard courier | **No: blocked by CC-3.2** |
+| H5 Eastbrook → H1 Northside | 1.0 | Standard courier | Yes |
+| H5 Eastbrook → H2 Riverside | 1.5 | Standard courier | Yes |
+| H1 Northside ↔ H2 Riverside | 1.0 | Standard courier | Yes |
+| H3 Lakeview ↔ H4 Hillcrest | 2.0 | TC van | Yes |
+| H3 Lakeview ↔ H5 Eastbrook | 2.0 | Standard courier | Yes |
+| H4 Hillcrest ↔ H5 Eastbrook | 3.5 | TC van | Yes |
+
+Routes listed one way apply in that direction only; routes marked ↔ apply both ways.

@@ -3,7 +3,7 @@
 - [ ] Testing instructions: seed, trigger, tour, settings off by default
 - [ ] Cached FDA snapshot bundled and tested with network off
 - [ ] In-app + write-up note: hospital data synthetic, no clinical decisions
-- [ ] Remote agent service (if any) monitored and paid through Feb 3, 2027
+- [x] Remote agent service: not applicable (`rovo:agentConnector` no-go, Dec 14)
 - [ ] Video < 5 min, public on YouTube, royalty-free music, no third-party trademarks
 - [ ] Devpost names Apps for Specialized Industries + all four bonus prizes with materials
 - [ ] Marketplace listing submitted by Dec 20, ticket link saved
