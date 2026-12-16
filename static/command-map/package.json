@@ -4,10 +4,27 @@
   "private": true,
   "license": "Apache-2.0",
   "description": "Custom UI for the PharmaGuard 3D command map (React Three Fiber in jira:globalPage).",
+  "type": "module",
   "scripts": {
-    "start": "echo \"TODO(P1): pick bundler (e.g. Vite) and add dev script\"",
-    "build": "echo \"TODO(P1): add build script that outputs to ./build\" && mkdir -p build"
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@forge/bridge": "^7.5.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@react-three/test-renderer": "^9.1.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
 }

@@ -191,14 +191,14 @@ modules:
       handler: index.checkPolicy
     - key: approve-plan-fn
       handler: index.approvePlanAction
-  # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
-  # jira:globalPage:
-  #   - key: pharmaguard-command-map
-  #     title: PharmaGuard
-  #     resource: command-map
+  # ---- P1 · 3D command map ------------------------------------------------------
+  jira:globalPage:
+    - key: pharmaguard-command-map
+      title: PharmaGuard
+      resource: command-map
   #     resolver:
   #       function: resolver
-  # (and under function: `- key: resolver` / `handler: index.resolver`, and the resource below)
+  # (resolver: add with P2's agreement, plus under function: `- key: resolver` / `handler: index.resolver`)
 
   # ---- P3 · scheduled openFDA refresh -----------------------------------------
   # scheduledTrigger:
@@ -206,9 +206,9 @@ modules:
   #     function: fda-refresh-fn
   #     interval: hour
 
-  # resources:
-  #   - key: command-map
-  #     path: static/command-map/build
+resources:
+  - key: command-map
+    path: static/command-map/build
 
 permissions:
   scopes:

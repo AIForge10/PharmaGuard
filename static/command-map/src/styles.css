@@ -1,0 +1,32 @@
+/* Owner: P1 · 3D map. Plain CSS (no CSS-in-JS) so Forge's style-src policy needs no unsafe-inline. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0b1220;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.pg-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 480px;
+}
+
+.pg-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.pg-notice {
+  padding: 8px 16px;
+  font-size: 12px;
+  opacity: 0.75;
+  border-top: 1px solid #1e293b;
+}
