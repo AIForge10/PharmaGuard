@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/blocked-move.schema.json",
+  "title": "Policy Verifier output (draft, P2 → P3)",
+  "description": "What verifyPolicies() in src/p2-rovo/verifier/policy-verifier.js returns for one drug. P3's solver must never use a move listed in blockedMoves, must not take more than donorLimits[].maxDonateUnits from a donor, and reads its numbers from parameters. Every entry carries a citation for the X-ray.",
+  "type": "object",
+  "required": ["drugId", "parameters", "blockedMoves", "donorLimits"],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["ruleId", "policyId", "section", "citation", "quote", "source"],
+      "properties": {
+        "ruleId": { "type": "string", "examples": ["CC-3.2"] },
+        "policyId": { "type": "string", "examples": ["PG-CC"] },
+        "policyTitle": { "type": "string" },
+        "section": { "type": "string", "examples": ["3.2"] },
+        "citation": { "type": "string", "examples": ["PG-CC §3.2"] },
+        "quote": { "type": "string", "description": "Policy text of the cited section, shown to the pharmacist." },
+        "source": { "type": "string", "description": "Where the page was read from (bundled sample page now, Confluence page later)." }
+      }
+    },
+    "parameter": {
+      "allOf": [{ "$ref": "#/$defs/evidence" }],
+      "required": ["value"],
+      "properties": { "value": { "type": "number" } }
+    }
+  },
+  "properties": {
+    "drugId": { "type": "string" },
+    "drugName": { "type": "string" },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "safetyStockDays": { "$ref": "#/$defs/parameter" },
+        "caseSize": { "$ref": "#/$defs/parameter" },
+        "handlingHours": { "$ref": "#/$defs/parameter" },
+        "minExpiryDays": { "$ref": "#/$defs/parameter" },
+        "courierMaxTransitHours": { "$ref": "#/$defs/parameter" }
+      }
+    },
+    "blockedMoves": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/evidence" }],
+        "required": ["from", "to", "drugId", "reason"],
+        "properties": {
+          "from": { "type": "string", "examples": ["H4"] },
+          "to": { "type": "string", "examples": ["H2"] },
+          "drugId": { "type": "string" },
+          "transitHours": { "type": "number" },
+          "vehicle": { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "donorLimits": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/evidence" }],
+        "required": ["hospitalId", "maxDonateUnits", "floorUnits"],
+        "properties": {
+          "hospitalId": { "type": "string" },
+          "hospitalName": { "type": "string" },
+          "stockUnits": { "type": "number" },
+          "floorUnits": { "type": "integer", "description": "Stock the donor must keep (safety stock days × daily use, rounded up)." },
+          "maxDonateUnits": { "type": "integer", "description": "Most the donor may give, rounded down to whole cases." },
+          "caseSize": { "type": "integer" }
+        }
+      }
+    },
+    "allowances": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "guardrails": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "requirements": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "notChecked": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "problems": { "type": "array", "items": { "type": "string" } },
+    "rulesChecked": { "type": "array", "items": { "type": "string" } },
+    "policiesRead": { "type": "array" }
+  }
+}

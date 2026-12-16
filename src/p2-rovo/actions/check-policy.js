@@ -1,3 +1,78 @@
 // Owner: P2 · Rovo agents
-// Purpose: Rovo action: runs the Policy Verifier on a proposed plan.
-// TODO(P2): not implemented yet. See the README.md in this area.
+// Rovo action `check-policy`: runs the Policy Verifier. With a donor and a recipient it answers "may this move
+// happen?" with citations; with no input it lists every blocked move, donor limit and allowed option in the network.
+// Read-only (actionVerb GET).
+import { networkInput, findHospital } from '../spike/supply-view.js';
+import { expandRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
+import { SYNTHETIC_NOTICE } from '../safety.js';
+
+const brief = ({ ruleId, citation, quote, reason }) => ({ ruleId, citation, reason, quote });
+
+export async function checkPolicy(payload = {}) {
+  const input = networkInput();
+  const v = verifyPolicies(input);
+  const { from, to } = payload;
+
+  if (!from && !to) {
+    const routes = v.blockedMoves.map((m) => `${m.from} → ${m.to} (${m.citation})`);
+    return {
+      answer: routes.length
+        ? `${routes.length} move(s) blocked by policy: ${routes.join('; ')}.`
+        : 'No move in the network is blocked by policy.',
+      blockedMoves: v.blockedMoves,
+      donorLimits: v.donorLimits.map(({ hospitalId, hospitalName, maxDonateUnits, floorUnits, citation }) => ({
+        hospitalId,
+        hospitalName,
+        maxDonateUnits,
+        floorUnits,
+        citation,
+      })),
+      parameters: v.parameters,
+      allowances: v.allowances,
+      guardrails: v.guardrails.map(brief),
+      requirements: v.requirements.map(brief),
+      notChecked: v.notChecked.map(brief),
+      problems: v.problems,
+      policiesRead: v.policiesRead,
+      notice: SYNTHETIC_NOTICE,
+    };
+  }
+
+  if (!from || !to) {
+    return { error: 'Give both a donor (from) and a recipient (to), or neither for a network-wide check.' };
+  }
+  const donor = findHospital(from);
+  const recipient = findHospital(to);
+  if (!donor || !recipient) {
+    return { error: `No hospital matches "${donor ? to : from}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
+  }
+
+  const route = expandRoutes(input.routes).find((r) => r.from === donor.id && r.to === recipient.id);
+  if (!route) {
+    return {
+      allowed: false,
+      answer: `There is no route from ${donor.name} to ${recipient.name} in the network data (PG-CC Appendix A).`,
+      notice: SYNTHETIC_NOTICE,
+    };
+  }
+
+  const blockedBy = v.blockedMoves.filter((m) => m.from === donor.id && m.to === recipient.id).map(brief);
+  const limit = v.donorLimits.find((d) => d.hospitalId === donor.id);
+  const reasons = [...blockedBy.map((b) => `${b.reason} (${b.citation})`)];
+  if (limit && limit.maxDonateUnits === 0) {
+    reasons.push(`${donor.name} has nothing above its safety stock to give (${limit.citation}).`);
+  }
+  const allowed = reasons.length === 0;
+
+  return {
+    allowed,
+    answer: allowed
+      ? `${donor.name} → ${recipient.name} is allowed: ${route.transitHours} h by ${vehicleLabel(route.vehicle)}, up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
+      : `${donor.name} → ${recipient.name} is not allowed. ${reasons.join(' ')}`,
+    route,
+    blockedBy,
+    donorLimit: limit ? { maxDonateUnits: limit.maxDonateUnits, floorUnits: limit.floorUnits, citation: limit.citation } : null,
+    requirements: v.requirements.map(brief),
+    notice: SYNTHETIC_NOTICE,
+  };
+}
