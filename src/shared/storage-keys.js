@@ -10,3 +10,11 @@ export const approvalKey = (planId) => `approval:${planId}`;
 
 // ---- Shared · event log ----
 // TODO(Shared)
+
+// ---- P4 · seed and Atlassian records ----
+export const P4_KEYS = {
+  seedState: 'p4:seed', // progress + ids of the seeded project, space, pages, issue types
+  network: 'p4:network', // seeded network + inventory (data/seed), read by P1/P3 once they switch from the spike
+  incident: (drugId) => `p4:incident:${drugId}`, // open shortage incident for a drug
+  records: (planId) => `p4:records:${planId}`, // what recordApprovedPlan wrote for a plan (makes retries safe)
+};

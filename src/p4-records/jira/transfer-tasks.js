@@ -1,3 +1,96 @@
 // Owner: P4 · Records and launch
-// Purpose: On approval, creates one linked Jira task per transfer leg with an SLA and approval step. Handed to P2 by Dec 15.
-// TODO(P4): not implemented yet. See the README.md in this area.
+// One Jira task per approved transfer leg, linked to the shortage incident (PG-TR §5.2). The receiving pharmacist
+// confirms on the task (PG-TR §5.1) and records lots (PG-TR §4.3) and vehicle times (PG-CC §4.1).
+import { expectOk, errorMessage } from '../http.js';
+import { bullets, doc, em, heading, mention, para, strong, text } from '../adf.js';
+import { LABELS, PICKUP_HOURS } from '../config.js';
+import { issueUrl } from '../site.js';
+
+const VEHICLE = { 'tc-van': 'temperature-controlled van', 'standard-courier': 'standard courier (no temperature control)' };
+
+export function taskSummary(leg) {
+  return `Transfer ${leg.units} bags (${leg.cases} cases): ${leg.fromName} → ${leg.toName}`;
+}
+
+/** Pick-up deadline (PG-TR §3.3) and expected arrival, from the approval time. */
+export function legTimes(approvedAt, leg) {
+  const t0 = new Date(approvedAt).getTime();
+  const pickupBy = new Date(t0 + PICKUP_HOURS * 3600e3);
+  const arriveBy = new Date(pickupBy.getTime() + leg.transitHours * 3600e3);
+  return { pickupBy: pickupBy.toISOString(), arriveBy: arriveBy.toISOString(), dueDate: arriveBy.toISOString().slice(0, 10) };
+}
+
+export function taskDescription(approval, leg, incidentKey) {
+  const { pickupBy, arriveBy } = legTimes(approval.approvedAt, leg);
+  const approver = approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')];
+  return doc(
+    para(em('Created by PharmaGuard from an approved plan. Synthetic demo network.')),
+    para(strong('Plan: '), text(`${approval.planId} · shortage incident ${incidentKey}`)),
+    para(strong('Drug: '), text(approval.drugName)),
+    para(strong('Move: '), text(`${leg.units} bags (${leg.cases} cases of 12) from ${leg.fromName} (${leg.from}) to ${leg.toName} (${leg.to})`)),
+    para(strong('Route: '), text(`${leg.transitHours} h by ${VEHICLE[leg.vehicle] ?? leg.vehicle}`)),
+    para(strong('Pick up by: '), text(`${pickupBy} (PG-TR §3.3) · expected arrival ${arriveBy}`)),
+    para(strong('Approved: '), ...approver, text(` via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${approval.approvedAt}`)),
+    heading(4, 'Receiving pharmacist'),
+    bullets([
+      'Confirm receipt on this task. This is the receiving approval required by PG-TR §5.1.',
+      'Record lot numbers and expiry dates of every case (PG-TR §4.3).',
+      'Record vehicle, departure and arrival times (PG-CC §4.1). Quarantine and note any temperature excursion (PG-CC §3.5).',
+    ]),
+    para(text(approval.approvalRule ? `${approval.approvalRule.citation}: ${approval.approvalRule.quote}` : 'Pharmacist approval required before stock moves (PG-TR §5.1).'))
+  );
+}
+
+/**
+ * Creates the missing tasks for an approval and links each to the incident.
+ * `done` holds tasks created on an earlier attempt (same index as the leg), so a retry never duplicates.
+ * `save(tasks)` persists progress after each task.
+ */
+export async function createTransferTasks({ client, approval, incident, seed, base, done = [], save = async () => {} }) {
+  const tasks = [...done];
+  for (const [i, leg] of approval.legs.entries()) {
+    if (tasks[i]) continue;
+    const fields = {
+      project: { key: seed.project.key },
+      issuetype: { id: seed.issueTypes.task.id },
+      summary: taskSummary(leg),
+      description: taskDescription(approval, leg, incident.key),
+      duedate: legTimes(approval.approvedAt, leg).dueDate,
+      labels: [LABELS.app, LABELS.transfer, `plan-${approval.planId.toLowerCase()}`],
+    };
+    let res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
+    if (!res.ok && res.status === 400 && (res.data?.errors?.duedate || res.data?.errors?.labels)) {
+      delete fields.duedate; // not on every project's create screen
+      delete fields.labels;
+      res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
+    }
+    const issue = expectOk(res, `Create the transfer task ${leg.from} → ${leg.to}`);
+
+    const linkRes = await client.jira(client.route`/rest/api/3/issueLink`, {
+      method: 'POST',
+      body: { type: { name: 'Relates' }, inwardIssue: { key: issue.key }, outwardIssue: { key: incident.key } },
+    });
+    tasks[i] = {
+      key: issue.key,
+      id: String(issue.id),
+      url: issueUrl(base, issue.key),
+      from: leg.from,
+      to: leg.to,
+      units: leg.units,
+      linked: linkRes.ok,
+      ...(linkRes.ok ? {} : { linkError: errorMessage(linkRes) }),
+    };
+    await save(tasks);
+  }
+  return tasks;
+}
+
+/** Comment on the incident listing the approved plan and its tasks. */
+export async function commentOnIncident({ client, approval, incident, tasks }) {
+  const body = doc(
+    para(strong(`Plan ${approval.planId} approved`), text(' by '), ...(approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')]), text(` at ${approval.approvedAt}.`)),
+    bullets(tasks.map((t) => `${t.key}: ${t.units} bags ${t.from} → ${t.to}`)),
+    para(text('Receiving pharmacists confirm on each task. Approval is not the same as stock moving.'))
+  );
+  return expectOk(await client.jira(client.route`/rest/api/3/issue/${incident.key}/comment`, { method: 'POST', body: { body } }), 'Comment on the incident');
+}
