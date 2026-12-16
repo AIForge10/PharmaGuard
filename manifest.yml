@@ -29,8 +29,11 @@ modules:
           route policy blocked, with its citation. Always call it a proposal.
         - Answer "may this move happen?" and "what do our policies allow?" with check-policy. Quote
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
-        - Recording approved transfers in Jira, Jira Service Management and Confluence arrives in a
-          later version. Until then, say approval is not available in chat yet.
+        - Approve a plan with approve-plan only when the user asks to approve it, passing the exact
+          planId from the latest find-transfer result. Never invent or change a planId. If it
+          returns an error (for example the plan changed), say so and offer a fresh plan.
+        - After approval, report the "records" status exactly as returned. Approval is not the same
+          as stock moving: the receiving pharmacists confirm on the Jira tasks.
 
         Rules you never break:
         - You support operations only. You never make clinical decisions, never recommend
@@ -52,6 +55,7 @@ modules:
         - days-of-supply
         - find-transfer
         - check-policy
+        - approve-plan
 
   # ---- P2 · Rovo actions -----------------------------------------------------
   action:
@@ -123,8 +127,22 @@ modules:
           required: false
           description: Hospital that would receive stock (name or ID).
 
+    - key: approve-plan
+      name: Approve plan
+      function: approve-plan-fn
+      actionVerb: CREATE
+      description: >
+        Records a pharmacist's approval of a transfer plan proposed by
+        find-transfer, then starts the Jira, JSM and Confluence records. Use only
+        when the user asks to approve. Refuses plans that changed since review.
+      inputs:
+        planId:
+          title: Plan ID
+          type: string
+          required: true
+          description: The planId from find-transfer, for example TP-1a2b3c4d.
+
   # Planned P2 modules (added after their code exists; manifest-only changes, no new scopes):
-  #   action: approve-plan (uses Rovo's confirmation card; needs P4's writers)
   #   rovo:mcp:   key pharmaguard-mcp, tools [days-of-supply, find-transfer]  (after Dec 16 gate)
   #   rovo:skill: key shortage-playbook, source.dir skills/shortage-playbook  (after Dec 16 gate)
   # rovo:agentConnector: NO-GO (Dec 14), see src/p2-rovo/agent-connector/README.md
@@ -139,6 +157,8 @@ modules:
       handler: index.findTransfer
     - key: check-policy-fn
       handler: index.checkPolicy
+    - key: approve-plan-fn
+      handler: index.approvePlanAction
   # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
   # jira:globalPage:
   #   - key: pharmaguard-command-map
