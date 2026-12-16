@@ -9,6 +9,14 @@ app:
   id: ari:cloud:ecosystem::app/6269ff1d-b395-46c1-95bf-6dfcd83342f0
   runtime:
     name: nodejs22.x
+  rovo:
+    tag: pharma
+    description: Drug-shortage ops for hospital networks, policy checks with citations, transfer plans
+    keywords:
+      - drug-shortage
+      - pharmacy
+      - transfers
+      - policy
 
 modules:
   # ---- P2 · Rovo agent -------------------------------------------------------
@@ -56,6 +64,8 @@ modules:
         - find-transfer
         - check-policy
         - approve-plan
+      skills:
+        - shortage-playbook
 
   # ---- P2 · Rovo actions -----------------------------------------------------
   action:
@@ -142,9 +152,29 @@ modules:
           required: true
           description: The planId from find-transfer, for example TP-1a2b3c4d.
 
-  # Planned P2 modules (added after their code exists; manifest-only changes, no new scopes):
-  #   rovo:mcp:   key pharmaguard-mcp, tools [days-of-supply, find-transfer]  (after Dec 16 gate)
-  #   rovo:skill: key shortage-playbook, source.dir skills/shortage-playbook  (after Dec 16 gate)
+  # ---- P2 · MCP server and skill (Preview modules; no new scopes) --------------
+  # MCP tools are read-only on purpose: approvals happen only inside Rovo, behind its confirmation card.
+  rovo:mcp:
+    - key: pharmaguard-mcp
+      name: PharmaGuard
+      tools:
+        - who-runs-out-next
+        - days-of-supply
+        - check-policy
+        - find-transfer
+
+  rovo:skill:
+    - key: shortage-playbook
+      source:
+        dir: skills/shortage-playbook
+      dependencies:
+        tools:
+          - who-runs-out-next
+          - days-of-supply
+          - check-policy
+          - find-transfer
+          - approve-plan
+
   # rovo:agentConnector: NO-GO (Dec 14), see src/p2-rovo/agent-connector/README.md
 
   # ---- Functions ---------------------------------------------------------------

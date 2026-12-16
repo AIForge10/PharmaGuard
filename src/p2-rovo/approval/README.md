@@ -50,5 +50,5 @@ then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the app
 ## Live-site result (Dec 16)
 Tested on the development install (one-atlas-gkxd): "Propose a transfer plan" returned TP-6a6acb7d with the
 PG-CC §3.2 block, and "approve it" saved the approval (`approvedAt` 2026-12-16T11:53:34Z), cited PG-TR §5.1 and
-reported the records as waiting for P4. Still to note: whether Rovo showed a confirmation card before running the
-CREATE action.
+reported the records as waiting for P4. Rovo showed its confirmation card first ("Please review → Approve plan,
+Plan ID TP-6a6acb7d → Confirm selected / Cancel"), so the CREATE verb gives us the approval step the plan wants.
