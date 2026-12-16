@@ -33,7 +33,7 @@ export function makeRecordApprovedPlan({ client, kv }) {
       const inc = await ensureShortageIncident({
         client,
         kv,
-        shortage: { drugId: approval.drugId, source: 'approval', fdaStatus: 'Currently in shortage' },
+        shortage: { drugId: approval.drugId, source: 'approval' },
       });
       progress.incident = { key: inc.key, id: inc.id };
       await save();
