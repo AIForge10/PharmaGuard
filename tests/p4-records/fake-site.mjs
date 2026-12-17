@@ -38,6 +38,9 @@ export function fakeSite(opts = {}) {
     linkThrows: 0, // number of issueLink calls that throw (like a network error) before working
     issueGetStatus: null, // e.g. 500 or 404: what GET /issue/{key} returns instead of the issue
     issueGetThrows: false, // GET /issue/{key} throws (network error)
+    admins: ['acc-lead'], // accounts with the ADMINISTER global permission
+    projectUsers: ['acc-lead', 'acc-pharmacist'], // accounts with every project permission in every project
+    permissionCheckStatus: null, // e.g. 401 when the read:permission:jira scope is missing
     ...opts,
   };
 
@@ -72,6 +75,14 @@ export function fakeSite(opts = {}) {
       }
     }
     if (product === 'jira') {
+      if (method === 'POST' && p === '/rest/api/3/permissions/check') {
+        if (site.permissionCheckStatus) return resp(site.permissionCheckStatus, { errorMessages: ['scope does not match'] });
+        const globalPermissions = (body.globalPermissions ?? []).filter((g) => g === 'ADMINISTER' && site.admins.includes(body.accountId));
+        const projectPermissions = (body.projectPermissions ?? []).flatMap((pp) =>
+          site.projectUsers.includes(body.accountId) ? pp.permissions.map((permission) => ({ permission, projects: pp.projects, issues: [] })) : []
+        );
+        return resp(200, { globalPermissions, projectPermissions });
+      }
       if (method === 'GET' && p === '/rest/api/3/serverInfo') return resp(200, { baseUrl: 'https://demo.atlassian.net' });
       if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/project\/([^/]+)$/))) {
         const pr = site.projects.find((x) => x.key === m[1]);
