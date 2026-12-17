@@ -11,6 +11,7 @@ export { approvePlanAction, approvePlanForResolver } from './p2-rovo/actions/app
 
 // ---- P3 · data and solver ----
 export { default as fdaRefresh, refreshFdaSnapshot } from './p3-data-solver/scout/fda-refresh.js';
+export { p3DevWebtrigger } from './p3-data-solver/scout/dev-webtrigger.js';
 // Solver, days-of-supply and X-ray are imported by P2's actions directly from the p3-data-solver
 // modules; they don't need top-level Forge handlers of their own.
 
