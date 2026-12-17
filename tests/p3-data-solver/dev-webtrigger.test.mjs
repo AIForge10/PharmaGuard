@@ -46,11 +46,12 @@ test('archive-dates rejects missing drug param', async () => {
   assert.match(body.error, /drug/);
 });
 
-test('snapshot and refresh return storage-unavailable when @forge/api is absent (test env)', async () => {
-  // In Node test runner @forge/api is not installed as a runtime resolvable package,
-  // so the webtrigger should degrade gracefully with 500, not crash.
+test('snapshot action raises a 500 outside the Forge runtime (kvs not available)', async () => {
+  // In plain Node test runner @forge/kvs is installed (dep of @forge/api) but has no runtime; calling
+  // it throws. The handler catches and returns 500 with a usable error.
   const res = await p3DevWebtrigger(makeRequest('snapshot'));
   assert.equal(res.statusCode, 500);
   const body = JSON.parse(res.body);
   assert.equal(body.ok, false);
+  assert.ok(body.error);
 });

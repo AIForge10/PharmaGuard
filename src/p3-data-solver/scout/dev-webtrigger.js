@@ -18,6 +18,10 @@
 //     - key: p3-dev-webtrigger-fn
 //       handler: index.p3DevWebtrigger
 
+// @forge/kvs is the Forge key-value storage API. Tests use a fake storage object passed in; Forge
+// runtime gets the real kvs. Both are compatible: { get(k), set(k, v) }.
+import { kvs } from '@forge/kvs';
+
 import { refreshFdaSnapshot } from './fda-refresh.js';
 import { datesFor, getShortageOnDate } from '../archive/archive-store.js';
 import { P3_KEYS } from '../../shared/storage-keys.js';
@@ -38,19 +42,10 @@ export async function p3DevWebtrigger(request) {
   const q = (name) => request?.queryParameters?.[name]?.[0];
   const action = q('action') ?? 'snapshot';
 
-  // Load @forge/api lazily so the file still parses in plain Node tests.
-  let storage = null;
-  try {
-    ({ storage } = await import('@forge/api'));
-  } catch {
-    /* running outside Forge; endpoints that need storage will say so */
-  }
-
   try {
     switch (action) {
       case 'refresh': {
-        if (!storage) return json({ ok: false, error: 'forge storage unavailable' }, 500);
-        const snapshot = await refreshFdaSnapshot({ storage });
+        const snapshot = await refreshFdaSnapshot({ storage: kvs });
         return json({
           ok: true,
           asOf: snapshot.asOf,
@@ -62,8 +57,7 @@ export async function p3DevWebtrigger(request) {
       }
 
       case 'snapshot': {
-        if (!storage) return json({ ok: false, error: 'forge storage unavailable' }, 500);
-        const snapshot = await storage.get(P3_KEYS.fdaSnapshot);
+        const snapshot = await kvs.get(P3_KEYS.fdaSnapshot);
         if (!snapshot) return json({ ok: false, error: 'no snapshot yet; call ?action=refresh first' }, 404);
         return json({
           ok: true,
