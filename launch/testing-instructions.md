@@ -10,14 +10,14 @@ TODO. Must cover:
 ## Install in both Jira and Confluence (P2, draft)
 PharmaGuard needs **two installations on the same site**: Jira (the map, incidents and transfer tasks) and Confluence
 (the hospital's policy pages the Rovo agent checks). With only the Jira installation, the agent cannot read Confluence
-and falls back to the bundled sample policies; every answer says which source it used.
+and falls back to the bundled sample policies. Policy checks report which source they used.
 
 1. **Install it in Jira, then in Confluence**, from the sharing link (pick each app in turn), on the same site.
-2. **You will see two "PharmaGuard" agents in Rovo.** That is expected: Rovo lists one agent per installation. Both
-   give the same answers.
-3. **Pick one and stay with it for the whole flow** (ask → find a transfer → approve). Each installation keeps its own
-   saved approvals, so a plan approved with one agent is not visible to the other. We suggest opening Rovo from **Jira**.
-4. **Check it reads your Confluence pages:** ask "What do our policies block?". The answer should say the policies were
+2. **In Jira, run Seed demo hospital network** from the PharmaGuard map. Wait for it to finish publishing the policy
+   pages to Confluence and setting up the shortage project.
+3. **Open Rovo from Jira.** If two "PharmaGuard" agents appear, use the one from the Jira installation for the whole
+   flow (ask → find a transfer → approve). Each installation has its own seed data and saved approvals.
+4. **Check it reads your Confluence pages.** Ask "What do our policies block?" The answer should say the policies were
    read from Confluence and list one blocked move: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).
 
 ## MCP tools (P2, draft)
