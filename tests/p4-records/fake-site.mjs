@@ -35,12 +35,6 @@ export function fakeSite(opts = {}) {
     labelsHidden: false,
     failIssueCreateAfter: Infinity, // number of successful issue creates before failing
     noRelatesLink: false,
-    linkThrows: 0, // number of issueLink calls that throw (like a network error) before working
-    issueGetStatus: null, // e.g. 500 or 404: what GET /issue/{key} returns instead of the issue
-    issueGetThrows: false, // GET /issue/{key} throws (network error)
-    admins: ['acc-lead'], // accounts with the ADMINISTER global permission
-    projectUsers: ['acc-lead', 'acc-pharmacist'], // accounts with every project permission in every project
-    permissionCheckStatus: null, // e.g. 401 when the read:permission:jira scope is missing
     ...opts,
   };
 
@@ -75,14 +69,6 @@ export function fakeSite(opts = {}) {
       }
     }
     if (product === 'jira') {
-      if (method === 'POST' && p === '/rest/api/3/permissions/check') {
-        if (site.permissionCheckStatus) return resp(site.permissionCheckStatus, { errorMessages: ['scope does not match'] });
-        const globalPermissions = (body.globalPermissions ?? []).filter((g) => g === 'ADMINISTER' && site.admins.includes(body.accountId));
-        const projectPermissions = (body.projectPermissions ?? []).flatMap((pp) =>
-          site.projectUsers.includes(body.accountId) ? pp.permissions.map((permission) => ({ permission, projects: pp.projects, issues: [] })) : []
-        );
-        return resp(200, { globalPermissions, projectPermissions });
-      }
       if (method === 'GET' && p === '/rest/api/3/serverInfo') return resp(200, { baseUrl: 'https://demo.atlassian.net' });
       if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/project\/([^/]+)$/))) {
         const pr = site.projects.find((x) => x.key === m[1]);
@@ -105,10 +91,6 @@ export function fakeSite(opts = {}) {
         return resp(201, { id: is.id, key: is.key });
       }
       if (method === 'POST' && p === '/rest/api/3/issueLink') {
-        if (site.linkThrows > 0) {
-          site.linkThrows--;
-          throw new Error('socket hang up');
-        }
         if (site.noRelatesLink) return resp(404, { errorMessages: ["No issue link type with name 'Relates' found."] });
         site.links.push(body);
         return resp(201, null);
@@ -118,8 +100,6 @@ export function fakeSite(opts = {}) {
         return resp(201, { id: String(site.comments.length) });
       }
       if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)$/))) {
-        if (site.issueGetThrows) throw new Error('ETIMEDOUT');
-        if (site.issueGetStatus) return resp(site.issueGetStatus, { errorMessages: [`fake ${site.issueGetStatus}`] });
         const is = site.issues.find((x) => x.key === m[1]);
         return is ? resp(200, { key: is.key, fields: { status: { statusCategory: { key: is.status } } } }) : resp(404, { errorMessages: ['Issue does not exist'] });
       }

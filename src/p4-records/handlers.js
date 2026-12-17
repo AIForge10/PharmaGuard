@@ -43,16 +43,10 @@ export async function seededNetwork() {
   }
 }
 
-/**
- * "Trigger shortage" button. P3's Scout passes the matched FDA record with source 'live' | 'cached' | 'archive'.
- * Without one, it opens the demo drug's incident labelled "Demo trigger" and shows no FDA status.
- */
+/** "Trigger shortage" button. P3's Scout passes the matched FDA record; without one, opens the demo drug's incident. */
 export async function triggerShortage({ payload }) {
   try {
-    const fromFda = ['live', 'cached', 'archive'].includes(payload?.source);
-    const shortage = fromFda
-      ? { ...payload, drugId: payload.drugId ?? demoDrugId() }
-      : { drugId: payload?.drugId ?? demoDrugId(), source: 'demo' };
+    const shortage = { source: 'cached', ...payload, drugId: payload?.drugId ?? demoDrugId() };
     return { ok: true, incident: await ensureShortageIncident({ client: forgeClient({ allowUser: true }), kv: kvStore, shortage }) };
   } catch (err) {
     return fail(err);
@@ -81,7 +75,7 @@ export async function p4DevWebtrigger(request) {
         result = await runSeed({ client, kv: kvStore, accountId: q('lead') });
         break;
       case 'incident':
-        result = await ensureShortageIncident({ client, kv: kvStore, shortage: { drugId: q('drug') ?? demoDrugId(), source: 'demo' } });
+        result = await ensureShortageIncident({ client, kv: kvStore, shortage: { drugId: q('drug') ?? demoDrugId(), source: 'cached' } });
         break;
       case 'reset':
         result = await resetSeedState(kvStore);

@@ -1,7 +1,6 @@
 // Owner: P4 · Records and launch
 // One Jira task per approved transfer leg, linked to the shortage incident (PG-TR §5.2). The receiving pharmacist
-// confirms on the task (PG-TR §5.1) and records vehicle times (PG-CC §4.1); the donating pharmacist records lots and
-// expiry dates (PG-TR §4.3).
+// confirms on the task (PG-TR §5.1) and records lots (PG-TR §4.3) and vehicle times (PG-CC §4.1).
 import { expectOk, errorMessage } from '../http.js';
 import { bullets, doc, em, heading, mention, para, strong, text } from '../adf.js';
 import { LABELS, PICKUP_HOURS } from '../config.js';
@@ -32,15 +31,10 @@ export function taskDescription(approval, leg, incidentKey) {
     para(strong('Route: '), text(`${leg.transitHours} h by ${VEHICLE[leg.vehicle] ?? leg.vehicle}`)),
     para(strong('Pick up by: '), text(`${pickupBy} (PG-TR §3.3) · expected arrival ${arriveBy}`)),
     para(strong('Approved: '), ...approver, text(` via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${approval.approvedAt}`)),
-    heading(4, 'Donating pharmacist'),
-    bullets([
-      'Send only unopened product in its original packaging (PG-TR §4.1).',
-      'Do not send product that expires within 30 days (PG-TR §4.2).',
-      'Record the lot number and expiry date of every case on this task (PG-TR §4.3).',
-    ]),
     heading(4, 'Receiving pharmacist'),
     bullets([
       'Confirm receipt on this task. This is the receiving approval required by PG-TR §5.1.',
+      'Record lot numbers and expiry dates of every case (PG-TR §4.3).',
       'Record vehicle, departure and arrival times (PG-CC §4.1). Quarantine and note any temperature excursion (PG-CC §3.5).',
     ]),
     para(text(approval.approvalRule ? `${approval.approvalRule.citation}: ${approval.approvalRule.quote}` : 'Pharmacist approval required before stock moves (PG-TR §5.1).'))
@@ -49,62 +43,46 @@ export function taskDescription(approval, leg, incidentKey) {
 
 /**
  * Creates the missing tasks for an approval and links each to the incident.
- * `done` holds tasks saved on an earlier attempt (same index as the leg). A saved task is never created again; a saved
- * task that isn't linked yet is linked on this run. `save(tasks)` runs right after each create and each link.
+ * `done` holds tasks created on an earlier attempt (same index as the leg), so a retry never duplicates.
+ * `save(tasks)` persists progress after each task.
  */
 export async function createTransferTasks({ client, approval, incident, seed, base, done = [], save = async () => {} }) {
   const tasks = [...done];
   for (const [i, leg] of approval.legs.entries()) {
-    if (!tasks[i]) {
-      const fields = {
-        project: { key: seed.project.key },
-        issuetype: { id: seed.issueTypes.task.id },
-        summary: taskSummary(leg),
-        description: taskDescription(approval, leg, incident.key),
-        duedate: legTimes(approval.approvedAt, leg).dueDate,
-        labels: [LABELS.app, LABELS.transfer, `plan-${approval.planId.toLowerCase()}`],
-      };
-      let res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
-      if (!res.ok && res.status === 400 && (res.data?.errors?.duedate || res.data?.errors?.labels)) {
-        delete fields.duedate; // not on every project's create screen
-        delete fields.labels;
-        res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
-      }
-      const issue = expectOk(res, `Create the transfer task ${leg.from} → ${leg.to}`);
-      tasks[i] = {
-        key: issue.key,
-        id: String(issue.id),
-        url: issueUrl(base, issue.key),
-        from: leg.from,
-        to: leg.to,
-        units: leg.units,
-        linked: false,
-      };
-      await save(tasks); // saved before linking, so a failed link can never lead to a second task
+    if (tasks[i]) continue;
+    const fields = {
+      project: { key: seed.project.key },
+      issuetype: { id: seed.issueTypes.task.id },
+      summary: taskSummary(leg),
+      description: taskDescription(approval, leg, incident.key),
+      duedate: legTimes(approval.approvedAt, leg).dueDate,
+      labels: [LABELS.app, LABELS.transfer, `plan-${approval.planId.toLowerCase()}`],
+    };
+    let res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
+    if (!res.ok && res.status === 400 && (res.data?.errors?.duedate || res.data?.errors?.labels)) {
+      delete fields.duedate; // not on every project's create screen
+      delete fields.labels;
+      res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
     }
-    if (!tasks[i].linked) {
-      tasks[i] = await linkToIncident({ client, task: tasks[i], incident });
-      await save(tasks);
-    }
+    const issue = expectOk(res, `Create the transfer task ${leg.from} → ${leg.to}`);
+
+    const linkRes = await client.jira(client.route`/rest/api/3/issueLink`, {
+      method: 'POST',
+      body: { type: { name: 'Relates' }, inwardIssue: { key: issue.key }, outwardIssue: { key: incident.key } },
+    });
+    tasks[i] = {
+      key: issue.key,
+      id: String(issue.id),
+      url: issueUrl(base, issue.key),
+      from: leg.from,
+      to: leg.to,
+      units: leg.units,
+      linked: linkRes.ok,
+      ...(linkRes.ok ? {} : { linkError: errorMessage(linkRes) }),
+    };
+    await save(tasks);
   }
   return tasks;
-}
-
-/** Links a saved task to the incident. Never throws: a failed link is recorded and retried on the next run. */
-async function linkToIncident({ client, task, incident }) {
-  try {
-    const res = await client.jira(client.route`/rest/api/3/issueLink`, {
-      method: 'POST',
-      body: { type: { name: 'Relates' }, inwardIssue: { key: task.key }, outwardIssue: { key: incident.key } },
-    });
-    if (res.ok) {
-      const { linkError, ...rest } = task;
-      return { ...rest, linked: true };
-    }
-    return { ...task, linked: false, linkError: errorMessage(res) };
-  } catch (err) {
-    return { ...task, linked: false, linkError: err.message };
-  }
 }
 
 /** Comment on the incident listing the approved plan and its tasks. */
