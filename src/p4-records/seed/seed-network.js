@@ -10,11 +10,14 @@
 import { POLICY_PAGES } from '../../p2-rovo/verifier/policy-pages.generated.js';
 import { P4_KEYS } from '../../shared/storage-keys.js';
 import { errorMessage, expectOk } from '../http.js';
+import { requireSiteAdmin } from '../permissions.js';
 import { markdownPolicyId, markdownTitle, markdownToStorage } from '../confluence/markdown-to-storage.js';
 import { CONFLUENCE_SPACE, INCIDENT_TYPE_PREFERENCE, JIRA_PROJECT, POLICY_PARENT_TITLE, PROJECT_TEMPLATES, TASK_TYPE_PREFERENCE } from '../config.js';
 import { SEED_INVENTORY, SEED_NETWORK } from './seed-data.generated.js';
 
 export const SEED_STEPS = ['network', 'space', 'policyPages', 'project', 'issueTypes'];
+// Steps that create things on the site as the app: the user running the seed must be a Jira admin.
+const SITE_WRITE_STEPS = new Set(['space', 'policyPages', 'project']);
 const TIME_BUDGET_MS = 15000;
 
 export async function getSeedState(kv) {
@@ -32,11 +35,16 @@ export async function runSeed({ client, kv, accountId, now = Date.now }) {
   const state = await getSeedState(kv);
   state.errors = [];
   const log = [];
+  let adminChecked = false;
 
   for (const step of SEED_STEPS) {
     if (state.completed.includes(step)) continue;
     if (now() - started > TIME_BUDGET_MS) break;
     try {
+      if (SITE_WRITE_STEPS.has(step) && !adminChecked) {
+        await requireSiteAdmin({ client, accountId });
+        adminChecked = true;
+      }
       const info = await STEPS[step]({ client, kv, state, accountId });
       state.completed.push(step);
       log.push({ step, ok: true, info });
