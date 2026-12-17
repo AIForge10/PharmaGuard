@@ -5,6 +5,7 @@
 
 import { FORMULARY, matchRecords } from './formulary-match.js';
 import { fetchCurrentShortagesForGenerics } from './openfda-client.js';
+import { CACHED_RESULTS, CACHED_SNAPSHOT } from './cached-snapshot.js';
 import { P3_KEYS } from '../../shared/storage-keys.js';
 
 export async function refreshFdaSnapshot({
@@ -12,6 +13,8 @@ export async function refreshFdaSnapshot({
   env = typeof process !== 'undefined' ? process.env : {},
   now = () => new Date(),
   fetchFn,
+  /** Set false to force the cached-snapshot code path (demo / network-off testing). */
+  allowLive = true,
 } = {}) {
   const apiKey = env.OPENFDA_API_KEY;
   const genericNames = [...new Set(
@@ -22,11 +25,20 @@ export async function refreshFdaSnapshot({
   let sourceKind = 'openfda-live';
   let error = null;
 
-  try {
-    results = await fetchCurrentShortagesForGenerics(genericNames, { apiKey, fetchFn });
-  } catch (e) {
-    error = e.message;
+  if (allowLive && apiKey) {
+    try {
+      results = await fetchCurrentShortagesForGenerics(genericNames, { apiKey, fetchFn });
+    } catch (e) {
+      error = e.message;
+      results = [];
+    }
+  }
+
+  // Fall back to the bundled snapshot whenever the live call yields nothing.
+  if (!results.length) {
+    results = CACHED_RESULTS;
     sourceKind = 'openfda-cached';
+    if (!allowLive) error = null;
   }
 
   const matches = matchRecords(results);
@@ -40,6 +52,7 @@ export async function refreshFdaSnapshot({
     matchedDrugIds: [...new Set(matches.map((m) => m.drug.id))],
     rawResults: results,
     matches,
+    cachedBundledAt: sourceKind === 'openfda-cached' ? CACHED_SNAPSHOT?.bundledAt : undefined,
   };
 
   if (storage?.set) {
