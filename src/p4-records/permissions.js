@@ -7,6 +7,8 @@ import { errorMessage } from './http.js';
 
 /** Project permissions the approver needs for the incident, transfer tasks, links and comment. */
 export const APPROVER_PROJECT_PERMISSIONS = ['BROWSE_PROJECTS', 'CREATE_ISSUES', 'LINK_ISSUES', 'ADD_COMMENTS'];
+/** Project permissions needed to open a shortage incident with "Trigger shortage". */
+export const TRIGGER_PROJECT_PERMISSIONS = ['BROWSE_PROJECTS', 'CREATE_ISSUES'];
 
 export class PermissionError extends Error {}
 
@@ -40,14 +42,35 @@ export async function requireSiteAdmin({ client, accountId }) {
   }
 }
 
+/** Throws unless `accountId` holds every permission in `permissions` in the shortage project. */
+async function requireProjectPermissions({ client, accountId, project, permissions, describe }) {
+  const granted = await bulkPermissions({ client, accountId, projectId: project.id, projectPermissions: permissions });
+  const missing = permissions.filter((p) => !granted.project.has(p));
+  if (missing.length) throw new PermissionError(describe(missing));
+}
+
 /** The approver must be able to create, link and comment on issues in the shortage project. */
-export async function requireApproverAccess({ client, accountId, project }) {
-  const granted = await bulkPermissions({ client, accountId, projectId: project.id, projectPermissions: APPROVER_PROJECT_PERMISSIONS });
-  const missing = APPROVER_PROJECT_PERMISSIONS.filter((p) => !granted.project.has(p));
-  if (missing.length) {
-    throw new PermissionError(
+export function requireApproverAccess({ client, accountId, project }) {
+  return requireProjectPermissions({
+    client,
+    accountId,
+    project,
+    permissions: APPROVER_PROJECT_PERMISSIONS,
+    describe: (missing) =>
       `The approver doesn't have ${missing.join(', ')} in ${project.key}, so PharmaGuard wrote no incident, tasks or brief. ` +
-        `Ask a ${project.key} project admin to grant access, then approve again.`
-    );
-  }
+      `Ask a ${project.key} project admin to grant access, then approve again.`,
+  });
+}
+
+/** Whoever clicks "Trigger shortage" must be able to see and create issues in the shortage project. */
+export function requireTriggerAccess({ client, accountId, project }) {
+  return requireProjectPermissions({
+    client,
+    accountId,
+    project,
+    permissions: TRIGGER_PROJECT_PERMISSIONS,
+    describe: (missing) =>
+      `You don't have ${missing.join(', ')} in ${project.key}, so PharmaGuard didn't open a shortage incident. ` +
+      `Ask a ${project.key} project admin to grant access.`,
+  });
 }

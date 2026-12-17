@@ -5,6 +5,7 @@ import { fakeSite, memoryKv } from './fake-site.mjs';
 import { runSeed } from '../../src/p4-records/seed/seed-network.js';
 import { makeRecordApprovedPlan } from '../../src/p4-records/record-approved-plan.js';
 import { SEED_INVENTORY } from '../../src/p4-records/seed/seed-data.generated.js';
+import { triggerShortage } from '../../src/p4-records/jsm/trigger-shortage.js';
 
 const DRUG = SEED_INVENTORY.drugs[0];
 const approval = (approvedBy) => ({
@@ -71,4 +72,40 @@ test('an approval with no approver is refused before any write', async () => {
   const { site, client, kv } = await seeded();
   await assert.rejects(makeRecordApprovedPlan({ client, kv })(approval(undefined)), /who is signed in/);
   assert.equal(site.issues.length, 0);
+});
+
+// ---------- Trigger shortage (Dec 16 review) ----------
+
+test('trigger shortage: a user with BROWSE_PROJECTS and CREATE_ISSUES in PGS opens the incident', async () => {
+  const { site, client, kv } = await seeded();
+  const incident = await triggerShortage({ client, kv, accountId: 'acc-pharmacist', payload: {} });
+  assert.equal(incident.created, true);
+  assert.equal(site.issues.length, 1);
+  assert.ok(site.issues[0].fields.labels.includes('source-demo'));
+});
+
+test('trigger shortage: a user without PGS access opens nothing, with a clear reason', async () => {
+  const { site, client, kv } = await seeded();
+  await assert.rejects(triggerShortage({ client, kv, accountId: 'acc-stranger', payload: {} }), /don't have BROWSE_PROJECTS, CREATE_ISSUES in PGS/);
+  assert.equal(site.issues.length, 0);
+});
+
+test('trigger shortage: no signed-in user, or Jira unable to answer, opens nothing', async () => {
+  const { site, client, kv } = await seeded();
+  await assert.rejects(triggerShortage({ client, kv, accountId: undefined, payload: {} }), /who is signed in/);
+  site.permissionCheckStatus = 503;
+  await assert.rejects(triggerShortage({ client, kv, accountId: 'acc-pharmacist', payload: {} }), /Could not check Jira permissions/);
+  assert.equal(site.issues.length, 0);
+});
+
+test('trigger shortage: asks for the seed before checking permissions on an unseeded site', async () => {
+  const { site, client } = fakeSite();
+  await assert.rejects(triggerShortage({ client, kv: memoryKv(), accountId: 'acc-pharmacist', payload: {} }), /Seed the demo hospital network first/);
+  assert.equal(site.calls.filter((c) => c.includes('permissions/check')).length, 0);
+});
+
+test('trigger shortage: an FDA payload keeps its source; anything else is a demo trigger', async () => {
+  const { site, client, kv } = await seeded();
+  await triggerShortage({ client, kv, accountId: 'acc-pharmacist', payload: { source: 'archive', recordDate: '2024-10-09', fdaStatus: 'Currently in Shortage' } });
+  assert.ok(site.issues[0].fields.labels.includes('source-archive'));
 });

@@ -6,12 +6,10 @@
 import { P4_KEYS } from '../shared/storage-keys.js';
 import { forgeClient, kvStore } from './forge-client.js';
 import { runSeed, getSeedState, resetSeedState } from './seed/seed-network.js';
-import { ensureShortageIncident } from './jsm/shortage-incident.js';
 import { makeRecordApprovedPlan } from './record-approved-plan.js';
-import { SEED_INVENTORY } from './seed/seed-data.generated.js';
+import { triggerShortage as runTrigger } from './jsm/trigger-shortage.js';
 
 const accountIdOf = (context) => context?.accountId ?? context?.principal?.accountId;
-const demoDrugId = () => SEED_INVENTORY.drugs.find((d) => d.demoShortage)?.id ?? SEED_INVENTORY.drugs[0].id;
 const fail = (err) => ({ ok: false, error: err?.message ?? String(err) });
 
 export const recordApprovedPlan = (approval) => makeRecordApprovedPlan({ client: forgeClient({ allowUser: true }), kv: kvStore })(approval);
@@ -45,15 +43,13 @@ export async function seededNetwork() {
 
 /**
  * "Trigger shortage" button. P3's Scout passes the matched FDA record with source 'live' | 'cached' | 'archive'.
- * Without one, it opens the demo drug's incident labelled "Demo trigger" and shows no FDA status.
+ * Without one, it opens the demo drug's incident labelled "Demo trigger". The clicker needs BROWSE_PROJECTS and
+ * CREATE_ISSUES in the shortage project (checked in jsm/trigger-shortage.js).
  */
-export async function triggerShortage({ payload }) {
+export async function triggerShortage({ payload, context }) {
   try {
-    const fromFda = ['live', 'cached', 'archive'].includes(payload?.source);
-    const shortage = fromFda
-      ? { ...payload, drugId: payload.drugId ?? demoDrugId() }
-      : { drugId: payload?.drugId ?? demoDrugId(), source: 'demo' };
-    return { ok: true, incident: await ensureShortageIncident({ client: forgeClient({ allowUser: true }), kv: kvStore, shortage }) };
+    const incident = await runTrigger({ client: forgeClient({ allowUser: true }), kv: kvStore, accountId: accountIdOf(context), payload });
+    return { ok: true, incident };
   } catch (err) {
     return fail(err);
   }
@@ -69,7 +65,7 @@ export const P4_RESOLVER_FUNCTIONS = {
 // ---- DEV ONLY ----------------------------------------------------------------
 // GET <webtrigger url>?action=seed&lead=<your accountId>   run the seed (call again until done=true)
 // GET <webtrigger url>?action=status                       seed progress and ids
-// GET <webtrigger url>?action=incident                     open (or return) the demo shortage incident
+// GET <webtrigger url>?action=incident&lead=<accountId>   open (or return) the demo shortage incident as that user
 // GET <webtrigger url>?action=reset                        forget seed pointers (deletes nothing on the site)
 export async function p4DevWebtrigger(request) {
   const q = (name) => request?.queryParameters?.[name]?.[0];
@@ -81,7 +77,7 @@ export async function p4DevWebtrigger(request) {
         result = await runSeed({ client, kv: kvStore, accountId: q('lead') });
         break;
       case 'incident':
-        result = await ensureShortageIncident({ client, kv: kvStore, shortage: { drugId: q('drug') ?? demoDrugId(), source: 'demo' } });
+        result = await runTrigger({ client, kv: kvStore, accountId: q('lead'), payload: { drugId: q('drug') } });
         break;
       case 'reset':
         result = await resetSeedState(kvStore);
