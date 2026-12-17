@@ -110,11 +110,12 @@ test('a permission error stops at the project step with a readable message', asy
   assert.match(r.state.errors[0].message, /permission/);
 });
 
-test('seed without a user explains how to pass a project lead', async () => {
-  const { client } = fakeSite();
+test('seed without a signed-in user stops before creating anything on the site', async () => {
+  const { site, client } = fakeSite();
   const r = await runSeed({ client, kv: memoryKv() });
-  assert.equal(r.next, 'project');
-  assert.match(r.state.errors[0].message, /project lead/);
+  assert.equal(r.next, 'space');
+  assert.match(r.state.errors[0].message, /who is signed in/);
+  assert.equal(site.spaces.length + site.projects.length, 0);
 });
 
 test('seed stops at its time budget and resumes on the next call', async () => {
