@@ -2,7 +2,6 @@
 // The Ops Coordinator's writers: P2's approve-plan calls recordApprovedPlan(approval) once, after the approval is saved
 // (src/p2-rovo/approval/README.md). It writes, in order, and saves progress after each record so a retry never
 // duplicates anything:
-//   0. checks the approver may create, link and comment on issues in the shortage project
 //   1. the JSM shortage incident for the drug (reuses the open one)
 //   2. one Jira task per leg, linked to the incident
 //   3. a comment on the incident listing the plan and tasks
@@ -14,7 +13,6 @@ import { commentOnIncident, createTransferTasks } from './jira/transfer-tasks.js
 import { writeIncidentBrief } from './confluence/incident-brief.js';
 import { getSeedState } from './seed/seed-network.js';
 import { issueUrl, siteBaseUrl } from './site.js';
-import { requireApproverAccess } from './permissions.js';
 
 export function makeRecordApprovedPlan({ client, kv }) {
   return async function recordApprovedPlan(approval) {
@@ -25,8 +23,6 @@ export function makeRecordApprovedPlan({ client, kv }) {
     if (!seed.project || !seed.issueTypes || !seed.space) {
       throw new Error('This site has not been seeded yet. Run "Seed demo hospital network" on the map first.');
     }
-    // Writes below run as the app, so check the approver's own Jira access first (fails closed).
-    await requireApproverAccess({ client, accountId: approval.approvedBy, project: seed.project });
 
     const key = P4_KEYS.records(approval.planId);
     const progress = (await kv.get(key)) ?? { planId: approval.planId, tasks: [] };
@@ -37,7 +33,7 @@ export function makeRecordApprovedPlan({ client, kv }) {
       const inc = await ensureShortageIncident({
         client,
         kv,
-        shortage: { drugId: approval.drugId, source: 'approval' },
+        shortage: { drugId: approval.drugId, source: 'approval', fdaStatus: 'Currently in shortage' },
       });
       progress.incident = { key: inc.key, id: inc.id };
       await save();
