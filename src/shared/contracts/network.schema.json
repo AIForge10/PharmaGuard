@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/network.schema.json",
+  "title": "Hospital network (synthetic)",
+  "description": "Hospitals, depot and inter-hospital routes. Written by P4's seed into Forge storage key p4:network, read by P1 (map) and P3 (solver, DoS). The spike (src/p2-rovo/spike/demo-network.js) emits the same shape for pre-seed use.",
+  "type": "object",
+  "required": ["source", "hospitals", "routes", "safetyStockDays"],
+  "properties": {
+    "source": { "type": "string", "description": "Where this network came from, e.g. 'p4:network (seed v1)' or the spike notice." },
+    "synthetic": { "type": "boolean", "const": true },
+    "safetyStockDays": { "type": "number", "minimum": 0 },
+    "hospitals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "hospitalName"],
+        "properties": {
+          "hospitalId": { "type": "string", "examples": ["H1"] },
+          "hospitalName": { "type": "string" },
+          "lat": { "type": "number" },
+          "lng": { "type": "number" }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "transitHours", "vehicle"],
+        "properties": {
+          "from": { "type": "string" },
+          "to":   { "type": "string" },
+          "transitHours": { "type": "number", "minimum": 0 },
+          "vehicle": { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "bothWays": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

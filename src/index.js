@@ -10,7 +10,9 @@ export { checkPolicy } from './p2-rovo/actions/check-policy.js';
 export { approvePlanAction, approvePlanForResolver } from './p2-rovo/actions/approve-plan.js';
 
 // ---- P3 · data and solver ----
-// (fda-refresh scheduled trigger, solver: added by P3)
+export { default as fdaRefresh, refreshFdaSnapshot } from './p3-data-solver/scout/fda-refresh.js';
+// Solver, days-of-supply and X-ray are imported by P2's actions directly from the p3-data-solver
+// modules; they don't need top-level Forge handlers of their own.
 
 // ---- P4 · Atlassian records ----
 export { recordApprovedPlan, P4_WRITERS, P4_RESOLVER_FUNCTIONS, p4DevWebtrigger } from './p4-records/handlers.js';

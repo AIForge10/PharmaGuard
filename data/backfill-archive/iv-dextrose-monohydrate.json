@@ -1,0 +1,3480 @@
+{
+  "drugId": "iv-dextrose-monohydrate",
+  "drugName": "Dextrose monohydrate injection",
+  "source": "Backfill archive export (data/processed/suppliers.csv)",
+  "notice": "Derived from Backfill (https://github.com/AIForge10/Backfill), Apache License 2.0. Supplier availability rows parsed from public FDA shortage pages captured by the Internet Archive.",
+  "events": [
+    {
+      "publicDate": "2023-09-16",
+      "resolvedDate": null,
+      "product": "Dextrose Monohydrate, Lidocaine Hydrochloride Anhydrous Injection, Solution",
+      "leftCensored": false
+    }
+  ],
+  "captures": [
+    {
+      "captureDate": "2024-01-20",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .8 g/100 mL (NDC 0264-9598-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-15"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 250 mg/1 mL (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2023-12-27"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-01-18"
+        }
+      ],
+      "narrative": "7 of 63 supplier records show supply tightening."
+    },
+    {
+      "captureDate": "2024-06-08",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .8 g/100 mL (NDC 0264-9598-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-05-14"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-05"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-24"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-22"
+        }
+      ],
+      "narrative": "5 of 63 supplier records show supply tightening."
+    },
+    {
+      "captureDate": "2024-06-24",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-06-12"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-13"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-17"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-13"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .8 g/100 mL (NDC 0264-9598-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-05-18"
+        }
+      ],
+      "narrative": "5 of 63 supplier records show supply tightening."
+    },
+    {
+      "captureDate": "2024-07-18",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-06-12"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-19"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-21"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-06-27"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        }
+      ],
+      "narrative": "5 of 60 supplier records show supply tightening."
+    },
+    {
+      "captureDate": "2024-07-28",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-07-19"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-17"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Delay in shipping of the drug",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-15"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .8 g/100 mL (NDC 0264-9598-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Lidocaine Hydrochloride And Dextrose, Injection, 5 g/100 mL; .4 g/100 mL (NDC 0264-9594-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-07-16"
+        }
+      ],
+      "narrative": "5 of 63 supplier records show supply tightening."
+    },
+    {
+      "captureDate": "2024-09-11",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-08-20"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-08-26"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        }
+      ],
+      "narrative": "6 of 57 supplier records show supply tightening."
+    },
+    {
+      "captureDate": "2024-09-19",
+      "status": "currently_in_shortage",
+      "suppliers": [
+        {
+          "company": "Amphastar Pharmaceuticals, Inc.",
+          "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+          "availability": "disrupted",
+          "onAllocation": true,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-09-07"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "B. Braun Medical Inc.",
+          "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-03"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+          "availability": "available",
+          "onAllocation": true,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Baxter Healthcare",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-05"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Demand increase for the drug",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Fresenius Kabi USA, LLC",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-04"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+          "availability": "disrupted",
+          "onAllocation": false,
+          "reason": "Other",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "Hospira, Inc., a Pfizer Company",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-11"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        },
+        {
+          "company": "ICU Medical, Inc.",
+          "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+          "availability": "available",
+          "onAllocation": false,
+          "reason": "",
+          "updatedAt": "2024-09-16"
+        }
+      ],
+      "narrative": "7 of 57 supplier records show supply tightening."
+    }
+  ],
+  "presets": [
+    {
+      "key": "helene-2024",
+      "label": "Hurricane Helene lands (Sept 26 2024)",
+      "date": "2024-09-19"
+    }
+  ]
+}

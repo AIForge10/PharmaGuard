@@ -6,7 +6,17 @@
 export const approvalKey = (planId) => `approval:${planId}`;
 
 // ---- P3 · network, inventory, FDA snapshot, archive, plans ----
-// TODO(P3)
+// Latest openFDA snapshot + its ISO timestamp (refreshed by the scheduled trigger).
+export const P3_KEYS = {
+  fdaSnapshot: 'p3:fda:snapshot',
+  fdaLastRefresh: 'p3:fda:last-refresh',
+  // Cached per-drug days-of-supply (P1 reads this when it doesn't want to recompute)
+  dos: (drugId) => `p3:dos:${drugId}`,
+  // Cached transfer plan (last proposed)
+  plan: (drugId) => `p3:plan:${drugId}`,
+  // Solver inputs preserved so the X-ray can trace any number back
+  solverInputs: (planId) => `p3:solver-inputs:${planId}`,
+};
 
 // ---- Shared · event log ----
 // TODO(Shared)

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/inventory.schema.json",
+  "title": "Inventory (stock and daily use per hospital per drug)",
+  "description": "Current stock and 24-hour use for each hospital/drug pair. Seeded by P4; read by P3 (DoS model, solver) and P1 (rings).",
+  "type": "object",
+  "required": ["drugId", "asOf", "rows"],
+  "properties": {
+    "drugId": { "type": "string" },
+    "asOf": { "type": "string", "format": "date-time" },
+    "source": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "hospitalName", "stockUnits", "dailyUseUnits"],
+        "properties": {
+          "hospitalId": { "type": "string" },
+          "hospitalName": { "type": "string" },
+          "stockUnits": { "type": "number", "minimum": 0 },
+          "dailyUseUnits": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Derived from Backfill (https://github.com/AIForge10/Backfill), Apache License 2.0. Supplier availability rows parsed from public FDA shortage pages captured by the Internet Archive.

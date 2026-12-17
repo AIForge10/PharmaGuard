@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/transfer-plan.schema.json",
+  "title": "Transfer plan (deterministic LP output)",
+  "description": "Output of P3's LP solver, drop-in replacement for the spike greedy planner (src/p2-rovo/spike/greedy-plan.js). Consumed by P2 (find-transfer), P1 (arcs + do-nothing-vs-optimized slider), P4 (record-approved-plan). planId built by src/p2-rovo/approval/plan-id.js from (drugId, sorted legs). Every number traces to solverInputs via the X-ray.",
+  "type": "object",
+  "required": ["planId", "drugId", "planner", "safetyStockDays", "caseSize", "legs", "shortfalls", "outcome"],
+  "properties": {
+    "planId":   { "type": "string", "pattern": "^TP-[0-9a-f]{8}$" },
+    "drugId":   { "type": "string" },
+    "createdAt":{ "type": "string", "format": "date-time" },
+    "planner":  { "type": "string", "examples": ["pharmaguard LP solver v1 (src/p3-data-solver/solver/transfer-solver.js)"] },
+    "safetyStockDays": { "type": "number" },
+    "caseSize": { "type": "integer", "minimum": 1 },
+    "legs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "units", "cases", "transitHours", "vehicle"],
+        "properties": {
+          "from":         { "type": "string" },
+          "fromName":     { "type": "string" },
+          "to":           { "type": "string" },
+          "toName":       { "type": "string" },
+          "units":        { "type": "integer", "minimum": 1 },
+          "cases":        { "type": "number", "minimum": 0 },
+          "transitHours": { "type": "number", "minimum": 0 },
+          "vehicle":      { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "cost":         { "type": "number", "description": "Transport cost used by the LP objective." }
+        }
+      }
+    },
+    "shortfalls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "hospitalName", "unitsShort"],
+        "properties": {
+          "hospitalId":   { "type": "string" },
+          "hospitalName": { "type": "string" },
+          "unitsShort":   { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "outcome": {
+      "type": "array",
+      "description": "Per-hospital comparison of 'do nothing' vs the plan; drives P1's slider.",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "hospitalName", "daysOfSupplyDoNothing", "daysOfSupplyWithPlan"],
+        "properties": {
+          "hospitalId":   { "type": "string" },
+          "hospitalName": { "type": "string" },
+          "daysOfSupplyDoNothing": { "type": "number" },
+          "daysOfSupplyWithPlan":  { "type": "number" }
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "description": "LP objective value and its components, for the X-ray.",
+      "properties": {
+        "total":      { "type": "number" },
+        "shortfall":  { "type": "number" },
+        "transport":  { "type": "number" },
+        "lambda":     { "type": "number" }
+      }
+    },
+    "solverInputsRef": { "type": "string", "description": "Key or id pointing at the inputs stored for the X-ray trace." }
+  }
+}
