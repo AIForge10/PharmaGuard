@@ -1,0 +1,6855 @@
+{
+  "bundledAt": "2026-12-17T05:39:15Z",
+  "source": "openFDA drug shortages API, fetched during build",
+  "note": "Offline fallback used when the live call fails or rate-limits. Refresh via scripts/data/fetch_fda_snapshot.py.",
+  "genericQuery": [
+    "sodium chloride",
+    "dextrose"
+  ],
+  "total": 80,
+  "results": [
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0338-0023-02",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016694"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0023",
+          "0338-0017"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0426-53",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020163"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0426",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 1.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0426-53)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "10/11/2024",
+      "package_ndc": "0990-7918-19",
+      "generic_name": "Dextrose Monohydrate 70% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA018561"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical Inc."
+        ],
+        "product_ndc": [
+          "0990-7918",
+          "0990-7935",
+          "0990-7936",
+          "0990-7937",
+          "0990-8004"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "237649",
+          "237650",
+          "237656",
+          "242694",
+          "1795518"
+        ],
+        "spl_id": [
+          "98e136db-75df-429c-8d33-03bfae8f511e"
+        ],
+        "spl_set_id": [
+          "b5cb7a5a-bbe8-4217-a82e-da818f7771c9"
+        ],
+        "package_ndc": [
+          "0990-7918-19",
+          "0990-7935-19",
+          "0990-7936-19",
+          "0990-7937-19",
+          "0990-8004-15"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "DEXTROSE 70% IN PLASTIC CONTAINER, Injection, 70 g/100 mL (NDC 0990-7918-19)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "10/30/2026",
+      "update_type": "New",
+      "initial_posting_date": "10/30/2026",
+      "package_ndc": "0338-0096-06",
+      "generic_name": "Cefazolin in Dextrose Injection",
+      "contact_info": "888-229-0001",
+      "related_info": "Discontinuation of the manufacture of the drug",
+      "openfda": {
+        "application_number": [
+          "NDA207131"
+        ],
+        "brand_name": [
+          "CEFAZOLIN"
+        ],
+        "generic_name": [
+          "CEFAZOLIN SODIUM"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0096",
+          "0338-3508",
+          "0338-3503"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "CEFAZOLIN SODIUM"
+        ],
+        "rxcui": [
+          "1665050",
+          "1665060",
+          "2630753"
+        ],
+        "spl_id": [
+          "092b9ea3-0c78-4236-80c9-ff97d09fa14e"
+        ],
+        "spl_set_id": [
+          "d91a8d13-99a0-4d87-88dc-71cbd37922b4"
+        ],
+        "package_ndc": [
+          "0338-3508-41",
+          "0338-3503-41",
+          "0338-0096-06"
+        ],
+        "unii": [
+          "P380M0454Z"
+        ]
+      },
+      "update_date": "10/30/2026",
+      "therapeutic_category": [
+        "Anti-Infective"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Cefazolin in Dextrose, Injection, 3g/150mL (NDC 0338-0096-06)",
+      "company_name": "Baxter Healthcare",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-11",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0457-05",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL LOW CALCIUM WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0457",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL Low Calcium with Dextrose, Intraperitoneal Injection, Solution, 18.3 mg/100 mL; 2.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0457-05)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "65219-464-50",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Available",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA207449"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "FRESENIUS KABI USA, LLC"
+        ],
+        "product_ndc": [
+          "65219-464",
+          "65219-456",
+          "65219-458",
+          "65219-460",
+          "65219-462"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "efc3b0c9-518a-47db-bb3e-ebdfd4646e9b"
+        ],
+        "spl_set_id": [
+          "576a22d8-5f2f-497e-80ad-1842ca74bb53"
+        ],
+        "package_ndc": [
+          "65219-456-05",
+          "65219-456-60",
+          "65219-464-05",
+          "65219-464-50",
+          "65219-458-05",
+          "65219-458-30",
+          "65219-460-05",
+          "65219-460-20",
+          "65219-462-05",
+          "65219-462-10"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 65219-464-50)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0427-53",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020163"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0427",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 2.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0427-53)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "10/11/2024",
+      "package_ndc": "0264-7387-50",
+      "generic_name": "Dextrose Monohydrate 70% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7387"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE"
+        ],
+        "rxcui": [
+          "237656"
+        ],
+        "spl_id": [
+          "594041d9-3c28-4439-9ffa-8e8148ffcf8c"
+        ],
+        "spl_set_id": [
+          "8ccb10fe-75a5-440b-8cd4-b11f4e98f7b0"
+        ],
+        "package_ndc": [
+          "0264-7387-50"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 70%, Injection, 70 g/100 mL (NDC 0264-7387-50)",
+      "company_name": "B. Braun Medical Inc.",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0264-7510-00",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Limited Availability",
+      "related_info": "on 100% allocation",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7510",
+          "0264-7520"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE, UNSPECIFIED FORM"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795610",
+          "1795612"
+        ],
+        "spl_id": [
+          "4acb5988-64ad-4f83-bc8d-6f2117dfebbe"
+        ],
+        "spl_set_id": [
+          "085614c7-ada4-4e2c-87c0-c9bc2f18365a"
+        ],
+        "package_ndc": [
+          "0264-7510-00",
+          "0264-7510-10",
+          "0264-7510-20",
+          "0264-7520-00",
+          "0264-7520-10",
+          "0264-7520-20"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 5%, Injection, 5 g/100 mL (NDC 0264-7510-00)",
+      "company_name": "B. Braun Medical Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "10/30/2026",
+      "update_type": "New",
+      "initial_posting_date": "10/30/2026",
+      "package_ndc": "0338-3508-41",
+      "generic_name": "Cefazolin in Dextrose Injection",
+      "contact_info": "888-229-0001",
+      "related_info": "Discontinuation of the manufacture of the drug",
+      "openfda": {
+        "application_number": [
+          "NDA207131"
+        ],
+        "brand_name": [
+          "CEFAZOLIN"
+        ],
+        "generic_name": [
+          "CEFAZOLIN SODIUM"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-3508",
+          "0338-3503",
+          "0338-0096"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "CEFAZOLIN SODIUM"
+        ],
+        "rxcui": [
+          "1665050",
+          "1665060",
+          "2630753"
+        ],
+        "spl_id": [
+          "092b9ea3-0c78-4236-80c9-ff97d09fa14e"
+        ],
+        "spl_set_id": [
+          "d91a8d13-99a0-4d87-88dc-71cbd37922b4"
+        ],
+        "package_ndc": [
+          "0338-3508-41",
+          "0338-3503-41",
+          "0338-0096-06"
+        ],
+        "unii": [
+          "P380M0454Z"
+        ]
+      },
+      "update_date": "10/30/2026",
+      "therapeutic_category": [
+        "Anti-Infective"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Cefazolin in Dextrose, Injection, 2g/100mL (NDC 0338-3508-41)",
+      "company_name": "Baxter Healthcare",
+      "status": "To Be Discontinued"
+    },
+    {
+      "discontinued_date": "08/31/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/31/2026",
+      "package_ndc": "65219-258-10",
+      "generic_name": "Potassium Chloride, Sodium Chloride, Calcium Chloride, and Magnesium Chloride Injection, Solution",
+      "contact_info": "888-386-1300",
+      "related_info": "Discontinuation of the manufacture of the drug",
+      "openfda": {
+        "application_number": [
+          "ANDA214623"
+        ],
+        "brand_name": [
+          "CARDIOPLEGIC SOLUTION"
+        ],
+        "generic_name": [
+          "POTASSIUM CHLORIDE, SODIUM CHLORIDE, CALCIUM CHLORIDE, AND MAGNESIUM CHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi, USA, LLC"
+        ],
+        "product_ndc": [
+          "65219-258"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRA-ARTERIAL"
+        ],
+        "substance_name": [
+          "POTASSIUM CHLORIDE",
+          "SODIUM CHLORIDE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "spl_id": [
+          "9c1af4dc-3653-49cb-baa5-e916369a4e0a"
+        ],
+        "spl_set_id": [
+          "eb360dc4-88d6-4b28-9b61-bc359e16bd22"
+        ],
+        "package_ndc": [
+          "65219-258-01",
+          "65219-258-10"
+        ],
+        "unii": [
+          "660YQ98I10",
+          "451W47IQ8X",
+          "M4I0D6VV5M",
+          "02F3473H9O"
+        ]
+      },
+      "update_date": "08/31/2026",
+      "therapeutic_category": [
+        "Cardiovascular"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Cardioplegic Solution, Injection, Solution, 17.6 mg/100 mL; 325.3 mg/100 mL; 119.3 mg/100 mL; 643 mg/100 mL (NDC 65219-258-10)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-48",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Unavailable",
+      "related_info": "Estimated recovery: January 2027",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+      "company_name": "Baxter Healthcare",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0429-52",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0429-52)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "01/13/2022",
+      "package_ndc": "0409-7517-16",
+      "generic_name": "Dextrose Monohydrate 50% Injection",
+      "contact_info": "844-646-4398",
+      "availability": "Unavailable, Next Delivery and Estimated Recovery: December 2026",
+      "related_info": "Next Delivery and Estimated Recovery: December 2026; Shortage per Manufacturer: Manufacturing Delay",
+      "openfda": {
+        "application_number": [
+          "NDA019445"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc."
+        ],
+        "product_ndc": [
+          "0409-7517",
+          "0409-6648"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "727517",
+          "1795514"
+        ],
+        "spl_id": [
+          "34b869af-c42d-457c-8b21-6215a4e07aff"
+        ],
+        "spl_set_id": [
+          "4ed365da-4e62-4329-c1b9-c197ab4fb6e1"
+        ],
+        "package_ndc": [
+          "0409-7517-66",
+          "0409-7517-16",
+          "0409-6648-16",
+          "0409-6648-02"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/07/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 50%, Injection, 25 g/50 mL (NDC 0409-7517-16)",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "shortage_reason": "Other",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0264-7510-10",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Limited Availability",
+      "related_info": "on 100% allocation",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7510",
+          "0264-7520"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE, UNSPECIFIED FORM"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795610",
+          "1795612"
+        ],
+        "spl_id": [
+          "4acb5988-64ad-4f83-bc8d-6f2117dfebbe"
+        ],
+        "spl_set_id": [
+          "085614c7-ada4-4e2c-87c0-c9bc2f18365a"
+        ],
+        "package_ndc": [
+          "0264-7510-00",
+          "0264-7510-10",
+          "0264-7510-20",
+          "0264-7520-00",
+          "0264-7520-10",
+          "0264-7520-20"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 5%, Injection, 5 g/100 mL (NDC 0264-7510-10)",
+      "company_name": "B. Braun Medical Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0078-20",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Unavailable",
+      "related_info": "Estimated recovery: January 2027",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0078",
+          "0338-9651",
+          "0338-9649",
+          "0338-9655",
+          "0338-9653",
+          "0338-0062",
+          "0338-0074",
+          "0338-0066",
+          "0338-0070",
+          "0338-0082"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "b28d6bb9-8496-48bd-b6aa-f67996d0829c"
+        ],
+        "spl_set_id": [
+          "36e9478c-5df0-4b47-b97d-de3626d7cb29"
+        ],
+        "package_ndc": [
+          "0338-9651-75",
+          "0338-9649-75",
+          "0338-9655-60",
+          "0338-9653-60",
+          "0338-0078-20",
+          "0338-0062-30",
+          "0338-0074-30",
+          "0338-0066-20",
+          "0338-0070-10",
+          "0338-0070-12",
+          "0338-0082-10",
+          "0338-0082-12"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0078-20)",
+      "company_name": "Baxter Healthcare",
+      "shortage_reason": "Other",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7922-09",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7922",
+          "0990-7923",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-9664-40",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA020179"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Company"
+        ],
+        "product_ndc": [
+          "0338-9664",
+          "0338-9666"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795609",
+          "1795616"
+        ],
+        "spl_id": [
+          "a6356cbf-8553-405f-9c27-57a301e43fc9"
+        ],
+        "spl_set_id": [
+          "bfc4224a-2fc9-4137-b4c6-9d2d6d948413"
+        ],
+        "package_ndc": [
+          "0338-9664-40",
+          "0338-9666-35"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9664-40)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0551-11",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA020179"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Company"
+        ],
+        "product_ndc": [
+          "0338-0551"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795609",
+          "1795616"
+        ],
+        "spl_id": [
+          "1abb6ba4-fa29-4807-8623-3bd98ac11440"
+        ],
+        "spl_set_id": [
+          "7de48bdb-9a05-4f2a-bbff-dcfeb284ca6e"
+        ],
+        "package_ndc": [
+          "0338-0551-11",
+          "0338-0551-18"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-38",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7922-55",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7922",
+          "0990-7923",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0413-07",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0413",
+          "0941-0411",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 2.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0413-07)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "63323-824-74",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Available",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA209448"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ],
+        "product_ndc": [
+          "63323-824"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481"
+        ],
+        "spl_id": [
+          "0591ab74-99a6-40ee-af96-80bc2ef423dc"
+        ],
+        "spl_set_id": [
+          "3b8f2692-4371-4f1a-95af-b41842131fdd"
+        ],
+        "package_ndc": [
+          "63323-824-24",
+          "63323-824-74",
+          "63323-824-25",
+          "63323-824-75",
+          "63323-824-26",
+          "63323-824-76"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0409-07",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL LOW CALCIUM WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0409",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL Low Calcium with Dextrose, Intraperitoneal Injection, Solution, 18.3 mg/100 mL; 1.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0409-07)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0264-7510-20",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Limited Availability",
+      "related_info": "on 100% allocation",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7510",
+          "0264-7520"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE, UNSPECIFIED FORM"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795610",
+          "1795612"
+        ],
+        "spl_id": [
+          "4acb5988-64ad-4f83-bc8d-6f2117dfebbe"
+        ],
+        "spl_set_id": [
+          "085614c7-ada4-4e2c-87c0-c9bc2f18365a"
+        ],
+        "package_ndc": [
+          "0264-7510-00",
+          "0264-7510-10",
+          "0264-7510-20",
+          "0264-7520-00",
+          "0264-7520-10",
+          "0264-7520-20"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 5%, Injection, 5 g/100 mL (NDC 0264-7510-20)",
+      "company_name": "B. Braun Medical Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7922-61",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7922",
+          "0990-7923",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0424-51",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020183"
+        ],
+        "brand_name": [
+          "DIANEAL LOW CALCIUM WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0424",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL Low Calcium with Dextrose, Intraperitoneal Injection, Solution, 18.3 mg/100 mL; 1.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0424-51)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "10/11/2024",
+      "package_ndc": "0990-7120-07",
+      "generic_name": "Dextrose Monohydrate 70% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA019893"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical Inc."
+        ],
+        "product_ndc": [
+          "0990-7120"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "237656"
+        ],
+        "spl_id": [
+          "90d9a0b7-d5a5-4897-90ae-47679f28dac8"
+        ],
+        "spl_set_id": [
+          "cdf35d11-fbc8-4f8e-85a8-33220312c0b4"
+        ],
+        "package_ndc": [
+          "0990-7120-07"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "DEXTROSE 70% IN PLASTIC CONTAINER, Injection, 70 g/100 mL (NDC 0990-7120-07)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0990-7930-02",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA018080"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7930",
+          "0990-7923",
+          "0990-7922"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0264-7520-10",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Limited Availability",
+      "related_info": "on 100% allocation",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7520",
+          "0264-7510"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE, UNSPECIFIED FORM"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795610",
+          "1795612"
+        ],
+        "spl_id": [
+          "4acb5988-64ad-4f83-bc8d-6f2117dfebbe"
+        ],
+        "spl_set_id": [
+          "085614c7-ada4-4e2c-87c0-c9bc2f18365a"
+        ],
+        "package_ndc": [
+          "0264-7510-00",
+          "0264-7510-10",
+          "0264-7510-20",
+          "0264-7520-00",
+          "0264-7520-10",
+          "0264-7520-20"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 10%, Injection, 10 g/100 mL (NDC 0264-7520-10)",
+      "company_name": "B. Braun Medical Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7922-02",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7922",
+          "0990-7923",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7923-23",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7923",
+          "0990-7922",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/13/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/13/2026",
+      "package_ndc": "65649-400-01",
+      "generic_name": "Polyethylene glycol 3350, Sodium Ascorbate, Sodium Sulfate Anhydrous, Ascorbic Acid, Sodium Chloride, and Potassium Chloride  Oral Solution",
+      "contact_info": "800-321-4576",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA209381"
+        ],
+        "brand_name": [
+          "PLENVU"
+        ],
+        "generic_name": [
+          "POLYETHYLENE GLYCOL 3350, SODIUM SULFATE, SODIUM CHLORIDE, POTASSIUM CHLORIDE, ASCORBIC ACID, SODIUM ASCORBATE"
+        ],
+        "manufacturer_name": [
+          "Salix Pharmaceuticals, Inc"
+        ],
+        "product_ndc": [
+          "65649-400"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "rxcui": [
+          "2045233",
+          "2045243",
+          "2045244",
+          "2045245"
+        ],
+        "spl_id": [
+          "4919e150-c34f-4ad3-8137-42f8cf91b997"
+        ],
+        "spl_set_id": [
+          "79f930fa-5674-4f30-8ae8-9448d6243797"
+        ],
+        "package_ndc": [
+          "65649-400-02",
+          "65649-400-01"
+        ]
+      },
+      "update_date": "08/13/2026",
+      "therapeutic_category": [
+        "Gastroenterology"
+      ],
+      "dosage_form": "Oral Solution",
+      "presentation": "Plenvu, Oral Solution, KIT (NDC 65649-400-01)",
+      "company_name": "Salix Pharmaceuticals, a division of Bausch Health US, LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0070-10",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0070",
+          "0338-9651",
+          "0338-9649",
+          "0338-9655",
+          "0338-9653",
+          "0338-0078",
+          "0338-0062",
+          "0338-0074",
+          "0338-0066",
+          "0338-0082"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "b28d6bb9-8496-48bd-b6aa-f67996d0829c"
+        ],
+        "spl_set_id": [
+          "36e9478c-5df0-4b47-b97d-de3626d7cb29"
+        ],
+        "package_ndc": [
+          "0338-9651-75",
+          "0338-9649-75",
+          "0338-9655-60",
+          "0338-9653-60",
+          "0338-0078-20",
+          "0338-0062-30",
+          "0338-0074-30",
+          "0338-0066-20",
+          "0338-0070-10",
+          "0338-0070-12",
+          "0338-0082-10",
+          "0338-0082-12"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0430-51",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020183"
+        ],
+        "brand_name": [
+          "DIANEAL LOW CALCIUM WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0430",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL Low Calcium with Dextrose, Intraperitoneal Injection, Solution, 18.3 mg/100 mL; 2.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0430-51)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0411-06",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 1.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0411-06)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0338-0023-04",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016694"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0023",
+          "0338-0017"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "65219-462-10",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Limited Availability",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA207449"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "FRESENIUS KABI USA, LLC"
+        ],
+        "product_ndc": [
+          "65219-462",
+          "65219-456",
+          "65219-464",
+          "65219-458",
+          "65219-460"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "efc3b0c9-518a-47db-bb3e-ebdfd4646e9b"
+        ],
+        "spl_set_id": [
+          "576a22d8-5f2f-497e-80ad-1842ca74bb53"
+        ],
+        "package_ndc": [
+          "65219-456-05",
+          "65219-456-60",
+          "65219-464-05",
+          "65219-464-50",
+          "65219-458-05",
+          "65219-458-30",
+          "65219-460-05",
+          "65219-460-20",
+          "65219-462-05",
+          "65219-462-10"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 65219-462-10)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0990-7930-03",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA018080"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7930",
+          "0990-7923",
+          "0990-7922"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7923-36",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7923",
+          "0990-7922",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0264-1510-32",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016730"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-1510"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795609",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "638a41c3-0f07-4d1a-bb4e-1bab16e61266"
+        ],
+        "spl_set_id": [
+          "60b6d7c3-0164-46c9-aa38-b5aa1c31a5d5"
+        ],
+        "package_ndc": [
+          "0264-1510-36",
+          "0264-1510-31",
+          "0264-1510-32"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+      "company_name": "B. Braun Medical Inc.",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "09/10/2026",
+      "update_type": "New",
+      "initial_posting_date": "09/10/2026",
+      "package_ndc": "46163-212-95",
+      "generic_name": "Dextrose Monohydrate, Sodium Chloride, Sodium Lactate, Calcium Chloride, Magnesium Chloride Solution",
+      "contact_info": "800-323-5188",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020171"
+        ],
+        "brand_name": [
+          "DELFLEX"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE, SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE"
+        ],
+        "manufacturer_name": [
+          "Fresenius Medical Care de Mexico, S.A. de C.V."
+        ],
+        "product_ndc": [
+          "46163-212",
+          "46163-209",
+          "46163-206"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "spl_id": [
+          "5f14959c-adcd-923c-e063-6294a90ab6de"
+        ],
+        "spl_set_id": [
+          "a98facd6-9daa-4d37-8209-63a0599dbfaa"
+        ],
+        "package_ndc": [
+          "46163-209-92",
+          "46163-209-94",
+          "46163-209-95",
+          "46163-212-95",
+          "46163-212-92",
+          "46163-212-94",
+          "46163-206-92",
+          "46163-206-94",
+          "46163-206-95"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "09/10/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DELFLEX, Solution, 18.4 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 46163-212-95)",
+      "company_name": "Fresenius Medical Care North America",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-02",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0411-07",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 1.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0411-07)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0415-07",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0415",
+          "0941-0411",
+          "0941-0413",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0415-07)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0264-1510-31",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016730"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-1510"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795609",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "638a41c3-0f07-4d1a-bb4e-1bab16e61266"
+        ],
+        "spl_set_id": [
+          "60b6d7c3-0164-46c9-aa38-b5aa1c31a5d5"
+        ],
+        "package_ndc": [
+          "0264-1510-36",
+          "0264-1510-31",
+          "0264-1510-32"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+      "company_name": "B. Braun Medical Inc.",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0264-7520-00",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Limited Availability",
+      "related_info": "on 100% allocation",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7520",
+          "0264-7510"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE, UNSPECIFIED FORM"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795610",
+          "1795612"
+        ],
+        "spl_id": [
+          "4acb5988-64ad-4f83-bc8d-6f2117dfebbe"
+        ],
+        "spl_set_id": [
+          "085614c7-ada4-4e2c-87c0-c9bc2f18365a"
+        ],
+        "package_ndc": [
+          "0264-7510-00",
+          "0264-7510-10",
+          "0264-7510-20",
+          "0264-7520-00",
+          "0264-7520-10",
+          "0264-7520-20"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 10%, Injection, 10 g/100 mL (NDC 0264-7520-00)",
+      "company_name": "B. Braun Medical Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "65219-456-60",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Available",
+      "related_info": "Check wholealers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA207449"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "FRESENIUS KABI USA, LLC"
+        ],
+        "product_ndc": [
+          "65219-456",
+          "65219-464",
+          "65219-458",
+          "65219-460",
+          "65219-462"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "efc3b0c9-518a-47db-bb3e-ebdfd4646e9b"
+        ],
+        "spl_set_id": [
+          "576a22d8-5f2f-497e-80ad-1842ca74bb53"
+        ],
+        "package_ndc": [
+          "65219-456-05",
+          "65219-456-60",
+          "65219-464-05",
+          "65219-464-50",
+          "65219-458-05",
+          "65219-458-30",
+          "65219-460-05",
+          "65219-460-20",
+          "65219-462-05",
+          "65219-462-10"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 65219-456-60)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0427-52",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020163"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0427",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 2.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0427-52)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "63323-824-76",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Limited Availability",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA209448"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ],
+        "product_ndc": [
+          "63323-824"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481"
+        ],
+        "spl_id": [
+          "0591ab74-99a6-40ee-af96-80bc2ef423dc"
+        ],
+        "spl_set_id": [
+          "3b8f2692-4371-4f1a-95af-b41842131fdd"
+        ],
+        "package_ndc": [
+          "63323-824-24",
+          "63323-824-74",
+          "63323-824-25",
+          "63323-824-75",
+          "63323-824-26",
+          "63323-824-76"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0459-05",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL LOW CALCIUM WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0459",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL Low Calcium with Dextrose, Intraperitoneal Injection, Solution, 18.3 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0459-05)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0426-52",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020163"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0426",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 1.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0426-52)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "01/13/2022",
+      "package_ndc": "0409-6648-02",
+      "generic_name": "Dextrose Monohydrate 50% Injection",
+      "contact_info": "844-646-4398",
+      "availability": "Unavailable, Next Delivery and Estimated Recovery: December 2026",
+      "related_info": "Next Delivery and Estimated Recovery: December 2026; Shortage per Manufacturer: Manufacturing Delay",
+      "openfda": {
+        "application_number": [
+          "NDA019445"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc."
+        ],
+        "product_ndc": [
+          "0409-6648",
+          "0409-7517"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "727517",
+          "1795514"
+        ],
+        "spl_id": [
+          "34b869af-c42d-457c-8b21-6215a4e07aff"
+        ],
+        "spl_set_id": [
+          "4ed365da-4e62-4329-c1b9-c197ab4fb6e1"
+        ],
+        "package_ndc": [
+          "0409-7517-66",
+          "0409-7517-16",
+          "0409-6648-16",
+          "0409-6648-02"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/07/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 50%, Injection, 25 g/50 mL (NDC 0409-6648-02)",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "shortage_reason": "Other",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7923-13",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7923",
+          "0990-7922",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0429-53",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0429-53)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0338-0023-03",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016694"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0023",
+          "0338-0017"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "65219-460-20",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Limited Availability",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA207449"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "FRESENIUS KABI USA, LLC"
+        ],
+        "product_ndc": [
+          "65219-460",
+          "65219-456",
+          "65219-464",
+          "65219-458",
+          "65219-462"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "efc3b0c9-518a-47db-bb3e-ebdfd4646e9b"
+        ],
+        "spl_set_id": [
+          "576a22d8-5f2f-497e-80ad-1842ca74bb53"
+        ],
+        "package_ndc": [
+          "65219-456-05",
+          "65219-456-60",
+          "65219-464-05",
+          "65219-464-50",
+          "65219-458-05",
+          "65219-458-30",
+          "65219-460-05",
+          "65219-460-20",
+          "65219-462-05",
+          "65219-462-10"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 65219-460-20)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "01/13/2022",
+      "package_ndc": "76329-3302-1",
+      "generic_name": "Dextrose Monohydrate 50% Injection",
+      "contact_info": "800-423-4136",
+      "availability": "Limited Availability",
+      "openfda": {
+        "application_number": [
+          "ANDA203451"
+        ],
+        "brand_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "International Medication Systems, Limited"
+        ],
+        "product_ndc": [
+          "76329-3302"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "727517"
+        ],
+        "spl_id": [
+          "45b366a9-6c0c-4643-9951-4ff880b29c83"
+        ],
+        "spl_set_id": [
+          "fcc7ac79-cd70-4f03-a4de-f051f9ca1f7d"
+        ],
+        "package_ndc": [
+          "76329-3302-1"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "11/06/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+      "company_name": "Amphastar Pharmaceuticals, Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "10/11/2024",
+      "package_ndc": "0338-0719-06",
+      "generic_name": "Dextrose Monohydrate 70% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Limited Availability",
+      "related_info": "Estimated recovery: December 2026",
+      "openfda": {
+        "application_number": [
+          "NDA020047"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0719"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "237656"
+        ],
+        "spl_id": [
+          "fa107ac2-32b9-452f-b26c-0a5df79e31ab"
+        ],
+        "spl_set_id": [
+          "0332f34a-7038-47cc-ba59-d55cad6b73ca"
+        ],
+        "package_ndc": [
+          "0338-0719-06"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 70%, Injection, 70 g/100 mL (NDC 0338-0719-06)",
+      "company_name": "Baxter Healthcare",
+      "shortage_reason": "Other",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-41",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0990-7938-19",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Unavailable",
+      "related_info": "Product discontinued. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA018080"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7938"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477"
+        ],
+        "spl_id": [
+          "19e8876b-0d2f-4524-85c9-9c8d682ab2c8"
+        ],
+        "spl_set_id": [
+          "cb578dba-094c-4787-951d-763d12fd06e1"
+        ],
+        "package_ndc": [
+          "0990-7938-19"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Discontinuation of the manufacture of the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "10/30/2026",
+      "update_type": "New",
+      "initial_posting_date": "10/30/2026",
+      "package_ndc": "0338-3503-41",
+      "generic_name": "Cefazolin in Dextrose Injection",
+      "contact_info": "888-229-0001",
+      "related_info": "Discontinuation of the manufacture of the drug",
+      "openfda": {
+        "application_number": [
+          "NDA207131"
+        ],
+        "brand_name": [
+          "CEFAZOLIN"
+        ],
+        "generic_name": [
+          "CEFAZOLIN SODIUM"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-3503",
+          "0338-3508",
+          "0338-0096"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "CEFAZOLIN SODIUM"
+        ],
+        "rxcui": [
+          "1665050",
+          "1665060",
+          "2630753"
+        ],
+        "spl_id": [
+          "092b9ea3-0c78-4236-80c9-ff97d09fa14e"
+        ],
+        "spl_set_id": [
+          "d91a8d13-99a0-4d87-88dc-71cbd37922b4"
+        ],
+        "package_ndc": [
+          "0338-3508-41",
+          "0338-3503-41",
+          "0338-0096-06"
+        ],
+        "unii": [
+          "P380M0454Z"
+        ]
+      },
+      "update_date": "10/30/2026",
+      "therapeutic_category": [
+        "Anti-Infective"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Cefazolin in Dextrose, Injection, 1g/50 mL (NDC 0338-3503-41)",
+      "company_name": "Baxter Healthcare",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "65219-458-30",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Limited Availability",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA207449"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "FRESENIUS KABI USA, LLC"
+        ],
+        "product_ndc": [
+          "65219-458",
+          "65219-456",
+          "65219-464",
+          "65219-460",
+          "65219-462"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "efc3b0c9-518a-47db-bb3e-ebdfd4646e9b"
+        ],
+        "spl_set_id": [
+          "576a22d8-5f2f-497e-80ad-1842ca74bb53"
+        ],
+        "package_ndc": [
+          "65219-456-05",
+          "65219-456-60",
+          "65219-464-05",
+          "65219-464-50",
+          "65219-458-05",
+          "65219-458-30",
+          "65219-460-05",
+          "65219-460-20",
+          "65219-462-05",
+          "65219-462-10"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 65219-458-30)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-31",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0415-06",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0415",
+          "0941-0411",
+          "0941-0413",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0415-06)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7923-20",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7923",
+          "0990-7922",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "63323-824-75",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "888-386-1300",
+      "availability": "Available",
+      "related_info": "Check wholesalers for inventory",
+      "openfda": {
+        "application_number": [
+          "ANDA209448"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ],
+        "product_ndc": [
+          "63323-824"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481"
+        ],
+        "spl_id": [
+          "0591ab74-99a6-40ee-af96-80bc2ef423dc"
+        ],
+        "spl_set_id": [
+          "3b8f2692-4371-4f1a-95af-b41842131fdd"
+        ],
+        "package_ndc": [
+          "63323-824-24",
+          "63323-824-74",
+          "63323-824-25",
+          "63323-824-75",
+          "63323-824-26",
+          "63323-824-76"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/08/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0413-06",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA017512"
+        ],
+        "brand_name": [
+          "DIANEAL PD-2 WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0413",
+          "0941-0411",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0433",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL PD-2 with Dextrose, Intraperitoneal Injection, Solution, 25.7 mg/100 mL; 2.5 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0413-06)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0551-18",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA020179"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Company"
+        ],
+        "product_ndc": [
+          "0338-0551"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795609",
+          "1795616"
+        ],
+        "spl_id": [
+          "1abb6ba4-fa29-4807-8623-3bd98ac11440"
+        ],
+        "spl_set_id": [
+          "7de48bdb-9a05-4f2a-bbff-dcfeb284ca6e"
+        ],
+        "package_ndc": [
+          "0338-0551-11",
+          "0338-0551-18"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0264-7520-20",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "800-227-2862",
+      "availability": "Limited Availability",
+      "related_info": "on 100% allocation",
+      "openfda": {
+        "application_number": [
+          "NDA019626"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ],
+        "product_ndc": [
+          "0264-7520",
+          "0264-7510"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE, UNSPECIFIED FORM"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795610",
+          "1795612"
+        ],
+        "spl_id": [
+          "4acb5988-64ad-4f83-bc8d-6f2117dfebbe"
+        ],
+        "spl_set_id": [
+          "085614c7-ada4-4e2c-87c0-c9bc2f18365a"
+        ],
+        "package_ndc": [
+          "0264-7510-00",
+          "0264-7510-10",
+          "0264-7510-20",
+          "0264-7520-00",
+          "0264-7520-10",
+          "0264-7520-20"
+        ],
+        "unii": [
+          "IY9XDZ35W2"
+        ]
+      },
+      "update_date": "11/23/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose Monohydrate 10%, Injection, 10 g/100 mL (NDC 0264-7520-20)",
+      "company_name": "B. Braun Medical Inc.",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7922-03",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7922",
+          "0990-7923",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "discontinued_date": "08/03/2026",
+      "update_type": "New",
+      "initial_posting_date": "08/03/2026",
+      "package_ndc": "0941-0433-51",
+      "generic_name": "Calcium Chloride; Dextrose; Magnesium Chloride; Sodium Chloride; Sodium Lactate Intraperitoneal Injection, Solution",
+      "contact_info": "800-284-4060",
+      "related_info": "A business decision was made to discontinue manufacture of the drug.",
+      "openfda": {
+        "application_number": [
+          "NDA020183"
+        ],
+        "brand_name": [
+          "DIANEAL LOW CALCIUM WITH DEXTROSE"
+        ],
+        "generic_name": [
+          "SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE AND DEXTROSE"
+        ],
+        "manufacturer_name": [
+          "Vantive US Healthcare LLC"
+        ],
+        "product_ndc": [
+          "0941-0433",
+          "0941-0411",
+          "0941-0413",
+          "0941-0415",
+          "0941-0409",
+          "0941-0457",
+          "0941-0459",
+          "0941-0426",
+          "0941-0427",
+          "0941-0429",
+          "0941-0424",
+          "0941-0430",
+          "0941-0484",
+          "0941-0487",
+          "0941-0490"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAPERITONEAL"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE",
+          "SODIUM CHLORIDE",
+          "SODIUM LACTATE",
+          "CALCIUM CHLORIDE",
+          "MAGNESIUM CHLORIDE"
+        ],
+        "rxcui": [
+          "799999",
+          "800003",
+          "800057",
+          "800061",
+          "800062",
+          "800064",
+          "800066",
+          "800074",
+          "800111",
+          "800115",
+          "800472",
+          "800474"
+        ],
+        "spl_id": [
+          "2eba4bfa-f86a-4b21-b184-fcd16e7bf286"
+        ],
+        "spl_set_id": [
+          "aa268d3f-7389-4f25-801f-5d4825495f08"
+        ],
+        "package_ndc": [
+          "0941-0411-05",
+          "0941-0411-06",
+          "0941-0411-07",
+          "0941-0411-04",
+          "0941-0411-11",
+          "0941-0413-05",
+          "0941-0413-06",
+          "0941-0413-07",
+          "0941-0413-01",
+          "0941-0413-04",
+          "0941-0415-05",
+          "0941-0415-06",
+          "0941-0415-04",
+          "0941-0415-07",
+          "0941-0415-01",
+          "0941-0409-06",
+          "0941-0409-05",
+          "0941-0409-07",
+          "0941-0409-01",
+          "0941-0457-08",
+          "0941-0457-02",
+          "0941-0457-05",
+          "0941-0457-01",
+          "0941-0459-08",
+          "0941-0459-02",
+          "0941-0459-05",
+          "0941-0459-01",
+          "0941-0426-52",
+          "0941-0426-53",
+          "0941-0427-52",
+          "0941-0427-53",
+          "0941-0429-52",
+          "0941-0429-53",
+          "0941-0424-51",
+          "0941-0424-52",
+          "0941-0424-53",
+          "0941-0430-51",
+          "0941-0430-52",
+          "0941-0430-53",
+          "0941-0433-51",
+          "0941-0433-52",
+          "0941-0433-53",
+          "0941-0484-01",
+          "0941-0487-01",
+          "0941-0490-01"
+        ],
+        "unii": [
+          "TU7HW0W0QT",
+          "02F3473H9O",
+          "M4I0D6VV5M",
+          "LX22YL083G",
+          "451W47IQ8X"
+        ]
+      },
+      "update_date": "08/03/2026",
+      "therapeutic_category": [
+        "Renal"
+      ],
+      "dosage_form": "Solution",
+      "presentation": "DIANEAL Low Calcium with Dextrose, Intraperitoneal Injection, Solution, 18.3 mg/100 mL; 4.25 g/100 mL; 5.08 mg/100 mL; 538 mg/100 mL; 448 mg/100 mL (NDC 0941-0433-51)",
+      "company_name": "Vantive US Healthcare LLC",
+      "status": "To Be Discontinued"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-9666-35",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA020179"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Company"
+        ],
+        "product_ndc": [
+          "0338-9666",
+          "0338-9664"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795609",
+          "1795616"
+        ],
+        "spl_id": [
+          "a6356cbf-8553-405f-9c27-57a301e43fc9"
+        ],
+        "spl_set_id": [
+          "bfc4224a-2fc9-4137-b4c6-9d2d6d948413"
+        ],
+        "package_ndc": [
+          "0338-9664-40",
+          "0338-9666-35"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9666-35)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "03/01/2022",
+      "package_ndc": "0990-7930-09",
+      "generic_name": "Dextrose Monohydrate 10% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Limited Availability",
+      "related_info": "On Allocation. Estimated Recovery: TBD. This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA018080"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7930",
+          "0990-7923",
+          "0990-7922"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "shortage_reason": "Demand increase for the drug",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "07/20/2026",
+      "package_ndc": "0338-0074-30",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Unavailable",
+      "related_info": "Estimated recovery: February 2027",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0074",
+          "0338-9651",
+          "0338-9649",
+          "0338-9655",
+          "0338-9653",
+          "0338-0078",
+          "0338-0062",
+          "0338-0066",
+          "0338-0070",
+          "0338-0082"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616"
+        ],
+        "spl_id": [
+          "b28d6bb9-8496-48bd-b6aa-f67996d0829c"
+        ],
+        "spl_set_id": [
+          "36e9478c-5df0-4b47-b97d-de3626d7cb29"
+        ],
+        "package_ndc": [
+          "0338-9651-75",
+          "0338-9649-75",
+          "0338-9655-60",
+          "0338-9653-60",
+          "0338-0078-20",
+          "0338-0062-30",
+          "0338-0074-30",
+          "0338-0066-20",
+          "0338-0070-10",
+          "0338-0070-12",
+          "0338-0082-10",
+          "0338-0082-12"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0074-30)",
+      "company_name": "Baxter Healthcare",
+      "shortage_reason": "Other",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-03",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    },
+    {
+      "update_type": "Revised",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-10",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Unavailable",
+      "related_info": "Estimated recovery: February 2027",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+      "company_name": "Baxter Healthcare",
+      "shortage_reason": "Other",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0990-7923-37",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "1-866-829-9025 or ProductAvailability@icumed.com",
+      "availability": "Available",
+      "related_info": "This product is distributed by ICU Medical. For questions regarding this product, please contact ICU Medical.",
+      "openfda": {
+        "application_number": [
+          "NDA016367"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ],
+        "product_ndc": [
+          "0990-7923",
+          "0990-7922",
+          "0990-7930"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618",
+          "1795621"
+        ],
+        "spl_id": [
+          "06e4d957-1a56-4adb-a42b-fe0773b2fa97"
+        ],
+        "spl_set_id": [
+          "8b25b7e0-703e-4b43-a4eb-52863511602d"
+        ],
+        "package_ndc": [
+          "0990-7923-20",
+          "0990-7923-23",
+          "0990-7923-36",
+          "0990-7923-37",
+          "0990-7923-13",
+          "0990-7922-02",
+          "0990-7922-03",
+          "0990-7922-09",
+          "0990-7922-53",
+          "0990-7922-55",
+          "0990-7922-61",
+          "0990-7930-02",
+          "0990-7930-03",
+          "0990-7930-09"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/15/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+      "company_name": "Otsuka ICU Medical LLC",
+      "status": "Current"
+    },
+    {
+      "update_type": "Reverified",
+      "initial_posting_date": "02/14/2022",
+      "package_ndc": "0338-0017-18",
+      "generic_name": "Dextrose Monohydrate 5% Injection",
+      "contact_info": "888-229-0001",
+      "availability": "Available",
+      "openfda": {
+        "application_number": [
+          "NDA016673"
+        ],
+        "brand_name": [
+          "DEXTROSE"
+        ],
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare Corporation"
+        ],
+        "product_ndc": [
+          "0338-0017",
+          "0338-0023"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "rxcui": [
+          "1795477",
+          "1795480",
+          "1795481",
+          "1795607",
+          "1795609",
+          "1795610",
+          "1795612",
+          "1795616",
+          "1795618"
+        ],
+        "spl_id": [
+          "9c644eb4-5844-415a-8c01-4459d98af222"
+        ],
+        "spl_set_id": [
+          "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+        ],
+        "package_ndc": [
+          "0338-0017-10",
+          "0338-0017-41",
+          "0338-0017-11",
+          "0338-0017-31",
+          "0338-0017-48",
+          "0338-0017-18",
+          "0338-0017-38",
+          "0338-0017-02",
+          "0338-0017-03",
+          "0338-0017-04",
+          "0338-0023-02",
+          "0338-0023-03",
+          "0338-0023-04"
+        ],
+        "unii": [
+          "LX22YL083G"
+        ]
+      },
+      "update_date": "12/03/2026",
+      "therapeutic_category": [
+        "Endocrinology/Metabolism",
+        "Gastroenterology",
+        "Other",
+        "Pediatric"
+      ],
+      "dosage_form": "Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+      "company_name": "Baxter Healthcare",
+      "status": "Current"
+    }
+  ]
+}
