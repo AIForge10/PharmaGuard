@@ -8,6 +8,8 @@ Branch prefix: `p4/`.
 | --- | --- | --- |
 | `seed/seed-network.js` | Seed: network into storage, Confluence space + policy pages, JSM project, issue types. Idempotent, resumable | ✅ |
 | `jsm/shortage-incident.js` | One open JSM shortage incident per drug | ✅ |
+| `jsm/trigger-shortage.js` | Trigger shortage: checks the clicker's PGS access, then opens the incident | ✅ |
+| `permissions.js` | Permission checks before writing as the app (seed: admin; approve and trigger: PGS access) | ✅ |
 | `jira/transfer-tasks.js` | One Jira task per approved leg, linked to the incident; comment on the incident | ✅ |
 | `confluence/incident-brief.js` | Confluence incident brief for an approved plan | ✅ |
 | `record-approved-plan.js` | `recordApprovedPlan(approval)`: the P2 → P4 hand-off. Saves progress, so retries never duplicate | ✅ |
@@ -47,7 +49,7 @@ Add this to `manifest.yml` **locally, on your `p4-dev` deploys only. Never commi
 Then `forge deploy -e p4-dev`, `forge install -e p4-dev --upgrade`, and get the URL with `forge webtrigger -e p4-dev`.
 - `<url>?action=seed&lead=<your accountId>`: run until `"done": true`. Your accountId is the last part of your
   Atlassian profile URL.
-- `<url>?action=incident`: opens PGS-1.
+- `<url>?action=incident&lead=<your accountId>`: opens the demo incident (checks that account has BROWSE_PROJECTS and CREATE_ISSUES in PGS).
 - In Rovo chat on the same site: "Propose a transfer plan", then "approve it". The answer reports the incident, tasks
   and brief.
 
