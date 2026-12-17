@@ -17,11 +17,12 @@
     "deploy": "npm run build:map && forge deploy",
     "deploy:prod": "npm run build:map && forge deploy -e production",
     "tunnel": "forge tunnel",
-    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test": "node --test",
     "check:agents": "sh scripts/check-agent-commits.sh HEAD"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",
-    "@forge/kvs": "^2.1.5"
+    "@forge/kvs": "^2.1.5",
+    "javascript-lp-solver": "^1.2.0"
   }
 }

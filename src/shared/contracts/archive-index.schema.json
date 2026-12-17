@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/archive-index.schema.json",
+  "title": "Archive date index (Backfill → Time Machine)",
+  "description": "Dates for which the Backfill archive has a shortage record for a given drug. Produced by P3's archive loader, consumed by P1's Time Machine slider.",
+  "type": "object",
+  "required": ["drugId", "source", "dates"],
+  "properties": {
+    "drugId": { "type": "string" },
+    "drugName": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["kind", "label"],
+      "properties": {
+        "kind":  { "const": "backfill-archive" },
+        "label": { "type": "string" },
+        "notice":{ "type": "string", "description": "Apache 2.0 attribution for Backfill." }
+      }
+    },
+    "dates": {
+      "type": "array",
+      "items": { "type": "string", "format": "date" }
+    },
+    "presets": {
+      "type": "array",
+      "description": "Named replay snapshots the demo can jump to directly.",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "date"],
+        "properties": {
+          "key":   { "type": "string", "examples": ["helene-2024"] },
+          "label": { "type": "string" },
+          "date":  { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

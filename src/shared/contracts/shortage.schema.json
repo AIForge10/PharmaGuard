@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/shortage.schema.json",
+  "title": "Shortage record (live openFDA or archived Backfill snapshot)",
+  "description": "One drug's shortage state on one date. Produced by P3's Scout from either the live openFDA call, the bundled fda-snapshot fallback, or a Backfill archive date (Time Machine). Consumed by P1 (map badge), P2 (agent context), P4 (JSM incident fields).",
+  "type": "object",
+  "required": ["drugId", "drugName", "asOf", "source", "status", "suppliers"],
+  "properties": {
+    "drugId":   { "type": "string", "examples": ["iv-sodium-chloride-0-9-1000ml"] },
+    "drugName": { "type": "string" },
+    "asOf":     { "type": "string", "format": "date" },
+    "source": {
+      "type": "object",
+      "required": ["kind", "label"],
+      "properties": {
+        "kind":  { "enum": ["openfda-live", "openfda-cached", "backfill-archive", "demo"] },
+        "label": { "type": "string" },
+        "url":   { "type": "string", "format": "uri" }
+      }
+    },
+    "status": {
+      "enum": ["currently_in_shortage", "resolved", "discontinued", "unknown"]
+    },
+    "suppliers": {
+      "type": "array",
+      "description": "One row per presentation × company on that date. Labels displayed as Supplier A/B/C on screen; raw company names kept here for auditing only.",
+      "items": {
+        "type": "object",
+        "required": ["company", "presentation", "availability"],
+        "properties": {
+          "company":      { "type": "string" },
+          "presentation": { "type": "string" },
+          "availability": { "enum": ["available", "unavailable", "disrupted", "resupply", "unknown"] },
+          "onAllocation": { "type": "boolean" },
+          "reason":       { "type": "string" },
+          "updatedAt":    { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "narrative": { "type": "string", "description": "Short human sentence for the map/JSM incident, pre-written where possible." }
+  }
+}
