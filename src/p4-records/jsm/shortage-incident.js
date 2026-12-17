@@ -3,7 +3,7 @@
 // its incident is open returns that incident; once it is resolved, the next trigger opens a new one.
 // Created through the Jira issue API in the seeded project, so it lands in the JSM queue (no portal request type).
 import { P4_KEYS } from '../../shared/storage-keys.js';
-import { expectOk } from '../http.js';
+import { errorMessage, expectOk } from '../http.js';
 import { doc, em, heading, link, para, strong, table, text } from '../adf.js';
 import { LABELS } from '../config.js';
 import { getSeedState } from '../seed/seed-network.js';
@@ -14,7 +14,8 @@ const SOURCE_LABEL = {
   live: 'Live openFDA record',
   cached: 'Cached openFDA snapshot',
   archive: 'Archived FDA record (Time Machine replay)',
-  approval: 'Opened when a transfer plan was approved',
+  approval: 'Opened when a transfer plan was approved (no FDA record read)',
+  demo: 'Demo trigger (no FDA record read)',
 };
 
 /** Days of supply per hospital from the seeded inventory, lowest first. Red = below safety stock (same as P2). */
@@ -43,7 +44,8 @@ export function incidentSummary(drug, belowSafety) {
 }
 
 /**
- * @param shortage { drugId, source: 'live'|'cached'|'archive'|'approval', fdaStatus?, recordDate?, fdaUrl?, supply? }
+ * @param shortage { drugId, source: 'live'|'cached'|'archive'|'demo'|'approval', fdaStatus?, recordDate?, fdaUrl?, supply? }
+ *   'live' | 'cached' | 'archive' mean an FDA record was read; 'demo' and 'approval' mean it was not.
  * @returns { created, key, id, url, drugId, summary }
  */
 export async function ensureShortageIncident({ client, kv, shortage }) {
@@ -59,7 +61,7 @@ export async function ensureShortageIncident({ client, kv, shortage }) {
   const supply = shortage.supply ?? seededSupply(drug.id);
   const belowSafety = supply.filter((r) => r.status === 'red').length;
   const summary = incidentSummary(drug, belowSafety);
-  const source = shortage.source ?? 'live';
+  const source = shortage.source ?? 'demo';
   const fields = {
     project: { key: seed.project.key },
     issuetype: { id: seed.issueTypes.incident.id },
@@ -83,23 +85,28 @@ async function findOpenIncident({ client, kv, drugId }) {
   const rec = await kv.get(P4_KEYS.incident(drugId));
   if (!rec) return null;
   const res = await client.jira(client.route`/rest/api/3/issue/${rec.key}?fields=status`);
-  if (!res.ok || res.data?.fields?.status?.statusCategory?.key === 'done') {
+  // Forget the saved incident only when Jira says it is gone (404) or resolved. Any other error (rate limit, outage,
+  // permission blip) must not open a second incident, so it stops here instead.
+  if (res.status === 404 || (res.ok && res.data?.fields?.status?.statusCategory?.key === 'done')) {
     await kv.delete(P4_KEYS.incident(drugId));
     return null;
   }
+  if (!res.ok) throw new Error(`Could not check shortage incident ${rec.key} (${errorMessage(res)}). Try again.`);
   return rec;
 }
 
 export function incidentDescription({ drug, shortage, supply }) {
-  const fda = [strong('FDA status: '), text(shortage.fdaStatus ?? 'Currently in shortage')];
-  if (shortage.recordDate) fda.push(text(` · record date ${shortage.recordDate}`));
   const label = SOURCE_LABEL[shortage.source] ?? shortage.source;
   const src = [strong('Source: '), shortage.fdaUrl ? link(label, shortage.fdaUrl) : text(label)];
+  // Show an FDA status only when an FDA record was read (live, cached or archive) and it gave one.
+  const fdaRead = ['live', 'cached', 'archive'].includes(shortage.source);
+  const fda = fdaRead && shortage.fdaStatus ? [strong('FDA status: '), text(shortage.fdaStatus)] : null;
+  if (fda && shortage.recordDate) fda.push(text(` · record date ${shortage.recordDate}`));
   const fmt = (d) => (Number.isFinite(d) ? d.toFixed(1) : '∞');
   return doc(
     para(em('Opened by PharmaGuard. The hospital network and stock levels are synthetic demo data.')),
     heading(3, drug.name),
-    para(...fda),
+    ...(fda ? [para(...fda)] : []),
     para(...src),
     heading(3, 'Days of supply'),
     table(
