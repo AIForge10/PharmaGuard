@@ -3,7 +3,7 @@
 // rules (the Verifier runs first; the planner never uses a blocked move). Read-only (actionVerb GET): it proposes,
 // it never records anything. Approval and records come from approve-plan. Planned as an MCP tool too.
 import { networkInput, findHospital } from '../spike/supply-view.js';
-import { proposeTransfers } from '../spike/greedy-plan.js';
+import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
