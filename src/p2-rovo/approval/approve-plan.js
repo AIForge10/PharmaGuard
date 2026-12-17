@@ -11,7 +11,7 @@
 // approval.
 // `store` is injected ({ get, set }) so tests run without Forge; production uses approval/kvs-store.js.
 import { networkInput } from '../spike/supply-view.js';
-import { proposeTransfers } from '../spike/greedy-plan.js';
+import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { routeKey, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { approvalKey } from '../../shared/storage-keys.js';

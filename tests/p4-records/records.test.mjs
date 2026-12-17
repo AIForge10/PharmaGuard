@@ -184,7 +184,8 @@ test("P2's approval flow with P4's writers writes the incident, linked tasks, a 
   assert.ok(site.links.every((l) => l.outwardIssue.key === r.records.incident.key && l.type.name === 'Relates'));
   assert.equal(site.comments.length, 1);
   const task = site.issues[1];
-  assert.match(task.fields.summary, /^Transfer 120 bags \(10 cases\): Hillcrest Regional → Northside General$/);
+  const [leg] = r.legs; // planner-agnostic: the first task describes the first leg of whatever plan was approved
+  assert.equal(task.fields.summary, `Transfer ${leg.units} bags (${leg.cases} cases): ${leg.fromName} → ${leg.toName}`);
   assert.equal(task.fields.duedate, '2026-12-16');
   const brief = site.pages.find((p) => p.title.startsWith('Incident brief'));
   assert.match(brief.body.value, /PG-CC §3\.2/, 'brief cites the blocked move');
