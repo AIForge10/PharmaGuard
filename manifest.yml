@@ -191,6 +191,15 @@ modules:
       handler: index.checkPolicy
     - key: approve-plan-fn
       handler: index.approvePlanAction
+    - key: fda-refresh-fn
+      handler: index.fdaRefresh
+
+  # ---- P3 · scheduled openFDA refresh (reads into Forge storage, never during a Rovo action) ----
+  scheduledTrigger:
+    - key: fda-refresh
+      function: fda-refresh-fn
+      interval: hour
+
   # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
   # jira:globalPage:
   #   - key: pharmaguard-command-map
