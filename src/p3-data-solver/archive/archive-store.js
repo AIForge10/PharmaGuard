@@ -1,30 +1,18 @@
 // Owner: P3 · data and solver
-// Load the Backfill archive export (a JSON array per drug) and serve it by date.
-// Files live in data/backfill-archive/<drugId>.json, produced by scripts/data/export_backfill.py.
-// Used by the Time Machine (P1) and the X-ray trace (P3).
+// Serve the bundled Backfill archive by date. Data lives in src/.../archive/archive-registry.js so
+// webpack inlines it into the Forge bundle. Used by the Time Machine (P1) and the X-ray trace (P3).
 
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { ARCHIVE } from './archive-registry.js';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_ARCHIVE_DIR = resolve(HERE, '../../../data/backfill-archive');
-
-// Simple in-process cache (keyed by drugId). Forge functions are short-lived so this costs little.
-const cache = new Map();
-
-export async function loadArchive(drugId, { dir = DEFAULT_ARCHIVE_DIR } = {}) {
-  if (cache.has(drugId)) return cache.get(drugId);
-  const path = resolve(dir, `${drugId}.json`);
-  const raw = await readFile(path, 'utf8');
-  const parsed = JSON.parse(raw);
-  cache.set(drugId, parsed);
-  return parsed;
+export function loadArchive(drugId) {
+  const archive = ARCHIVE[drugId];
+  if (!archive) throw new Error(`No Backfill archive bundled for drug "${drugId}". Add it to archive-registry.js.`);
+  return archive;
 }
 
 /** Return the snapshot for a drug on an ISO date (yyyy-mm-dd). Picks the nearest earlier capture if the exact date is missing. */
-export async function getShortageOnDate(drugId, isoDate, opts) {
-  const archive = await loadArchive(drugId, opts);
+export async function getShortageOnDate(drugId, isoDate) {
+  const archive = loadArchive(drugId);
   const captures = archive.captures ?? [];
   if (captures.length === 0) return null;
 
@@ -48,8 +36,8 @@ export async function getShortageOnDate(drugId, isoDate, opts) {
 }
 
 /** Index of all available capture dates for the Time Machine slider. */
-export async function datesFor(drugId, opts) {
-  const archive = await loadArchive(drugId, opts);
+export async function datesFor(drugId) {
+  const archive = loadArchive(drugId);
   return {
     drugId,
     drugName: archive.drugName,
@@ -59,5 +47,5 @@ export async function datesFor(drugId, opts) {
   };
 }
 
-// Reset the cache (tests only).
-export function _resetCache() { cache.clear(); }
+// No-op for tests that used to reset a per-process cache; kept for compatibility.
+export function _resetCache() { /* registry is static now */ }

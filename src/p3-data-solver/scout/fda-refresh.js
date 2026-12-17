@@ -51,8 +51,8 @@ export async function refreshFdaSnapshot({
 }
 
 // Forge calls this with (event, context); we accept and ignore both.
+// Uses @forge/kvs for storage (the Forge key-value store), not @forge/api.
 export default async function handler(/* event, context */) {
-  // Dynamic import so the file can still be unit-tested in plain Node (no Forge runtime).
-  const { storage } = await import('@forge/api').catch(() => ({ storage: null }));
-  return refreshFdaSnapshot({ storage });
+  const { kvs } = await import('@forge/kvs').catch(() => ({ kvs: null }));
+  return refreshFdaSnapshot({ storage: kvs });
 }
