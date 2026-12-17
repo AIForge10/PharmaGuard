@@ -220,6 +220,8 @@ permissions:
     - read:jira-user
     - manage:jira-project
     - manage:jira-configuration
+    # Jira permission checks before the app writes (P4)
+    - read:permission:jira
     # Jira Service Management: shortage incidents (P4)
     - read:servicedesk-request
     - write:servicedesk-request
