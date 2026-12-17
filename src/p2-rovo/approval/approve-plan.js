@@ -3,10 +3,12 @@
 // (approvePlanForResolver in actions/approve-plan.js, handed to P1). Steps:
 //   1. recompute the current plan; refuse if its ID differs from the one the pharmacist reviewed
 //   2. re-check every leg against the Policy Verifier (never approve a blocked move or a donor below its floor)
-//   3. save the approval once (FAIL_IF_EXISTS): who approved, when, through which channel, with citations
-//   4. hand the approval to P4's record writers; their result is stored with the approval
+//   3. check the user may approve (approver-check.js); if not, save nothing, so the plan stays open for someone who may
+//   4. save the approval once (FAIL_IF_EXISTS): who approved, when, through which channel, with citations
+//   5. hand the approval to P4's record writers; their result is stored with the approval
 // Approving an already approved plan never changes who approved it or when. If its records were not written (a writer
-// failed, the site wasn't seeded yet, the function timed out), it runs step 4 again with the saved approval.
+// failed, the site wasn't seeded yet, the function timed out), it checks this user too, then runs step 5 again with the saved
+// approval.
 // `store` is injected ({ get, set }) so tests run without Forge; production uses approval/kvs-store.js.
 import { networkInput } from '../spike/supply-view.js';
 import { proposeTransfers } from '../spike/greedy-plan.js';
@@ -29,7 +31,17 @@ async function writeRecords({ key, approval, store, writers }) {
   await store.set(key, approval, { keyPolicy: 'OVERRIDE' });
 }
 
-async function alreadyApproved({ key, approval, store, writers, now }) {
+/** Why this user may not approve, or null when they may. */
+async function approverProblem(checkApprover, accountId) {
+  try {
+    await checkApprover(accountId);
+    return null;
+  } catch (err) {
+    return err.message;
+  }
+}
+
+async function alreadyApproved({ key, approval, approverAccountId, store, writers, checkApprover, now }) {
   const { status, startedAt } = approval.records ?? {};
   const retryAt = now();
   const inProgress = status === 'writing' && Date.parse(retryAt) - Date.parse(startedAt) < WRITE_LEASE_MS;
@@ -37,10 +49,15 @@ async function alreadyApproved({ key, approval, store, writers, now }) {
   if (inProgress) {
     note = 'Its records are still being written; check again in a minute.';
   } else if (status !== 'written') {
-    approval.records = { status: 'writing', startedAt: retryAt };
-    await store.set(key, approval, { keyPolicy: 'OVERRIDE' }); // so another click waits instead of writing too
-    await writeRecords({ key, approval, store, writers });
-    note = approval.records.message ?? '';
+    const problem = await approverProblem(checkApprover, approverAccountId);
+    if (problem) {
+      note = `Its records are not written yet, and you can't retry them: ${problem}`;
+    } else {
+      approval.records = { status: 'writing', startedAt: retryAt };
+      await store.set(key, approval, { keyPolicy: 'OVERRIDE' }); // so another click waits instead of writing too
+      await writeRecords({ key, approval, store, writers });
+      note = approval.records.message ?? '';
+    }
   }
   return {
     approved: true,
@@ -69,7 +86,16 @@ function policyViolations(legs, verification) {
   return problems;
 }
 
-export async function approvePlan({ planId, approverAccountId, channel, store, writers = PENDING_WRITERS, load = loadPolicies, now = () => new Date().toISOString() }) {
+export async function approvePlan({
+  planId,
+  approverAccountId,
+  channel,
+  store,
+  writers = PENDING_WRITERS,
+  checkApprover = async () => {}, // production passes approver-check.js
+  load = loadPolicies,
+  now = () => new Date().toISOString(),
+}) {
   if (!planId) return { approved: false, error: 'Which plan? Give the plan ID that find-transfer returned (for example TP-1a2b3c4d).' };
   if (!approverAccountId) return { approved: false, error: 'Approval needs a signed-in user; PharmaGuard could not tell who is approving.' };
 
@@ -85,7 +111,7 @@ export async function approvePlan({ planId, approverAccountId, channel, store, w
 
   const key = approvalKey(planId);
   const existing = await store.get(key);
-  if (existing) return alreadyApproved({ key, approval: existing, store, writers, now });
+  if (existing) return alreadyApproved({ key, approval: existing, approverAccountId, store, writers, checkApprover, now });
 
   if (planId !== currentId) {
     return { approved: false, error: `${planId} is not the current plan: stock or policy changed since it was proposed. Ask for a new plan with find-transfer and review it before approving.` };
@@ -93,6 +119,9 @@ export async function approvePlan({ planId, approverAccountId, channel, store, w
   if (plan.legs.length === 0) return { approved: false, error: 'The current plan has no transfers, so there is nothing to approve.' };
   const violations = policyViolations(plan.legs, verification);
   if (violations.length) return { approved: false, error: `Refusing to approve: ${violations.join(' ')}` };
+
+  const problem = await approverProblem(checkApprover, approverAccountId);
+  if (problem) return { approved: false, error: `Nothing was approved. ${problem}` };
 
   const rule = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const approvedAt = now();
@@ -119,7 +148,7 @@ export async function approvePlan({ planId, approverAccountId, channel, store, w
     await store.set(key, approval, { keyPolicy: 'FAIL_IF_EXISTS' });
   } catch (err) {
     const raced = await store.get(key);
-    if (raced) return alreadyApproved({ key, approval: raced, store, writers, now });
+    if (raced) return alreadyApproved({ key, approval: raced, approverAccountId, store, writers, checkApprover, now });
     throw err;
   }
 
