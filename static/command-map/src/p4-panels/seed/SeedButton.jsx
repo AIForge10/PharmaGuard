@@ -89,7 +89,7 @@ export default function SeedButton({ onSeeded, onIncident }) {
   return (
     <div style={{ padding: 16, maxWidth: 440 }}>
       {(!seeded || confluenceSkipped) && (
-        <button onClick={seed} disabled={busy !== null}>
+        <button data-tour="seed" onClick={seed} disabled={busy !== null}>
           {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : 'Seed demo hospital network'}
         </button>
       )}
@@ -105,7 +105,7 @@ export default function SeedButton({ onSeeded, onIncident }) {
       {confluenceSkipped && <p>Confluence is unavailable. You can use Jira with the bundled sample policies and retry Confluence setup when it becomes available.</p>}
       {projectKind === 'jira' && <p>This site has no Jira Service Management, so shortage incidents go to a Jira project instead.</p>}
       {jiraReady && (
-        <button onClick={trigger} disabled={busy !== null}>
+        <button data-tour="trigger" onClick={trigger} disabled={busy !== null}>
           {busy === 'triggering' ? 'Opening incident…' : 'Trigger shortage'}
         </button>
       )}

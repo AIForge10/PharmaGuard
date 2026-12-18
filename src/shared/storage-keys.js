@@ -19,7 +19,10 @@ export const P3_KEYS = {
 };
 
 // ---- Shared · event log ----
-// TODO(Shared)
+// One entry per agent event: `events:<inverted timestamp>:<event id>` (src/shared/event-log.js). Expires after 7 days.
+export const EVENT_LOG = {
+  prefix: 'events:',
+};
 
 // ---- P4 · seed and Atlassian records ----
 export const P4_KEYS = {

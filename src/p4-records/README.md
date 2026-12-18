@@ -16,7 +16,10 @@ Branch prefix: `p4/`.
 | `record-approved-plan.js` | `recordApprovedPlan(approval)`: the P2 → P4 hand-off. Saves progress, so retries never duplicate | ✅ |
 | `handlers.js` | Forge entry points: `recordApprovedPlan`, `P4_WRITERS`, `P4_RESOLVER_FUNCTIONS`, `p4DevWebtrigger` | ✅ |
 | `forge-client.js` | The only file that calls `@forge/api` / `@forge/kvs`; everything else is tested with a fake site | ✅ |
-| `realtime/publish-event.js` | Live feed over Forge Realtime | Dec 18 |
+| `realtime/publish-event.js` | `publishAgentEvent(event)`: Forge Realtime (global channel) + shared event log. Best effort: never throws, waits at most 2 s | ✅ |
+| `realtime/agent-events.js` | Events per agent step, and `withAgentEvent(handler, toEvents)`, which wraps the Rovo actions in `src/index.js` and P4's resolvers | ✅ |
+| `/static/command-map/src/p4-panels/live-feed/LiveAgentFeed.jsx` | Live agent feed: history from `p4.agentEvents`, then Realtime | ✅ (needs P1's page) |
+| `/static/command-map/src/p4-panels/tour/GuidedTour.jsx` | Guided tour of the demo moments, Skip always visible | ✅ (needs P1's page) |
 | `confluence/supplier-escalation.js` | Could, cut first | cut |
 | `/static/command-map/src/p4-panels/seed/SeedButton.jsx` | Seed + Trigger shortage panel | ✅ (needs P1's page) |
 
@@ -41,9 +44,34 @@ previous request and clear that generation's claim only after confirming it did 
   import { P4_RESOLVER_FUNCTIONS } from './index.js';
   for (const [name, fn] of Object.entries(P4_RESOLVER_FUNCTIONS)) resolver.define(name, fn);
   ```
-  `p4.seedDemo` (call until `done`), `p4.seedStatus`, `p4.network` (hospitals with `pos`, routes, stock), `p4.triggerShortage`.
+  `p4.seedDemo` (call until `done`), `p4.seedStatus`, `p4.network` (hospitals with `pos`, routes, stock), `p4.triggerShortage`,
+  `p4.agentEvents` (live feed history + channel name).
+- **P1, live feed and tour on the page** (both work without anything else from the map):
+  ```jsx
+  import LiveAgentFeed from './p4-panels/live-feed/LiveAgentFeed.jsx';
+  import GuidedTour, { shouldStartTour } from './p4-panels/tour/GuidedTour.jsx';
+  const [touring, setTouring] = useState(shouldStartTour());
+  <LiveAgentFeed onEvent={(e) => e.kind === 'plan.proposed' && showArcs(e.detail.legs)} />
+  <button onClick={() => setTouring(true)}>Tour</button>
+  {touring && <GuidedTour onClose={() => setTouring(false)} onStep={(step) => focusCamera(step.focus)} />}
+  ```
+  `onEvent` fires only for live events, not the history. The tour points at elements by `data-tour`: add
+  `data-tour="map"` (canvas wrapper), `"do-nothing"`, `"approve"` and `"time-machine"`; P3 adds `"xray"`. `seed`,
+  `trigger` and `feed` are already set. A step whose element is missing shows as a centred card.
+  Dependencies: `@forge/bridge`, `react`, `react-dom`.
 - **P3:** the Trigger shortage button calls `p4.triggerShortage` with `{ drugId, source, fdaStatus, recordDate, fdaUrl, supply }`
-  from the Scout. Without a payload it opens the demo drug's incident.
+  from the Scout. Without a payload it opens the demo drug's incident. To show the hourly FDA refresh in the feed, add
+  one line at the end of `fdaRefresh`:
+  `await publishAgentEvent({ actor: 'scout', kind: 'shortage.refreshed', subject: '…', source: 'p3-data-solver/scout/fda-refresh' })`
+  (import from `src/p4-records/realtime/publish-event.js`; it never throws).
+
+### Live feed: what gets published
+Every Rovo action (and so every MCP tool call), the map's Approve button, Trigger shortage and a finished seed publish
+an event (`src/shared/contracts/agent-event.schema.json`) on the global Realtime channel `pharmaguard-agent-events`
+and append it to the shared event log (`events:` keys in Forge storage, 7-day expiry). A global channel is readable by
+anyone with access to the app who knows its name, so events carry only synthetic network data, plan IDs and Jira
+keys, never an accountId. The manifest already has `read:app-global-channel:realtime`; Atlassian's Realtime docs list no scope for
+publishing. No new scopes: confirm on the first deploy that the feed fills.
 
 ## Testing on your own site before the map exists (dev only)
 Add this to `manifest.yml` **locally, on your `p4-dev` deploys only. Never commit it** (anyone with the URL could run it):
