@@ -65,7 +65,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
     approvalRequired: approval ? { text: approval.text, citation: approval.citation } : null,
     policySources: { summary: policies.summary, policies: policies.sources },
     networkSource: net.summary,
-    source: `${plan.planner}; days of supply from ${net.source}`,
+    source: `PharmaGuard LP solver; days of supply from ${net.source}`,
     notice: SYNTHETIC_NOTICE,
   };
 }

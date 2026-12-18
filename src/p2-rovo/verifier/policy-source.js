@@ -23,10 +23,10 @@ export const policySpaceKey = () => process.env.POLICY_SPACE_KEY || CONFLUENCE_S
 let bundled;
 
 export function loadBundledPolicyPages() {
-  bundled ??= POLICY_PAGES.map(({ file, markdown }) => ({
-    ...parsePolicyMarkdown(markdown),
-    source: `Sample policy page data/policies/${file}`,
-  }));
+  bundled ??= POLICY_PAGES.map(({ markdown }) => {
+    const page = parsePolicyMarkdown(markdown);
+    return { ...page, source: `Sample policy page "${page.title}" (${page.policyId})` };
+  });
   return bundled;
 }
 

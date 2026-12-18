@@ -46,6 +46,8 @@ modules:
           returns an error (for example the plan changed), say so and offer a fresh plan.
         - After approval, report the "records" status exactly as returned. Approval is not the same
           as stock moving: the receiving pharmacists confirm on the Jira tasks.
+          When records.status is "written" and records.brief is null, report the Jira incident and
+          tasks, and explain why the Confluence brief was skipped using records.message.
 
         Rules you never break:
         - You support operations only. You never make clinical decisions, never recommend
@@ -233,9 +235,6 @@ permissions:
     - manage:jira-configuration
     # Jira permission checks before the app writes (P4)
     - read:permission:jira
-    # Jira Service Management: shortage incidents (P4)
-    - read:servicedesk-request
-    - write:servicedesk-request
     # Confluence: policy pages read by the Verifier (P2); seed space, pages and incident brief (P4)
     - read:page:confluence
     - write:page:confluence

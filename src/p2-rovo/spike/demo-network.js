@@ -3,7 +3,7 @@
 // P3's days-of-supply model exist. Delete this file once both land (target: Dec 16 gate).
 // Synthetic: these hospitals are not real. Shaped so two hospitals run out within 48 h (plan, Data section).
 
-export const SPIKE_SOURCE = 'synthetic spike fixture (src/p2-rovo/spike/demo-network.js)';
+export const SPIKE_SOURCE = "PharmaGuard's built-in synthetic demo network";
 
 export const SAFETY_STOCK_DAYS = 3;
 

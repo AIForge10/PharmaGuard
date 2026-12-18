@@ -63,7 +63,7 @@ Done (Dec 16):
   is seeded it uses the built-in demo copy (`spike/demo-network.js`) and every answer says so in `networkSource`.
   Each installation has its own storage, so seed from Jira and use the Jira agent. The Seed button needs P1's map
   (`jira:globalPage`) in the manifest; until then every site shows the built-in copy (same numbers).
-- 119 tests (`npm test`, P2 + P3 + P4).
+- Jira-only approvals report the incident and tasks and explain a skipped Confluence brief. The app uses Jira issue APIs for those records, so the manifest omits the service-desk request scopes.
 
 How the policy pages get in: `data/policies/*.md` is the source. `npm run build:policies` bundles it as the fallback
 (a test fails if you forget); `npm run publish:policies` or P4's seed puts it in Confluence, where hospitals edit it.
@@ -71,5 +71,4 @@ The app must also be installed in Confluence on the site (`forge install -p Conf
 
 Next, in order:
 1. Try the MCP server from an outside client once external MCP is switched on for the site (`mcp/README.md`)
-2. Friendlier `source` labels in answers (they show file paths today)
-3. Dec 21 gate: MCP testing instructions final, production install link
+2. Dec 21 gate: MCP testing instructions final, production install link
