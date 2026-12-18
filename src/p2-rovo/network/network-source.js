@@ -17,7 +17,7 @@ export function networkFromSeed(record) {
   if (!Array.isArray(inventory?.drugs) || !Array.isArray(inventory?.stock)) return { error: 'it has no drugs or stock' };
   if (!isNum(network.safetyStockDays)) return { error: 'it has no safety stock days' };
 
-  const seedDrug = inventory.drugs.find((d) => d.demoShortage) ?? inventory.drugs[0];
+  const seedDrug = inventory.drugs.find((d) => d?.demoShortage) ?? inventory.drugs[0];
   if (!seedDrug?.id || !seedDrug?.name) return { error: 'it names no drug' };
   const drug = {
     id: seedDrug.id,
@@ -27,9 +27,11 @@ export function networkFromSeed(record) {
   };
 
   const hospitals = [];
-  for (const h of network.hospitals.filter((x) => (x.type ?? 'hospital') === 'hospital')) {
-    const row = inventory.stock.find((s) => s.hospitalId === h.id && s.drugId === drug.id);
-    if (!row) continue;
+  for (const h of network.hospitals) {
+    if (!h?.id) return { error: 'a network location is missing its ID' };
+    if ((h.type ?? 'hospital') !== 'hospital') continue;
+    const row = inventory.stock.find((s) => s?.hospitalId === h.id && s.drugId === drug.id);
+    if (!row) return { error: `there is no stock row for ${h.name ?? h.id} and ${drug.name}` };
     if (!isNum(row.stockUnits) || row.stockUnits < 0 || !isNum(row.dailyUseUnits) || row.dailyUseUnits <= 0) {
       return { error: `the stock for ${h.name ?? h.id} is not a usable number` };
     }
@@ -37,8 +39,10 @@ export function networkFromSeed(record) {
   }
   if (!hospitals.length) return { error: `it has no stock of ${drug.name}` };
 
+  if (network.routes.some((r) => !r?.from || !r.to || !isNum(r.transitHours) || r.transitHours < 0 || !r.vehicle)) {
+    return { error: 'a route has invalid hospitals, hours or vehicle' };
+  }
   const routes = network.routes.map(({ from, to, transitHours, vehicle, bothWays }) => ({ from, to, transitHours, vehicle, bothWays: Boolean(bothWays) }));
-  if (routes.some((r) => !r.from || !r.to || !isNum(r.transitHours) || !r.vehicle)) return { error: 'a route is missing its hospitals, hours or vehicle' };
 
   const when = record.seededAt ? `, seeded ${String(record.seededAt).slice(0, 10)}` : '';
   return {

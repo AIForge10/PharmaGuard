@@ -113,3 +113,36 @@ test('approve-plan checks the plan against the same seeded network, and refuses 
   assert.equal(changed.approved, false);
   assert.match(changed.error, /is not the current plan/);
 });
+
+test('missing stock for one hospital falls back to the entire demo network', async () => {
+  const record = seedRecord();
+  record.inventory.stock = record.inventory.stock.filter((row) => row.hospitalId !== 'H1');
+  const net = await loadNetwork({ get: async () => record });
+  assert.equal(net.seeded, false);
+  assert.match(net.summary, /no stock row for Northside/);
+  assert.deepEqual(net.hospitals, DEMO_NETWORK.hospitals);
+});
+
+test('a null route falls back with a reason', async () => {
+  const record = seedRecord();
+  record.network.routes.push(null);
+  const net = await loadNetwork({ get: async () => record });
+  assert.equal(net.seeded, false);
+  assert.match(net.summary, /route has invalid/);
+  assert.deepEqual(net.routes, DEMO_NETWORK.routes);
+});
+
+test('approval saves and reports its original network source when the installation is later seeded', async () => {
+  const loadNet = () => loadNetwork({ get: async () => undefined });
+  const { planId, networkSource } = await findTransfer({}, undefined, { loadNet });
+  const store = memoryStore();
+  const args = { planId, approverAccountId: 'acc-1', channel: 'rovo', store };
+  const first = await approvePlan({ ...args, loadNet });
+  assert.equal(first.networkSource, networkSource);
+  assert.match(first.answer, /built-in demo network/);
+
+  const again = await approvePlan({ ...args, loadNet: seededWith({}) });
+  assert.equal(again.alreadyApproved, true);
+  assert.equal(again.approval.networkSource, networkSource);
+  assert.match(again.answer, /built-in demo network/);
+});
