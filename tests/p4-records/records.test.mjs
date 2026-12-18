@@ -223,7 +223,7 @@ test('recordApprovedPlan on an unseeded site fails clearly, and the approval sta
   const r = await approveWith({ recordApprovedPlan: makeRecordApprovedPlan({ client, kv: memoryKv() }) });
   assert.equal(r.approved, true);
   assert.equal(r.records.status, 'failed');
-  assert.match(r.records.message, /not been seeded/);
+  assert.match(r.records.message, /Seed the demo hospital network first/);
 });
 
 // approvePlan's return value carries legs but not the full approval record; rebuild what P2 stores.

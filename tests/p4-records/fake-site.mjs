@@ -22,6 +22,7 @@ export function fakeSite(opts = {}) {
     spaces: [],
     pages: [],
     projects: [],
+    projectProperties: new Map(),
     issues: [],
     links: [],
     comments: [],
@@ -34,6 +35,7 @@ export function fakeSite(opts = {}) {
     projectCreateStatus: null, // e.g. 403
     labelsHidden: false,
     failIssueCreateAfter: Infinity, // number of successful issue creates before failing
+    issueCreateStatus: null,
     noRelatesLink: false,
     linkThrows: 0, // number of issueLink calls that throw (like a network error) before working
     issueGetStatus: null, // e.g. 500 or 404: what GET /issue/{key} returns instead of the issue
@@ -41,12 +43,13 @@ export function fakeSite(opts = {}) {
     admins: ['acc-lead'], // accounts with the ADMINISTER global permission
     projectUsers: ['acc-lead', 'acc-pharmacist'], // accounts with every project permission in every project
     permissionCheckStatus: null, // e.g. 401 when the read:permission:jira scope is missing
+    confluenceStatus: null, // e.g. 403: every Confluence call fails as when the app isn't installed in Confluence
     ...opts,
   };
 
   const route = (strings, ...vals) => {
     let s = strings[0];
-    vals.forEach((v, i) => (s += encodeURIComponent(String(v)) + strings[i + 1]));
+    vals.forEach((v, i) => (s += (v instanceof URLSearchParams ? v.toString() : encodeURIComponent(String(v))) + strings[i + 1]));
     return s;
   };
   const resp = (status, data) => ({ ok: status >= 200 && status < 300, status, data });
@@ -58,6 +61,7 @@ export function fakeSite(opts = {}) {
     const q = url.searchParams;
     let m;
     if (product === 'confluence') {
+      if (site.confluenceStatus) return resp(site.confluenceStatus, { code: site.confluenceStatus, message: 'The app is not installed on this instance' });
       if (method === 'GET' && p === '/wiki/api/v2/spaces') return resp(200, { results: site.spaces.filter((s) => s.key === q.get('keys')) });
       if (method === 'POST' && p === '/wiki/api/v2/spaces') {
         const sp = { id: String(100 + site.spaces.length), key: body.key, name: body.name, homepageId: '900' };
@@ -84,6 +88,22 @@ export function fakeSite(opts = {}) {
         return resp(200, { globalPermissions, projectPermissions });
       }
       if (method === 'GET' && p === '/rest/api/3/serverInfo') return resp(200, { baseUrl: 'https://demo.atlassian.net' });
+      if ((m = p.match(/^\/rest\/api\/3\/project\/([^/]+)\/properties\/([^/]+)$/))) {
+        const project = site.projects.find((x) => x.id === m[1] || x.key === m[1]);
+        if (!project) return resp(404, { errorMessages: ['No project could be found'] });
+        const key = `${project.id}:${decodeURIComponent(m[2])}`;
+        if (method === 'GET') {
+          return site.projectProperties.has(key)
+            ? resp(200, { key: m[2], value: structuredClone(site.projectProperties.get(key)) })
+            : resp(404, { errorMessages: ['Property not found'] });
+        }
+        if (method === 'PUT') {
+          const status = site.projectProperties.has(key) ? 200 : 201;
+          site.projectProperties.set(key, structuredClone(body));
+          return resp(status, {});
+        }
+        if (method === 'DELETE') return site.projectProperties.delete(key) ? resp(204, null) : resp(404, {});
+      }
       if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/project\/([^/]+)$/))) {
         const pr = site.projects.find((x) => x.key === m[1]);
         return pr ? resp(200, pr) : resp(404, { errorMessages: ['No project could be found'] });
@@ -98,11 +118,21 @@ export function fakeSite(opts = {}) {
       if (method === 'GET' && /^\/rest\/api\/3\/issue\/createmeta\/[^/]+\/issuetypes$/.test(p)) return resp(200, { issueTypes: site.issueTypes });
       if (method === 'POST' && p === '/rest/api/3/issue') {
         if (site.labelsHidden && body.fields.labels) return resp(400, { errors: { labels: "Field 'labels' cannot be set." } });
+        if (site.issueCreateStatus) return resp(site.issueCreateStatus, { errorMessages: ['Issue creation rejected'] });
         if (site.issues.length >= site.failIssueCreateAfter) return resp(500, { errorMessages: ['Jira is having a moment'] });
-        const n = site.issues.length + 1;
+        const n = (site.issueCounter = (site.issueCounter ?? 0) + 1); // like Jira, keys are never reused
         const is = { id: String(20000 + n), key: `${body.fields.project.key}-${n}`, fields: body.fields, status: 'new' };
         site.issues.push(is);
         return resp(201, { id: is.id, key: is.key });
+      }
+      if (method === 'GET' && p === '/rest/api/3/search/jql') {
+        const jql = q.get('jql');
+        const label = jql.match(/labels = "([^"]+)"/)?.[1];
+        const found = site.issues
+          .filter((is) => ((is.fields.labels ?? []).includes(label) || is.fields.summary.startsWith('Drug shortage: ')) && is.status !== 'done')
+          .sort((a, b) => Number(b.id) - Number(a.id))
+          .map((is) => ({ id: is.id, key: is.key, fields: { summary: is.fields.summary, labels: is.fields.labels } }));
+        return resp(200, { issues: found.slice(0, Number(q.get('maxResults') ?? 50)) });
       }
       if (method === 'POST' && p === '/rest/api/3/issueLink') {
         if (site.linkThrows > 0) {
@@ -121,7 +151,14 @@ export function fakeSite(opts = {}) {
         if (site.issueGetThrows) throw new Error('ETIMEDOUT');
         if (site.issueGetStatus) return resp(site.issueGetStatus, { errorMessages: [`fake ${site.issueGetStatus}`] });
         const is = site.issues.find((x) => x.key === m[1]);
-        return is ? resp(200, { key: is.key, fields: { status: { statusCategory: { key: is.status } } } }) : resp(404, { errorMessages: ['Issue does not exist'] });
+        return is ? resp(200, {
+          id: is.id,
+          key: is.key,
+          fields: {
+            status: { statusCategory: { key: is.status } },
+            project: site.projects.find((project) => project.key === is.fields.project.key),
+          },
+        }) : resp(404, { errorMessages: ['Issue does not exist'] });
       }
     }
     return resp(500, { message: `fake site: unhandled ${product} ${method} ${p}` });

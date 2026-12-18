@@ -105,7 +105,7 @@ test('review #2: a transient Jira error while checking the incident does not ope
 test('review #2: a deleted incident (404) is forgotten and a new one opens', async () => {
   const { site, client, kv } = await seeded();
   const first = await ensureShortageIncident({ client, kv, shortage: { drugId: DRUG.id } });
-  site.issueGetStatus = 404;
+  site.issues.splice(0); // the incident was deleted in Jira: GET returns 404 and search finds nothing
   const second = await ensureShortageIncident({ client, kv, shortage: { drugId: DRUG.id } });
   assert.equal(second.created, true);
   assert.notEqual(second.key, first.key);

@@ -36,15 +36,20 @@ export async function runSeed({ client, kv, accountId, now = Date.now }) {
   state.errors = [];
   const log = [];
   let adminChecked = false;
+  // A Jira-only seed can finish without Confluence. On a later explicit seed
+  // request, retry those two steps after checking admin access.
+  const retryConfluence = state.confluence?.available === false;
 
   for (const step of SEED_STEPS) {
-    if (state.completed.includes(step)) continue;
+    const retrySpace = retryConfluence && step === 'space';
+    if (state.completed.includes(step) && !retrySpace) continue;
     if (now() - started > TIME_BUDGET_MS) break;
     try {
       if (SITE_WRITE_STEPS.has(step) && !adminChecked) {
         await requireSiteAdmin({ client, accountId });
         adminChecked = true;
       }
+      if (retrySpace) state.completed = state.completed.filter((s) => s !== 'space' && s !== 'policyPages');
       const info = await STEPS[step]({ client, kv, state, accountId });
       state.completed.push(step);
       log.push({ step, ok: true, info });
@@ -78,7 +83,17 @@ async function network({ kv }) {
 }
 
 async function space({ client, state }) {
-  let found = await findSpace(client, CONFLUENCE_SPACE.key);
+  const lookup = await lookupSpace(client, CONFLUENCE_SPACE.key);
+  if (!lookup.available) {
+    // PharmaGuard isn't installed in Confluence on this site (e.g. a free Marketplace install is Jira-only).
+    // Skip the policy pages; the agent falls back to its bundled sample policies.
+    state.confluence = { available: false, reason: lookup.reason };
+    delete state.space;
+    delete state.pages;
+    return { skipped: true, reason: lookup.reason };
+  }
+  state.confluence = { available: true };
+  let found = lookup.space;
   if (!found) {
     const v2 = await client.confluence(client.route`/wiki/api/v2/spaces`, {
       method: 'POST',
@@ -88,11 +103,13 @@ async function space({ client, state }) {
     found = await findSpace(client, CONFLUENCE_SPACE.key);
     if (!found) throw new Error('The Confluence space was created but cannot be read back yet. Run the seed again.');
   }
-  state.space = { id: String(found.id), key: found.key, homepageId: found.homepageId ? String(found.homepageId) : null };
+  if (state.space?.id !== String(found.id)) delete state.pages;
+  state.space = spaceSummary(found);
   return state.space;
 }
 
 async function policyPages({ client, state }) {
+  if (state.confluence?.available === false) return { skipped: true, reason: 'PharmaGuard is not installed in Confluence on this site' };
   state.pages ??= {};
   if (!state.pages.parent) {
     const parent = await ensurePage(client, {
@@ -152,19 +169,67 @@ async function project({ client, state, accountId }) {
 }
 
 async function issueTypes({ client, state }) {
-  const meta = expectOk(await client.jira(client.route`/rest/api/3/issue/createmeta/${state.project.key}/issuetypes`), 'Read issue types');
-  const usable = (meta.issueTypes ?? meta.values ?? []).filter((t) => !t.subtask);
-  if (!usable.length) throw new Error(`Project ${state.project.key} has no issue types PharmaGuard can use.`);
-  const pick = (prefs) => prefs.map((n) => usable.find((t) => t.name.toLowerCase() === n)).find(Boolean) ?? usable[0];
-  const incident = pick(INCIDENT_TYPE_PREFERENCE);
-  const task = pick(TASK_TYPE_PREFERENCE);
-  state.issueTypes = { incident: { id: String(incident.id), name: incident.name }, task: { id: String(task.id), name: task.name } };
+  state.issueTypes = await pickIssueTypes(client, state.project.key);
   return state.issueTypes;
 }
 
 const STEPS = { network, space, policyPages, project, issueTypes };
 
 // ---------------- helpers (also used by the incident brief) ----------------
+
+export const NOT_SEEDED =
+  'Seed the demo hospital network first: this site has not been seeded yet (no PharmaGuard shortage project PGS). Run "Seed demo hospital network" on the map.';
+
+async function findProject(client) {
+  const res = await client.jira(client.route`/rest/api/3/project/${JIRA_PROJECT.key}`);
+  if (res.status === 404) throw new Error(NOT_SEEDED);
+  return projectSummary(expectOk(res, `Look up project ${JIRA_PROJECT.key}`), { reused: true });
+}
+
+/** The approval check only needs the Jira project, including from an unseeded installation. */
+export async function resolveProject({ client, kv }) {
+  const seed = await getSeedState(kv);
+  return seed.project ?? findProject(client);
+}
+
+/**
+ * Where P4 writes: the shortage project, its issue types and the policy space (null when Confluence isn't available).
+ * Uses this installation's seed state when it has one. Otherwise (for example the Confluence installation, which has
+ * its own storage) it finds what the seed created on the site by key, so either PharmaGuard agent can write records.
+ */
+export async function resolveSite({ client, kv, includeSpace = true }) {
+  const seed = await getSeedState(kv);
+  const seededHere = Boolean(seed.project && seed.issueTypes);
+  const project = seed.project ?? await findProject(client);
+  const issueTypes = seededHere ? seed.issueTypes : await pickIssueTypes(client, project.key);
+  // Availability can change after seeding, including when an admin adds Confluence.
+  const lookup = includeSpace ? await lookupSpace(client, CONFLUENCE_SPACE.key) : null;
+  const space = lookup?.available && lookup.space ? spaceSummary(lookup.space) : null;
+  return { project, issueTypes, space, from: seededHere ? 'seed' : 'site' };
+}
+
+export async function pickIssueTypes(client, projectKey) {
+  const meta = expectOk(await client.jira(client.route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`), 'Read issue types');
+  const usable = (meta.issueTypes ?? meta.values ?? []).filter((t) => !t.subtask);
+  if (!usable.length) throw new Error(`Project ${projectKey} has no issue types PharmaGuard can use.`);
+  const pick = (prefs) => prefs.map((n) => usable.find((t) => t.name.toLowerCase() === n)).find(Boolean) ?? usable[0];
+  const incident = pick(INCIDENT_TYPE_PREFERENCE);
+  const task = pick(TASK_TYPE_PREFERENCE);
+  return { incident: { id: String(incident.id), name: incident.name }, task: { id: String(task.id), name: task.name } };
+}
+
+/**
+ * Finds a Confluence space by key. { available: false } when PharmaGuard can't reach Confluence on this site
+ * (401/403/404 from the spaces API, e.g. "The app is not installed on this instance").
+ */
+export async function lookupSpace(client, key) {
+  const res = await client.confluence(client.route`/wiki/api/v2/spaces?keys=${key}`);
+  if (res.ok) return { available: true, space: res.data?.results?.[0] ?? null };
+  if ([401, 403, 404].includes(res.status)) return { available: false, reason: errorMessage(res) };
+  throw new Error(`Look up Confluence space ${key} failed (${errorMessage(res)})`);
+}
+
+const spaceSummary = (s) => ({ id: String(s.id), key: s.key, homepageId: s.homepageId ? String(s.homepageId) : null });
 
 export async function findSpace(client, key) {
   const res = await client.confluence(client.route`/wiki/api/v2/spaces?keys=${key}`);
