@@ -3,7 +3,7 @@
 // person who clicked may browse and create issues in the shortage project (Marketplace security Q3). Fails closed.
 import { ensureShortageIncident } from './shortage-incident.js';
 import { requireTriggerAccess } from '../permissions.js';
-import { getSeedState } from '../seed/seed-network.js';
+import { resolveSite } from '../seed/seed-network.js';
 import { SEED_INVENTORY } from '../seed/seed-data.generated.js';
 
 const FDA_SOURCES = ['live', 'cached', 'archive'];
@@ -20,8 +20,7 @@ export function shortageFromPayload(payload) {
 }
 
 export async function triggerShortage({ client, kv, accountId, payload }) {
-  const seed = await getSeedState(kv);
-  if (!seed.project) throw new Error('Seed the demo hospital network first: there is no shortage project on this site yet.');
-  await requireTriggerAccess({ client, accountId, project: seed.project });
-  return ensureShortageIncident({ client, kv, shortage: shortageFromPayload(payload) });
+  const site = await resolveSite({ client, kv });
+  await requireTriggerAccess({ client, accountId, project: site.project });
+  return ensureShortageIncident({ client, kv, shortage: shortageFromPayload(payload), site });
 }

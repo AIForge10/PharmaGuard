@@ -6,7 +6,7 @@ import { P4_KEYS } from '../../shared/storage-keys.js';
 import { errorMessage, expectOk } from '../http.js';
 import { doc, em, heading, link, para, strong, table, text } from '../adf.js';
 import { LABELS } from '../config.js';
-import { getSeedState } from '../seed/seed-network.js';
+import { resolveSite } from '../seed/seed-network.js';
 import { SEED_INVENTORY, SEED_NETWORK } from '../seed/seed-data.generated.js';
 import { issueUrl, siteBaseUrl } from '../site.js';
 
@@ -46,16 +46,16 @@ export function incidentSummary(drug, belowSafety) {
 /**
  * @param shortage { drugId, source: 'live'|'cached'|'archive'|'demo'|'approval', fdaStatus?, recordDate?, fdaUrl?, supply? }
  *   'live' | 'cached' | 'archive' mean an FDA record was read; 'demo' and 'approval' mean it was not.
+ * `site` (optional) is resolveSite()'s result, so callers that already looked it up don't repeat it.
  * @returns { created, key, id, url, drugId, summary }
  */
-export async function ensureShortageIncident({ client, kv, shortage }) {
+export async function ensureShortageIncident({ client, kv, shortage, site }) {
   const drug = SEED_INVENTORY.drugs.find((d) => d.id === shortage?.drugId);
   if (!drug) throw new Error(`"${shortage?.drugId}" is not on the seeded formulary.`);
-  const seed = await getSeedState(kv);
-  if (!seed.project || !seed.issueTypes) throw new Error('Seed the demo hospital network first: there is no shortage project on this site yet.');
+  const seed = site ?? (await resolveSite({ client, kv }));
 
   const base = await siteBaseUrl(client);
-  const open = await findOpenIncident({ client, kv, drugId: drug.id });
+  const open = (await findOpenIncident({ client, kv, drugId: drug.id })) ?? (await findOpenIncidentInJira({ client, kv, drug, project: seed.project }));
   if (open) return { created: false, ...open, url: issueUrl(base, open.key) };
 
   const supply = shortage.supply ?? seededSupply(drug.id);
@@ -67,7 +67,7 @@ export async function ensureShortageIncident({ client, kv, shortage }) {
     issuetype: { id: seed.issueTypes.incident.id },
     summary,
     description: incidentDescription({ drug, shortage: { ...shortage, source }, supply }),
-    labels: [LABELS.app, LABELS.incident, `source-${source}`],
+    labels: [LABELS.app, LABELS.incident, drugLabel(drug), `source-${source}`],
   };
 
   let res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
@@ -79,6 +79,23 @@ export async function ensureShortageIncident({ client, kv, shortage }) {
   const record = { key: issue.key, id: String(issue.id), drugId: drug.id, summary, source, createdAt: new Date().toISOString() };
   await kv.set(P4_KEYS.incident(drug.id), record);
   return { created: true, ...record, url: issueUrl(base, issue.key) };
+}
+
+const drugLabel = (drug) => `drug-${drug.id}`;
+
+/**
+ * The other PharmaGuard installation (Jira vs Confluence) has its own storage, so it may have opened the incident.
+ * Ask Jira for an open incident with this drug's label before creating one; remember it here if found.
+ */
+async function findOpenIncidentInJira({ client, kv, drug, project }) {
+  const jql = `project = "${project.key}" AND labels = "${drugLabel(drug)}" AND statusCategory != Done ORDER BY created DESC`;
+  const res = await client.jira(client.route`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=1`);
+  if (!res.ok) throw new Error(`Could not check Jira for an open shortage incident (${errorMessage(res)}). Try again.`);
+  const issue = res.data?.issues?.[0];
+  if (!issue) return null;
+  const record = { key: issue.key, id: String(issue.id), drugId: drug.id, summary: issue.fields?.summary ?? '', source: 'found-in-jira', createdAt: new Date().toISOString() };
+  await kv.set(P4_KEYS.incident(drug.id), record);
+  return record;
 }
 
 async function findOpenIncident({ client, kv, drugId }) {

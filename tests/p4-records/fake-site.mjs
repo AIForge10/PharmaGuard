@@ -41,6 +41,7 @@ export function fakeSite(opts = {}) {
     admins: ['acc-lead'], // accounts with the ADMINISTER global permission
     projectUsers: ['acc-lead', 'acc-pharmacist'], // accounts with every project permission in every project
     permissionCheckStatus: null, // e.g. 401 when the read:permission:jira scope is missing
+    confluenceStatus: null, // e.g. 403: every Confluence call fails as when the app isn't installed in Confluence
     ...opts,
   };
 
@@ -58,6 +59,7 @@ export function fakeSite(opts = {}) {
     const q = url.searchParams;
     let m;
     if (product === 'confluence') {
+      if (site.confluenceStatus) return resp(site.confluenceStatus, { code: site.confluenceStatus, message: 'The app is not installed on this instance' });
       if (method === 'GET' && p === '/wiki/api/v2/spaces') return resp(200, { results: site.spaces.filter((s) => s.key === q.get('keys')) });
       if (method === 'POST' && p === '/wiki/api/v2/spaces') {
         const sp = { id: String(100 + site.spaces.length), key: body.key, name: body.name, homepageId: '900' };
@@ -99,10 +101,19 @@ export function fakeSite(opts = {}) {
       if (method === 'POST' && p === '/rest/api/3/issue') {
         if (site.labelsHidden && body.fields.labels) return resp(400, { errors: { labels: "Field 'labels' cannot be set." } });
         if (site.issues.length >= site.failIssueCreateAfter) return resp(500, { errorMessages: ['Jira is having a moment'] });
-        const n = site.issues.length + 1;
+        const n = (site.issueCounter = (site.issueCounter ?? 0) + 1); // like Jira, keys are never reused
         const is = { id: String(20000 + n), key: `${body.fields.project.key}-${n}`, fields: body.fields, status: 'new' };
         site.issues.push(is);
         return resp(201, { id: is.id, key: is.key });
+      }
+      if (method === 'GET' && p === '/rest/api/3/search/jql') {
+        const jql = q.get('jql');
+        const label = jql.match(/labels = "([^"]+)"/)?.[1];
+        const found = site.issues
+          .filter((is) => (is.fields.labels ?? []).includes(label) && is.status !== 'done')
+          .sort((a, b) => Number(b.id) - Number(a.id))
+          .map((is) => ({ id: is.id, key: is.key, fields: { summary: is.fields.summary } }));
+        return resp(200, { issues: found.slice(0, Number(q.get('maxResults') ?? 50)) });
       }
       if (method === 'POST' && p === '/rest/api/3/issueLink') {
         if (site.linkThrows > 0) {

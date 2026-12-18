@@ -9,6 +9,7 @@ Branch prefix: `p4/`.
 | `seed/seed-network.js` | Seed: network into storage, Confluence space + policy pages, JSM project, issue types. Idempotent, resumable | ✅ |
 | `jsm/shortage-incident.js` | One open JSM shortage incident per drug | ✅ |
 | `jsm/trigger-shortage.js` | Trigger shortage: checks the clicker's PGS access, then opens the incident | ✅ |
+| `seed/seed-network.js` → `resolveSite()` | Finds PGS / PGPOL from seed state or on the site by key (works from either installation) | ✅ |
 | `permissions.js` | Permission checks before writing as the app (seed: admin; approve and trigger: PGS access) | ✅ |
 | `jira/transfer-tasks.js` | One Jira task per approved leg, linked to the incident; comment on the incident | ✅ |
 | `confluence/incident-brief.js` | Confluence incident brief for an approved plan | ✅ |
