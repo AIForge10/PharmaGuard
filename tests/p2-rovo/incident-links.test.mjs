@@ -19,10 +19,10 @@ test('loads linked work items for the issue in context and forwards the cursor',
 });
 
 test('only a successful empty connection reports an empty page', async () => {
-  const read = (response) => incidentLinks({ context }, async () => response);
+  const read = (response) => incidentLinks({ context }, async () => response, { wait: async () => {}, readJira: async () => ({ ok: false, status: 429 }) });
   assert.deepEqual(await read(success({ data: { jiraWorkItemHierarchy: { edges: [], pageInfo: { hasNextPage: false } } } })),
     { status: 'ready', items: [], nextCursor: null });
-  for (const [status, reason] of [[403, 'access-required'], [429, 'rate-limited'], [503, 'unavailable']]) {
+  for (const [status, reason] of [[403, 'access-required'], [429, 'rate-limited'], [503, 'rate-limited'], [500, 'unavailable']]) {
     assert.deepEqual(await read({ ok: false, status }), { status: reason });
   }
   assert.deepEqual(await read(success({ data: null, errors: [{ message: 'unknown error' }] })), { status: 'unavailable' });
@@ -75,4 +75,86 @@ test('other Teamwork Graph errors are not retried', async () => {
   const result = await incidentLinks({ context }, async () => { calls += 1; return success({ errors: [{ message: 'Forbidden', extensions: { statusCode: 403 } }] }); });
   assert.deepEqual(result, { status: 'access-required' });
   assert.equal(calls, 1);
+});
+
+test('"temporarily unavailable" is retried after a short wait, and only twice', async () => {
+  const busy = success({ errors: [{ message: 'Permission checks are temporarily unavailable. Please retry after a short delay.', extensions: { statusCode: 503 } }] });
+  const ready = success({ data: { jiraWorkItemHierarchy: { edges: [{ node: { id: 't', key: 'PGS-2', summary: 'Transfer' } }], pageInfo: { hasNextPage: false } } } });
+  const waits = [];
+  const wait = async (ms) => { waits.push(ms); };
+
+  let calls = 0;
+  const recovered = await incidentLinks({ context }, async () => (++calls === 1 ? busy : ready), { wait });
+  assert.equal(recovered.status, 'ready');
+  assert.deepEqual(waits, [500]);
+
+  waits.length = 0;
+  calls = 0;
+  const stillBusy = await incidentLinks({ context }, async () => { calls += 1; return busy; }, { wait, readJira: async () => ({ ok: false, status: 503 }) });
+  assert.deepEqual(stillBusy, { status: 'rate-limited' }, 'the panel says "busy, try again" rather than a generic failure');
+  assert.equal(calls, 3, 'one try and two retries');
+  assert.deepEqual(waits, [500, 1500]);
+});
+
+test('a busy answer during the retry without the LINKED filter is retried too', async () => {
+  const seen = [];
+  let unfilteredCalls = 0;
+  const graph = async (query) => {
+    const linked = /kinds: \[LINKED\]/.test(query);
+    seen.push(linked ? 'linked' : 'all');
+    if (linked) return success({ errors: [{ message: 'An operation is not implemented: In evaluation not implemented yet', extensions: { statusCode: 400 } }] });
+    if (++unfilteredCalls === 1) return success({ errors: [{ message: 'Permission checks are temporarily unavailable.', extensions: { statusCode: 503 } }] });
+    return success({ data: { jiraWorkItemHierarchy: { edges: [], pageInfo: { hasNextPage: false } } } });
+  };
+  const result = await incidentLinks({ context }, graph, { wait: async () => {} });
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(seen, ['linked', 'all', 'all']);
+});
+
+test('a busy first page uses Jira links for the context issue, including links in either direction', async () => {
+  const issue = { id: '2', key: 'PGS-2', fields: { summary: 'Transfer' } };
+  let calls = 0;
+  const result = await incidentLinks({ context }, async () => ({ ok: false, status: 429 }), {
+    readJira: async path => {
+      calls++;
+      assert.equal(path.value, '/rest/api/3/issue/10100?fields=issuelinks');
+      return success({ fields: { issuelinks: [{ inwardIssue: issue }, { outwardIssue: issue },
+        { outwardIssue: { ...issue, id: '3', key: 'PGS-3' } }] } });
+    },
+  });
+  assert.equal(calls, 1);
+  assert.deepEqual(result, { status: 'ready', source: 'jira', nextCursor: null,
+    items: [{ id: '2', title: 'PGS-2 Transfer' }, { id: '3', title: 'PGS-3 Transfer' }] });
+});
+
+test('never switches sources on permission denial or on a later graph page', async () => {
+  let calls = 0;
+  const options = { readJira: async () => { calls++; }, wait: async () => {} };
+  const mixed = success({ errors: [503, 403].map(statusCode => ({ extensions: { statusCode } })) });
+  assert.deepEqual(await incidentLinks({ context }, async () => mixed, options), { status: 'access-required' });
+  assert.deepEqual(await incidentLinks({ context, payload: { after: 'c2' } }, async () =>
+    ({ ok: false, status: 429 }), options), { status: 'rate-limited' });
+  assert.equal(calls, 0);
+});
+
+test("Atlassian's real busy answer (a 503 plus a follow-on 500) switches the first page to Jira links", async () => {
+  // Copied from forge logs on one-atlas-gkxd, Dec 18.
+  const busy = success({ errors: [
+    { message: 'Permission checks are temporarily unavailable. Please retry after a short delay.', extensions: { statusCode: 503 } },
+    { message: "The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null value.", extensions: { statusCode: 500 } },
+  ] });
+  let jiraCalls = 0;
+  const readJira = async () => {
+    jiraCalls += 1;
+    return success({ fields: { issuelinks: [{ outwardIssue: { id: '2', key: 'PGS-2', fields: { summary: 'Transfer 120 bags' } } }] } });
+  };
+  const result = await incidentLinks({ context }, async () => busy, { wait: async () => {}, readJira });
+  assert.equal(jiraCalls, 1);
+  assert.deepEqual(result, { status: 'ready', items: [{ id: '2', title: 'PGS-2 Transfer 120 bags' }], nextCursor: null, source: 'jira' });
+
+  // A 500 on its own is not "busy": no switch.
+  jiraCalls = 0;
+  const broken = success({ errors: [{ message: 'Internal error', extensions: { statusCode: 500 } }] });
+  assert.deepEqual(await incidentLinks({ context }, async () => broken, { wait: async () => {}, readJira }), { status: 'unavailable' });
+  assert.equal(jiraCalls, 0);
 });

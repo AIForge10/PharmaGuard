@@ -9,6 +9,7 @@ const messages = {
 };
 
 function IncidentLinks() {
+  const [source, setSource] = useState(null);
   const [items, setItems] = useState([]);
   const [nextCursor, setNextCursor] = useState(null);
   const [page, setPage] = useState({ after: null });
@@ -22,6 +23,7 @@ function IncidentLinks() {
         const result = await invoke('incidentLinks', { after: page.after });
         if (!active) return;
         if (result.status === 'ready') {
+          setSource(result.source ?? 'graph');
           setItems(previous => page.after ? [...previous, ...result.items] : result.items);
           setNextCursor(result.nextCursor);
         }
@@ -36,6 +38,7 @@ function IncidentLinks() {
 
   return (
     <Stack space="space.100">
+      {source === 'jira' && <Text>Showing links from Jira while Teamwork Graph is busy.</Text>}
       {items.map(item => <Text key={item.id}>{item.title}</Text>)}
       {status === 'loading' && <Text>Loading linked work items…</Text>}
       {status === 'ready' && items.length === 0 && <Text>No linked work items visible to you.</Text>}
