@@ -1,9 +1,9 @@
-# Teamwork Graph incident links prototype
+# Linked work items on PGS issues
 
-The first traversal reads Jira work items linked to the incident currently open. P4 creates Jira issue links between the incident and transfer tasks. Other linked work items can appear too. The query runs as the signed-in user and uses the existing `read:graph:issue:jira` scope.
+Open an issue in the PGS project and choose **PharmaGuard linked work items** from the issue’s app actions. The panel shows the titles of linked Jira work items visible to the signed-in user, including transfer tasks created by PharmaGuard. Choose **Show more** to load another page of up to 25 items.
 
-For a Forge Jira issue panel resolver, register the exported `incidentLinks` handler with `resolver.define('incidentLinks', incidentLinks)`. Invoke it from the panel with an optional `after` cursor. A ready result contains up to 25 items and a next cursor when another page is available. Display an empty list as “No linked work items visible to you.” Offer retry on rate limiting or service failure. Treat access-required as a permission or consent issue.
+The UI Kit panel calls the `incidentLinks` resolver. The resolver takes the site and issue ID from the Forge invocation context and calls the curated `jiraWorkItemHierarchy` query with the `LINKED` relationship as the user. It uses the existing `read:graph:issue:jira` scope. An empty successful result has its own message. Access errors, rate limits and service failures offer a retry.
 
-Before enabling the panel, verify a fresh PGS incident, an incident with approved transfer tasks, and a user with limited issue visibility on a development site. Compare visible results with Jira issue links for each user. This branch provides the backend reader and fixture tests for P4 to integrate.
+For a live check, open a PGS incident with approved transfers and compare the panel titles with the linked items in Jira. Repeat on an incident with no links and with a user who can see the incident but has restricted access to a linked item.
 
 [Atlassian curated queries](https://developer.atlassian.com/platform/teamwork-graph/curated-queries/)

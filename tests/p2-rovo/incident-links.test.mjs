@@ -31,3 +31,12 @@ test('only a successful empty connection reports an empty page', async () => {
 test('requires an issue in the invocation context', async () => {
   assert.deepEqual(await incidentLinks({ context: {}, payload: { issueId: '10100' } }), { status: 'no-issue' });
 });
+
+test('the panel resolver rejects an issue supplied only by the client', async () => {
+  const { handler } = await import('../../src/p2-rovo/teamwork-graph/resolver.js');
+  const result = await handler({
+    call: { functionKey: 'incidentLinks', payload: { issueId: '10100' } },
+    context: { cloudId: 'site-id' },
+  });
+  assert.deepEqual(result, { status: 'no-issue' });
+});
