@@ -21,6 +21,10 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
 - [ ] App setup, scopes, install link (0.75)
 - [x] Rovo agent (1): `pharmaguard-agent` with safety-line prompt (first version)
 - [x] Actions (2): `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy`, `approve-plan`
+- [x] FDA → JSM from Rovo (Dec 18): `fda-shortage-status` (GET, reads P3's openFDA snapshot) and
+  `open-shortage-incident` (CREATE, behind Rovo's confirmation card) open or return the drug's JSM incident through
+  P4's Trigger shortage, citing the FDA record. Not MCP tools: outside clients stay read-only, and the MCP list is
+  unchanged.
 - [ ] Approval flow (1): approval saved, policy-checked, behind Rovo's confirmation card (`approval/`); Jira/JSM/Confluence records wait on P4
 - [x] Policy Verifier with citations (1.5): reads the Confluence policy pages, falls back to the bundled samples per policy
 - [x] rovo:mcp tools (0.5): `pharmaguard-mcp` with 4 read-only tools (`mcp/README.md`)
