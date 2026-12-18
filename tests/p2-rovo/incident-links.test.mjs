@@ -136,3 +136,25 @@ test('never switches sources on permission denial or on a later graph page', asy
     ({ ok: false, status: 429 }), options), { status: 'rate-limited' });
   assert.equal(calls, 0);
 });
+
+test("Atlassian's real busy answer (a 503 plus a follow-on 500) switches the first page to Jira links", async () => {
+  // Copied from forge logs on one-atlas-gkxd, Dec 18.
+  const busy = success({ errors: [
+    { message: 'Permission checks are temporarily unavailable. Please retry after a short delay.', extensions: { statusCode: 503 } },
+    { message: "The field at path '/graphStore/cypherQueryV2' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null value.", extensions: { statusCode: 500 } },
+  ] });
+  let jiraCalls = 0;
+  const readJira = async () => {
+    jiraCalls += 1;
+    return success({ fields: { issuelinks: [{ outwardIssue: { id: '2', key: 'PGS-2', fields: { summary: 'Transfer 120 bags' } } }] } });
+  };
+  const result = await incidentLinks({ context }, async () => busy, { wait: async () => {}, readJira });
+  assert.equal(jiraCalls, 1);
+  assert.deepEqual(result, { status: 'ready', items: [{ id: '2', title: 'PGS-2 Transfer 120 bags' }], nextCursor: null, source: 'jira' });
+
+  // A 500 on its own is not "busy": no switch.
+  jiraCalls = 0;
+  const broken = success({ errors: [{ message: 'Internal error', extensions: { statusCode: 500 } }] });
+  assert.deepEqual(await incidentLinks({ context }, async () => broken, { wait: async () => {}, readJira }), { status: 'unavailable' });
+  assert.equal(jiraCalls, 0);
+});
