@@ -60,8 +60,9 @@ Confluence, each installation has its own Forge storage.
 - Delete PharmaGuard's records in Jira and Confluence at any time, like any other content.
 - Uninstall PharmaGuard to start deletion of its Forge storage (section 5).
 - To ask about, access or delete data, contact us at [TEAM: privacy email]. We will respond within 30 days.
-  Personal data requests that come through Atlassian (for example, when an Atlassian account is closed) are handled
-  by Atlassian's platform.
+  Approval records in Forge storage contain the approver’s Atlassian account ID. PharmaGuard currently has no automated process to erase that ID when an account closes.
+
+**[TEAM: Before publishing, implement and verify personal data reporting and erasure for stored approval records. Update this section to describe the verified process.]**
 
 ## 7. Security
 

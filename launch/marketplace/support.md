@@ -16,6 +16,8 @@ Atlassian's Marketplace security bug fix policy. Please don't post security issu
 
 ## Common questions
 
+**[TEAM: Setup instructions pending release verification.]** The current manifest disables the Jira command map. Publish the following setup and seed troubleshooting instructions after verifying the Jira Apps entry, seed and Trigger shortage on a fresh release installation.
+
 **Where do I start?** In Jira, open **Apps → PharmaGuard** and click **Seed demo hospital network** (Jira admins only).
 It creates a shortage project (PGS) in Jira Service Management and, if PharmaGuard can reach Confluence, a sample
 policy space (PGPOL). Then click

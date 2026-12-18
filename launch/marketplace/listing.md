@@ -91,7 +91,9 @@ Confluence. It calls one outside service, the public openFDA drug-shortage feed,
 **Safety line.** Operations support only. No clinical decisions, no patient data, substitutes only from your own
 guidelines, and a pharmacist approves every change.
 
-**Getting started.** Install, open **Apps → PharmaGuard** in Jira, click **Seed demo hospital network**, then
+**[TEAM: Getting started — pending release verification.]** The current manifest disables the Jira command map. Before publishing the map, approval, screenshot and setup claims in this listing, enable the page in the release build and verify the following flow on a fresh installation.
+
+**Proposed instructions after verification.** Install, open **Apps → PharmaGuard** in Jira, click **Seed demo hospital network**, then
 **Trigger shortage** and follow the guided tour. The seed creates a shortage project (PGS) in Jira Service Management
 and, when PharmaGuard can reach Confluence on your site, a sample policy space (PGPOL). The hospital network and
 policies are synthetic samples.
@@ -126,4 +128,5 @@ the same site. **[TEAM: confirm how a Marketplace customer adds that, or keep th
 - [ ] Support contact that someone actually reads until Feb 3, 2027
 - [ ] Security questionnaire answered (`security-questionnaire.md`), including the open items flagged there
 - [ ] Install notes say what works on a Jira-only install (see "Jira and Confluence" above)
+- [ ] Verify the Jira Apps entry, seed, Trigger shortage and map approval on the release build before publishing the corresponding copy and screenshots.
 - [ ] Save the review ticket link for the Devpost form

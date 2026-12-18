@@ -12,6 +12,8 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 | 3 | **Dependency scanning.** `npm audit` shows 0 vulnerabilities (Dec 16). Turn on GitHub Dependabot alerts for the repo so there is an ongoing process. | Question 10 is a **fail** signal without a plan. | Repo owner (P2) |
 | 4 | **Security contact.** Create an account on ecosystem.atlassian.net for whoever is the security contact, and set up a monitored email. | Questions 15–17 and Privacy & Security tab question 21. | Team |
 | 5 | **No dev webtrigger in the production manifest.** P4's `p4DevWebtrigger` handler exists for local testing only; its manifest block must never be merged. | Keeps the answer to question 4 "No". | P4 |
+| 6 | **Account closures.** Approval records retain Atlassian account IDs. Before submission, implement and verify a process for reporting stored personal data and handling erasure instructions, then update the privacy policy. | Privacy policy §6 | Team |
+| 7 | **openFDA key in request URLs.** Review question 13 before submission. The client puts the app key in the HTTPS query string. | Question 13 (fail signal) | P3 and submission owner |
 
 ## 1. Forge app security questionnaire
 
@@ -34,7 +36,7 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 | 10 | Dependencies scanned automatically, with an update plan? (fail) | **Yes, after open item 3** | `npm audit`: 0 vulnerabilities on Dec 16. |
 | 11 | Does the app collect Atlassian credentials (passwords, API tokens)? (fail) | No | |
 | 12 | Does the app collect third-party credentials or tokens? (info) | No | Our own openFDA API key is set by us as an encrypted Forge variable (`forge variables set --encrypt`); users never provide one. |
-| 13 | Secrets in plain text in URLs, source or repos? (fail) | No | `.env` is git-ignored; only `.env.example` with an empty value is committed. |
+| 13 | Secrets in plain text in URLs, source or repos? (fail) | Yes, in outgoing request URLs | The openFDA client reads the app key from a Forge variable and sends it as the `api_key` query parameter over HTTPS. See open item 7. |
 | 14 | Vulnerability scans performed? Which types? (info) | Yes: SCA | `npm audit` and Dependabot (open item 3). |
 | 15 | Read the Marketplace Security Bug Fix policy? (info) | **[TEAM: read it, then Yes]** | |
 | 16 | Plan to notify customers and Atlassian of incidents? (info) | Yes | Email affected sites' admins via support contact and raise an ECOHELP ticket within 24 h of confirming an incident. |
