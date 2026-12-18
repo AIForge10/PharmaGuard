@@ -8,7 +8,7 @@
 //   5. hand the approval to P4's record writers; their result is stored with the approval
 // Approving an already approved plan never changes who approved it or when. If its records were not written (a writer
 // failed, the site wasn't seeded yet, the function timed out), it checks this user too, then runs step 5 again with the saved
-// approval.
+// approval. A Jira-only approval can also fill in a missing brief after Confluence becomes available.
 // `store` is injected ({ get, set }) so tests run without Forge; production uses approval/kvs-store.js.
 import { networkInput } from '../spike/supply-view.js';
 import { loadNetwork } from '../network/network-source.js';
@@ -23,11 +23,13 @@ import { loadPolicies } from '../verifier/policy-source.js';
 // A record write still marked 'writing' after this long was cut off (Forge stops these functions well before a minute).
 const WRITE_LEASE_MS = 60_000;
 
-async function writeRecords({ key, approval, store, writers }) {
+async function writeRecords({ key, approval, store, writers, previousRecords }) {
   try {
     approval.records = await writers.recordApprovedPlan(approval);
   } catch (err) {
-    approval.records = { status: 'failed', message: `Approval saved, but writing the records failed: ${err.message}` };
+    approval.records = previousRecords
+      ? { ...previousRecords, message: `Jira records are saved, but writing the Confluence brief failed: ${err.message}` }
+      : { status: 'failed', message: `Approval saved, but writing the records failed: ${err.message}` };
   }
   await store.set(key, approval, { keyPolicy: 'OVERRIDE' });
 }
@@ -49,14 +51,18 @@ async function alreadyApproved({ key, approval, approverAccountId, store, writer
   let note = '';
   if (inProgress) {
     note = 'Its records are still being written; check again in a minute.';
-  } else if (status !== 'written') {
+  } else if (status !== 'written' || approval.records.brief === null) {
+    const missingBrief = status === 'written';
     const problem = await approverProblem(checkApprover, approverAccountId);
     if (problem) {
-      note = `Its records are not written yet, and you can't retry them: ${problem}`;
+      note = missingBrief
+        ? `Its Confluence brief is missing, and you can't retry it: ${problem}`
+        : `Its records are not written yet, and you can't retry them: ${problem}`;
     } else {
+      const previousRecords = missingBrief ? approval.records : undefined;
       approval.records = { status: 'writing', startedAt: retryAt };
       await store.set(key, approval, { keyPolicy: 'OVERRIDE' }); // so another click waits instead of writing too
-      await writeRecords({ key, approval, store, writers });
+      await writeRecords({ key, approval, store, writers, previousRecords });
       note = approval.records.message ?? '';
     }
   }

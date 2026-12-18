@@ -218,9 +218,9 @@ test('nothing is approved when Jira cannot answer the permission check or the si
 
 test("someone without access can't retry failed records, but a pharmacist still can", async () => {
   const { site, store, key, approve } = await seededSite();
-  site.failIssueCreateAfter = 0;
+  site.issueCreateStatus = 403; // definite rejection; no issue may have been created
   assert.equal((await approve('acc-pharmacist')).records.status, 'failed');
-  site.failIssueCreateAfter = Infinity;
+  site.issueCreateStatus = null;
 
   const refused = await approve('acc-stranger');
   assert.match(refused.answer, /you can't retry them/);

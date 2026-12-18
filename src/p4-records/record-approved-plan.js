@@ -7,12 +7,13 @@
 //   2. one Jira task per leg, linked to the incident
 //   3. a comment on the incident listing the plan and tasks
 //   4. the Confluence incident brief
-// Returns { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }.
+// Returns { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null, message }.
+// brief is null when PharmaGuard can't reach Confluence on the site.
 import { P4_KEYS } from '../shared/storage-keys.js';
 import { ensureShortageIncident } from './jsm/shortage-incident.js';
 import { commentOnIncident, createTransferTasks } from './jira/transfer-tasks.js';
 import { writeIncidentBrief } from './confluence/incident-brief.js';
-import { getSeedState } from './seed/seed-network.js';
+import { resolveSite } from './seed/seed-network.js';
 import { issueUrl, siteBaseUrl } from './site.js';
 import { requireApproverAccess } from './permissions.js';
 
@@ -21,10 +22,8 @@ export function makeRecordApprovedPlan({ client, kv }) {
     if (!approval?.planId || !Array.isArray(approval.legs) || approval.legs.length === 0) {
       throw new Error('recordApprovedPlan needs an approval with a planId and at least one leg.');
     }
-    const seed = await getSeedState(kv);
-    if (!seed.project || !seed.issueTypes || !seed.space) {
-      throw new Error('This site has not been seeded yet. Run "Seed demo hospital network" on the map first.');
-    }
+    // This installation's seed state, or what the seed created on the site (the other installation has its own storage).
+    const seed = await resolveSite({ client, kv });
     // Writes below run as the app, so check the approver's own Jira access first (fails closed).
     await requireApproverAccess({ client, accountId: approval.approvedBy, project: seed.project });
 
@@ -38,6 +37,7 @@ export function makeRecordApprovedPlan({ client, kv }) {
         client,
         kv,
         shortage: { drugId: approval.drugId, source: 'approval' },
+        site: seed,
       });
       progress.incident = { key: inc.key, id: inc.id };
       await save();
@@ -63,7 +63,8 @@ export function makeRecordApprovedPlan({ client, kv }) {
       await save();
     }
 
-    if (!progress.brief) {
+    // No Confluence for PharmaGuard on this site (e.g. a Jira-only Marketplace install): skip the brief, say so.
+    if (!progress.brief && seed.space) {
       progress.brief = await writeIncidentBrief({ client, seed, base, approval, incident, tasks: progress.tasks });
       await save();
     }
@@ -74,9 +75,12 @@ export function makeRecordApprovedPlan({ client, kv }) {
       status: 'written',
       incident: { key: incident.key, url: incident.url },
       tasks: progress.tasks.map(({ key: k, url, from, to }) => ({ key: k, url, from, to })),
-      brief: { id: progress.brief.id, url: progress.brief.url },
+      brief: progress.brief ? { id: progress.brief.id, url: progress.brief.url } : null,
       message:
-        `Recorded on incident ${incident.key}: transfer tasks ${taskKeys} and a Confluence incident brief.` +
+        `Recorded on incident ${incident.key}: transfer tasks ${taskKeys}` +
+        (progress.brief
+          ? ' and a Confluence incident brief.'
+          : '. No Confluence incident brief: the Confluence policy space is unavailable to PharmaGuard.') +
         (unlinked.length ? ` Could not link ${unlinked.join(', ')} to the incident; link them by hand.` : ''),
     };
   };

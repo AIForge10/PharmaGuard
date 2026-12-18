@@ -29,15 +29,18 @@ export default function SeedButton({ onSeeded, onIncident }) {
   const [checking, setChecking] = useState(true);
   const [busy, setBusy] = useState(null); // null | 'seeding' | 'triggering'
   const [completed, setCompleted] = useState([]);
+  const [confluenceSkipped, setConfluenceSkipped] = useState(false);
   const [projectKind, setProjectKind] = useState(null);
   const [incident, setIncident] = useState(null);
   const [error, setError] = useState(null);
   const seeded = allDone(completed);
+  const jiraReady = completed.includes('project') && completed.includes('issueTypes');
 
   useEffect(() => {
     call('p4.seedStatus').then((r) => {
       if (r.ok) {
         setCompleted(r.state?.completed ?? []);
+        setConfluenceSkipped(r.state?.confluence?.available === false);
         setProjectKind(r.state?.project?.kind ?? null);
       } else {
         setError(`Couldn't read the seed status: ${r.error}`);
@@ -54,6 +57,7 @@ export default function SeedButton({ onSeeded, onIncident }) {
         const r = await call('p4.seedDemo');
         if (!r.ok) return setError(r.error);
         setCompleted(r.state.completed);
+        setConfluenceSkipped(r.state.confluence?.available === false);
         if (r.failed) return setError(r.state.errors.map((e) => `${STEPS[e.step] ?? e.step}: ${e.message}`).join('\n'));
         if (r.done) {
           setProjectKind(r.state.project?.kind ?? null);
@@ -84,20 +88,23 @@ export default function SeedButton({ onSeeded, onIncident }) {
 
   return (
     <div style={{ padding: 16, maxWidth: 440 }}>
-      {!seeded && (
+      {(!seeded || confluenceSkipped) && (
         <button onClick={seed} disabled={busy !== null}>
-          {busy === 'seeding' ? 'Seeding…' : 'Seed demo hospital network'}
+          {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : 'Seed demo hospital network'}
         </button>
       )}
       <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
         {Object.entries(STEPS).map(([key, label]) => (
           <li key={key}>
-            {completed.includes(key) ? '✓' : '○'} {label}
+            {confluenceSkipped && ['space', 'policyPages'].includes(key)
+              ? 'Skipped:'
+              : completed.includes(key) ? '✓' : '○'} {label}
           </li>
         ))}
       </ul>
+      {confluenceSkipped && <p>Confluence is unavailable. You can use Jira with the bundled sample policies and retry Confluence setup when it becomes available.</p>}
       {projectKind === 'jira' && <p>This site has no Jira Service Management, so shortage incidents go to a Jira project instead.</p>}
-      {seeded && (
+      {jiraReady && (
         <button onClick={trigger} disabled={busy !== null}>
           {busy === 'triggering' ? 'Opening incident…' : 'Trigger shortage'}
         </button>
