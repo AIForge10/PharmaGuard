@@ -95,6 +95,7 @@ test('find-transfer avoids the blocked route and respects safety stock and whole
   assert.ok(r.legs.every((l) => l.units % 12 === 0));
   assert.ok(r.outcome.every((h) => h.daysOfSupplyWithPlan >= 3));
   assert.match(r.source, /LP solver/);
+  assert.doesNotMatch(r.source, /src\//);
   assert.deepEqual(r.blockedMovesAvoided.map((b) => b.citation), ['PG-CC §3.2']);
   assert.equal(r.approvalRequired.citation, 'PG-TR §5.1');
   assert.deepEqual(r.shortfalls, []);
