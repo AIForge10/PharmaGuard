@@ -19,6 +19,17 @@ app:
       - policy
 
 modules:
+  jira:issuePanel:
+    - key: pharmaguard-incident-links
+      title: PharmaGuard linked work items
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: incident-links-ui
+      render: native
+      resolver:
+        function: incident-links
+      displayConditions:
+        projectKey: PGS
+
   # ---- P2 · Rovo agent -------------------------------------------------------
   rovo:agent:
     - key: pharmaguard-agent
@@ -185,6 +196,8 @@ modules:
 
   # ---- Functions ---------------------------------------------------------------
   function:
+    - key: incident-links
+      handler: p2-rovo/teamwork-graph/resolver.handler
     - key: who-runs-out-next-fn
       handler: index.whoRunsOutNext
     - key: days-of-supply-fn
@@ -222,6 +235,10 @@ modules:
   # resources:
   #   - key: command-map
   #     path: static/command-map/build
+
+resources:
+  - key: incident-links-ui
+    path: src/p2-rovo/teamwork-graph/panel.jsx
 
 permissions:
   scopes:
