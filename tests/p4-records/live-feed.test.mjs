@@ -203,3 +203,54 @@ test('the Forge entry points still return the plain action results outside Forge
   assert.deepEqual(await whoRunsOutNext({}), await rawWhoRunsOutNext({}));
   assert.equal((await findTransfer({})).planId, (await rawFindTransfer({})).planId);
 });
+
+// ---------- FDA → JSM from Rovo (#33) ----------
+import { fdaShortageStatus as rawFdaStatus, openShortageIncident as rawOpenIncident } from '../../src/p2-rovo/actions/open-shortage-incident.js';
+import { SEED_INVENTORY } from '../../src/p4-records/seed/seed-data.generated.js';
+
+const SALINE_ID = SEED_INVENTORY.drugs.find((d) => d.demoShortage).id;
+const fdaSnapshot = async () => ({
+  source: 'live',
+  asOf: '2026-12-18T10:00:00.000Z',
+  matches: [
+    {
+      drug: { id: SALINE_ID },
+      record: {
+        status: 'Current',
+        availability: 'Limited Availability',
+        company_name: 'Baxter Healthcare',
+        generic_name: 'Sodium Chloride 0.9% Injection',
+        update_date: '12/10/2026',
+        initial_posting_date: '01/05/2022',
+        package_ndc: '0338-0049-04',
+      },
+    },
+  ],
+  summary: 'the live openFDA drug shortages feed, refreshed 2026-12-18',
+});
+
+test('Scout: the openFDA check is an info event with the FDA status', async () => {
+  const [e] = AGENT_EVENTS.fdaShortageStatus(await rawFdaStatus({}, undefined, { getSnapshot: fdaSnapshot }));
+  assertValidEvents([e]);
+  assert.equal(e.actor, 'scout');
+  assert.equal(e.kind, 'info');
+  assert.equal(e.detail.shortageListed, true);
+  assert.equal(e.detail.fda.status, 'Current');
+  const [bad] = AGENT_EVENTS.fdaShortageStatus(await rawFdaStatus({ drug: 'aspirin' }, undefined, { getSnapshot: fdaSnapshot }));
+  assert.match(bad.subject, /Could not check openFDA/);
+});
+
+test('Scout: opening the incident from Rovo is shortage.detected; a refusal is info', async () => {
+  const trigger = async () => ({ ok: true, incident: { created: true, key: 'PGS-7', url: 'https://x/browse/PGS-7', summary: 'Drug shortage' } });
+  const opened = await rawOpenIncident({}, { accountId: 'acc-pharmacist' }, { getSnapshot: fdaSnapshot, trigger });
+  const [e] = AGENT_EVENTS.openShortageIncident(opened);
+  assertValidEvents([e]);
+  assert.equal(e.kind, 'shortage.detected');
+  assert.equal(e.detail.incident.key, 'PGS-7');
+  assert.equal(e.detail.created, true);
+
+  const refused = await rawOpenIncident({}, { accountId: 'acc-x' }, { getSnapshot: fdaSnapshot, trigger: async () => ({ ok: false, error: 'You need CREATE_ISSUES in PGS.' }) });
+  const [r] = AGENT_EVENTS.openShortageIncident(refused);
+  assert.equal(r.kind, 'info');
+  assert.match(r.subject, /Could not open the shortage incident: You need CREATE_ISSUES/);
+});

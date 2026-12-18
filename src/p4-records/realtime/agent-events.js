@@ -6,7 +6,8 @@
 //   AGENT_EVENTS.<step>(result)         the events for one step (pure, tested in tests/p4-records/live-feed.test.mjs)
 //
 // Who emits what:
-//   Scout        who-runs-out-next, days-of-supply, Trigger shortage      info, shortage.detected
+//   Scout        who-runs-out-next, days-of-supply, fda-shortage-status,  info
+//                open-shortage-incident, Trigger shortage                 shortage.detected
 //   Verifier     check-policy                                            policy.checked
 //   Optimizer    find-transfer                                           plan.proposed
 //   Pharmacist   approve-plan (Rovo card or the map's Approve button)     plan.approved
@@ -126,6 +127,47 @@ export const AGENT_EVENTS = {
       events.push({ actor: 'coordinator', kind: 'info', planId, subject: rec.message, detail: { error: true }, source: 'p4-records/record-approved-plan' });
     }
     return events;
+  },
+
+  /** Rovo action fda-shortage-status: what openFDA lists for the shortage drug (read-only). */
+  fdaShortageStatus(r) {
+    const source = `${ACTIONS}/open-shortage-incident`;
+    if (r?.error) return failed('scout', 'Could not check openFDA', r, source);
+    return [
+      {
+        actor: 'scout',
+        kind: 'info',
+        subject: r?.answer,
+        detail: {
+          drug: r?.drug,
+          shortageListed: Boolean(r?.shortageListed),
+          fda: r?.fda ? { status: r.fda.status, updated: r.fda.updated, url: r.fda.url } : null,
+          fdaSource: r?.fdaSource ?? null,
+        },
+        source,
+      },
+    ];
+  },
+
+  /** Rovo action open-shortage-incident: P4's trigger with the FDA record, behind Rovo's confirmation card. */
+  openShortageIncident(r) {
+    const source = `${ACTIONS}/open-shortage-incident`;
+    if (r?.error || !r?.incident?.key) return failed('scout', 'Could not open the shortage incident', { error: r?.error ?? 'no incident returned' }, source);
+    const inc = r.incident;
+    return [
+      {
+        actor: 'scout',
+        kind: 'shortage.detected',
+        subject: r.answer,
+        detail: {
+          incident: { key: inc.key, url: inc.url },
+          created: Boolean(inc.created),
+          drug: r.drug,
+          fda: r.fda ? { status: r.fda.status, updated: r.fda.updated, url: r.fda.url } : null,
+        },
+        source,
+      },
+    ];
   },
 
   /** P4 resolver p4.triggerShortage: { ok, incident } or { ok: false, error }. */
