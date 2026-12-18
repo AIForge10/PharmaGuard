@@ -1,0 +1,171 @@
+// Owner: P4 · Records and launch
+// Turns what each agent step returned into live-feed events (agent-event.schema.json), and wraps Forge handlers so they
+// publish those events without any change to the handlers themselves.
+//
+//   withAgentEvent(handler, toEvents)   same arguments, same result; publishes toEvents(result, args) afterwards
+//   AGENT_EVENTS.<step>(result)         the events for one step (pure, tested in tests/p4-records/live-feed.test.mjs)
+//
+// Who emits what:
+//   Scout        who-runs-out-next, days-of-supply, Trigger shortage      info, shortage.detected
+//   Verifier     check-policy                                            policy.checked
+//   Optimizer    find-transfer                                           plan.proposed
+//   Pharmacist   approve-plan (Rovo card or the map's Approve button)     plan.approved
+//   Coordinator  the records P4 wrote for the approval                   records.written
+//   System       seed finished                                           info
+// P3's scheduled openFDA refresh can add `shortage.refreshed` with one publishAgentEvent call.
+import { publishAgentEvent } from './publish-event.js';
+
+const ACTIONS = 'p2-rovo/actions';
+const legSummary = (legs = []) => legs.map(({ from, to, units, cases }) => ({ from, to, units, cases }));
+const totalUnits = (legs = []) => legs.reduce((n, l) => n + (Number(l.units) || 0), 0);
+const failed = (actor, what, result, source) => [{ actor, kind: 'info', subject: `${what}: ${result.error}`, detail: { error: true }, source }];
+
+export const AGENT_EVENTS = {
+  whoRunsOutNext(r) {
+    const source = `${ACTIONS}/who-runs-out-next`;
+    if (r?.error) return failed('scout', 'Could not rank hospitals', r, source);
+    const first = r?.ranking?.[0];
+    return [
+      {
+        actor: 'scout',
+        kind: 'info',
+        subject: r?.answer,
+        detail: {
+          hospitalsBelowSafetyStock: r?.hospitalsBelowSafetyStock ?? 0,
+          first: first ? { hospitalId: first.hospitalId, hospitalName: first.hospitalName, daysOfSupply: first.daysOfSupply, status: first.status } : null,
+        },
+        source,
+      },
+    ];
+  },
+
+  daysOfSupply(r) {
+    const source = `${ACTIONS}/days-of-supply`;
+    if (r?.error) return failed('scout', 'Could not read days of supply', r, source);
+    const one = (h) => `${h.hospitalName}: ${h.daysOfSupply} days of supply (${h.status})`;
+    const subject = Array.isArray(r?.hospitals)
+      ? `Days of supply for ${r.hospitals.length} hospitals. Lowest: ${r.hospitals[0] ? one(r.hospitals[0]) : 'none'}.`
+      : r?.hospitalName
+        ? `${one(r)}.`
+        : 'Days of supply checked.';
+    return [{ actor: 'scout', kind: 'info', subject, source }];
+  },
+
+  checkPolicy(r) {
+    const source = `${ACTIONS}/check-policy`;
+    if (r?.error) return failed('verifier', 'Policy check failed', r, source);
+    const blocked = r?.blockedBy ?? r?.blockedMoves ?? [];
+    return [
+      {
+        actor: 'verifier',
+        kind: 'policy.checked',
+        subject: r?.answer,
+        detail: {
+          allowed: typeof r?.allowed === 'boolean' ? r.allowed : null,
+          citations: [...new Set(blocked.map((b) => b.citation).filter(Boolean))],
+          policySources: r?.policySources?.summary ?? null,
+        },
+        source,
+      },
+    ];
+  },
+
+  findTransfer(r) {
+    const source = `${ACTIONS}/find-transfer`;
+    if (r?.error) return failed('optimizer', 'No plan', r, source);
+    if (!r?.planId) return [{ actor: 'optimizer', kind: 'info', subject: r?.answer ?? 'No transfer needed.', source }];
+    const legs = legSummary(r.legs);
+    return [
+      {
+        actor: 'optimizer',
+        kind: 'plan.proposed',
+        planId: r.planId,
+        subject: `Proposed ${r.planId}: ${legs.length} transfer${legs.length === 1 ? '' : 's'}, ${totalUnits(legs)} units. Waiting for a pharmacist.`,
+        detail: {
+          drug: r.drug,
+          legs,
+          blockedMovesAvoided: (r.blockedMovesAvoided ?? []).map(({ from, to, citation }) => ({ from, to, citation })),
+        },
+        source,
+      },
+    ];
+  },
+
+  approvePlan(r) {
+    const source = `${ACTIONS}/approve-plan`;
+    if (!r?.approved) return failed('pharmacist', 'Not approved', { error: r?.error ?? 'unknown reason' }, source);
+    const planId = r.planId ?? r.approval?.planId;
+    const legs = legSummary(r.legs ?? r.approval?.legs);
+    const events = [];
+    if (!r.alreadyApproved) {
+      events.push({
+        actor: 'pharmacist',
+        kind: 'plan.approved',
+        planId,
+        drugId: r.approval?.drugId,
+        subject: `Pharmacist approved ${planId}: ${legs.length} transfer${legs.length === 1 ? '' : 's'}, ${totalUnits(legs)} units.`,
+        detail: { legs },
+        source,
+      });
+    }
+    const rec = r.records;
+    if (rec?.status === 'written') {
+      events.push({
+        actor: 'coordinator',
+        kind: 'records.written',
+        planId,
+        subject: rec.message ?? `Records written on ${rec.incident?.key}.`,
+        detail: {
+          incident: rec.incident ?? null,
+          tasks: (rec.tasks ?? []).map(({ key, url, from, to }) => ({ key, url, from, to })),
+          brief: rec.brief ?? null,
+        },
+        source: 'p4-records/record-approved-plan',
+      });
+    } else if (rec?.status === 'failed') {
+      events.push({ actor: 'coordinator', kind: 'info', planId, subject: rec.message, detail: { error: true }, source: 'p4-records/record-approved-plan' });
+    }
+    return events;
+  },
+
+  /** P4 resolver p4.triggerShortage: { ok, incident } or { ok: false, error }. */
+  triggerShortage(r) {
+    const source = 'p4-records/jsm/trigger-shortage';
+    if (!r?.ok) return failed('scout', 'Could not open the shortage incident', r, source);
+    const inc = r.incident ?? {};
+    return [
+      {
+        actor: 'scout',
+        kind: 'shortage.detected',
+        drugId: inc.drugId,
+        subject: `${inc.created ? 'Opened' : 'Already open:'} ${inc.key}${inc.summary ? ` ${inc.summary}` : ''}`,
+        detail: { incident: { key: inc.key, url: inc.url }, created: Boolean(inc.created) },
+        source,
+      },
+    ];
+  },
+
+  /** P4 resolver p4.seedDemo: emits once, when the seed reports done. */
+  seedDemo(r) {
+    if (!r?.ok || !r.done) return [];
+    return [{ actor: 'system', kind: 'info', subject: 'Demo hospital network seeded (synthetic data).', source: 'p4-records/seed/seed-network' }];
+  },
+};
+
+/**
+ * Wraps a Forge handler: calls it with the same arguments, returns its result unchanged, then publishes the events
+ * for that result. A thrown handler error is re-thrown untouched. Publishing never throws.
+ */
+export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent } = {}) {
+  return async function instrumented(...args) {
+    const result = await handler(...args);
+    let events = [];
+    try {
+      events = toEvents(result, args) ?? [];
+    } catch {
+      events = [];
+    }
+    for (const e of events) await publish(e); // in order, so the feed shows approval before records
+    return result;
+  };
+}
