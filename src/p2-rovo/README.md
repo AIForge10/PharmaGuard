@@ -58,7 +58,12 @@ Done (Dec 16):
 - **Review fixes for PR #6** (Dec 16): policy pages are read only from the trusted space (`PGPOL`, or `POLICY_SPACE_KEY`;
   development uses `PG`), and fail closed: a page missing a rule or with an unreadable number is not used, the answer
   starts with a warning, and `find-transfer` / `approve-plan` refuse to plan on unreadable rules.
-- 114 tests (`npm test`, P2 + P3 + P4).
+- **Seeded network** (Dec 17): every action reads hospitals, stock and routes from P4's seed in Forge storage
+  (`network/network-source.js`, key `p4:network`), so Rovo, the solver and the map use the same numbers. Before the site
+  is seeded it uses the built-in demo copy (`spike/demo-network.js`) and every answer says so in `networkSource`.
+  Each installation has its own storage, so seed from Jira and use the Jira agent. The Seed button needs P1's map
+  (`jira:globalPage`) in the manifest; until then every site shows the built-in copy (same numbers).
+- 119 tests (`npm test`, P2 + P3 + P4).
 
 How the policy pages get in: `data/policies/*.md` is the source. `npm run build:policies` bundles it as the fallback
 (a test fails if you forget); `npm run publish:policies` or P4's seed puts it in Confluence, where hospitals edit it.

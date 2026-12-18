@@ -2,10 +2,12 @@
 // Rovo action `who-runs-out-next`: ranks hospitals by days of supply, lowest first, with evidence.
 // Read-only (actionVerb GET). Must stay well under ~10 s, so it never calls outside services.
 import { networkSupply } from '../spike/supply-view.js';
+import { loadNetwork } from '../network/network-source.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 
-export async function whoRunsOutNext() {
-  const ranked = networkSupply();
+export async function whoRunsOutNext(payload = {}, context, { loadNet = loadNetwork } = {}) {
+  const net = await loadNet();
+  const ranked = networkSupply(net);
   const belowSafety = ranked.filter((h) => h.status === 'red');
   return {
     answer: belowSafety.length
@@ -13,6 +15,7 @@ export async function whoRunsOutNext() {
       : 'No hospital is below safety stock.',
     hospitalsBelowSafetyStock: belowSafety.length,
     ranking: ranked,
+    networkSource: net.summary,
     notice: SYNTHETIC_NOTICE,
   };
 }

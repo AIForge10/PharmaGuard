@@ -11,6 +11,7 @@
 // approval. A Jira-only approval can also fill in a missing brief after Confluence becomes available.
 // `store` is injected ({ get, set }) so tests run without Forge; production uses approval/kvs-store.js.
 import { networkInput } from '../spike/supply-view.js';
+import { loadNetwork } from '../network/network-source.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { routeKey, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
@@ -65,10 +66,12 @@ async function alreadyApproved({ key, approval, approverAccountId, store, writer
       note = approval.records.message ?? '';
     }
   }
+  const networkSource = approval.networkSource ?? 'The network source was not recorded for this approval.';
   return {
     approved: true,
     alreadyApproved: true,
-    answer: `${approval.planId} was already approved on ${approval.approvedAt}. ${note}`.trim(),
+    networkSource,
+    answer: `${approval.planId} was already approved on ${approval.approvedAt}. ${note ? note + ' ' : ''}${networkSource}`,
     records: approval.records,
     approval,
     notice: SYNTHETIC_NOTICE,
@@ -100,12 +103,14 @@ export async function approvePlan({
   writers = PENDING_WRITERS,
   checkApprover = async () => {}, // production passes approver-check.js
   load = loadPolicies,
+  loadNet = loadNetwork,
   now = () => new Date().toISOString(),
 }) {
   if (!planId) return { approved: false, error: 'Which plan? Give the plan ID that find-transfer returned (for example TP-1a2b3c4d).' };
   if (!approverAccountId) return { approved: false, error: 'Approval needs a signed-in user; PharmaGuard could not tell who is approving.' };
 
-  const input = networkInput();
+  const network = await loadNet();
+  const input = networkInput(network);
   const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
   if (verification.problems.length) {
@@ -146,6 +151,7 @@ export async function approvePlan({
       .filter((m) => plan.legs.some((l) => l.to === m.to))
       .map(({ from, to, citation, reason }) => ({ from, to, citation, reason })),
     planner: plan.planner,
+    networkSource: network.summary,
     policySources: policies.sources.map(({ policyId, from, source }) => ({ policyId, from, source })),
     records: { status: 'writing', startedAt: approvedAt },
   };
@@ -163,9 +169,10 @@ export async function approvePlan({
   const legs = plan.legs.map((l) => `${l.units} units ${l.fromName} → ${l.toName}`).join('; ');
   return {
     approved: true,
-    answer: `Approved ${planId}: ${legs}. Approval recorded under ${rule?.citation ?? 'PG-TR §5.1'}; the receiving pharmacists confirm on the Jira tasks. ${approval.records.message ?? ''}`.trim(),
+    answer: `Approved ${planId}: ${legs}. Approval recorded under ${rule?.citation ?? 'PG-TR §5.1'}; the receiving pharmacists confirm on the Jira tasks. ${network.summary} ${approval.records.message ?? ''}`.trim(),
     planId,
     approvedAt: approval.approvedAt,
+    networkSource: approval.networkSource,
     legs: plan.legs,
     records: approval.records,
     notice: SYNTHETIC_NOTICE,
