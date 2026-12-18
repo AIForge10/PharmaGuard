@@ -1,0 +1,150 @@
+// Owner: P2 · Rovo agents
+// The FDA → JSM step, from Rovo:
+//   fda-shortage-status    (actionVerb GET) what the latest openFDA snapshot says about the shortage drug. Read-only.
+//   open-shortage-incident (actionVerb CREATE: Rovo asks the user to confirm before it runs) opens the drug's JSM
+//                          shortage incident, or returns the one already open, citing that FDA record.
+// The FDA record comes from P3's Scout snapshot in Forge storage (refreshed hourly), never from a call to openFDA
+// during the action; without a usable snapshot it uses P3's bundled offline snapshot and says so. The incident is
+// opened by P4's "Trigger shortage", which first checks that the signed-in user may browse and create issues in the
+// shortage project (fails closed). The user always comes from Forge's context, never from the inputs.
+import { kvs } from '@forge/kvs';
+import { P3_KEYS } from '../../shared/storage-keys.js';
+import { matchRecords } from '../../p3-data-solver/scout/formulary-match.js';
+import { CACHED_RESULTS, CACHED_SNAPSHOT } from '../../p3-data-solver/scout/cached-snapshot.js';
+import { triggerShortage } from '../../p4-records/handlers.js';
+import { SEED_INVENTORY } from '../../p4-records/seed/seed-data.generated.js';
+import { SYNTHETIC_NOTICE } from '../safety.js';
+
+const OPENFDA_SHORTAGES = 'https://api.fda.gov/drug/shortages.json';
+// Most pressing first; "Resolved" records are not a shortage and are never cited.
+const STATUS_RANK = { current: 0, 'to be discontinued': 1 };
+
+const norm = (s) => (s ?? '').toString().trim().toLowerCase();
+const day = (d) => d?.slice(0, 10);
+
+/** The seeded drug the user means (ID, name, short name or FDA generic name), or the demo shortage drug. */
+export function findDrug(query, drugs = SEED_INVENTORY.drugs) {
+  const q = norm(query);
+  if (!q) return drugs.find((d) => d.demoShortage) ?? drugs[0];
+  const names = (d) => [d.id, d.name, d.shortName, d.fdaGenericName].map(norm).filter(Boolean);
+  return drugs.find((d) => names(d).includes(q)) ?? drugs.find((d) => names(d).some((n) => n.includes(q) || q.includes(n)));
+}
+
+/**
+ * The FDA snapshot to cite: P3's latest refresh from Forge storage, else P3's bundled offline snapshot.
+ * @returns { source: 'live'|'cached', asOf, matches: [{ drug, record }], summary }
+ */
+export async function loadFdaSnapshot({ get = (key) => kvs.get(key) } = {}) {
+  let why = 'the hourly openFDA refresh has not run on this site yet';
+  try {
+    const snap = await get(P3_KEYS.fdaSnapshot);
+    if (Array.isArray(snap?.matches) && snap.asOf) {
+      const live = snap.sourceKind === 'openfda-live';
+      return {
+        source: live ? 'live' : 'cached',
+        asOf: snap.asOf,
+        matches: snap.matches,
+        summary: live
+          ? `the live openFDA drug shortages feed, refreshed ${day(snap.asOf)}`
+          : `PharmaGuard's cached openFDA snapshot from ${day(snap.cachedBundledAt) ?? 'its build'} (the live feed could not be read at the ${day(snap.asOf)} refresh)`,
+      };
+    }
+    if (snap) why = 'the saved openFDA snapshot is unreadable';
+  } catch (err) {
+    why = `Forge storage could not be read (${err?.message ?? err})`;
+  }
+  return {
+    source: 'cached',
+    asOf: CACHED_SNAPSHOT?.bundledAt,
+    matches: matchRecords(CACHED_RESULTS),
+    summary: `PharmaGuard's bundled openFDA snapshot from ${day(CACHED_SNAPSHOT?.bundledAt) ?? 'its build'}, because ${why}`,
+  };
+}
+
+// openFDA dates are MM/DD/YYYY. Returns YYYY-MM-DD, or the text as given.
+export function isoDate(us) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(us ?? '');
+  return m ? `${m[3]}-${m[1]}-${m[2]}` : us;
+}
+
+/** The FDA record to cite for a drug: the most pressing status, then the most recently updated. Null if none. */
+export function pickFdaRecord(matches, drugId) {
+  const records = (matches ?? [])
+    .filter((m) => m?.drug?.id === drugId && norm(m.record?.status) in STATUS_RANK)
+    .map((m) => m.record)
+    .sort((a, b) => STATUS_RANK[norm(a.status)] - STATUS_RANK[norm(b.status)] || String(isoDate(b.update_date)).localeCompare(String(isoDate(a.update_date))));
+  const r = records[0];
+  if (!r) return null;
+  return {
+    status: r.status,
+    availability: r.availability,
+    company: r.company_name,
+    genericName: r.generic_name,
+    presentation: r.presentation,
+    updated: isoDate(r.update_date),
+    firstPosted: isoDate(r.initial_posting_date),
+    // A query anyone can open to see the same record on openFDA.
+    url: r.package_ndc ? `${OPENFDA_SHORTAGES}?search=${encodeURIComponent(`package_ndc:"${r.package_ndc}"`)}` : undefined,
+    otherRecords: records.length - 1,
+  };
+}
+
+function fdaSentence(drug, fda, snap) {
+  if (!fda) return `openFDA lists no current shortage for ${drug.name} in ${snap.summary}.`;
+  const detail = [fda.company, fda.updated && `updated ${fda.updated}`].filter(Boolean).join(', ');
+  const others = fda.otherRecords ? ` ${fda.otherRecords} other record(s) also match this drug.` : '';
+  return `openFDA lists ${fda.genericName} as "${fda.status}"${detail ? ` (${detail})` : ''}, from ${snap.summary}.${others}`;
+}
+
+async function lookUp(query, getSnapshot) {
+  const drug = findDrug(query);
+  if (!drug) return { error: `"${query}" is not on PharmaGuard's formulary.`, drugs: SEED_INVENTORY.drugs.map((d) => d.name) };
+  const snap = await getSnapshot();
+  return { drug, snap, fda: pickFdaRecord(snap.matches, drug.id) };
+}
+
+export async function fdaShortageStatus(payload = {}, context, { getSnapshot = loadFdaSnapshot } = {}) {
+  const found = await lookUp(payload.drug, getSnapshot);
+  if (found.error) return found;
+  const { drug, snap, fda } = found;
+  return {
+    answer: fdaSentence(drug, fda, snap),
+    drug: drug.name,
+    shortageListed: Boolean(fda),
+    fda,
+    fdaSource: snap.summary,
+    notice: SYNTHETIC_NOTICE,
+  };
+}
+
+export async function openShortageIncident(payload = {}, context, { getSnapshot = loadFdaSnapshot, trigger = triggerShortage } = {}) {
+  const found = await lookUp(payload.drug, getSnapshot);
+  if (found.error) return found;
+  const { drug, snap, fda } = found;
+
+  // P4 shows an FDA status only for 'live' | 'cached' records; without one the incident is labelled a demo trigger.
+  const shortage = fda
+    ? { drugId: drug.id, source: snap.source, fdaStatus: fda.status, recordDate: fda.updated, fdaUrl: fda.url }
+    : { drugId: drug.id };
+  const result = await trigger({ payload: shortage, context });
+  if (!result?.ok || !result.incident?.key) {
+    const error = result?.error ?? 'The shortage incident could not be opened.';
+    return { error, answer: `No shortage incident was opened: ${error}`, fda, fdaSource: snap.summary };
+  }
+
+  const { created, key, url, summary } = result.incident;
+  const opened = created
+    ? `Opened shortage incident ${key}: ${summary}.`
+    : `Shortage incident ${key} is already open for this drug (${summary}), so no new incident was opened.`;
+  const cites = fda
+    ? `It cites this FDA record: ${fdaSentence(drug, fda, snap)}`
+    : `${fdaSentence(drug, fda, snap)} The incident is labelled a demo trigger, with no FDA status.`;
+  return {
+    answer: `${opened} ${cites}`,
+    incident: { key, url, created: Boolean(created), summary },
+    drug: drug.name,
+    fda,
+    fdaSource: snap.summary,
+    notice: SYNTHETIC_NOTICE,
+  };
+}

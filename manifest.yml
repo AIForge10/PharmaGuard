@@ -59,6 +59,12 @@ modules:
           as stock moving: the receiving pharmacists confirm on the Jira tasks.
           When records.status is "written" and records.brief is null, report the Jira incident and
           tasks, and explain why the Confluence brief was skipped using records.message.
+        - Answer "is there an FDA shortage?" with fda-shortage-status: report its answer, including
+          the status, company, update date and fdaSource exactly as returned.
+        - Open a shortage incident with open-shortage-incident only when the user asks to open or
+          raise one. Report the incident key and link, whether it was newly opened or already open,
+          and the FDA record it cites. If it returns an error (for example missing Jira access),
+          say so plainly.
 
         Rules you never break:
         - You support operations only. You never make clinical decisions, never recommend
@@ -81,6 +87,8 @@ modules:
         - find-transfer
         - check-policy
         - approve-plan
+        - fda-shortage-status
+        - open-shortage-incident
       skills:
         - shortage-playbook
 
@@ -169,6 +177,36 @@ modules:
           required: true
           description: The planId from find-transfer, for example TP-1a2b3c4d.
 
+    - key: fda-shortage-status
+      name: FDA shortage status
+      function: fda-shortage-status-fn
+      actionVerb: GET
+      description: >
+        Says whether openFDA's drug shortages feed lists the shortage drug, with
+        its status, company and update date, from the app's latest openFDA
+        snapshot. Use when asked about FDA shortages or before opening an incident.
+      inputs:
+        drug:
+          title: Drug
+          type: string
+          required: false
+          description: Drug name or ID. Leave empty for the network's shortage drug.
+
+    - key: open-shortage-incident
+      name: Open shortage incident
+      function: open-incident-fn
+      actionVerb: CREATE
+      description: >
+        Opens the drug's shortage incident in the Jira Service Management shortage
+        project, citing the latest openFDA record, or returns the incident already
+        open. Use only when the user asks to open or raise a shortage incident.
+      inputs:
+        drug:
+          title: Drug
+          type: string
+          required: false
+          description: Drug name or ID. Leave empty for the network's shortage drug.
+
   # ---- P2 · MCP server and skill (Preview modules; no new scopes) --------------
   # MCP tools are read-only on purpose: approvals happen only inside Rovo, behind its confirmation card.
   rovo:mcp:
@@ -208,6 +246,10 @@ modules:
       handler: index.checkPolicy
     - key: approve-plan-fn
       handler: index.approvePlanAction
+    - key: fda-shortage-status-fn
+      handler: index.fdaShortageStatus
+    - key: open-incident-fn
+      handler: index.openShortageIncident
     - key: fda-refresh-fn
       handler: index.fdaRefresh
 

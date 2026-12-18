@@ -8,6 +8,7 @@ export { daysOfSupply } from './p2-rovo/actions/days-of-supply.js';
 export { findTransfer } from './p2-rovo/actions/find-transfer.js';
 export { checkPolicy } from './p2-rovo/actions/check-policy.js';
 export { approvePlanAction, approvePlanForResolver } from './p2-rovo/actions/approve-plan.js';
+export { fdaShortageStatus, openShortageIncident } from './p2-rovo/actions/open-shortage-incident.js';
 
 // ---- P3 · data and solver ----
 export { default as fdaRefresh, refreshFdaSnapshot } from './p3-data-solver/scout/fda-refresh.js';
