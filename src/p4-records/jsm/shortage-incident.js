@@ -52,11 +52,7 @@ export function incidentSummary(drug, belowSafety) {
 export async function ensureShortageIncident({ client, kv, shortage, site }) {
   const drug = SEED_INVENTORY.drugs.find((d) => d.id === shortage?.drugId);
   if (!drug) throw new Error(`"${shortage?.drugId}" is not on the seeded formulary.`);
-  const seed = site ?? (await resolveSite({ client, kv }));
-
-  const base = await siteBaseUrl(client);
-  const open = (await findOpenIncident({ client, kv, drugId: drug.id })) ?? (await findOpenIncidentInJira({ client, kv, drug, project: seed.project }));
-  if (open) return { created: false, ...open, url: issueUrl(base, open.key) };
+  const seed = site ?? (await resolveSite({ client, kv, includeSpace: false }));
 
   const supply = shortage.supply ?? seededSupply(drug.id);
   const belowSafety = supply.filter((r) => r.status === 'red').length;
@@ -70,46 +66,137 @@ export async function ensureShortageIncident({ client, kv, shortage, site }) {
     labels: [LABELS.app, LABELS.incident, drugLabel(drug), `source-${source}`],
   };
 
-  let res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
-  if (!res.ok && res.status === 400 && res.data?.errors?.labels) {
-    delete fields.labels; // some JSM screens hide labels
-    res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
+  const base = await siteBaseUrl(client);
+  const project = seed.project;
+  const propertyKey = `pharmaguard.incident.${drug.id}`;
+  const property = (key) => client.route`/rest/api/3/project/${project.id}/properties/${key}`;
+  const readLatest = async () => {
+    const res = await client.jira(property(propertyKey));
+    if (res.status === 404) return null;
+    const record = expectOk(res, 'Read the shared shortage incident').value;
+    if (!record?.id || !record.key || record.drugId !== drug.id) throw new Error('The shared shortage incident record is unreadable.');
+    return record;
+  };
+  const save = async (record) => {
+    await kv.set(P4_KEYS.incident(drug.id), record);
+    expectOk(await client.jira(property(propertyKey), { method: 'PUT', body: record }), 'Save the shared shortage incident');
+  };
+  const result = (record, created = false) => ({ created, ...record, url: issueUrl(base, record.key) });
+
+  const previous = await readLatest();
+  if (await incidentIsOpen(client, project, previous)) return result(previous);
+
+  // Each Jira and Confluence installation sees the same Jira project properties.
+  // Use the previous incident's ID as the generation of the next creation claim.
+  // Jira returns 201 when a property is first created and 200 when it is updated.
+  // Only the creator of this claim may issue a new POST /issue. A separate
+  // property stores the incident itself, so a competing PUT cannot erase it.
+  const claimPath = property(`${propertyKey}.after.${previous?.id ?? 'first'}`);
+  const claim = await client.jira(claimPath, { method: 'PUT', body: { claimed: true } });
+  expectOk(claim, 'Claim shortage incident creation');
+  if (![200, 201].includes(claim.status)) throw new Error('Jira did not confirm the shortage incident creation claim.');
+  const ownsClaim = claim.status === 201;
+  let retainClaim = !ownsClaim;
+
+  try {
+    // A preceding request may have finished while this request was claiming.
+    const current = await readLatest();
+    if (await incidentIsOpen(client, project, current)) return result(current);
+    if (current?.id !== previous?.id) throw new Error('The shortage incident changed. Try again.');
+
+    // Migrate older installation-local incidents and recover a creation whose
+    // response was lost. Search is eventually consistent, so absence from
+    // search alone never authorizes a competing request to create an issue.
+    const cached = await kv.get(P4_KEYS.incident(drug.id));
+    const existing = await incidentIsOpen(client, project, cached)
+      ? cached
+      : await findOpenIncidentInJira({ client, drug, project });
+    if (existing) {
+      const latest = await readLatest();
+      if (latest?.id !== previous?.id) {
+        if (await incidentIsOpen(client, project, latest)) return result(latest);
+        throw new Error('The shortage incident changed. Try again.');
+      }
+      retainClaim = true;
+      await save(existing);
+      return result(existing);
+    }
+    if (!ownsClaim) {
+      throw new Error('Shortage incident creation is in progress or its result is unconfirmed. Try again after Jira finishes checking. If it persists, ask a project admin to verify the previous creation.');
+    }
+    const latest = await readLatest();
+    if (latest?.id !== previous?.id) {
+      if (await incidentIsOpen(client, project, latest)) return result(latest);
+      throw new Error('The shortage incident changed. Try again.');
+    }
+
+    // A transport error or a server error may leave a successfully created
+    // issue. Retain the claim in that case; a retry can recover it from Jira
+    // when the issue becomes searchable. Release only for a definite rejection.
+    const create = async () => {
+      retainClaim = true;
+      const res = await client.jira(client.route`/rest/api/3/issue`, { method: 'POST', body: { fields } });
+      if (!res.ok && [400, 401, 403, 404, 422, 429].includes(res.status)) retainClaim = false;
+      return res;
+    };
+    let res = await create();
+    if (res.status === 400 && res.data?.errors?.labels) {
+      delete fields.labels; // some JSM screens hide labels
+      res = await create();
+    }
+    const issue = expectOk(res, 'Create the shortage incident');
+    if (!issue?.id || !issue.key) throw new Error('Jira did not return the created incident ID.');
+    const record = { key: issue.key, id: String(issue.id), drugId: drug.id, summary, source, createdAt: new Date().toISOString() };
+    // Remember the ID locally before the shared write, so this installation
+    // can recover by ID even if Jira search has not indexed the issue yet.
+    await save(record);
+    return result(record, true);
+  } finally {
+    if (ownsClaim && !retainClaim) {
+      const released = await client.jira(claimPath, { method: 'DELETE' });
+      if (released.status !== 404) expectOk(released, 'Release the shortage incident creation claim');
+    }
   }
-  const issue = expectOk(res, 'Create the shortage incident');
-  const record = { key: issue.key, id: String(issue.id), drugId: drug.id, summary, source, createdAt: new Date().toISOString() };
-  await kv.set(P4_KEYS.incident(drug.id), record);
-  return { created: true, ...record, url: issueUrl(base, issue.key) };
 }
 
 const drugLabel = (drug) => `drug-${drug.id}`;
 
 /**
- * The other PharmaGuard installation (Jira vs Confluence) has its own storage, so it may have opened the incident.
- * Ask Jira for an open incident with this drug's label before creating one; remember it here if found.
+ * Finds incidents created before the shared record existed, including ones
+ * created on screens that did not accept labels. Verify search results by ID
+ * before using them, since even resolved issues can remain in the search index.
  */
-async function findOpenIncidentInJira({ client, kv, drug, project }) {
-  const jql = `project = "${project.key}" AND labels = "${drugLabel(drug)}" AND statusCategory != Done ORDER BY created DESC`;
-  const res = await client.jira(client.route`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=1`);
-  if (!res.ok) throw new Error(`Could not check Jira for an open shortage incident (${errorMessage(res)}). Try again.`);
-  const issue = res.data?.issues?.[0];
-  if (!issue) return null;
-  const record = { key: issue.key, id: String(issue.id), drugId: drug.id, summary: issue.fields?.summary ?? '', source: 'found-in-jira', createdAt: new Date().toISOString() };
-  await kv.set(P4_KEYS.incident(drug.id), record);
-  return record;
+async function findOpenIncidentInJira({ client, drug, project }) {
+  const prefix = `Drug shortage: ${drug.shortName ?? drug.name} (`;
+  const jql = `project = "${project.key}" AND (labels = "${drugLabel(drug)}" OR summary ~ "Drug shortage") AND statusCategory != Done ORDER BY created DESC`;
+  let nextPageToken;
+  do {
+    const query = new URLSearchParams({ jql, fields: 'summary,labels', maxResults: '50' });
+    if (nextPageToken) query.set('nextPageToken', nextPageToken);
+    const res = await client.jira(client.route`/rest/api/3/search/jql?${query}`);
+    if (!res.ok) throw new Error(`Could not check Jira for an open shortage incident (${errorMessage(res)}). Try again.`);
+    if (!Array.isArray(res.data?.issues)) throw new Error('Jira returned an unreadable shortage incident search.');
+    for (const issue of res.data.issues) {
+      if (!issue.fields?.labels?.includes(drugLabel(drug)) && !issue.fields?.summary?.startsWith(prefix)) continue;
+      const record = { key: issue.key, id: String(issue.id), drugId: drug.id, summary: issue.fields?.summary ?? '', source: 'found-in-jira', createdAt: new Date().toISOString() };
+      if (await incidentIsOpen(client, project, record)) return record;
+    }
+    nextPageToken = res.data.nextPageToken;
+  } while (nextPageToken);
+  return null;
 }
 
-async function findOpenIncident({ client, kv, drugId }) {
-  const rec = await kv.get(P4_KEYS.incident(drugId));
-  if (!rec) return null;
-  const res = await client.jira(client.route`/rest/api/3/issue/${rec.key}?fields=status`);
-  // Forget the saved incident only when Jira says it is gone (404) or resolved. Any other error (rate limit, outage,
-  // permission blip) must not open a second incident, so it stops here instead.
-  if (res.status === 404 || (res.ok && res.data?.fields?.status?.statusCategory?.key === 'done')) {
-    await kv.delete(P4_KEYS.incident(drugId));
-    return null;
+async function incidentIsOpen(client, project, record) {
+  if (!record) return false;
+  const res = await client.jira(client.route`/rest/api/3/issue/${record.key}?fields=status,project`);
+  if (res.status === 404) return false;
+  if (!res.ok) throw new Error(`Could not check shortage incident ${record.key} (${errorMessage(res)}). Try again.`);
+  if (String(res.data?.id) !== String(record.id) || String(res.data?.fields?.project?.id) !== String(project.id)) {
+    throw new Error(`Shortage incident ${record.key} does not match the saved incident in ${project.key}.`);
   }
-  if (!res.ok) throw new Error(`Could not check shortage incident ${rec.key} (${errorMessage(res)}). Try again.`);
-  return rec;
+  const category = res.data?.fields?.status?.statusCategory?.key;
+  if (!category) throw new Error(`Could not read the status of shortage incident ${record.key}. Try again.`);
+  return category !== 'done';
 }
 
 export function incidentDescription({ drug, shortage, supply }) {

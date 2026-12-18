@@ -20,7 +20,7 @@ export function shortageFromPayload(payload) {
 }
 
 export async function triggerShortage({ client, kv, accountId, payload }) {
-  const site = await resolveSite({ client, kv });
+  const site = await resolveSite({ client, kv, includeSpace: false });
   await requireTriggerAccess({ client, accountId, project: site.project });
   return ensureShortageIncident({ client, kv, shortage: shortageFromPayload(payload), site });
 }

@@ -8,7 +8,11 @@ import { fakeSite, memoryKv } from './fake-site.mjs';
 import { runSeed, resolveSite } from '../../src/p4-records/seed/seed-network.js';
 import { makeRecordApprovedPlan } from '../../src/p4-records/record-approved-plan.js';
 import { triggerShortage } from '../../src/p4-records/jsm/trigger-shortage.js';
+import { incidentSummary } from '../../src/p4-records/jsm/shortage-incident.js';
 import { SEED_INVENTORY } from '../../src/p4-records/seed/seed-data.generated.js';
+import { findTransfer } from '../../src/p2-rovo/actions/find-transfer.js';
+import { approvePlan } from '../../src/p2-rovo/approval/approve-plan.js';
+import { makeApproverCheck } from '../../src/p2-rovo/approval/approver-check.js';
 
 const DRUG = SEED_INVENTORY.drugs[0];
 const APPROVAL = {
@@ -111,4 +115,191 @@ test('a resolved incident is not reused; a new one opens', async () => {
   const second = await triggerShortage({ client, kv: memoryKv(), accountId: 'acc-pharmacist', payload: {} });
   assert.equal(second.created, true);
   assert.notEqual(second.key, first.key);
+});
+
+test('the full approval entry point from the other installation checks PGS and writes records', async () => {
+  const { site, client } = fakeSite();
+  await runSeed({ client, kv: memoryKv(), accountId: 'acc-lead' });
+  const kv = memoryKv();
+  const { planId } = await findTransfer({});
+  const approve = (approverAccountId) => approvePlan({
+    planId, approverAccountId, channel: 'rovo', store: kv,
+    writers: { recordApprovedPlan: makeRecordApprovedPlan({ client, kv }) },
+    checkApprover: makeApproverCheck({ client, kv }),
+  });
+  const denied = await approve('acc-stranger');
+  assert.equal(denied.approved, false);
+  assert.match(denied.error, /CREATE_ISSUES.*PGS/);
+  assert.equal(site.issues.length, 0);
+  const allowed = await approve('acc-pharmacist');
+  assert.equal(allowed.approved, true, allowed.error);
+  assert.equal(allowed.records.status, 'written');
+  assert.ok(allowed.records.brief?.url);
+});
+
+test('a Jira-only seed revisits skipped Confluence steps when access returns', async () => {
+  const { site, client } = fakeSite({ confluenceStatus: 403 });
+  const kv = memoryKv();
+  const first = await runSeed({ client, kv, accountId: 'acc-lead' });
+  assert.equal(first.done, true);
+  assert.equal(first.state.confluence.available, false);
+  site.confluenceStatus = null;
+  const denied = await runSeed({ client, kv, accountId: 'acc-pharmacist' });
+  assert.equal(denied.failed, true);
+  assert.equal(site.pages.length, 0);
+  const retry = await runSeed({ client, kv, accountId: 'acc-lead' });
+  assert.equal(retry.done, true, JSON.stringify(retry.state.errors));
+  assert.equal(retry.state.confluence.available, true);
+  assert.equal(site.projects.length, 1);
+  assert.equal(site.pages.length, 5);
+  assert.equal((await resolveSite({ client, kv })).space.key, 'PGPOL');
+  await runSeed({ client, kv, accountId: 'acc-lead' });
+  assert.equal(site.pages.length, 5);
+});
+
+test('a repeated approval fills in a previously skipped brief without duplicating Jira records', async () => {
+  const { site, client } = fakeSite({ confluenceStatus: 403 });
+  const kv = memoryKv();
+  await runSeed({ client, kv, accountId: 'acc-lead' });
+  const { planId } = await findTransfer({});
+  const approvalArgs = {
+    planId, approverAccountId: 'acc-pharmacist', channel: 'rovo', store: kv,
+    checkApprover: makeApproverCheck({ client, kv }),
+    writers: { recordApprovedPlan: makeRecordApprovedPlan({ client, kv }) },
+  };
+  const first = await approvePlan(approvalArgs);
+  assert.equal(first.records.status, 'written');
+  assert.equal(first.records.brief, null);
+  const counts = [site.issues.length, site.links.length, site.comments.length];
+
+  site.confluenceStatus = 500;
+  const unavailable = await approvePlan(approvalArgs);
+  assert.equal(unavailable.records.status, 'written');
+  assert.equal(unavailable.records.brief, null);
+  assert.equal(unavailable.records.incident.key, first.records.incident.key);
+  assert.deepEqual(unavailable.records.tasks, first.records.tasks);
+
+  site.confluenceStatus = null;
+  await runSeed({ client, kv, accountId: 'acc-lead' });
+  const again = await approvePlan(approvalArgs);
+  assert.equal(again.alreadyApproved, true);
+  assert.ok(again.records.brief?.url);
+  assert.deepEqual([site.issues.length, site.links.length, site.comments.length], counts);
+});
+
+test('two installations reuse the shared incident ID even with hidden labels and a stale search index', async () => {
+  const { site, client } = fakeSite({ labelsHidden: true });
+  const jira = memoryKv();
+  await runSeed({ client, kv: jira, accountId: 'acc-lead' });
+  const first = await triggerShortage({ client, kv: jira, accountId: 'acc-pharmacist', payload: {} });
+  const staleSearch = {
+    ...client,
+    jira: (path, options) => String(path).includes('/search/jql')
+      ? Promise.resolve({ ok: true, status: 200, data: { issues: [] } })
+      : client.jira(path, options),
+  };
+  const second = await triggerShortage({ client: staleSearch, kv: memoryKv(), accountId: 'acc-pharmacist', payload: {} });
+  assert.equal(second.key, first.key);
+  assert.equal(second.created, false);
+  assert.equal(site.issues.length, 1);
+});
+
+test('an incident created before the shared registry without any labels is recovered by its summary', async () => {
+  const { site, client } = fakeSite();
+  await runSeed({ client, kv: memoryKv(), accountId: 'acc-lead' });
+  const legacy = await client.jira(client.route`/rest/api/3/issue`, {
+    method: 'POST',
+    body: { fields: { project: { key: 'PGS' }, issuetype: { id: '3' }, summary: incidentSummary(DRUG, 2) } },
+  });
+  const incident = await triggerShortage({ client, kv: memoryKv(), accountId: 'acc-pharmacist', payload: {} });
+  assert.equal(incident.key, legacy.data.key);
+  assert.equal(incident.created, false);
+  assert.equal(site.issues.length, 1);
+});
+
+test('concurrent installations cannot both create an incident after observing an empty search', async () => {
+  const { site, client } = fakeSite();
+  await runSeed({ client, kv: memoryKv(), accountId: 'acc-lead' });
+  let enteredCreate;
+  let releaseCreate;
+  const creating = new Promise((resolve) => { enteredCreate = resolve; });
+  const continueCreate = new Promise((resolve) => { releaseCreate = resolve; });
+  const slow = {
+    ...client,
+    jira: async (path, options) => {
+      if (String(path) === '/rest/api/3/issue' && options?.method === 'POST') {
+        enteredCreate();
+        await continueCreate;
+      }
+      return client.jira(path, options);
+    },
+  };
+  const jira = memoryKv();
+  const confluence = memoryKv();
+  const args = { client, accountId: 'acc-pharmacist', payload: {} };
+  const first = triggerShortage({ ...args, client: slow, kv: jira });
+  await creating;
+  try {
+    await assert.rejects(triggerShortage({ ...args, kv: confluence }), /creation is in progress/);
+    assert.equal(site.issues.length, 0);
+  } finally {
+    releaseCreate();
+    await first;
+  }
+  const opened = await first;
+  const second = await triggerShortage({ ...args, kv: confluence });
+  assert.equal(second.key, opened.key);
+  assert.equal(site.issues.length, 1);
+});
+
+test('a lost creation response is recovered when Jira search catches up, without another creation', async () => {
+  const { site, client } = fakeSite();
+  await runSeed({ client, kv: memoryKv(), accountId: 'acc-lead' });
+  let indexLag = true;
+  const interrupted = {
+    ...client,
+    jira: async (path, options) => {
+      if (String(path).includes('/search/jql') && indexLag) return { ok: true, status: 200, data: { issues: [] } };
+      const response = await client.jira(path, options);
+      if (String(path) === '/rest/api/3/issue' && options?.method === 'POST') throw new Error('connection lost after create');
+      return response;
+    },
+  };
+  const args = { client: interrupted, accountId: 'acc-pharmacist', payload: {} };
+  await assert.rejects(triggerShortage({ ...args, kv: memoryKv() }), /connection lost/);
+  assert.equal(site.issues.length, 1);
+  await assert.rejects(triggerShortage({ ...args, kv: memoryKv() }), /result is unconfirmed/);
+  assert.equal(site.issues.length, 1);
+  indexLag = false;
+  const recovered = await triggerShortage({ ...args, kv: memoryKv() });
+  assert.equal(recovered.key, site.issues[0].key);
+  assert.equal(recovered.created, false);
+  assert.equal(site.issues.length, 1);
+});
+
+test('a failed shared-record write is recovered from the local incident ID even with stale search', async () => {
+  const { site, client } = fakeSite();
+  const kv = memoryKv();
+  await runSeed({ client, kv, accountId: 'acc-lead' });
+  const args = { kv, accountId: 'acc-pharmacist', payload: {} };
+  const first = await triggerShortage({ ...args, client });
+  site.issues.find((issue) => issue.key === first.key).status = 'done';
+  let failSharedSave = true;
+  const interrupted = {
+    ...client,
+    jira: async (path, options) => {
+      if (String(path).includes('/search/jql')) return { ok: true, status: 200, data: { issues: [] } };
+      if (failSharedSave && options?.method === 'PUT' && String(path).endsWith(`properties/pharmaguard.incident.${DRUG.id}`)) {
+        return { ok: false, status: 503, data: { message: 'Shared property service unavailable' } };
+      }
+      return client.jira(path, options);
+    },
+  };
+  await assert.rejects(triggerShortage({ ...args, client: interrupted }), /Save the shared shortage incident/);
+  assert.equal(site.issues.length, 2);
+  failSharedSave = false;
+  const recovered = await triggerShortage({ ...args, client: interrupted });
+  assert.equal(recovered.key, site.issues[1].key);
+  assert.equal(recovered.created, false);
+  assert.equal(site.issues.length, 2);
 });

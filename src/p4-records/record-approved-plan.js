@@ -80,7 +80,7 @@ export function makeRecordApprovedPlan({ client, kv }) {
         `Recorded on incident ${incident.key}: transfer tasks ${taskKeys}` +
         (progress.brief
           ? ' and a Confluence incident brief.'
-          : '. No Confluence incident brief: PharmaGuard is not installed in Confluence on this site.') +
+          : '. No Confluence incident brief: the Confluence policy space is unavailable to PharmaGuard.') +
         (unlinked.length ? ` Could not link ${unlinked.join(', ')} to the incident; link them by hand.` : ''),
     };
   };

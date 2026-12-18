@@ -7,7 +7,7 @@ Branch prefix: `p4/`.
 | File | What it does | Status |
 | --- | --- | --- |
 | `seed/seed-network.js` | Seed: network into storage, Confluence space + policy pages, JSM project, issue types. Idempotent, resumable | ✅ |
-| `jsm/shortage-incident.js` | One open JSM shortage incident per drug | ✅ |
+| `jsm/shortage-incident.js` | One open JSM shortage incident per drug, coordinated across installations through Jira project properties | ✅ |
 | `jsm/trigger-shortage.js` | Trigger shortage: checks the clicker's PGS access, then opens the incident | ✅ |
 | `seed/seed-network.js` → `resolveSite()` | Finds PGS / PGPOL from seed state or on the site by key (works from either installation) | ✅ |
 | `permissions.js` | Permission checks before writing as the app (seed: admin; approve and trigger: PGS access) | ✅ |
@@ -25,7 +25,17 @@ Tests: `npm test` (`tests/p4-records/`).
 ## Hand-offs
 - **P2:** `src/p2-rovo/actions/approve-plan.js` passes `writers: P4_WRITERS`, so Rovo approvals and the map's Approve
   button now write the incident, tasks and brief. `approval.records` holds
-  `{ status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }`.
+  `{ status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null, message }`.
+  When Confluence is unavailable, Jira records still get written. Retry Confluence setup on the map when access
+  returns, then approve the same plan again to fill in its missing brief.
+
+The shortage project stores the latest incident under `pharmaguard.incident.<drugId>` and a creation claim under
+`pharmaguard.incident.<drugId>.after.<previousIssueId>` (or `after.first`). A Jira project property creation
+response (HTTP 201) grants the right to create the issue for that generation. A competing update (HTTP 200)
+can reuse a confirmed incident or retry later. The app uses its existing `manage:jira-project` scope.
+If a create request has an uncertain outcome, its claim stays in place and retries search for the incident
+until it is visible. If no incident was created and the claim remains, a project admin can reconcile the
+previous request and clear that generation's claim only after confirming it did not create an issue.
 - **P1:** register P4's resolver functions on the global page's resolver:
   ```js
   import { P4_RESOLVER_FUNCTIONS } from './index.js';

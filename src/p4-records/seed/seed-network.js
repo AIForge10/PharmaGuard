@@ -36,15 +36,20 @@ export async function runSeed({ client, kv, accountId, now = Date.now }) {
   state.errors = [];
   const log = [];
   let adminChecked = false;
+  // A Jira-only seed can finish without Confluence. On a later explicit seed
+  // request, retry those two steps after checking admin access.
+  const retryConfluence = state.confluence?.available === false;
 
   for (const step of SEED_STEPS) {
-    if (state.completed.includes(step)) continue;
+    const retrySpace = retryConfluence && step === 'space';
+    if (state.completed.includes(step) && !retrySpace) continue;
     if (now() - started > TIME_BUDGET_MS) break;
     try {
       if (SITE_WRITE_STEPS.has(step) && !adminChecked) {
         await requireSiteAdmin({ client, accountId });
         adminChecked = true;
       }
+      if (retrySpace) state.completed = state.completed.filter((s) => s !== 'space' && s !== 'policyPages');
       const info = await STEPS[step]({ client, kv, state, accountId });
       state.completed.push(step);
       log.push({ step, ok: true, info });
@@ -83,6 +88,8 @@ async function space({ client, state }) {
     // PharmaGuard isn't installed in Confluence on this site (e.g. a free Marketplace install is Jira-only).
     // Skip the policy pages; the agent falls back to its bundled sample policies.
     state.confluence = { available: false, reason: lookup.reason };
+    delete state.space;
+    delete state.pages;
     return { skipped: true, reason: lookup.reason };
   }
   state.confluence = { available: true };
@@ -96,6 +103,7 @@ async function space({ client, state }) {
     found = await findSpace(client, CONFLUENCE_SPACE.key);
     if (!found) throw new Error('The Confluence space was created but cannot be read back yet. Run the seed again.');
   }
+  if (state.space?.id !== String(found.id)) delete state.pages;
   state.space = spaceSummary(found);
   return state.space;
 }
@@ -170,25 +178,34 @@ const STEPS = { network, space, policyPages, project, issueTypes };
 // ---------------- helpers (also used by the incident brief) ----------------
 
 export const NOT_SEEDED =
-  'Seed the demo hospital network first: this site has no PharmaGuard shortage project (PGS) yet. Run "Seed demo hospital network" on the map.';
+  'Seed the demo hospital network first: this site has not been seeded yet (no PharmaGuard shortage project PGS). Run "Seed demo hospital network" on the map.';
+
+async function findProject(client) {
+  const res = await client.jira(client.route`/rest/api/3/project/${JIRA_PROJECT.key}`);
+  if (res.status === 404) throw new Error(NOT_SEEDED);
+  return projectSummary(expectOk(res, `Look up project ${JIRA_PROJECT.key}`), { reused: true });
+}
+
+/** The approval check only needs the Jira project, including from an unseeded installation. */
+export async function resolveProject({ client, kv }) {
+  const seed = await getSeedState(kv);
+  return seed.project ?? findProject(client);
+}
 
 /**
  * Where P4 writes: the shortage project, its issue types and the policy space (null when Confluence isn't available).
  * Uses this installation's seed state when it has one. Otherwise (for example the Confluence installation, which has
  * its own storage) it finds what the seed created on the site by key, so either PharmaGuard agent can write records.
  */
-export async function resolveSite({ client, kv }) {
+export async function resolveSite({ client, kv, includeSpace = true }) {
   const seed = await getSeedState(kv);
-  if (seed.project && seed.issueTypes) {
-    return { project: seed.project, issueTypes: seed.issueTypes, space: seed.confluence?.available === false ? null : (seed.space ?? null), from: 'seed' };
-  }
-  const res = await client.jira(client.route`/rest/api/3/project/${JIRA_PROJECT.key}`);
-  if (res.status === 404) throw new Error(NOT_SEEDED);
-  const project = projectSummary(expectOk(res, `Look up project ${JIRA_PROJECT.key}`), { reused: true });
-  const issueTypes = await pickIssueTypes(client, project.key);
-  const lookup = await lookupSpace(client, CONFLUENCE_SPACE.key);
-  const space = lookup.available && lookup.space ? spaceSummary(lookup.space) : null;
-  return { project, issueTypes, space, from: 'site' };
+  const seededHere = Boolean(seed.project && seed.issueTypes);
+  const project = seed.project ?? await findProject(client);
+  const issueTypes = seededHere ? seed.issueTypes : await pickIssueTypes(client, project.key);
+  // Availability can change after seeding, including when an admin adds Confluence.
+  const lookup = includeSpace ? await lookupSpace(client, CONFLUENCE_SPACE.key) : null;
+  const space = lookup?.available && lookup.space ? spaceSummary(lookup.space) : null;
+  return { project, issueTypes, space, from: seededHere ? 'seed' : 'site' };
 }
 
 export async function pickIssueTypes(client, projectKey) {

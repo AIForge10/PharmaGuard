@@ -35,7 +35,7 @@ From the map, `invoke('approvePlan', { planId })`. Show `answer`; when `approved
 ## For P4: the record writers
 Export from `src/p4-records/` (through `src/index.js`):
 ```js
-recordApprovedPlan(approval) → { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }
+recordApprovedPlan(approval) → { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null, message }
 ```
 then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the approval stays saved with
 `records.status = 'failed'`, and approving the plan again calls it again with the same approval.
