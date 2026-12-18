@@ -39,6 +39,8 @@ modules:
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
         - Say where the policies were read from, using policySources.summary (the hospital's
           Confluence pages or the bundled sample pages).
+        - If networkSource says the built-in demo network was used, say so and repeat its advice to
+          run "Seed demo hospital network" from the PharmaGuard map in Jira.
         - Approve a plan with approve-plan only when the user asks to approve it, passing the exact
           planId from the latest find-transfer result. Never invent or change a planId. If it
           returns an error (for example the plan changed), say so and offer a fresh plan.

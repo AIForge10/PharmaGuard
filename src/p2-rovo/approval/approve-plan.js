@@ -11,6 +11,7 @@
 // approval.
 // `store` is injected ({ get, set }) so tests run without Forge; production uses approval/kvs-store.js.
 import { networkInput } from '../spike/supply-view.js';
+import { loadNetwork } from '../network/network-source.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { routeKey, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
@@ -94,12 +95,13 @@ export async function approvePlan({
   writers = PENDING_WRITERS,
   checkApprover = async () => {}, // production passes approver-check.js
   load = loadPolicies,
+  loadNet = loadNetwork,
   now = () => new Date().toISOString(),
 }) {
   if (!planId) return { approved: false, error: 'Which plan? Give the plan ID that find-transfer returned (for example TP-1a2b3c4d).' };
   if (!approverAccountId) return { approved: false, error: 'Approval needs a signed-in user; PharmaGuard could not tell who is approving.' };
 
-  const input = networkInput();
+  const input = networkInput(await loadNet());
   const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
   if (verification.problems.length) {

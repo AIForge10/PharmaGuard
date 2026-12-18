@@ -6,11 +6,14 @@ import { networkInput, findHospital } from '../spike/supply-view.js';
 import { expandRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { loadPolicies } from '../verifier/policy-source.js';
+import { loadNetwork } from '../network/network-source.js';
 
 const brief = ({ ruleId, citation, quote, reason }) => ({ ruleId, citation, reason, quote });
 
-export async function checkPolicy(payload = {}, context, { load = loadPolicies } = {}) {
-  const input = networkInput();
+export async function checkPolicy(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork } = {}) {
+  const net = await loadNet();
+  const input = networkInput(net);
+  const networkSource = net.summary;
   const policies = await load();
   const v = verifyPolicies({ ...input, pages: policies.pages });
   const policySources = { summary: policies.summary, policies: policies.sources };
@@ -28,6 +31,7 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies }
           : 'No move in the network is blocked by policy.',
       ),
       policySources,
+      networkSource,
       blockedMoves: v.blockedMoves,
       donorLimits: v.donorLimits.map(({ hospitalId, hospitalName, maxDonateUnits, floorUnits, citation }) => ({
         hospitalId,
@@ -50,8 +54,8 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies }
   if (!from || !to) {
     return { error: 'Give both a donor (from) and a recipient (to), or neither for a network-wide check.' };
   }
-  const donor = findHospital(from);
-  const recipient = findHospital(to);
+  const donor = findHospital(from, net);
+  const recipient = findHospital(to, net);
   if (!donor || !recipient) {
     return { error: `No hospital matches "${donor ? to : from}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
   }
@@ -85,6 +89,7 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies }
     donorLimit: limit ? { maxDonateUnits: limit.maxDonateUnits, floorUnits: limit.floorUnits, citation: limit.citation } : null,
     requirements: v.requirements.map(brief),
     policySources,
+    networkSource,
     notice: SYNTHETIC_NOTICE,
   };
 }

@@ -50,6 +50,7 @@ Input `hospital` (name or ID such as "Northside General" or "H1"); leave it empt
 - Anything in `notChecked` (for example a weather rule with no forecast data) must be shown to the pharmacist as
   "not checked automatically".
 - Say where the rules came from: `policySources.summary` (the hospital's Confluence pages or the bundled samples).
+- Say where the stock came from when `networkSource` names the built-in demo network, and repeat its advice to seed the site.
 
 ### 4. Propose a plan → `find-transfer`
 Optional input `hospital` to show only the legs to or from one hospital (the plan itself always covers the network).

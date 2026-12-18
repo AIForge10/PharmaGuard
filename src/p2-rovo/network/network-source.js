@@ -1,0 +1,74 @@
+// Owner: P2 · Rovo agents
+// Where the agent's hospitals, stock and routes come from: the network P4's "Seed demo hospital network" saved in
+// Forge storage (P4_KEYS.network, shape { network, inventory, seededAt }), so Rovo, the solver and the map use the
+// same numbers. Before the site is seeded (or if the saved data can't be read) it falls back to the built-in demo
+// network and says so. Read-only: never writes P4's keys.
+import { kvs } from '@forge/kvs';
+import { P4_KEYS } from '../../shared/storage-keys.js';
+import { DEMO_NETWORK } from '../spike/supply-view.js';
+
+const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
+
+// Turns P4's saved seed into the network the actions use, or { error } naming the first thing that is wrong.
+export function networkFromSeed(record) {
+  const network = record?.network;
+  const inventory = record?.inventory;
+  if (!Array.isArray(network?.hospitals) || !Array.isArray(network?.routes)) return { error: 'it has no hospitals or routes' };
+  if (!Array.isArray(inventory?.drugs) || !Array.isArray(inventory?.stock)) return { error: 'it has no drugs or stock' };
+  if (!isNum(network.safetyStockDays)) return { error: 'it has no safety stock days' };
+
+  const seedDrug = inventory.drugs.find((d) => d.demoShortage) ?? inventory.drugs[0];
+  if (!seedDrug?.id || !seedDrug?.name) return { error: 'it names no drug' };
+  const drug = {
+    id: seedDrug.id,
+    name: seedDrug.name,
+    temperatureClass: seedDrug.temperatureClass,
+    controlled: Boolean(seedDrug.controlled),
+  };
+
+  const hospitals = [];
+  for (const h of network.hospitals.filter((x) => (x.type ?? 'hospital') === 'hospital')) {
+    const row = inventory.stock.find((s) => s.hospitalId === h.id && s.drugId === drug.id);
+    if (!row) continue;
+    if (!isNum(row.stockUnits) || row.stockUnits < 0 || !isNum(row.dailyUseUnits) || row.dailyUseUnits <= 0) {
+      return { error: `the stock for ${h.name ?? h.id} is not a usable number` };
+    }
+    hospitals.push({ id: h.id, name: h.name ?? h.id, stockUnits: row.stockUnits, dailyUseUnits: row.dailyUseUnits });
+  }
+  if (!hospitals.length) return { error: `it has no stock of ${drug.name}` };
+
+  const routes = network.routes.map(({ from, to, transitHours, vehicle, bothWays }) => ({ from, to, transitHours, vehicle, bothWays: Boolean(bothWays) }));
+  if (routes.some((r) => !r.from || !r.to || !isNum(r.transitHours) || !r.vehicle)) return { error: 'a route is missing its hospitals, hours or vehicle' };
+
+  const when = record.seededAt ? `, seeded ${String(record.seededAt).slice(0, 10)}` : '';
+  return {
+    drug,
+    hospitals,
+    routes,
+    safetyStockDays: network.safetyStockDays,
+    seeded: true,
+    seededAt: record.seededAt,
+    source: `seeded network in Forge storage${when}`,
+    summary: `Stock and routes from this site's seeded network${when}.`,
+  };
+}
+
+const fallback = (why) => ({
+  ...DEMO_NETWORK,
+  seeded: false,
+  note: why,
+  summary: `Stock and routes from PharmaGuard's built-in demo network, because ${why}. Run "Seed demo hospital network" from the PharmaGuard map in Jira to use this site's data.`,
+});
+
+// `get` is injectable for tests; production reads this installation's Forge storage.
+export async function loadNetwork({ get = (key) => kvs.get(key) } = {}) {
+  let record;
+  try {
+    record = await get(P4_KEYS.network);
+  } catch (err) {
+    return fallback(`Forge storage could not be read (${err.message})`);
+  }
+  if (!record) return fallback('this site has not been seeded yet');
+  const net = networkFromSeed(record);
+  return net.error ? fallback(`the seeded network could not be used: ${net.error}`) : net;
+}
