@@ -143,7 +143,7 @@ export function fakeSite(opts = {}) {
         if (site.issueCreateStatus) return resp(site.issueCreateStatus, { errorMessages: ['Issue creation rejected'] });
         if (site.issues.length >= site.failIssueCreateAfter) return resp(500, { errorMessages: ['Jira is having a moment'] });
         const n = (site.issueCounter = (site.issueCounter ?? 0) + 1); // like Jira, keys are never reused
-        const is = { id: String(20000 + n), key: `${body.fields.project.key}-${n}`, fields: body.fields, status: 'new' };
+        const is = { id: String(20000 + n), key: `${body.fields.project.key}-${n}`, fields: body.fields, status: 'new', created: site.created ?? '2026-12-19T09:30:12.345+0000' };
         site.issues.push(is);
         return resp(201, { id: is.id, key: is.key });
       }
@@ -202,6 +202,7 @@ export function fakeSite(opts = {}) {
             summary: is.fields.summary,
             labels: is.fields.labels ?? [],
             description: is.fields.description,
+            created: is.created,
             // Like Jira: each link names the other issue, as inwardIssue or outwardIssue.
             issuelinks: site.links.flatMap((l) =>
               l.outwardIssue.key === is.key ? [{ inwardIssue: { key: l.inwardIssue.key } }] : l.inwardIssue.key === is.key ? [{ outwardIssue: { key: l.outwardIssue.key } }] : []

@@ -3,9 +3,18 @@
 // Forge storage (P4_KEYS.network, shape { network, inventory, seededAt }), so Rovo, the solver and the map use the
 // same numbers. Before the site is seeded (or if the saved data can't be read) it falls back to the built-in demo
 // network and says so. Read-only: never writes P4's keys.
+//
+// The app is installed twice on a site, in Jira and in Confluence, and each installation has its own Rovo agent and its
+// own Forge storage (#82). The seed runs in one of them (usually Jira, from the map), so the other has no saved network.
+// When the site's shortage project exists the site has been seeded, and the seed stores exactly the app's bundled seed
+// data (P4's seed-data.generated.js, written once and never changed), so that installation uses the same data and
+// both agents give the same answers.
 import { kvs } from '@forge/kvs';
 import { P4_KEYS } from '../../shared/storage-keys.js';
 import { DEMO_NETWORK } from '../spike/supply-view.js';
+import { SEED_INVENTORY, SEED_NETWORK } from '../../p4-records/seed/seed-data.generated.js';
+import { JIRA_PROJECT } from '../../p4-records/config.js';
+import { forgeClient } from '../../p4-records/forge-client.js';
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
 
@@ -64,15 +73,35 @@ const fallback = (why) => ({
   summary: `Stock and routes from PharmaGuard's built-in demo network, because ${why}. Ask the PharmaGuard agent in Rovo to seed the demo network (or run "Seed demo hospital network" on the PharmaGuard map in Jira) to use this site's data.`,
 });
 
-// `get` is injectable for tests; production reads this installation's Forge storage.
-export async function loadNetwork({ get = (key) => kvs.get(key) } = {}) {
+/** True when the site has PharmaGuard's shortage project, which only the seed creates (from either installation). */
+export async function siteHasSeed(client = forgeClient()) {
+  const res = await client.jira(client.route`/rest/api/3/project/${JIRA_PROJECT.key}`);
+  return res.ok;
+}
+
+/** The site's seeded network when the seed ran in the other installation: the same bundled data the seed stored. */
+export function networkSeededElsewhere() {
+  const net = networkFromSeed({ network: SEED_NETWORK, inventory: SEED_INVENTORY });
+  return { ...net, source: 'seeded network (PharmaGuard seed data)', summary: "Stock and routes from this site's seeded network." };
+}
+
+// `get` and `siteSeeded` are injectable for tests; production reads this installation's Forge storage and Jira.
+export async function loadNetwork({ get = (key) => kvs.get(key), siteSeeded = siteHasSeed } = {}) {
   let record;
   try {
     record = await get(P4_KEYS.network);
   } catch (err) {
     return fallback(`Forge storage could not be read (${err.message})`);
   }
-  if (!record) return fallback('this site has not been seeded yet');
+  if (!record) {
+    let seeded = false;
+    try {
+      seeded = await siteSeeded();
+    } catch {
+      // Jira can't be read: say the site isn't seeded, as before.
+    }
+    return seeded ? networkSeededElsewhere() : fallback('this site has not been seeded yet');
+  }
   const net = networkFromSeed(record);
   return net.error ? fallback(`the seeded network could not be used: ${net.error}`) : net;
 }

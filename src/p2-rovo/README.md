@@ -69,7 +69,9 @@ Done (Dec 16):
 - **Seeded network** (Dec 17): every action reads hospitals, stock and routes from P4's seed in Forge storage
   (`network/network-source.js`, key `p4:network`), so Rovo, the solver and the map use the same numbers. Before the site
   is seeded it uses the built-in demo copy (`spike/demo-network.js`) and every answer says so in `networkSource`.
-  Each installation has its own storage, so seed from Jira and use the Jira agent. The Seed button needs P1's map
+  Each installation has its own storage; the installation that didn't run the seed uses the same bundled seed data once
+  the site's PGS project exists, and find-transfer reads approvals made from the other installation from the Jira
+  tasks (`approval/approval-on-jira.js`), so both agents give the same answers (#82). The Seed button needs P1's map
   (`jira:globalPage`) in the manifest; until then every site shows the built-in copy (same numbers).
 - Jira-only approvals report the incident and tasks and explain a skipped Confluence brief. The app uses Jira issue APIs for those records, so the manifest omits the service-desk request scopes.
 

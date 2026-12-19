@@ -22,9 +22,12 @@ and falls back to the bundled sample policies. Policy checks report which source
 2. **In Jira, run Seed demo hospital network** (section 3). Wait for it to finish publishing the policy pages to
    Confluence and setting up the shortage project.
 3. **Open Rovo from Jira and pick the PharmaGuard agent.** Default Rovo chat may answer from general knowledge
-   without calling PharmaGuard (then nothing appears in the map's Live activity). If two "PharmaGuard" agents appear,
-   use the one from the Jira installation for the whole flow (ask → find a transfer → approve). Each installation has
-   its own seed data and saved approvals.
+   without calling PharmaGuard (then nothing appears in the map's Live agent feed). You will see **two PharmaGuard
+   agents**: Forge registers the app's agent once per installation, Jira and Confluence, under the same name. **Either
+   one works:** both read the same seeded network, and both see an approval made from the other, because approvals are
+   read from the Jira tasks. The one difference is the map's Live agent feed, which lists the steps taken in the Jira
+   installation: if the feed stays empty while you chat, you are talking to the other agent, which is fine; reload the
+   map to see its result.
 4. **Check it reads your Confluence pages.** Ask "What do our policies block?" The answer should say the policies were
    read from Confluence, that no move is blocked, and that one route must use a temperature-controlled van instead of
    the courier: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).
@@ -77,8 +80,9 @@ first", and nothing is written.
 ## 4. Ask the PharmaGuard agent in Rovo
 
 Open Rovo chat from Jira and **pick the PharmaGuard agent** in the agent list (or click **Ask Rovo** on the map, which
-opens it for you). Don't use the default Rovo chat: it may answer from general knowledge without calling PharmaGuard,
-and then nothing appears in the map's Live activity. The numbers below are for the seeded network or the built-in demo
+opens it for you; either of the two PharmaGuard agents gives the same answers, see section 1). Don't use the default
+Rovo chat: it may answer from general knowledge without calling PharmaGuard, and then nothing appears in the map's Live
+agent feed. The numbers below are for the seeded network or the built-in demo
 network, which are the same.
 
 | Ask | Expected answer |

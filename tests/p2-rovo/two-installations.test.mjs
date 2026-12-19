@@ -1,0 +1,184 @@
+// Owner: P2 · Rovo agents (with P4's seed and record writers). Run: npm test
+// #82: PharmaGuard is installed twice on a site, in Jira and in Confluence. Each installation has its own Rovo agent
+// (both named after the same manifest entry) and its own Forge storage, but they share the site's Jira. Testers can't
+// tell the two agents apart, so both must give the same answers: the same seeded network, and the same approval status
+// for a plan approved from either one.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { approvePlan } from '../../src/p2-rovo/approval/approve-plan.js';
+import { makeApproverCheck } from '../../src/p2-rovo/approval/approver-check.js';
+import { findTransfer } from '../../src/p2-rovo/actions/find-transfer.js';
+import { loadNetwork, networkFromSeed, networkSeededElsewhere, siteHasSeed } from '../../src/p2-rovo/network/network-source.js';
+import { approvalFromJira, approvalOnJira, isoFromJira } from '../../src/p2-rovo/approval/approval-on-jira.js';
+import { makeRecordApprovedPlan } from '../../src/p4-records/record-approved-plan.js';
+import { findEarlierPlans, findPlanTasks } from '../../src/p4-records/jira/earlier-plans.js';
+import { runSeed } from '../../src/p4-records/seed/seed-network.js';
+import { SEED_INVENTORY, SEED_NETWORK } from '../../src/p4-records/seed/seed-data.generated.js';
+import { P4_KEYS } from '../../src/shared/storage-keys.js';
+import { fakeSite, memoryKv } from '../p4-records/fake-site.mjs';
+
+const quiet = { log() {}, warn() {} };
+const NOW = () => '2026-12-19T09:30:00.000Z';
+
+function memoryStore() {
+  const data = new Map();
+  return {
+    data,
+    async get(key) {
+      return data.has(key) ? structuredClone(data.get(key)) : undefined;
+    },
+    async set(key, value, options) {
+      if (options?.keyPolicy === 'FAIL_IF_EXISTS' && data.has(key)) throw new Error('key exists');
+      data.set(key, structuredClone(value));
+    },
+  };
+}
+
+/** One site, two installations: each has its own Forge storage (kv for P4, store for approvals), one shared Jira. */
+async function siteWithTwoInstallations({ seed = true } = {}) {
+  const { site, client } = fakeSite();
+  const install = (name) => {
+    const kv = memoryKv();
+    const store = memoryStore();
+    const deps = {
+      loadNet: () => loadNetwork({ get: (key) => kv.get(key), siteSeeded: () => siteHasSeed(client) }),
+      getApproval: (planId) => store.get(`approval:${planId}`),
+      fromJira: (args) => approvalOnJira({ ...args, client, kv }),
+    };
+    const ask = (payload = {}) => findTransfer(payload, undefined, deps);
+    const approve = (planId) =>
+      approvePlan({
+        planId,
+        approverAccountId: 'acc-pharmacist',
+        channel: name === 'jira' ? 'map' : 'rovo',
+        store,
+        now: NOW,
+        loadNet: deps.loadNet,
+        writers: {
+          recordApprovedPlan: makeRecordApprovedPlan({ client, kv, log: quiet, sleep: async () => {} }),
+          checkEarlierPlans: ({ drugId, planId: id }) => findEarlierPlans({ client, kv, drugId, planId: id }),
+        },
+        checkApprover: makeApproverCheck({ client, kv }),
+      });
+    return { name, kv, store, ask, approve };
+  };
+  const jira = install('jira');
+  const confluence = install('confluence');
+  if (seed) assert.equal((await runSeed({ client, kv: jira.kv, accountId: 'acc-lead' })).done, true, 'seeded from Jira');
+  return { site, client, jira, confluence };
+}
+
+test('the installation that did not run the seed uses the same seeded network', async () => {
+  const { jira, confluence } = await siteWithTwoInstallations();
+  assert.equal(await confluence.kv.get(P4_KEYS.network), undefined, "the Confluence installation's storage has no seed");
+  const fromJira = await jira.ask();
+  const fromConfluence = await confluence.ask();
+  assert.match(fromJira.networkSource, /this site's seeded network/);
+  assert.equal(fromConfluence.networkSource, "Stock and routes from this site's seeded network.");
+  assert.equal(fromConfluence.planId, fromJira.planId, 'same network, same plan');
+  assert.deepEqual(fromConfluence.legs, fromJira.legs);
+  assert.deepEqual(fromConfluence.outcome, fromJira.outcome);
+});
+
+test("the bundled seed data is exactly what the seed stores, so 'seeded elsewhere' has the same numbers", () => {
+  const stored = networkFromSeed({ network: SEED_NETWORK, inventory: SEED_INVENTORY, seededAt: '2026-12-17T09:00:00.000Z' });
+  const elsewhere = networkSeededElsewhere();
+  assert.equal(elsewhere.seeded, true);
+  for (const key of ['drug', 'hospitals', 'routes', 'safetyStockDays']) assert.deepEqual(elsewhere[key], stored[key], key);
+});
+
+test('before anyone seeds the site, both installations say so and use the built-in copy', async () => {
+  const { jira, confluence } = await siteWithTwoInstallations({ seed: false });
+  for (const inst of [jira, confluence]) {
+    const r = await inst.ask();
+    assert.match(r.networkSource, /built-in demo network, because this site has not been seeded yet/, inst.name);
+    assert.equal(r.status, 'proposed');
+  }
+  const failing = await loadNetwork({ get: async () => undefined, siteSeeded: async () => { throw new Error('Jira down'); } });
+  assert.equal(failing.seeded, false, "Jira can't be read: not seeded, as before");
+});
+
+for (const [approver, other] of [['jira', 'confluence'], ['confluence', 'jira']]) {
+  test(`a plan approved from the ${approver} installation shows as approved from the ${other} one too`, async () => {
+    const inst = await siteWithTwoInstallations();
+    const by = inst[approver];
+    const seen = inst[other];
+    const { planId } = await by.ask();
+    assert.equal((await seen.ask()).status, 'proposed', 'nothing approved yet');
+
+    const ok = await by.approve(planId);
+    assert.equal(ok.approved, true);
+    assert.equal(ok.records.status, 'written');
+    assert.equal(seen.store.data.size, 0, `the ${other} installation's storage has no approval`);
+
+    const r = await seen.ask();
+    assert.equal(r.status, 'approved');
+    assert.equal(r.planId, planId);
+    assert.deepEqual(r.approval.records.tasks.map((t) => t.key), ok.records.tasks.map((t) => t.key));
+    assert.equal(r.approval.records.incident.key, ok.records.incident.key);
+    assert.match(r.approval.records.incident.url, /^https:\/\/demo\.atlassian\.net\/browse\/PGS-\d+$/);
+    // Both agents show the same records: the same tasks, with the same hospitals, as the map lists them.
+    const own = await by.ask();
+    assert.equal(own.status, 'approved');
+    const tasksOf = (x) => x.approval.records.tasks.map((t) => `${t.key} ${t.from}->${t.to} ${t.fromName} → ${t.toName} ${t.url}`);
+    assert.deepEqual(tasksOf(r), tasksOf(own));
+    assert.deepEqual(r.approval.records.incident, own.approval.records.incident);
+    assert.ok(tasksOf(r).every((t) => !t.includes('undefined')), 'every task names its hospitals');
+    assert.equal(r.approval.approvedAt, '2026-12-19T09:30:12.345Z', "when the plan's first task was created");
+    assert.equal(r.approval.channel, null, "how it was approved isn't recorded in Jira");
+    assert.match(r.answer, new RegExp(`^Plan ${planId}: .* It is already approved \\(19 Dec 2026, 09:30 UTC\\)\\. The receiving pharmacists confirm on the Jira tasks ${ok.records.tasks.map((t) => t.key).join(', ')} \\(incident ${ok.records.incident.key}\\)`));
+    assert.doesNotMatch(JSON.stringify(r), /acc-pharmacist/, 'who approved is never returned');
+
+    const again = await seen.approve(planId);
+    assert.equal(again.approved, false, 'approving it again from the other installation writes nothing');
+    assert.match(again.error, /already approved on PGS-\d+/);
+  });
+}
+
+test('findPlanTasks: nothing before the site is seeded or before the plan has tasks; Jira errors are thrown', async () => {
+  const unseeded = fakeSite();
+  assert.equal(await findPlanTasks({ client: unseeded.client, kv: memoryKv(), drugId: 'x', planId: 'TP-00000000' }), null);
+  const { client, jira } = await siteWithTwoInstallations();
+  const { planId } = await jira.ask();
+  const drugId = (await jira.ask()).legs.length ? SEED_INVENTORY.drugs.find((d) => d.demoShortage).id : null;
+  assert.equal(await findPlanTasks({ client, kv: memoryKv(), drugId, planId }), null, 'no incident yet');
+  await jira.approve(planId);
+  const found = await findPlanTasks({ client, kv: memoryKv(), drugId, planId });
+  assert.equal(found.tasks.length, (await jira.ask()).legs.length);
+  assert.equal(await findPlanTasks({ client, kv: memoryKv(), drugId, planId: 'TP-00000000' }), null, "another plan's tasks don't count");
+});
+
+test("find-transfer keeps 'proposed' when Jira can't be read", async () => {
+  const r = await findTransfer({}, undefined, {
+    getApproval: async () => undefined,
+    fromJira: async () => {
+      throw new Error('Jira down');
+    },
+  });
+  assert.equal(r.status, 'proposed');
+  assert.match(r.answer, /not yet approved/);
+});
+
+test('approvalFromJira and isoFromJira', () => {
+  assert.equal(isoFromJira('2026-12-19T09:30:12.345+0000'), '2026-12-19T09:30:12.345Z');
+  assert.equal(isoFromJira('2026-12-19T15:00:00.000+0530'), '2026-12-19T09:30:00.000Z');
+  assert.equal(isoFromJira(null), null);
+  assert.equal(isoFromJira('soon'), null);
+  const legs = [{ from: 'H4', fromName: 'Hillcrest Regional', to: 'H1', toName: 'Northside General' }];
+  const a = approvalFromJira({
+    planId: 'TP-1',
+    base: 'https://x.atlassian.net',
+    legs,
+    found: {
+      incidentKey: 'PGS-1',
+      tasks: [
+        { key: 'PGS-3', summary: 'Transfer 444 bags (37 cases): Hillcrest Regional → Northside General', created: '2026-12-19T09:31:00.000+0000' },
+        { key: 'PGS-2', summary: 'Renamed by someone', created: '2026-12-19T09:30:00.000+0000' },
+      ],
+    },
+  });
+  assert.equal(a.approvedAt, '2026-12-19T09:30:00.000Z', 'the earliest task');
+  assert.deepEqual(a.records.tasks[0], { key: 'PGS-3', url: 'https://x.atlassian.net/browse/PGS-3', from: 'H4', to: 'H1', fromName: 'Hillcrest Regional', toName: 'Northside General' });
+  assert.equal(a.records.tasks[1].fromName, undefined, 'a renamed task still links, without hospital names');
+  assert.equal(a.records.incident.url, 'https://x.atlassian.net/browse/PGS-1');
+});
