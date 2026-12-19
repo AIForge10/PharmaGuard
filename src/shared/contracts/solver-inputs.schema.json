@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/solver-inputs.schema.json",
+  "title": "Frozen solver inputs for one plan (X-ray source of truth)",
+  "description": "Everything the LP solver saw when it produced a plan, plus every policy citation driving it. P2's find-transfer builds this with buildSolverInputs(...) and stores it under `p3:solver-inputs:<planId>`. The X-ray panel reads it to trace any number back to its source.",
+  "type": "object",
+  "required": ["version", "planId", "drugId", "savedAt", "safetyStockDays", "caseSize", "hospitals", "donorLimits", "blockedMoves", "plan"],
+  "properties": {
+    "version":  { "type": "integer", "const": 1 },
+    "planId":   { "type": "string", "pattern": "^TP-[0-9a-f]{8}$" },
+    "drugId":   { "type": "string" },
+    "drugName": { "type": "string" },
+    "savedAt":  { "type": "string", "format": "date-time" },
+    "planner":  { "type": "string" },
+
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value":    {},
+          "citation": { "type": "string" },
+          "quote":    { "type": "string" },
+          "source":   { "type": "string" }
+        }
+      }
+    },
+    "safetyStockDays": { "type": "number" },
+    "caseSize":        { "type": "integer", "minimum": 1 },
+
+    "hospitals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "stockUnits", "dailyUseUnits"],
+        "properties": {
+          "hospitalId":    { "type": "string" },
+          "hospitalName":  { "type": "string" },
+          "stockUnits":    { "type": "number" },
+          "dailyUseUnits": { "type": "number" },
+          "daysOfSupply":  { "type": ["number", "null"] }
+        }
+      }
+    },
+
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "transitHours", "vehicle"],
+        "properties": {
+          "from":         { "type": "string" },
+          "to":           { "type": "string" },
+          "transitHours": { "type": "number" },
+          "vehicle":      { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "bothWays":     { "type": "boolean" }
+        }
+      }
+    },
+
+    "donorLimits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId"],
+        "properties": {
+          "hospitalId":     { "type": "string" },
+          "hospitalName":   { "type": "string" },
+          "stockUnits":     { "type": "number" },
+          "floorUnits":     { "type": "integer" },
+          "maxDonateUnits": { "type": "integer" },
+          "citation":       { "type": "string" },
+          "quote":          { "type": "string" },
+          "source":         { "type": "string" }
+        }
+      }
+    },
+
+    "blockedMoves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from":         { "type": "string" },
+          "to":           { "type": "string" },
+          "reason":       { "type": "string" },
+          "ruleId":       { "type": "string" },
+          "citation":     { "type": "string" },
+          "quote":        { "type": "string" },
+          "source":       { "type": "string" },
+          "transitHours": { "type": "number" },
+          "vehicle":      { "enum": ["tc-van", "standard-courier", "unknown"] }
+        }
+      }
+    },
+
+    "plan": {
+      "type": "object",
+      "required": ["legs", "outcome"],
+      "properties": {
+        "legs":       { "type": "array" },
+        "shortfalls": { "type": "array" },
+        "outcome":    { "type": "array" },
+        "objective":  { "type": "object" }
+      }
+    },
+
+    "policySources": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" }
+      }
+    },
+    "networkSource": { "type": "string" }
+  }
+}
