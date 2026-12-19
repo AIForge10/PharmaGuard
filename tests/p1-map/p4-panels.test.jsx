@@ -111,6 +111,14 @@ describe('SeedButton (Demo setup)', () => {
     expect(screen.getByText('Seed demo hospital network').className).toContain('pg-button');
     expect(container.textContent).not.toMatch(/Synthetic hospital network/);
   });
+
+  it('offers to update the policy pages when only they are out of date (#85)', async () => {
+    invoke.mockImplementation(async (name) =>
+      name === 'p4.seedStatus' ? { ok: true, state: { completed: ['network', 'space', 'project', 'issueTypes'] } } : { ok: false, error: 'x' },
+    );
+    render(<SeedButton />);
+    expect((await screen.findByText('Update sample policy pages')).className).toContain('pg-button');
+  });
 });
 
 describe('Tour and the map (#84)', async () => {

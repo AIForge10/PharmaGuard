@@ -44,6 +44,7 @@ export function fakeSite(opts = {}) {
     projectUsers: ['acc-lead', 'acc-pharmacist'], // accounts with every project permission in every project
     permissionCheckStatus: null, // e.g. 401 when the read:permission:jira scope is missing
     confluenceStatus: null, // e.g. 403: every Confluence call fails as when the app isn't installed in Confluence
+    appAccountId: 'app-pharmaguard', // author of the pages and versions the app writes
     // Workflow transitions every issue offers (GET/POST /issue/{key}/transitions). The category is the status it moves to.
     transitions: [
       { id: '11', name: 'In Progress', to: { name: 'In Progress', statusCategory: { key: 'indeterminate' } } },
@@ -80,7 +81,15 @@ export function fakeSite(opts = {}) {
         return resp(200, sp);
       }
       if (method === 'GET' && p === '/wiki/api/v2/pages') {
-        return resp(200, { results: site.pages.filter((x) => x.spaceId === q.get('space-id') && x.title === q.get('title')) });
+        const withBody = q.get('body-format') === 'storage';
+        const found = site.pages.filter((x) => x.spaceId === q.get('space-id') && x.title === q.get('title'));
+        return resp(200, {
+          results: found.map((x) => ({
+            ...x,
+            version: x.version ?? { number: 1 },
+            ...(withBody ? { body: { storage: { value: x.body.value, representation: 'storage' } } } : {}),
+          })),
+        });
       }
       if ((m = p.match(/^\/wiki\/api\/v2\/pages\/([^/]+)$/))) {
         const pg = site.pages.find((x) => x.id === m[1]);
@@ -89,13 +98,19 @@ export function fakeSite(opts = {}) {
         if (method === 'GET') return resp(200, { ...pg, version, body: { storage: { value: pg.body.value, representation: 'storage' } } });
         if (method === 'PUT') {
           if (body.version?.number !== version.number + 1) return resp(409, { message: 'Version conflict' });
-          Object.assign(pg, { title: body.title, body: body.body, version: body.version });
+          Object.assign(pg, { title: body.title, body: body.body, version: { ...body.version, authorId: site.appAccountId } });
           return resp(200, pg);
         }
       }
       if (method === 'POST' && p === '/wiki/api/v2/pages') {
         if (body.body?.representation !== 'storage') return resp(400, { errors: [{ title: 'bad representation' }] });
-        const pg = { id: String(5000 + site.pages.length), ...body, _links: { webui: `/spaces/PGPOL/pages/${5000 + site.pages.length}` } };
+        const pg = {
+          id: String(5000 + site.pages.length),
+          ...body,
+          authorId: site.appAccountId,
+          version: { number: 1, authorId: site.appAccountId },
+          _links: { webui: `/spaces/PGPOL/pages/${5000 + site.pages.length}` },
+        };
         site.pages.push(pg);
         return resp(200, pg);
       }

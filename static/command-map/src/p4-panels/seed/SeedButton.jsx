@@ -35,6 +35,8 @@ export default function SeedButton({ onSeeded, onIncident }) {
   const [incident, setIncident] = useState(null);
   const [error, setError] = useState(null);
   const seeded = allDone(completed);
+  // The seed reports policy pages as not done when this build's sample policies are newer than the pages on the site.
+  const policiesOutdated = !seeded && Object.keys(STEPS).every((s) => s === 'policyPages' || completed.includes(s));
   const jiraReady = completed.includes('project') && completed.includes('issueTypes');
 
   useEffect(() => {
@@ -91,7 +93,7 @@ export default function SeedButton({ onSeeded, onIncident }) {
     <div className="pg-setup" style={{ maxWidth: 440 }}>
       {(!seeded || confluenceSkipped) && (
         <button type="button" className="pg-button pg-button-primary" data-tour="seed" onClick={seed} disabled={busy !== null}>
-          {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : 'Seed demo hospital network'}
+          {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : policiesOutdated ? 'Update sample policy pages' : 'Seed demo hospital network'}
         </button>
       )}
       <ul className="pg-setup-steps" aria-label="Setup checklist">

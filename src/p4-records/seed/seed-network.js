@@ -7,6 +7,9 @@
 //   issueTypes  -> which issue types to use for incidents and transfer tasks
 // Each step finds what already exists before creating anything, so running the seed twice creates nothing new.
 // The caller (map resolver) repeats runSeed() until { done: true }, which keeps each call short.
+// When the bundled policy text changes, policyPages counts as not done again and updates the pages on the site,
+// except a page someone else has edited there: that hospital's edit is kept, and the step reports it.
+import { createHash } from 'node:crypto';
 import { POLICY_PAGES } from '../../p2-rovo/verifier/policy-pages.generated.js';
 import { P4_KEYS } from '../../shared/storage-keys.js';
 import { errorMessage, expectOk } from '../http.js';
@@ -23,7 +26,29 @@ const SITE_WRITE_STEPS = new Set(['space', 'policyPages', 'project']);
 export const TIME_BUDGET_MS = 15000;
 
 export async function getSeedState(kv) {
-  return (await kv.get(P4_KEYS.seedState)) ?? { completed: [], errors: [] };
+  const state = (await kv.get(P4_KEYS.seedState)) ?? { completed: [], errors: [] };
+  if (state.completed.includes('policyPages') && policyPagesOutdated(state)) {
+    state.completed = state.completed.filter((s) => s !== 'policyPages');
+  }
+  return state;
+}
+
+const policyHash = (markdown) => createHash('sha256').update(markdown).digest('hex').slice(0, 16);
+
+function bundledPolicies() {
+  return POLICY_PAGES.map(({ file, markdown }) => ({
+    file,
+    markdown,
+    policyId: markdownPolicyId(markdown) ?? file,
+    title: markdownTitle(markdown) ?? file,
+    hash: policyHash(markdown),
+  }));
+}
+
+/** True when a seeded policy page was written from older bundled text than this build has (#85). */
+export function policyPagesOutdated(state) {
+  if (state.confluence?.available === false) return false;
+  return bundledPolicies().some((p) => state.pages?.policies?.[p.policyId]?.hash !== p.hash);
 }
 
 /** Forgets the seed pointers so the next run re-checks everything. Deletes nothing on the site. */
@@ -123,18 +148,51 @@ async function policyPages({ client, state }) {
     state.pages.parent = String(parent.id);
   }
   state.pages.policies ??= {};
-  for (const { file, markdown } of POLICY_PAGES) {
-    const policyId = markdownPolicyId(markdown) ?? file;
-    if (state.pages.policies[policyId]) continue;
-    const page = await ensurePage(client, {
-      spaceId: state.space.id,
-      parentId: state.pages.parent,
-      title: markdownTitle(markdown) ?? file,
-      storage: markdownToStorage(markdown),
-    });
-    state.pages.policies[policyId] = { pageId: String(page.id), title: page.title, file };
+  const created = [];
+  const updated = [];
+  const kept = [];
+  for (const { file, markdown, policyId, title, hash } of bundledPolicies()) {
+    const record = state.pages.policies[policyId];
+    if (record?.hash === hash) continue;
+    const storage = markdownToStorage(markdown);
+    const found = await findPage(client, { spaceId: state.space.id, title, bodyFormat: 'storage' });
+    let page = found;
+    if (!found) {
+      page = await ensurePage(client, { spaceId: state.space.id, parentId: state.pages.parent, title, storage });
+      created.push(policyId);
+    } else if (record?.version !== found.version?.number && editedByOthers(found)) {
+      kept.push(policyId);
+    } else if (found.body?.storage?.value !== storage) {
+      page = await updatePage(client, found, { title, storage, message: 'PharmaGuard seed: updated to the current sample policy' });
+      updated.push(policyId);
+    }
+    state.pages.policies[policyId] = {
+      pageId: String(page.id),
+      title: page.title ?? title,
+      file,
+      hash,
+      ...(kept.includes(policyId) ? { version: record?.version, kept: true } : { version: page.version?.number ?? 1 }),
+    };
   }
-  return { pages: Object.keys(state.pages.policies).length };
+  return { pages: Object.keys(state.pages.policies).length, created, updated, kept };
+}
+
+/**
+ * A page whose latest version is not the seed's own and is by someone other than its creator was edited on the site
+ * (for example a hospital changed a rules table). The seed doesn't overwrite it; the Verifier still checks that page
+ * is complete.
+ */
+const editedByOthers = (page) => Boolean(page.authorId && page.version?.authorId && page.version.authorId !== page.authorId);
+
+async function updatePage(client, page, { title, storage, message }) {
+  const number = (page.version?.number ?? 1) + 1;
+  return expectOk(
+    await client.confluence(client.route`/wiki/api/v2/pages/${page.id}`, {
+      method: 'PUT',
+      body: { id: String(page.id), status: 'current', title, body: { representation: 'storage', value: storage }, version: { number, message } },
+    }),
+    `Update page "${title}"`
+  );
 }
 
 async function project({ client, state, accountId }) {
@@ -239,8 +297,10 @@ export async function findSpace(client, key) {
   return res.data?.results?.[0] ?? null;
 }
 
-export async function findPage(client, { spaceId, title }) {
-  const res = await client.confluence(client.route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}&status=current`);
+export async function findPage(client, { spaceId, title, bodyFormat }) {
+  const res = bodyFormat
+    ? await client.confluence(client.route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}&status=current&body-format=${bodyFormat}`)
+    : await client.confluence(client.route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}&status=current`);
   return res.ok ? (res.data?.results?.[0] ?? null) : null;
 }
 
