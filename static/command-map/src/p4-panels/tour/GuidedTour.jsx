@@ -62,7 +62,7 @@ export const TOUR_STEPS = [
     target: 'feed',
     focus: null,
     title: 'The Verifier reads your policies',
-    body: 'Hospital policy lives in Confluence. The Verifier cites the section behind every block. Hillcrest Regional → Riverside Medical Center is blocked: a 4-hour courier trip breaks PG-CC §3.2.',
+    body: 'Hospital policy lives in Confluence. The Verifier cites the section behind every rule it applies. Hillcrest Regional → Riverside Medical Center is a 4-hour courier trip, too long for room-temperature stock under PG-CC §3.2, so that route must use a temperature-controlled van.',
   },
   {
     id: 'plan',

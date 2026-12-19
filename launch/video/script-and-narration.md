@@ -41,12 +41,14 @@ show the incident; it is then labelled *Demo trigger (no FDA record read)*. In t
 
 ## 3 · Policy (0:50–1:30)
 
-**On screen:** Rovo or the live feed shows the Verifier blocking Hillcrest Regional → Riverside Medical Center, citing
-PG-CC §3.2; then the Confluence page with that section.
+**On screen:** Rovo or the live feed shows the Verifier's answer for Hillcrest Regional → Riverside Medical Center
+("allowed only by temperature-controlled van", citing PG-CC §3.2), the map's Policy checks row, then the Confluence
+page with that section.
 
-> The obvious move is Hillcrest Regional to Riverside. The Verifier blocks it. Hillcrest's only route to Riverside is a four-hour standard courier, and this hospital's own Confluence policy says room-temperature drugs may go by standard courier only for two hours or less. Every block cites the exact section, here Cold-Chain Limits, section three point two, so a pharmacist can check it in seconds. [63 words]
+> Can Hillcrest Regional send to Riverside? The Verifier checks the hospital's own Confluence policy first. That route is a four-hour standard courier trip, and room-temperature drugs may go by courier for two hours at most, so the policy says this move needs a temperature-controlled van. Every answer cites the exact section, here Cold-Chain Limits, section three point two, so a pharmacist can check it in seconds. [65 words]
 
-**Fact check:** route H4 → H2: 4.0 h, standard courier. PG-CC §3.2: *"CRT products may travel by standard courier only
+**Fact check:** route H4 → H2: 4.0 h, standard courier, so PG-CC §3.2 sends it by temperature-controlled van (rules
+table CC-3.2: "Use a temperature-controlled van instead"; the plan doesn't need it, Lakeview supplies Riverside). PG-CC §3.2: *"CRT products may travel by standard courier only
 when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van."* Sodium chloride 0.9%
 is CRT (controlled room temperature), so this is a temperature rule, not a refrigeration one: say "room-temperature",
 not "cold chain". The policy pages are sample policies for the synthetic network.

@@ -20,7 +20,7 @@ Confluence pages on the judge's site; P2's Policy Verifier reads those pages and
 ## Demo moments these pages drive
 | Demo step | Rule | Result |
 | --- | --- | --- |
-| Policy (0:50–1:30) | CC-3.2 | Route **H4 Hillcrest → H2 Riverside** (4 h, standard courier) is blocked for cold-chain reasons |
+| Policy (0:50–1:30) | CC-3.2 | Route **H4 Hillcrest → H2 Riverside** (4 h, standard courier) must use a temperature-controlled van (room-temperature transit limit). A page whose CC-3.2 effect says "Block the route" blocks it instead |
 | Solver (1:30–2:30) | TR-2.1, TR-2.2 | Donors keep ≥ 3 days of supply; matches the solver's safety-stock target `S = 3` |
 | Ask Rovo / substitutions | SUB-1.2, SUB-2.1 | Agent may mention 500 mL bags with pharmacist approval, nothing else |
 

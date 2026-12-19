@@ -18,7 +18,7 @@
 import { networkInput } from '../spike/supply-view.js';
 import { loadNetwork } from '../network/network-source.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
-import { routeKey, verifyPolicies } from '../verifier/policy-verifier.js';
+import { plannableRoutes, routeKey, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { planIdFor } from './plan-id.js';
@@ -163,7 +163,7 @@ export async function approvePlan({
   if (verification.problems.length) {
     return { approved: false, error: `Refusing to approve: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}` };
   }
-  const plan = proposeTransfers({ ...input, verification });
+  const plan = proposeTransfers({ ...input, routes: plannableRoutes(input.routes, verification), verification });
   if (plan.error) return { approved: false, error: plan.error };
   const currentId = planIdFor(input.drug.id, plan.legs);
 
@@ -200,6 +200,9 @@ export async function approvePlan({
     blockedMovesAvoided: verification.blockedMoves
       .filter((m) => plan.legs.some((l) => l.to === m.to))
       .map(({ from, to, citation, reason }) => ({ from, to, citation, reason })),
+    vehicleRules: verification.vehicleChanges
+      .filter((c) => plan.legs.some((l) => l.to === c.to))
+      .map(({ from, to, instead, vehicle, citation, reason }) => ({ from, to, instead, vehicle, citation, reason })),
     planner: plan.planner,
     networkSource: network.summary,
     policySources: policies.sources.map(({ policyId, from, source }) => ({ policyId, from, source })),

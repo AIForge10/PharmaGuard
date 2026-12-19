@@ -58,6 +58,12 @@ export function selectBlockedMoves(state) {
   return Array.isArray(blocked) ? blocked : EMPTY;
 }
 
+// Routes policy allows only with another vehicle (P2's check-policy `vehicleChanges`, PG-CC §3.2).
+export function selectVehicleRules(state) {
+  const rules = state?.policy?.vehicleChanges;
+  return Array.isArray(rules) ? rules : EMPTY;
+}
+
 export function selectProjection(state) {
   const hospitals = selectHospitalsInput(state);
   if (hospitals.length === 0) return EMPTY;

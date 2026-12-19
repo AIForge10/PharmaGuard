@@ -8,6 +8,7 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import ReactThreeTestRenderer from '@react-three/test-renderer';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
+import { BLOCKED_MOVE, BLOCKED_MOVES } from './blocked-move-fixture.js';
 
 vi.mock('../../static/command-map/node_modules/@react-three/drei', () => ({
   Html: ({ children, className }) => <group name="mock-html" userData={{ className, text: textOf(children) }} />,
@@ -28,7 +29,7 @@ const { MAX_RADIUS, MIN_RADIUS } = await import('../../static/command-map/src/p1
 const H4 = [9, 0, 5];
 const H1 = [-6, 0, -4];
 const H2 = [6, 0, -5];
-const move = snapshot.policy.blockedMoves[0];
+const move = BLOCKED_MOVE;
 
 const leg = (props = {}) => (
   <TransferArc from="H4" to="H1" fromPos={H4} toPos={H1} units={120} maxUnits={120} source="plan TP-6a6acb7d" {...props} />

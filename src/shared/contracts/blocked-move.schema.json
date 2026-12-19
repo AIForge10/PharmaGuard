@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/blocked-move.schema.json",
   "title": "Policy Verifier output (draft, P2 → P3)",
-  "description": "What verifyPolicies() in src/p2-rovo/verifier/policy-verifier.js returns for one drug. P3's solver must never use a move listed in blockedMoves, must not take more than donorLimits[].maxDonateUnits from a donor, and reads its numbers from parameters. Every entry carries a citation for the X-ray.",
+  "description": "What verifyPolicies() in src/p2-rovo/verifier/policy-verifier.js returns for one drug. P3's solver must never use a move listed in blockedMoves, must use the vehicle vehicleChanges names for a route (P2 applies it with plannableRoutes() before the solver runs), must not take more than donorLimits[].maxDonateUnits from a donor, and reads its numbers from parameters. Every entry carries a citation for the X-ray.",
   "type": "object",
   "required": ["drugId", "parameters", "blockedMoves", "donorLimits"],
   "$defs": {
@@ -48,6 +48,23 @@
           "to": { "type": "string", "examples": ["H2"] },
           "drugId": { "type": "string" },
           "transitHours": { "type": "number" },
+          "vehicle": { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "vehicleChanges": {
+      "type": "array",
+      "description": "Routes allowed only with another vehicle, e.g. PG-CC §3.2: a room-temperature drug on a courier trip over 2 h goes by temperature-controlled van.",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/evidence" }],
+        "required": ["from", "to", "drugId", "instead", "vehicle", "reason"],
+        "properties": {
+          "from": { "type": "string", "examples": ["H4"] },
+          "to": { "type": "string", "examples": ["H2"] },
+          "drugId": { "type": "string" },
+          "transitHours": { "type": "number" },
+          "instead": { "enum": ["tc-van", "standard-courier", "unknown"] },
           "vehicle": { "enum": ["tc-van", "standard-courier", "unknown"] },
           "reason": { "type": "string" }
         }

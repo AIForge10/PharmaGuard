@@ -1,6 +1,9 @@
 // Owner: P2 · Rovo agents
 // Policy & Evidence Verifier. Reads the hospital's policy pages and returns, for one drug:
 //   blockedMoves   routes the solver must not use, each with the rule, page and section that blocks it
+//   vehicleChanges routes allowed only with a different vehicle (PG-CC §3.2: a room-temperature drug on a courier trip
+//                  over 2 h goes by temperature-controlled van instead), each with its citation; plannableRoutes()
+//                  applies them before the solver runs
 //   donorLimits    the most each hospital may give away (donor floor, whole cases)
 //   parameters     numbers the solver uses (safety stock days, case size, handling hours, expiry window)
 //   allowances     options the agent may mention (substitutions from PG-SUB), with citations
@@ -16,6 +19,16 @@ export const routeKey = (from, to) => `${from}->${to}`;
 
 const VEHICLES = { 'tc-van': 'temperature-controlled van', 'standard-courier': 'standard courier' };
 export const vehicleLabel = (v) => VEHICLES[v] ?? v;
+
+// CC-3.2's effect on the page decides what happens to a long courier trip: "Use a temperature-controlled van instead"
+// changes the vehicle; anything else (older pages say "Block the route") blocks it, so an old page is never weaker.
+const switchesToVan = (entry) => /\bvan\b/i.test(entry?.rule?.effect ?? '');
+
+/** The routes the solver may use: every direction, with the vehicle each one must use under vehicleChanges. */
+export function plannableRoutes(routes, verification) {
+  const changed = new Map((verification?.vehicleChanges ?? []).map((c) => [routeKey(c.from, c.to), c.vehicle]));
+  return expandRoutes(routes).map((r) => (changed.has(routeKey(r.from, r.to)) ? { ...r, vehicle: changed.get(routeKey(r.from, r.to)) } : r));
+}
 
 // Network routes may be listed once for both directions (bothWays); the solver needs every direction.
 export function expandRoutes(routes) {
@@ -94,6 +107,7 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
     drugName: drug.name,
     parameters: {},
     blockedMoves: [],
+    vehicleChanges: [],
     donorLimits: [],
     allowances: [],
     guardrails: [],
@@ -168,7 +182,21 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
       block(r, cc33, 'Refrigerated products never travel by standard courier.');
     }
     if (cc32 && courierLimit !== undefined && drug.temperatureClass === 'CRT' && courier && r.transitHours > courierLimit) {
-      block(r, cc32, `Standard courier for ${r.transitHours} h; room-temperature products may use the courier only up to ${courierLimit} h.`);
+      const why = `Standard courier for ${r.transitHours} h; room-temperature products may use the courier only up to ${courierLimit} h`;
+      if (switchesToVan(cc32)) {
+        result.vehicleChanges.push({
+          from: r.from,
+          to: r.to,
+          drugId: drug.id,
+          transitHours: r.transitHours,
+          instead: r.vehicle,
+          vehicle: 'tc-van',
+          reason: `${why}, so this route uses a temperature-controlled van.`,
+          ...evidence(cc32),
+        });
+      } else {
+        block(r, cc32, `${why}.`);
+      }
     }
     if (cc32 && courierLimit === undefined && drug.temperatureClass === 'CRT' && courier) {
       block(r, cc32, `The courier limit in ${cc32.rule.ruleId} could not be read, so courier routes stay blocked until the policy page is fixed.`);

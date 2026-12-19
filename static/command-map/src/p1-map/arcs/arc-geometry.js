@@ -69,6 +69,16 @@ export function legEvidence(leg) {
   return { kind: 'transferLeg', id: legId(leg), value: leg?.units ?? null, source: leg?.source ?? null };
 }
 
+// X-ray evidence for a route policy allows only with another vehicle.
+export function vehicleEvidence(rule) {
+  return {
+    kind: 'vehicleRule',
+    id: legId(rule),
+    value: rule?.citation ?? null,
+    source: rule?.quote ?? rule?.source ?? null,
+  };
+}
+
 export function blockedEvidence(move) {
   return {
     kind: 'blockedMove',

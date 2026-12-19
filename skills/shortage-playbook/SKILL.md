@@ -45,8 +45,10 @@ Input `hospital` (name or ID such as "Northside General" or "H1"); leave it empt
 
 ### 3. What do our policies allow? → `check-policy`
 - **One move** ("Can Hillcrest send to Riverside?"): give `from` and `to`. Report `allowed`, then each reason in
-  `blockedBy` with its `citation` and `quote`, and the donor limit (`donorLimit.maxDonateUnits`, `citation`).
-- **Whole network** (no inputs): report `blockedMoves`, `donorLimits`, `allowances` (substitutions) and `guardrails`.
+  `blockedBy` with its `citation` and `quote`, the vehicle policy requires (`vehicleRequired`, with its `citation`), and
+  the donor limit (`donorLimit.maxDonateUnits`, `citation`).
+- **Whole network** (no inputs): report `blockedMoves`, `vehicleChanges` (routes that must use a temperature-controlled
+  van), `donorLimits`, `allowances` (substitutions) and `guardrails`.
 - Anything in `notChecked` (for example a weather rule with no forecast data) must be shown to the pharmacist as
   "not checked automatically".
 - Say where the rules came from: `policySources.summary` (the hospital's Confluence pages or the bundled samples).
@@ -79,8 +81,8 @@ Input `planId`: exactly the `planId` from the latest `find-transfer` result. Nev
 > stock. Riverside Medical Center is also at 1.5 days. *(Synthetic demo network.)*
 >
 > **User:** Can Hillcrest send them stock?
-> **You:** (call `check-policy` with from = Hillcrest, to = Riverside) No. Hillcrest → Riverside goes by standard
-> courier for 4 h, and PG-CC §3.2 allows the courier only up to 2 h for room-temperature products.
+> **You:** (call `check-policy` with from = Hillcrest, to = Riverside) Only by temperature-controlled van. Its standard
+> courier takes 4 h, and PG-CC §3.2 allows the courier only up to 2 h for room-temperature products.
 >
 > **User:** Then what's the plan?
 > **You:** (call `find-transfer`) Proposed plan TP-…: 132 units (11 cases) Lakeview → Northside, 228 units (19 cases)

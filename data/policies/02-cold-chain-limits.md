@@ -47,7 +47,7 @@
 | Rule ID | Section | Applies to | Condition | Effect |
 | --- | --- | --- | --- | --- |
 | CC-2.3 | 2.3 | Frozen products | Always | Block every route |
-| CC-3.2 | 3.2 | CRT products (incl. sodium chloride 0.9% 1000 mL) | Route vehicle = standard courier and transit > 2 h | Block the route |
+| CC-3.2 | 3.2 | CRT products (incl. sodium chloride 0.9% 1000 mL) | Route vehicle = standard courier and transit > 2 h | Use a temperature-controlled van instead |
 | CC-3.3 | 3.3 | Refrigerated products | Route vehicle = standard courier | Block the route |
 | CC-3.4 | 3.4 | All products | Forecast outside temperature < 10 °C or > 30 °C and vehicle = standard courier | Block the route |
 
@@ -55,12 +55,12 @@
 
 Transit times and vehicles for the synthetic network. The seed data (`data/seed/`) must use the same values.
 
-| Route | Transit (h) | Vehicle | CRT allowed under 3.2 |
+| Route | Transit (h) | Vehicle | CRT under 3.2 |
 | --- | --- | --- | --- |
 | H3 Lakeview → H1 Northside | 1.5 | TC van | Yes |
 | H3 Lakeview → H2 Riverside | 2.5 | TC van | Yes |
 | H4 Hillcrest → H1 Northside | 3.0 | TC van | Yes |
-| H4 Hillcrest → H2 Riverside | 4.0 | Standard courier | **No: blocked by CC-3.2** |
+| H4 Hillcrest → H2 Riverside | 4.0 | Standard courier | **Only by TC van (CC-3.2)** |
 | H5 Eastbrook → H1 Northside | 1.0 | Standard courier | Yes |
 | H5 Eastbrook → H2 Riverside | 1.5 | Standard courier | Yes |
 | H1 Northside ↔ H2 Riverside | 1.0 | Standard courier | Yes |

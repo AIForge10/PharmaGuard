@@ -26,6 +26,7 @@ export function briefStorage({ approval, incident, tasks }) {
   ]);
   const outcome = (approval.outcome ?? []).map((o) => [esc(o.hospitalName), esc(o.daysOfSupplyDoNothing), esc(o.daysOfSupplyWithPlan)]);
   const blocked = (approval.blockedMovesAvoided ?? []).map((b) => `<li>${esc(`${b.from} → ${b.to}`)}: blocked by <strong>${esc(b.citation)}</strong>. ${esc(b.reason)}</li>`);
+  const vans = (approval.vehicleRules ?? []).map((v) => `<li>${esc(`${v.from} → ${v.to}`)}: temperature-controlled van only, by <strong>${esc(v.citation)}</strong>. ${esc(v.reason)}</li>`);
 
   return [
     '<ac:structured-macro ac:name="info"><ac:rich-text-body><p>Written by PharmaGuard from an approved plan. ',
@@ -40,6 +41,7 @@ export function briefStorage({ approval, incident, tasks }) {
     outcome.length ? tableHtml(['Hospital', 'Do nothing', 'With plan'], outcome) : '<p>No outcome data.</p>',
     '<h2>Moves policy blocked</h2>',
     blocked.length ? `<ul>${blocked.join('')}</ul>` : '<p>None.</p>',
+    ...(vans.length ? ['<h2>Vehicle policy requires</h2>', `<ul>${vans.join('')}</ul>`] : []),
     '<h2>Approval rule</h2>',
     approval.approvalRule ? `<p><strong>${esc(approval.approvalRule.citation)}:</strong> ${esc(approval.approvalRule.quote)}</p>` : '<p>PG-TR §5.1</p>',
     `<p><em>Planner: ${esc(approval.planner ?? 'unknown')}</em></p>`,

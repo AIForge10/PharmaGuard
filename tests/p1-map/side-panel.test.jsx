@@ -18,6 +18,7 @@ import PolicyChecks, { ruleRows } from '../../static/command-map/src/p1-map/pane
 import ApprovalSection, { recordsToWrite } from '../../static/command-map/src/p1-map/panel/ApprovalSection.jsx';
 import { createMapStore } from '../../static/command-map/src/store/useMapStore.js';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
+import { BLOCKED_MOVE, BLOCKED_MOVES } from './blocked-move-fixture.js';
 
 afterEach(cleanup);
 
@@ -173,8 +174,22 @@ describe('PlanTable (Transfers)', () => {
 });
 
 describe('PolicyChecks', () => {
-  it('shows the blocked route with its reason and citation, then the rules and sources', () => {
-    render(<PolicyChecks store={loadedStore()} />);
+  const withBlocked = () => loadedStore({ policy: { ...snapshot.policy, blockedMoves: BLOCKED_MOVES, vehicleChanges: [] } });
+
+  it('on the seed, shows Hillcrest → Riverside as temperature-controlled van only, with its reason and citation', () => {
+    const store = loadedStore();
+    render(<PolicyChecks store={store} />);
+    expect(screen.queryByTestId('pg-plan-blocked-H4-H2')).toBeNull();
+    const van = screen.getByTestId('pg-plan-vehicle-H4-H2');
+    expect(van.textContent).toContain('Hillcrest → Riverside: temperature-controlled van only');
+    expect(van.textContent).toContain('so this route uses a temperature-controlled van');
+    expect(van.querySelector('cite').textContent).toBe('PG-CC §3.2');
+    fireEvent.click(van);
+    expect(store.getState().selected).toMatchObject({ kind: 'vehicleRule', id: 'H4->H2', value: 'PG-CC §3.2' });
+  });
+
+  it('shows a blocked route (from an older blocking page) with its reason and citation, then the rules and sources', () => {
+    render(<PolicyChecks store={withBlocked()} />);
     const blocked = screen.getByTestId('pg-plan-blocked-H4-H2');
     expect(blocked.textContent).toContain('Hillcrest → Riverside is blocked');
     expect(blocked.textContent).toContain('room-temperature products may use the courier only up to 2 h');
@@ -184,7 +199,7 @@ describe('PolicyChecks', () => {
   });
 
   it('clicking a blocked route selects its citation evidence', () => {
-    const store = loadedStore();
+    const store = withBlocked();
     render(<PolicyChecks store={store} />);
     fireEvent.click(screen.getByTestId('pg-plan-blocked-H4-H2'));
     expect(store.getState().selected).toMatchObject({ kind: 'blockedMove' });

@@ -284,7 +284,7 @@
     "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
   },
   "plan": {
-    "answer": "Proposed plan TP-575a6d66, not yet approved: 132 units (11 cases) Lakeview Community Hospital → Northside General, 1.5 h by temperature-controlled van; 228 units (19 cases) Hillcrest Regional → Northside General, 3 h by temperature-controlled van; 276 units (23 cases) Lakeview Community Hospital → Riverside Medical Center, 2.5 h by temperature-controlled van. Not used because policy blocks it: H4 → H2 (PG-CC §3.2). A pharmacist must approve before anything moves (PG-TR §5.1).",
+    "answer": "Proposed plan TP-575a6d66, not yet approved: 132 units (11 cases) Lakeview Community Hospital → Northside General, 1.5 h by temperature-controlled van; 228 units (19 cases) Hillcrest Regional → Northside General, 3 h by temperature-controlled van; 276 units (23 cases) Lakeview Community Hospital → Riverside Medical Center, 2.5 h by temperature-controlled van. Policy requires a temperature-controlled van on H4 → H2 (PG-CC §3.2), not the courier. A pharmacist must approve before anything moves (PG-TR §5.1).",
     "status": "proposed",
     "planId": "TP-575a6d66",
     "approval": null,
@@ -398,13 +398,16 @@
       "soonerWithPlan": []
     },
     "shortfalls": [],
-    "blockedMovesAvoided": [
+    "blockedMovesAvoided": [],
+    "vehicleRules": [
       {
         "from": "H4",
         "to": "H2",
+        "instead": "standard-courier",
+        "vehicle": "tc-van",
         "ruleId": "CC-3.2",
         "citation": "PG-CC §3.2",
-        "reason": "Standard courier for 4 h; room-temperature products may use the courier only up to 2 h.",
+        "reason": "Standard courier for 4 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
         "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van."
       }
     ],
@@ -426,20 +429,22 @@
     "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
   },
   "policy": {
-    "answer": "1 move(s) blocked by policy: H4 → H2 (PG-CC §3.2).",
+    "answer": "No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: H4 → H2 (PG-CC §3.2).",
     "policySources": {
       "summary": "Policies read from the bundled sample pages (mock data).",
       "policies": []
     },
     "networkSource": "Stock and routes from this site's seeded network.",
-    "blockedMoves": [
+    "blockedMoves": [],
+    "vehicleChanges": [
       {
         "from": "H4",
         "to": "H2",
         "drugId": "iv-sodium-chloride-0-9-1000ml",
         "transitHours": 4,
-        "vehicle": "standard-courier",
-        "reason": "Standard courier for 4 h; room-temperature products may use the courier only up to 2 h.",
+        "instead": "standard-courier",
+        "vehicle": "tc-van",
+        "reason": "Standard courier for 4 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
         "ruleId": "CC-3.2",
         "policyId": "PG-CC",
         "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
