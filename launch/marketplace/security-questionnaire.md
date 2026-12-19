@@ -76,7 +76,7 @@ scanning (open item 3), secrets in Forge encrypted variables.
 | 24 | Full-disk encryption for data outside Atlassian? | Not applicable: none stored outside Atlassian |
 | 25 | Access PATs, passwords or shared secrets? | No |
 | 28 | Compliance certifications | No |
-| 29 | Privacy policy link | **[TEAM: public URL]** |
+| 29 | Privacy policy link | https://gist.github.com/Satyabratadas/2aef34be054537aa619b1d444ac45e24 |
 
 ## 4. Scope justifications (one line each; the form wants 250–5,000 characters in total)
 
