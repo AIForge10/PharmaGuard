@@ -212,6 +212,13 @@
   grid-column: 1 / -1;
 }
 
+.pg-plan-why {
+  display: block;
+  margin-top: 6px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
 /* ---- Policy checks -------------------------------------------------------------------------------------------- */
 .pg-plan-blocked .pg-plan-row {
   border-color: rgba(239, 68, 68, 0.35);

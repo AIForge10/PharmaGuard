@@ -4,7 +4,7 @@
 // The banner can be collapsed to one line (tag, drug, "2 of 5 below safety stock"); on a narrow screen it starts that way
 // so it doesn't cover the map.
 import React, { useState } from 'react';
-import { selectProjection, selectStockOutComparison } from '../../store/selectors.js';
+import { selectProjection, selectResupply, selectStockOutComparison } from '../../store/selectors.js';
 
 // Hours shown on the banner: whole hours, as the rings do ("36 h left").
 const hoursOf = (days) => Math.round(days * 24);
@@ -30,6 +30,7 @@ export function bannerFacts(state) {
       ? { id: state.plan.planId, transfers: legs.length, approved: state.plan.status === 'approved' }
       : null,
     source: state.shortage?.source ?? 'Demo scenario',
+    resupply: selectResupply(state),
   };
 }
 
@@ -61,7 +62,7 @@ export default function Overlays({ state }) {
           {!collapsed && f.drugName && f.drugName !== f.drug && <span className="pg-banner-drugname">{f.drugName}</span>}
           {collapsed && (
             <span className="pg-banner-summary" data-testid="pg-banner-summary">
-              {f.atRisk} of {f.total} below safety stock
+              {f.atRisk} of {f.total} below safety stock{f.resupply && ', network needs resupply'}
             </span>
           )}
           <button
@@ -104,6 +105,11 @@ export default function Overlays({ state }) {
             </div>
           )}
         </dl>
+        {f.resupply && (
+          <p className="pg-banner-note" data-testid="pg-banner-resupply">
+            {f.resupply.text}.
+          </p>
+        )}
         <p className="pg-banner-source">{f.source}, synthetic Arizona network</p>
         </>
         )}

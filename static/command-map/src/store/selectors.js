@@ -1,7 +1,7 @@
 // Owner: P1 · 3D map
 // Pure selectors over the map store state (no React). Every selector returns a safe empty value while the store is
 // still loading (network / supply / plan / policy are null), so panels can render before data arrives.
-import { projectSupply, stockOutDay } from '../shared/supply.js';
+import { MAX_DAY, projectSupply, stockOutDay } from '../shared/supply.js';
 
 const DEFAULT_SAFETY_STOCK_DAYS = 3;
 const EMPTY = Object.freeze([]);
@@ -88,10 +88,66 @@ export function selectSummary(state) {
   const when = day > 0 ? `Day ${fmt1(day)}` : 'Today';
   const planId = selectPlanId(state);
   const scenario = state?.mode === 'plan' && planId ? `with plan ${planId}` : 'do nothing';
+  const resupply = selectResupply(state);
   const text =
     `${when}, ${scenario}: ${plural(outOfStock, 'hospital', 'hospitals')} out of stock, ` +
-    `${belowSafety} below safety stock`;
+    `${belowSafety} below safety stock` +
+    (resupply ? `. ${resupply.text}` : '');
   return { outOfStock, belowSafety, total, text };
+}
+
+// Days the whole network's stock lasts at its total daily use. A plan only moves stock, so no plan lasts longer.
+export function selectNetworkDays(state) {
+  const hospitals = selectHospitalsInput(state);
+  const stock = hospitals.reduce((n, h) => n + h.stockUnits, 0);
+  const use = hospitals.reduce((n, h) => n + h.dailyUseUnits, 0);
+  return use > 0 ? Math.round((stock / use) * 10) / 10 : null;
+}
+
+// With the plan, once every transfer has arrived, the first day a hospital is below safety stock: from then on the
+// network needs resupply, which no transfer plan can fix. Null in do-nothing mode, before that day, or if it never
+// happens within MAX_DAY.
+export function selectResupply(state) {
+  if (state?.mode !== 'plan' || !state?.plan?.planId) return null;
+  const hospitals = selectHospitalsInput(state);
+  const legs = allLegs(state);
+  if (hospitals.length === 0) return null;
+  const safetyStockDays = selectSafetyStockDays(state);
+  const arrived = Math.max(0, ...legs.map((l) => (Number(l.transitHours) || 0) / 24));
+  let from = null;
+  for (let hour = Math.ceil(arrived * 24); hour <= MAX_DAY * 24 && from === null; hour += 1) {
+    const projection = projectSupply({ hospitals, legs, day: hour / 24, mode: 'plan', safetyStockDays });
+    if (projection.some((h) => h.status === 'red')) from = hour / 24;
+  }
+  if (from === null || (state.day ?? 0) < from) return null;
+  const networkDays = selectNetworkDays(state);
+  return {
+    day: Math.round(from * 10) / 10,
+    networkDays,
+    text:
+      `The network needs resupply from day ${fmt1(from)}: the plan shares out the network's ` +
+      `${fmt1(networkDays)} days of stock and cannot add more`,
+  };
+}
+
+// Why a transfer goes to its hospital, in one line from the plan's own outcome (days of supply without and with the
+// plan). A hospital already green ("Enough stock") still receives stock when it would not last the plan's horizon.
+export function legReason(leg, state) {
+  const outcome = state?.plan?.outcome;
+  const row = Array.isArray(outcome) ? outcome.find((r) => r.hospitalId === leg?.to) : null;
+  const before = Number(row?.daysOfSupplyDoNothing);
+  const after = Number(row?.daysOfSupplyWithPlan);
+  if (!Number.isFinite(before) || !Number.isFinite(after) || after <= before) return null;
+  const name = String(row.hospitalName ?? leg.toName ?? leg.to).split(' ')[0];
+  const horizon = state.plan.timeline?.horizonDays ?? MAX_DAY;
+  const safety = selectSafetyStockDays(state);
+  const brings = `the plan brings it to ${fmt1(after)} days`;
+  if (before < safety) return `${name} has ${fmt1(before)} days of supply, below safety stock (${safety} days); ${brings}.`;
+  if (before < horizon) {
+    const today = before >= safety * 2 ? 'enough today but ' : '';
+    return `Tops up ${name}: ${fmt1(before)} days is ${today}short of the ${horizon}-day plan; ${brings}.`;
+  }
+  return null;
 }
 
 // When each hospital runs out, with and without the plan (null = not within MAX_DAY, or no plan to compare).

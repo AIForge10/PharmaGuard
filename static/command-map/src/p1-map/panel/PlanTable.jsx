@@ -1,9 +1,11 @@
 // Owner: P1 · 3D map
-// Transfers section: every leg of the proposed plan with labelled fields (bags, cases, travel time, vehicle).
+// Transfers section: every leg of the proposed plan with labelled fields (bags, cases, travel time, vehicle) and why
+// its hospital receives stock.
 // Display only: every value is P2's find-transfer output as returned. Clicking a transfer sends it to the evidence
 // panel (same evidence as clicking its arc); hovering highlights both hospitals. Blocked routes: PolicyChecks.jsx.
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
+import { legReason } from '../../store/selectors.js';
 import { legEvidence } from '../arcs/arc-geometry.js';
 import './plan-table.css';
 
@@ -55,7 +57,7 @@ export default function PlanTable({ store = useMapStore }) {
 
   return (
     <ul className="pg-plan-legs" data-testid="pg-plan-table" aria-label={`Transfers in plan ${plan.planId}`}>
-      {legs.map((leg) => (
+      {legs.map((leg) => ({ leg, why: legReason(leg, state) })).map(({ leg, why }) => (
         <li key={`${leg.from}->${leg.to}`}>
           <button
             type="button"
@@ -78,6 +80,11 @@ export default function PlanTable({ store = useMapStore }) {
                 </span>
               ))}
             </span>
+            {why && (
+              <span className="pg-plan-why" data-testid={`pg-plan-why-${leg.from}-${leg.to}`}>
+                {why}
+              </span>
+            )}
           </button>
         </li>
       ))}

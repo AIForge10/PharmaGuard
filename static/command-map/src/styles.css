@@ -321,6 +321,12 @@ body {
   opacity: 0.7;
 }
 
+.pg-banner-note {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 .pg-banner--collapsed {
   width: auto;
   max-width: calc(100% - 24px);
