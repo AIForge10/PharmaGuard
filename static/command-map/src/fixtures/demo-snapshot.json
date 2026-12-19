@@ -287,6 +287,7 @@
     "answer": "Proposed plan TP-4a34a76c, not yet approved: 84 units (7 cases) Lakeview Community Hospital → Northside General, 1.5 h by temperature-controlled van; 36 units (3 cases) Eastbrook Children's Hospital → Northside General, 1 h by standard courier; 96 units (8 cases) Eastbrook Children's Hospital → Riverside Medical Center, 1.5 h by standard courier. Not used because policy blocks it: H4 → H2 (PG-CC §3.2). A pharmacist must approve before anything moves (PG-TR §5.1).",
     "status": "proposed",
     "planId": "TP-4a34a76c",
+    "approval": null,
     "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
     "legs": [
       {

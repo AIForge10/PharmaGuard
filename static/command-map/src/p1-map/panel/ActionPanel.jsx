@@ -34,21 +34,44 @@ function openLink(event, url, mode) {
     .catch(() => window.open(url, '_blank', 'noopener'));
 }
 
+// What the page already knows when it opens: find-transfer returns the plan's saved approval (P2).
+export function savedApproval(plan) {
+  if (plan?.status !== 'approved' || !plan.approval) return null;
+  const records = plan.approval.records;
+  const when = plan.approval.approvedAt ? ` on ${String(plan.approval.approvedAt).slice(0, 16).replace('T', ' ')} UTC` : '';
+  const finished = records?.status === 'written';
+  return {
+    finished, // false: the records still need writing, so Approve stays available to finish them
+    links: recordLinks(records),
+    message: finished
+      ? `${plan.planId} was approved${when}. Receiving pharmacists confirm on their Jira tasks.`
+      : `${plan.planId} was approved${when}, but its Jira records are not written yet. Approve again to finish them.`,
+  };
+}
+
 export default function ActionPanel({ store, api, open = openRovo }) {
   const state = store((s) => s);
   const planId = selectPlanId(state);
   const [phase, setPhase] = useState('idle'); // idle | approving | approved | error
   const [message, setMessage] = useState(null);
   const [links, setLinks] = useState([]);
+  const saved = phase === 'idle' ? savedApproval(state.plan) : null;
+  const done = phase === 'approved' || Boolean(saved?.finished);
 
   async function approve() {
-    if (!planId || phase === 'approving' || phase === 'approved') return;
+    if (!planId || phase === 'approving' || done) return;
     setPhase('approving');
     const r = await api.approvePlan(planId);
     if (r?.approved) {
       setPhase('approved');
       setMessage(r.answer ?? `Approved ${planId}.`);
       setLinks(recordLinks(r.records));
+      // The approval section, banner and arcs read the plan's status from the store: update it now, not on next load.
+      store.setState?.((s) =>
+        s.plan?.planId === planId
+          ? { plan: { ...s.plan, status: 'approved', approval: { ...(s.plan.approval ?? {}), planId, approvedAt: r.approvedAt ?? r.approval?.approvedAt, records: r.records } } }
+          : {}
+      );
     } else {
       setPhase('error');
       setMessage(r?.error ?? 'Approval failed.');
@@ -72,21 +95,27 @@ export default function ActionPanel({ store, api, open = openRovo }) {
         data-tour="approve"
         className="pg-button pg-button-primary"
         onClick={approve}
-        disabled={!planId || phase === 'approving' || phase === 'approved'}
+        disabled={!planId || phase === 'approving' || done}
       >
-        {phase === 'approving' ? 'Approving…' : phase === 'approved' ? `Approved ${planId}` : `Approve ${planId ?? 'plan'}`}
+        {phase === 'approving'
+          ? 'Approving…'
+          : done
+            ? `Approved ${planId}`
+            : saved
+              ? `Finish records for ${planId}`
+              : `Approve ${planId ?? 'plan'}`}
       </button>
       <button type="button" data-testid="pg-ask-rovo" className="pg-button" onClick={askRovo} disabled={api.mode !== 'live'}>
         Ask Rovo
       </button>
-      {message && (
-        <p data-testid="pg-approve-result" className={`pg-action-result pg-action-${phase}`} role="status">
-          {message}
+      {(message ?? saved?.message) && (
+        <p data-testid="pg-approve-result" className={`pg-action-result pg-action-${saved ? 'approved' : phase}`} role="status">
+          {message ?? saved.message}
         </p>
       )}
-      {links.length > 0 && (
+      {(saved?.links ?? links).length > 0 && (
         <ul data-testid="pg-record-links" className="pg-record-links">
-          {links.map((l) => (
+          {(saved?.links ?? links).map((l) => (
             <li key={l.key}>
               <a href={l.url} target="_blank" rel="noreferrer" onClick={(e) => openLink(e, l.url, api.mode)}>
                 {l.label}

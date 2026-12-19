@@ -76,6 +76,10 @@ export const AGENT_EVENTS = {
     if (r?.error) return failed('optimizer', 'No plan', r, source);
     if (!r?.planId) return [{ actor: 'optimizer', kind: 'info', subject: r?.answer ?? 'No transfer needed.', source }];
     const legs = legSummary(r.legs);
+    // Asking again about a plan that is already approved is not a new proposal.
+    if (r.status === 'approved') {
+      return [{ actor: 'optimizer', kind: 'info', planId: r.planId, subject: `${r.planId} is already approved: ${legs.length} transfer${legs.length === 1 ? '' : 's'}, ${totalUnits(legs)} units.`, source }];
+    }
     return [
       {
         actor: 'optimizer',
