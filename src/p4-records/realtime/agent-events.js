@@ -135,7 +135,7 @@ export const AGENT_EVENTS = {
 
   /** Rovo action fda-shortage-status: what openFDA lists for the shortage drug (read-only). */
   fdaShortageStatus(r) {
-    const source = `${ACTIONS}/open-shortage-incident`;
+    const source = `${ACTIONS}/fda-shortage-status`;
     if (r?.error) return failed('scout', 'Could not check openFDA', r, source);
     return [
       {

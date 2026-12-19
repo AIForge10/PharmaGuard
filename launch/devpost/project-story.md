@@ -27,6 +27,8 @@ PharmaGuard turns a drug shortage into a coordinated operations response inside 
 
 The **Rovo agent** is how pharmacists drive this. Ask it "Who runs out next?" and it ranks the network by days of supply with sources cited. Ask "Propose a transfer plan for sodium chloride" and it returns a plan with legs, before/after days-of-supply, and any routes the Verifier blocked with their citations. Ask "Can Hillcrest send stock to Riverside?" and it quotes the exact PG-CC §3.2 room-temperature transit rule: the 4-hour courier trip is too long, so the move is allowed only by temperature-controlled van. Ask "Is there an FDA shortage for saline?" and then "Open a shortage incident", and it opens the drug's JSM shortage incident citing the FDA record it used (or returns the one already open). Approving a plan ("Approve plan TP-59b1babc") and opening an incident both go through Rovo's confirmation card.
 
+**The command map** (Apps → PharmaGuard in Jira) shows the same network in 3D: a ring of days of supply on each hospital, a do-nothing timeline for the week, the plan's transfer arcs, an Approve button that goes through the same approval check as Rovo, a live feed of every agent step, and a guided tour.
+
 **Four of the agent's seven actions, all read-only, are also exposed as MCP tools** (`who-runs-out-next`, `days-of-supply`, `check-policy`, `find-transfer`) for use by other agents. `approve-plan` and `open-shortage-incident` are deliberately NOT MCP tools: an outside client can read and propose, but approving a plan or opening an incident happens only inside Rovo behind its confirmation card. The `shortage-playbook` reusable **rovo:skill** teaches any agent the loop.
 
 A **Teamwork Graph panel** on each shortage incident lists its linked Jira work items, filtered to what the viewer is allowed to see, with a fallback to Jira's own links when Teamwork Graph (Preview) is busy.
@@ -70,11 +72,11 @@ Key technical decisions:
 - Deploy early, deploy often. The two biggest bugs (`@forge/kvs` and the webpack bundling trap) were invisible in unit tests. We only caught them by cutting a dev webtrigger and actually curling the deployed Forge functions.
 - Context files beat chat archaeology. We adopted per-owner `context/P1.md ... context/P4.md` midway through the build so each teammate's agent could pick up state without re-reading three days of Discord.
 - Scopes really do lock. Treat the manifest permissions block like a database migration — change it before the deadline or change it in a new major version.
-- A smaller, honest scope ships. The 3D map and X-ray panel were ambitious add-ons; cutting them from the submission (while keeping the backend ready for them) kept the core loop solid instead of partially broken.
+- A smaller, honest scope ships. We made the core loop solid in Rovo first, then built the 3D map on top of it as a view of the same backend: it shows the solver's numbers and approves through the same check as Rovo, so it never becomes a second source of truth.
 
 ## What's next for PharmaGuard
 
-- Finish the 3D command map (React Three Fiber in `jira:globalPage`) and the X-ray panel. The Forge backend, data contracts, Realtime events, and solver-input traces are already in place; the map just needs the view.
+- Finish the X-ray panel on the map, so clicking any number shows its solver inputs and the Confluence section behind it. The solver-input traces and the map's selection are already in place.
 - Grow the formulary beyond the two demo drugs and let hospitals define their own under Confluence pages.
 - Push transfer-execution progress back into the Teamwork Graph so leadership can see cross-hospital response at a glance.
 - Supplier escalation drafts: the Coordinator writes a vendor request for pharmacy lead review when a shortage can't be solved by internal transfers.

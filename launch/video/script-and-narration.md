@@ -1,7 +1,7 @@
 # Video script and narration (P4)
 
 Narration for each shot in `shot-list.md` (P1 edits). Written ahead and fact-checked against the app on Dec 18; never
-improvised live. Target: **4:40 total**. Narration is about 400 words, roughly 2:40 spoken at 150 words a minute, which leaves about two minutes for clicks and screens (word counts in brackets). Read it calmly; leave a
+improvised live. Target: **4:40 total**. Narration is about 420 words, roughly 2:46 spoken at 150 words a minute, which leaves about two minutes for clicks and screens (word counts in brackets). Read it calmly; leave a
 beat of silence where a shot changes.
 
 **On-screen rules (from the plan):** network labelled *synthetic*, replay labelled *archived FDA history*, suppliers shown
@@ -45,7 +45,7 @@ show the incident; it is then labelled *Demo trigger (no FDA record read)*. In t
 ("allowed only by temperature-controlled van", citing PG-CC §3.2), the map's Policy checks row, then the Confluence
 page with that section.
 
-> Can Hillcrest Regional send to Riverside? The Verifier checks the hospital's own Confluence policy first. That route is a four-hour standard courier trip, and room-temperature drugs may go by courier for two hours at most, so the policy says this move needs a temperature-controlled van. Every answer cites the exact section, here Cold-Chain Limits, section three point two, so a pharmacist can check it in seconds. [65 words]
+> Can Hillcrest Regional send to Riverside? The Verifier checks the hospital's own Confluence policy first. That route is a four-hour standard courier trip, and room-temperature drugs may go by courier for two hours at most, so the policy says this move needs a temperature-controlled van. Every answer cites the exact section, here Cold-Chain Limits, section three point two, so a pharmacist can check it in seconds. [66 words]
 
 **Fact check:** route H4 → H2: 4.0 h, standard courier, so PG-CC §3.2 sends it by temperature-controlled van (rules
 table CC-3.2: "Use a temperature-controlled van instead"; the plan doesn't need it, Lakeview supplies Riverside). PG-CC §3.2: *"CRT products may travel by standard courier only
@@ -76,12 +76,12 @@ out on day 3), TP-4a34a76c drained Eastbrook, TP-575a6d66 took 408 bags from Lak
 
 ## 5 · Approve (2:30–3:15)
 
-**On screen:** the Rovo confirmation card (or the map's Approve button); then the JSM incident with three linked transfer
+**On screen:** the Rovo confirmation card (or the map's Approve button); then the JSM incident with four linked transfer
 tasks and the Confluence incident brief; the live feed shows *Approved* then *Records written*.
 
 > Nothing moves until a pharmacist approves. PharmaGuard supports operations; it never makes a clinical decision. One click on Rovo's confirmation card, and the Coordinator writes the records: a Jira task for each transfer, linked to the incident, where the donating pharmacist records lot numbers and the receiving pharmacist confirms arrival, plus a Confluence brief of who approved what, and why. [60 words]
 
-**Fact check:** records = 1 incident (reused if already open), 1 task per leg (3), 1 comment on the incident, 1
+**Fact check:** records = 1 incident (reused if already open), 1 task per leg (4 for TP-59b1babc), 1 comment on the incident, 1
 Confluence brief (PG-TR §5.3). Donating pharmacist: lots and expiry (PG-TR §4.3); receiving pharmacist confirms (PG-TR
 §5.1). Only users with access to the PGS project can approve; the seed needs a Jira admin.
 
@@ -106,7 +106,7 @@ approve-plan is deliberately not an MCP tool. **Use Rovo opened from Jira** so t
 > Every number can be traced. Open the X-ray on any figure and you see where it came from: the stock and daily use behind it, the policy section that shaped the plan, and the FDA record that started it all. [40 words]
 
 **Depends on:** P3 X-ray data and P1 panel. **Fallback:** show the Confluence incident brief (it lists the plan, the
-do-nothing comparison and the blocked move with its citation) and change the line to "Every decision is written down. The
+do-nothing comparison and the van requirement with its citation) and change the line to "Every decision is written down. The
 incident brief shows…".
 
 ---
@@ -126,9 +126,10 @@ filming; otherwise say "is already watching the FDA feed".
 
 ## Open questions for the team
 
-1. **Colours:** P3's `statusFor` and the P2/P4 rule differ (see Discord). The close shot depends on the final rule.
+1. **Colours:** with TP-59b1babc the close shot is green once the deliveries land (see shot 8). If the colour rule
+   changes, re-check that line.
 2. **Plan ID:** don't read a plan ID aloud; it can differ by site.
 3. **Time Machine dates:** confirm the replay date shown in shot 1 is a capture from late September 2024 (last pre-Helene
    capture in the archive: 2024-09-21).
 
-**Total:** 398 words of narration (about 2:40 spoken); the rest of the 4:40 is the app on screen.
+**Total:** 416 words of narration (about 2:46 spoken); the rest of the 4:40 is the app on screen.

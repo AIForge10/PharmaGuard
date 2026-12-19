@@ -51,6 +51,10 @@ export function fakeSite(opts = {}) {
       { id: '41', name: "Won't Do", to: { name: "Won't Do", statusCategory: { key: 'done' } } },
     ],
     transitionStatus: null, // e.g. 400: POST /transitions fails (a required field on the transition screen)
+    // A project automation rule that reopens a done issue after it is commented: 'public' (only public comments, like
+    // JSM's reopen-on-customer-comment rules), 'any', or null. It runs just after the next move to done (#83).
+    reopenOnComment: null,
+    reopenEveryClose: false, // a rule that reopens an issue every time it moves to done
     ...opts,
   };
 
@@ -170,10 +174,19 @@ export function fakeSite(opts = {}) {
         if (!t) return resp(400, { errorMessages: ['Transition id is not valid'] });
         is.status = t.to.statusCategory.key;
         is.transitionedTo = t.name;
+        if (is.status === 'done' && (is.reopenQueued || site.reopenEveryClose)) {
+          is.reopenQueued = false;
+          is.status = 'indeterminate';
+          is.transitionedTo = 'Reopened';
+          is.reopenedTimes = (is.reopenedTimes ?? 0) + 1;
+        }
         return resp(204, null);
       }
       if (method === 'POST' && (m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)\/comment$/))) {
-        site.comments.push({ key: m[1], body: body.body });
+        const internal = (body.properties ?? []).some((pr) => pr.key === 'sd.public.comment' && pr.value?.internal === true);
+        site.comments.push({ key: m[1], body: body.body, internal });
+        const commented = site.issues.find((x) => x.key === m[1]);
+        if (commented && (site.reopenOnComment === 'any' || (site.reopenOnComment === 'public' && !internal))) commented.reopenQueued = true;
         return resp(201, { id: String(site.comments.length) });
       }
       if (method === 'GET' && (m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)$/))) {

@@ -26,6 +26,7 @@ import { displayDays } from './p1-map/display.js';
 // P4's seed panel and live feed import @forge/bridge at module load, which throws outside Jira, so load them only in
 // live mode. The guided tour has no bridge import; it starts on its own only inside Jira (first visit).
 import GuidedTour, { shouldStartTour } from './p4-panels/tour/GuidedTour.jsx';
+import { sidePanelHidden, tourFocus, tourReset } from './p4-panels/tour/tour-map.js';
 const SeedButton = lazy(() => import('./p4-panels/seed/SeedButton.jsx'));
 const LiveAgentFeed = lazy(() => import('./p4-panels/live-feed/LiveAgentFeed.jsx'));
 
@@ -38,20 +39,8 @@ export const REFRESH_EVENT_KINDS = Object.freeze([
   'stock.updated',
 ]);
 
-// Tour step `focus` → map state: 'red' shows the do-nothing story on the red hospitals, 'arcs' shows the plan.
-export function tourFocus(store, focus) {
-  const s = store.getState();
-  if (focus === 'red') {
-    s.setMode('doNothing');
-    s.highlight(selectProjection(s).filter((h) => h.status === 'red').map((h) => h.hospitalId));
-  } else if (focus === 'arcs') {
-    s.setMode('plan');
-    const legs = selectPlanLegs(store.getState());
-    s.highlight([...new Set(legs.flatMap((l) => [l.from, l.to]))]);
-  } else {
-    s.highlight([]);
-  }
-}
+// The tour's effect on the map (focus per step, reset on close, panel shown during the tour) lives with the tour.
+export { tourFocus, tourReset } from './p4-panels/tour/tour-map.js';
 
 export const SAFETY_NOTICE =
   'Synthetic hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change.';
@@ -144,7 +133,7 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
   const onTourStep = useCallback((step) => tourFocus(store, step?.focus), [store]);
   const onTourClose = useCallback(() => {
     setTouring(false);
-    store.getState().highlight([]);
+    tourReset(store);
   }, [store]);
   const onFeedEvent = useCallback(
     (event) => {
@@ -200,7 +189,7 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
           Tour
         </button>
       </header>
-      <main className={`pg-main${fullMap ? ' pg-main--full' : ''}`}>
+      <main className={`pg-main${sidePanelHidden({ fullMap, touring }) ? ' pg-main--full' : ''}`}>
         <div className="pg-canvas" data-testid="pg-canvas" data-tour="map">
           <Canvas camera={{ position: [0, 18, 22], fov: 45 }} dpr={[1, 2]} frameloop={state.paused ? 'demand' : 'always'}>
             <color attach="background" args={['#0b1220']} />
@@ -245,7 +234,7 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
           <Overlays state={state} api={api} />
           <XraySlot selected={state.selected} onClose={state.clearSelection} />
         </div>
-        <aside className="pg-side" data-testid="pg-side" hidden={fullMap}>
+        <aside className="pg-side" data-testid="pg-side" hidden={sidePanelHidden({ fullMap, touring })}>
           <SidePanel
             store={store}
             api={api}

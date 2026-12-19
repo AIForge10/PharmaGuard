@@ -315,8 +315,11 @@ test('Scout: the openFDA check is an info event with the FDA status', async () =
   assert.equal(e.kind, 'info');
   assert.equal(e.detail.shortageListed, true);
   assert.equal(e.detail.fda.status, 'Current');
+  // The source names this Rovo action (manifest key fda-shortage-status), not the incident-opening one (#79).
+  assert.equal(e.source, 'p2-rovo/actions/fda-shortage-status');
   const [bad] = AGENT_EVENTS.fdaShortageStatus(await rawFdaStatus({ drug: 'aspirin' }, undefined, { getSnapshot: fdaSnapshot }));
   assert.match(bad.subject, /Could not check openFDA/);
+  assert.equal(bad.source, 'p2-rovo/actions/fda-shortage-status');
 });
 
 test('Scout: opening the incident from Rovo is shortage.detected; a refusal is info', async () => {
