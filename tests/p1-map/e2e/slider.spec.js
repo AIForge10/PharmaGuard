@@ -1,0 +1,62 @@
+// Owner: P1 · 3D map
+// Time machine slider and do-nothing / plan toggle (fixme until the integrator lands the slider and mode buttons).
+import { test, expect } from '@playwright/test';
+import { waitForCanvas, waitForStoreReady, storeState } from './helpers.js';
+
+const MAX_DAY = 7;
+
+async function setDay(page, day) {
+  // pg-slider is an <input type=range>; fill() sets the value and fires input + change.
+  await page.getByTestId('pg-slider').fill(String(day));
+  await expect.poll(async () => (await storeState(page)).day).toBe(day);
+}
+
+test.describe('time machine', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await waitForCanvas(page);
+    await waitForStoreReady(page);
+  });
+
+  test('day 1 do nothing: H5 drops to 5.5 d (amber), H1/H2 to 0.5 d', async ({ page }) => {
+    await setDay(page, 1);
+    await expect(page.getByTestId('pg-day-label')).toContainText('1');
+    await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/5\.5 d/);
+    await expect(page.getByTestId('pg-ring-value-H1')).toHaveText(/0\.5 d/);
+    await expect(page.getByTestId('pg-ring-value-H2')).toHaveText(/0\.5 d/);
+    await expect(page.getByTestId('pg-ring-value-H3')).toHaveText(/11\.9 d/);
+    await expect(page.getByTestId('pg-ring-value-H4')).toHaveText(/13\.0 d/);
+    // If the ring value carries its status (recommended), it must be amber for H5.
+    const status = await page.getByTestId('pg-ring-value-H5').getAttribute('data-status');
+    if (status !== null) expect(status).toBe('amber');
+  });
+
+  test('day 2 do nothing: summary says 2 hospitals are out of stock', async ({ page }) => {
+    await setDay(page, 2);
+    await expect(page.getByTestId('pg-summary')).toContainText(/\b2 hospitals?\b[^.]*out of stock/i);
+    await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/4\.5 d/);
+  });
+
+  test('plan mode shows plan TP-4a34a76c with its three legs', async ({ page }) => {
+    await page.getByTestId('pg-mode-plan').click();
+    const state = await storeState(page);
+    expect(state.mode).toBe('plan');
+    expect(state.plan.planId).toBe('TP-4a34a76c');
+    expect(state.plan.legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H3->H1:84', 'H5->H1:36', 'H5->H2:96']);
+    await expect(page.getByTestId('pg-summary')).toContainText('TP-4a34a76c');
+    // Donors give at departure: day 0 with plan shows H3 11.7 d and H5 3.2 d (amber).
+    await expect(page.getByTestId('pg-ring-value-H3')).toHaveText(/11\.7 d/);
+    await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/3\.2 d/);
+    await page.getByTestId('pg-mode-doNothing').click();
+    expect((await storeState(page)).mode).toBe('doNothing');
+  });
+
+  test('keyboard: End jumps to the last day, Home back to day 0', async ({ page }) => {
+    const slider = page.getByTestId('pg-slider');
+    await slider.focus();
+    await page.keyboard.press('End');
+    await expect.poll(async () => (await storeState(page)).day).toBe(MAX_DAY);
+    await page.keyboard.press('Home');
+    await expect.poll(async () => (await storeState(page)).day).toBe(0);
+  });
+});

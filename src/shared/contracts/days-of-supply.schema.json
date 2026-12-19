@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/days-of-supply.schema.json",
+  "title": "Days of supply per hospital",
+  "description": "What P3's model returns to P1 (rings) and P2 (who-runs-out-next). Status: green ≥ safetyStockDays, amber between 0 and safetyStockDays, red = 0 or below.",
+  "type": "object",
+  "required": ["drugId", "safetyStockDays", "asOf", "rows"],
+  "properties": {
+    "drugId": { "type": "string" },
+    "safetyStockDays": { "type": "number", "minimum": 0 },
+    "asOf": { "type": "string", "format": "date-time" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "hospitalName", "stockUnits", "dailyUseUnits", "days", "status", "source"],
+        "properties": {
+          "hospitalId":   { "type": "string" },
+          "hospitalName": { "type": "string" },
+          "stockUnits":   { "type": "number", "minimum": 0 },
+          "dailyUseUnits":{ "type": "number", "exclusiveMinimum": 0 },
+          "days":         { "type": "number", "minimum": 0 },
+          "status":       { "enum": ["green", "amber", "red"] },
+          "source": {
+            "type": "object",
+            "required": ["kind", "id"],
+            "properties": {
+              "kind": { "const": "solver-input" },
+              "id":   { "type": "string", "examples": ["dos:H1:iv-sodium-chloride-0-9-1000ml"] },
+              "formula": { "type": "string", "examples": ["stockUnits / dailyUseUnits"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

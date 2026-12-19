@@ -38,7 +38,7 @@ describe('command map build', () => {
   });
 
   it('bundles no known CDN asset URLs (fonts, HDRs, Draco decoders)', () => {
-    for (const cdn of ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com/draco', 'raw.githack.com']) {
+    for (const cdn of ['cdn.jsdelivr.net', 'unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com/draco', 'raw.githack.com']) {
       expect(js.includes(cdn), cdn).toBe(false);
     }
   });

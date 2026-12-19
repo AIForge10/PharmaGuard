@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/network.schema.json",
+  "title": "Hospital network (synthetic, seed shape)",
+  "description": "Hospitals, depot, suppliers and routes. Produced by P4's seed (`data/seed/network.json`) and stored under `p4:network` as `{ network, inventory, seededAt }`. Shape agreed Dec 18 (P3+P4): hospital/depot/supplier nodes all use `id`/`name`/`pos.{x,z}`. The spike (`src/p2-rovo/spike/demo-network.js`) emits the same shape.",
+  "type": "object",
+  "required": ["version", "safetyStockDays", "hospitals", "routes"],
+  "properties": {
+    "version":      { "type": "integer", "minimum": 1 },
+    "synthetic":    { "type": "boolean", "const": true },
+    "networkName":  { "type": "string" },
+    "source":       { "type": "string" },
+    "safetyStockDays": { "type": "number", "minimum": 0 },
+
+    "hospitals": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/hospitalNode" }
+    },
+    "depot": { "$ref": "#/$defs/depotOrSupplierNode" },
+    "suppliers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/depotOrSupplierNode" }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "transitHours", "vehicle"],
+        "properties": {
+          "from":         { "type": "string" },
+          "to":           { "type": "string" },
+          "transitHours": { "type": "number", "minimum": 0 },
+          "vehicle":      { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "bothWays":     { "type": "boolean" }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "pos": {
+      "type": "object",
+      "required": ["x", "z"],
+      "properties": { "x": { "type": "number" }, "z": { "type": "number" } }
+    },
+    "hospitalNode": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id":   { "type": "string", "examples": ["H1"] },
+        "name": { "type": "string" },
+        "type": { "const": "hospital" },
+        "beds": { "type": "integer", "minimum": 0 },
+        "pos":  { "$ref": "#/$defs/pos" }
+      }
+    },
+    "depotOrSupplierNode": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id":   { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "enum": ["depot", "supplier"] },
+        "pos":  { "$ref": "#/$defs/pos" }
+      }
+    }
+  }
+}

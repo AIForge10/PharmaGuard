@@ -1,0 +1,198 @@
+// Owner: P1 · 3D map
+// Arc geometry helpers: curve shape, thickness, flow phase, evidence and plan/blocked arc lists on the demo snapshot.
+import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
+import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
+import {
+  ARC_HEIGHT_RATIO, MIN_ARC_HEIGHT, MAX_ARC_HEIGHT, MIN_RADIUS, MAX_RADIUS, DEFAULT_FLOW_SPEED,
+  toVec3, arcHeight, arcCurve, arcThickness, flowOffset, legEvidence, blockedEvidence, planArcs, blockedArcs,
+} from '../../static/command-map/src/p1-map/arcs/arc-geometry.js';
+
+const net = snapshot.network.network;
+const positions = Object.fromEntries(
+  [...net.hospitals, net.depot, ...net.suppliers].map((n) => [n.id, [n.pos.x, 0, n.pos.z]]),
+);
+const apexY = (curve) => curve.getPoint(0.5).y;
+
+describe('toVec3', () => {
+  it('accepts arrays and {x,y,z} objects, rejects junk', () => {
+    expect(toVec3([1, 2, 3])).toEqual([1, 2, 3]);
+    expect(toVec3([1, 3])).toEqual([1, 0, 3]);
+    expect(toVec3({ x: -6, z: -4 })).toEqual([-6, 0, -4]);
+    expect(toVec3({ x: 1, y: 2, z: 3 })).toEqual([1, 2, 3]);
+    expect(toVec3(null)).toBeNull();
+    expect(toVec3([1, NaN, 2])).toBeNull();
+    expect(toVec3({ x: 1 })).toBeNull();
+    expect(toVec3('H1')).toBeNull();
+  });
+});
+
+describe('arcHeight', () => {
+  it('is ARC_HEIGHT_RATIO × distance inside the band', () => {
+    expect(arcHeight(10)).toBeCloseTo(ARC_HEIGHT_RATIO * 10, 10);
+  });
+  it('clamps at both ends and handles bad input', () => {
+    expect(arcHeight(0)).toBe(MIN_ARC_HEIGHT);
+    expect(arcHeight(1)).toBe(MIN_ARC_HEIGHT);
+    expect(arcHeight(1000)).toBe(MAX_ARC_HEIGHT);
+    expect(arcHeight(-5)).toBe(MIN_ARC_HEIGHT);
+    expect(arcHeight(NaN)).toBe(MIN_ARC_HEIGHT);
+  });
+});
+
+describe('arcCurve', () => {
+  it('returns a QuadraticBezierCurve3 with exact endpoints', () => {
+    const c = arcCurve([9, 0, 5], [-6, 0, -4]);
+    expect(c).toBeInstanceOf(THREE.QuadraticBezierCurve3);
+    expect(c.getPoint(0).toArray()).toEqual([9, 0, 5]);
+    expect(c.getPoint(1).toArray()).toEqual([-6, 0, -4]);
+    expect(c.v0.toArray()).toEqual([9, 0, 5]);
+    expect(c.v2.toArray()).toEqual([-6, 0, -4]);
+  });
+
+  it('puts the control point above the midpoint and the apex at the ratio height', () => {
+    const c = arcCurve([-5, 0, 0], [5, 0, 0]); // distance 10 -> 3.5
+    expect(c.v1.x).toBeCloseTo(0, 10);
+    expect(c.v1.z).toBeCloseTo(0, 10);
+    expect(apexY(c)).toBeCloseTo(3.5, 10);
+    expect(c.v1.y).toBeCloseTo(7, 10);
+    const mid = c.getPoint(0.5);
+    expect(mid.x).toBeCloseTo(0, 10);
+    expect(mid.z).toBeCloseTo(0, 10);
+  });
+
+  it('clamps the apex for very short and very long arcs', () => {
+    expect(apexY(arcCurve([0, 0, 0], [1, 0, 0]))).toBeCloseTo(MIN_ARC_HEIGHT, 10);
+    expect(apexY(arcCurve([0, 0, 0], [0, 0, 0]))).toBeCloseTo(MIN_ARC_HEIGHT, 10);
+    expect(apexY(arcCurve([-100, 0, 0], [100, 0, 0]))).toBeCloseTo(MAX_ARC_HEIGHT, 10);
+  });
+
+  it('measures height from the endpoints midpoint and scales with lift', () => {
+    expect(apexY(arcCurve([-5, 2, 0], [5, 2, 0]))).toBeCloseTo(2 + 3.5, 10);
+    expect(apexY(arcCurve([-5, 0, 0], [5, 0, 0], { lift: 0.5 }))).toBeCloseTo(1.75, 10);
+    expect(apexY(arcCurve([-5, 0, 0], [5, 0, 0], { lift: 0 }))).toBeCloseTo(0, 10);
+    expect(apexY(arcCurve([-5, 0, 0], [5, 0, 0], { lift: NaN }))).toBeCloseTo(3.5, 10);
+  });
+
+  it('accepts {x,z} positions and survives missing ones', () => {
+    expect(arcCurve({ x: -6, z: -4 }, { x: 6, z: -5 }).getPoint(1).toArray()).toEqual([6, 0, -5]);
+    expect(arcCurve(undefined, null).getPoint(0).toArray()).toEqual([0, 0, 0]);
+  });
+});
+
+describe('arcThickness', () => {
+  it('is linear between MIN_RADIUS and MAX_RADIUS', () => {
+    expect(arcThickness(120, 120)).toBeCloseTo(MAX_RADIUS, 10);
+    expect(arcThickness(60, 120)).toBeCloseTo((MIN_RADIUS + MAX_RADIUS) / 2, 10);
+    expect(arcThickness(96, 120)).toBeCloseTo(MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * 0.8, 10);
+    expect(arcThickness(96, 120)).toBeLessThan(arcThickness(120, 120));
+  });
+  it('clamps units above maxUnits', () => {
+    expect(arcThickness(500, 120)).toBeCloseTo(MAX_RADIUS, 10);
+  });
+  it('returns MIN_RADIUS for zero, negative or missing units', () => {
+    expect(arcThickness(0, 120)).toBe(MIN_RADIUS);
+    expect(arcThickness(-10, 120)).toBe(MIN_RADIUS);
+    expect(arcThickness(NaN, 120)).toBe(MIN_RADIUS);
+    expect(arcThickness(undefined, 120)).toBe(MIN_RADIUS);
+  });
+  it('treats 0, negative, NaN or missing maxUnits as "this is the largest leg"', () => {
+    for (const max of [0, -5, NaN, undefined, null]) {
+      const r = arcThickness(50, max);
+      expect(Number.isFinite(r)).toBe(true);
+      expect(r).toBeCloseTo(MAX_RADIUS, 10);
+    }
+  });
+});
+
+describe('flowOffset', () => {
+  it('stays in [0, 1)', () => {
+    for (const t of [0, 0.3, 1, 3.999, 4, 17.2, -0.1, -4, 1e6]) {
+      const p = flowOffset(t, 0.25);
+      expect(p).toBeGreaterThanOrEqual(0);
+      expect(p).toBeLessThan(1);
+    }
+  });
+  it('advances with time and is periodic in 1 / speed', () => {
+    expect(flowOffset(1, 0.25)).toBeCloseTo(0.25, 10);
+    expect(flowOffset(2, 0.25)).toBeCloseTo(0.5, 10);
+    expect(flowOffset(1.4, 0.5)).toBeCloseTo(flowOffset(3.4, 0.5), 10);
+    expect(flowOffset(4, 0.25)).toBeCloseTo(0, 10);
+    expect(flowOffset(-1, 0.25)).toBeCloseTo(0.75, 10);
+  });
+  it('defaults the speed and treats bad time as 0', () => {
+    expect(flowOffset(1)).toBeCloseTo(DEFAULT_FLOW_SPEED, 10);
+    expect(flowOffset(1, NaN)).toBeCloseTo(DEFAULT_FLOW_SPEED, 10);
+    expect(flowOffset(NaN, 1)).toBe(0);
+    expect(flowOffset(undefined)).toBe(0);
+  });
+});
+
+describe('evidence', () => {
+  it('legEvidence has the X-ray shape', () => {
+    expect(legEvidence({ from: 'H4', to: 'H1', units: 120, source: 'plan TP-6a6acb7d' })).toEqual({
+      kind: 'transferLeg', id: 'H4->H1', value: 120, source: 'plan TP-6a6acb7d',
+    });
+    expect(legEvidence({ from: 'H3', to: 'H2', units: 96 }).source).toBeNull();
+  });
+  it('blockedEvidence prefers the policy quote, then the source', () => {
+    const move = snapshot.policy.blockedMoves[0];
+    expect(blockedEvidence(move)).toEqual({
+      kind: 'blockedMove', id: 'H4->H2', value: 'PG-CC §3.2', source: move.quote,
+    });
+    expect(blockedEvidence({ from: 'H4', to: 'H2', citation: 'PG-CC §3.2', source: 'page' }).source).toBe('page');
+    expect(blockedEvidence({ from: 'H4', to: 'H2' })).toEqual({
+      kind: 'blockedMove', id: 'H4->H2', value: null, source: null,
+    });
+  });
+});
+
+describe('planArcs', () => {
+  it('builds exactly the three snapshot plan arcs', () => {
+    const arcs = planArcs({ legs: snapshot.plan.legs, positions });
+    expect(arcs).toEqual([
+      { key: 'H3->H1', from: 'H3', to: 'H1', units: 84, fromPos: [-3, 0, 6], toPos: [-6, 0, -4] },
+      { key: 'H5->H1', from: 'H5', to: 'H1', units: 36, fromPos: [1, 0, -10], toPos: [-6, 0, -4] },
+      { key: 'H5->H2', from: 'H5', to: 'H2', units: 96, fromPos: [1, 0, -10], toPos: [6, 0, -5] },
+    ]);
+  });
+  it('skips legs whose hospitals have no position, and accepts a Map', () => {
+    const { H1, ...noH1 } = positions;
+    expect(planArcs({ legs: snapshot.plan.legs, positions: noH1 }).map((a) => a.key)).toEqual(['H5->H2']);
+    expect(planArcs({ legs: snapshot.plan.legs, positions: new Map(Object.entries(positions)) })).toHaveLength(3);
+    expect(planArcs({ legs: snapshot.plan.legs, positions: {} })).toEqual([]);
+  });
+  it('handles missing input', () => {
+    expect(planArcs()).toEqual([]);
+    expect(planArcs({ legs: null, positions })).toEqual([]);
+    expect(planArcs({ legs: snapshot.plan.legs })).toEqual([]);
+  });
+});
+
+describe('blockedArcs', () => {
+  it('builds exactly one H4->H2 arc from the snapshot policy', () => {
+    const arcs = blockedArcs({ blockedMoves: snapshot.policy.blockedMoves, positions, legs: snapshot.plan.legs });
+    expect(arcs).toHaveLength(1);
+    expect(arcs[0]).toMatchObject({
+      key: 'H4->H2', from: 'H4', to: 'H2', citation: 'PG-CC §3.2', fromPos: [9, 0, 5], toPos: [6, 0, -5],
+    });
+    expect(arcs[0].quote).toMatch(/2 hours or less/);
+  });
+  it('never returns a move that is also a plan leg', () => {
+    const dup = { from: 'H3', to: 'H1', citation: 'PG-XX §1' };
+    const arcs = blockedArcs({
+      blockedMoves: [dup, ...snapshot.policy.blockedMoves], positions, legs: snapshot.plan.legs,
+    });
+    expect(arcs.map((a) => a.key)).toEqual(['H4->H2']);
+  });
+  it('skips moves without positions and duplicate moves', () => {
+    const { H2, ...noH2 } = positions;
+    expect(blockedArcs({ blockedMoves: snapshot.policy.blockedMoves, positions: noH2, legs: [] })).toEqual([]);
+    const m = snapshot.policy.blockedMoves[0];
+    expect(blockedArcs({ blockedMoves: [m, m], positions })).toHaveLength(1);
+  });
+  it('handles missing input', () => {
+    expect(blockedArcs()).toEqual([]);
+    expect(blockedArcs({ blockedMoves: snapshot.policy.blockedMoves, positions })).toHaveLength(1);
+  });
+});

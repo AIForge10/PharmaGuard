@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pharmaguard/inventory.schema.json",
+  "title": "Inventory (seed shape, all drugs on one object)",
+  "description": "Current stock and 24-hour use for each hospital/drug pair. Produced by P4's seed (`data/seed/inventory.json`) and stored alongside `network` inside `p4:network`. Shape agreed Dec 18 (P3+P4): one `stock[]` array indexed by (hospitalId, drugId), fixed once seeded.",
+  "type": "object",
+  "required": ["version", "drugs", "stock"],
+  "properties": {
+    "version":   { "type": "integer", "minimum": 1 },
+    "synthetic": { "type": "boolean", "const": true },
+    "source":    { "type": "string" },
+
+    "drugs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "unit", "caseSize"],
+        "properties": {
+          "id":               { "type": "string", "examples": ["iv-sodium-chloride-0-9-1000ml"] },
+          "name":             { "type": "string" },
+          "shortName":        { "type": "string" },
+          "fdaGenericName":   { "type": "string" },
+          "unit":             { "type": "string", "examples": ["bag"] },
+          "caseSize":         { "type": "integer", "minimum": 1 },
+          "temperatureClass": { "enum": ["CRT", "cold-chain"] },
+          "controlled":       { "type": "boolean" },
+          "demoShortage":     { "type": "boolean" }
+        }
+      }
+    },
+
+    "stock": {
+      "type": "array",
+      "description": "One row per (hospitalId, drugId). Consumers that need a single drug filter by drugId.",
+      "items": {
+        "type": "object",
+        "required": ["hospitalId", "drugId", "stockUnits", "dailyUseUnits"],
+        "properties": {
+          "hospitalId":    { "type": "string" },
+          "drugId":        { "type": "string" },
+          "stockUnits":    { "type": "number", "minimum": 0 },
+          "dailyUseUnits": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    }
+  }
+}

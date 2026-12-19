@@ -3,17 +3,36 @@
 // Wiring only, no logic. Each owner adds their exports in their own section.
 
 // ---- P2 · Rovo actions ----
-export { whoRunsOutNext } from './p2-rovo/actions/who-runs-out-next.js';
-export { daysOfSupply } from './p2-rovo/actions/days-of-supply.js';
-export { findTransfer } from './p2-rovo/actions/find-transfer.js';
-export { checkPolicy } from './p2-rovo/actions/check-policy.js';
-export { approvePlanAction, approvePlanForResolver } from './p2-rovo/actions/approve-plan.js';
+// Each action also posts what it found to the map's live feed (P4, src/p4-records/realtime/). withAgentEvent passes
+// the same arguments and returns the same result; a feed failure never changes the answer.
+import { whoRunsOutNext as whoRunsOutNextAction } from './p2-rovo/actions/who-runs-out-next.js';
+import { daysOfSupply as daysOfSupplyAction } from './p2-rovo/actions/days-of-supply.js';
+import { findTransfer as findTransferAction } from './p2-rovo/actions/find-transfer.js';
+import { checkPolicy as checkPolicyAction } from './p2-rovo/actions/check-policy.js';
+import { approvePlanAction as approveFromRovo, approvePlanForResolver as approveFromMap } from './p2-rovo/actions/approve-plan.js';
+import { fdaShortageStatus as fdaShortageStatusAction, openShortageIncident as openShortageIncidentAction } from './p2-rovo/actions/open-shortage-incident.js';
+import { AGENT_EVENTS, withAgentEvent } from './p4-records/realtime/agent-events.js';
+
+export const whoRunsOutNext = withAgentEvent(whoRunsOutNextAction, AGENT_EVENTS.whoRunsOutNext);
+export const daysOfSupply = withAgentEvent(daysOfSupplyAction, AGENT_EVENTS.daysOfSupply);
+export const findTransfer = withAgentEvent(findTransferAction, AGENT_EVENTS.findTransfer);
+export const checkPolicy = withAgentEvent(checkPolicyAction, AGENT_EVENTS.checkPolicy);
+export const approvePlanAction = withAgentEvent(approveFromRovo, AGENT_EVENTS.approvePlan);
+export const approvePlanForResolver = withAgentEvent(approveFromMap, AGENT_EVENTS.approvePlan);
+export const fdaShortageStatus = withAgentEvent(fdaShortageStatusAction, AGENT_EVENTS.fdaShortageStatus);
+export const openShortageIncident = withAgentEvent(openShortageIncidentAction, AGENT_EVENTS.openShortageIncident);
 
 // ---- P3 · data and solver ----
-// (fda-refresh scheduled trigger, solver: added by P3)
+export { default as fdaRefresh, refreshFdaSnapshot } from './p3-data-solver/scout/fda-refresh.js';
+export { p3DevWebtrigger } from './p3-data-solver/scout/dev-webtrigger.js';
+// Solver, days-of-supply and X-ray are imported by P2's actions directly from the p3-data-solver
+// modules; they don't need top-level Forge handlers of their own.
 
 // ---- P4 · Atlassian records ----
 export { recordApprovedPlan, P4_WRITERS, P4_RESOLVER_FUNCTIONS, p4DevWebtrigger } from './p4-records/handlers.js';
 
 // ---- P1 · command map resolver ----
-// (resolver for jira:globalPage: added when the map is wired)
+// Resolver for jira:globalPage (manifest `resolver` function): P4's functions, approvePlan and P2's read actions.
+import { makeMapResolver } from './p1-map/resolver.js';
+
+export const resolver = makeMapResolver({ approvePlan: approvePlanForResolver });

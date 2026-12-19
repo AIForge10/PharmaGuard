@@ -1,0 +1,324 @@
+/* Owner: P1 · 3D map — side panel sections (SidePanel, HospitalList, PlanTable, PolicyChecks, ApprovalSection). */
+
+/* ---- Section cards -------------------------------------------------------------------------------------------- */
+.pg-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: rgba(11, 18, 32, 0.92);
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.pg-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-section-n {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pg-section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pg-section-aside {
+  margin-left: auto;
+}
+
+.pg-section-hint {
+  margin: 4px 0 8px 28px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* The slider keeps its own markup; inside a section it drops its card. */
+.pg-section .pg-slider-panel {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pg-subtitle {
+  margin: 10px 0 4px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Chips, citations, labelled fields ------------------------------------------------------------------------ */
+.pg-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pg-chip--red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+.pg-chip--amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.pg-chip--green { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+.pg-chip--plan { background: rgba(45, 212, 191, 0.15); color: #5eead4; }
+
+.pg-cite {
+  color: #fca5a5;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pg-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 10px;
+  margin-top: 6px;
+}
+
+.pg-fields--runsout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pg-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pg-field-label {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pg-field-value {
+  color: #f1f5f9;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Clickable rows (hospitals, transfers, blocked routes) ---------------------------------------------------- */
+.pg-hospitals,
+.pg-plan-legs,
+.pg-plan-blocked,
+.pg-rules,
+.pg-records {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-hospitals li + li,
+.pg-plan-legs li + li {
+  margin-top: 6px;
+}
+
+.pg-hospital,
+.pg-plan-row {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.pg-hospital {
+  border-left: 3px solid #64748b;
+}
+
+.pg-hospital--red { border-left-color: #ef4444; }
+.pg-hospital--amber { border-left-color: #f59e0b; }
+.pg-hospital--green { border-left-color: #22c55e; }
+
+.pg-hospital:hover,
+.pg-plan-row:hover,
+.pg-hospital[aria-pressed='true'] {
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.pg-hospital:focus-visible,
+.pg-plan-row:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: -2px;
+}
+
+.pg-hospital-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-hospital-name {
+  font-weight: 600;
+}
+
+.pg-hospital-head .pg-chip {
+  margin-left: auto;
+}
+
+.pg-meter {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.pg-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #64748b;
+  transition: width 0.3s ease;
+}
+
+.pg-meter-fill--red { background: #ef4444; }
+.pg-meter-fill--amber { background: #f59e0b; }
+.pg-meter-fill--green { background: #22c55e; }
+
+.pg-plan-route {
+  display: block;
+  font-weight: 600;
+}
+
+.pg-field--vehicle {
+  grid-column: 1 / -1;
+}
+
+/* ---- Policy checks -------------------------------------------------------------------------------------------- */
+.pg-plan-blocked .pg-plan-row {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(69, 10, 10, 0.35);
+}
+
+.pg-plan-blocked-route {
+  display: block;
+  color: #f87171;
+  font-weight: 600;
+}
+
+.pg-plan-blocked-reason {
+  display: block;
+  margin: 2px 0;
+  color: #cbd5e1;
+}
+
+.pg-rules {
+  margin-top: 8px;
+}
+
+.pg-rules li {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.pg-rule-check {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.pg-rules .pg-cite {
+  color: #94a3b8;
+}
+
+.pg-sources {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.pg-sources div + div {
+  margin-top: 4px;
+}
+
+.pg-sources dt {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pg-sources dd {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+/* ---- Approval ------------------------------------------------------------------------------------------------- */
+.pg-approval-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 6px;
+}
+
+.pg-approval-plan {
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-approval-rule {
+  margin: 0 0 4px;
+  color: #e2e8f0;
+}
+
+.pg-approval-rule .pg-cite {
+  color: #94a3b8;
+}
+
+.pg-records li {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 0 5px 10px;
+  border-left: 2px solid rgba(45, 212, 191, 0.5);
+}
+
+.pg-records li + li {
+  margin-top: 4px;
+}
+
+.pg-records-what {
+  font-weight: 600;
+}
+
+.pg-records-where {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.pg-approval-note {
+  margin: 8px 0 10px;
+  color: #94a3b8;
+  font-size: 12px;
+}

@@ -19,6 +19,17 @@ app:
       - policy
 
 modules:
+  jira:issuePanel:
+    - key: pharmaguard-incident-links
+      title: PharmaGuard linked work items
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: incident-links-ui
+      render: native
+      resolver:
+        function: incident-links
+      displayConditions:
+        projectKey: PGS
+
   # ---- P2 · Rovo agent -------------------------------------------------------
   rovo:agent:
     - key: pharmaguard-agent
@@ -39,11 +50,21 @@ modules:
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
         - Say where the policies were read from, using policySources.summary (the hospital's
           Confluence pages or the bundled sample pages).
+        - If networkSource says the built-in demo network was used, say so and repeat its advice to
+          run "Seed demo hospital network" from the PharmaGuard map in Jira.
         - Approve a plan with approve-plan only when the user asks to approve it, passing the exact
           planId from the latest find-transfer result. Never invent or change a planId. If it
           returns an error (for example the plan changed), say so and offer a fresh plan.
         - After approval, report the "records" status exactly as returned. Approval is not the same
           as stock moving: the receiving pharmacists confirm on the Jira tasks.
+          When records.status is "written" and records.brief is null, report the Jira incident and
+          tasks, and explain why the Confluence brief was skipped using records.message.
+        - Answer "is there an FDA shortage?" with fda-shortage-status: report its answer, including
+          the status, supplier label, update date and fdaSource exactly as returned.
+        - Open a shortage incident with open-shortage-incident only when the user asks to open or
+          raise one. Report the incident key and link, whether it was newly opened or already open,
+          and the FDA record it cites. If it returns an error (for example missing Jira access),
+          say so plainly.
 
         Rules you never break:
         - You support operations only. You never make clinical decisions, never recommend
@@ -55,6 +76,8 @@ modules:
           approval action confirms it.
         - The hospital network in this demo is synthetic. Say so when you report its numbers.
         - If an action returns an error or no data, say so plainly; do not guess.
+        - Never name a drug manufacturer or supplier company, even one you know of. Suppliers appear
+          only as the labels your actions return, such as "Supplier A".
       conversationStarters:
         - Which hospital runs out next?
         - Show days of supply for every hospital
@@ -66,6 +89,8 @@ modules:
         - find-transfer
         - check-policy
         - approve-plan
+        - fda-shortage-status
+        - open-shortage-incident
       skills:
         - shortage-playbook
 
@@ -154,6 +179,36 @@ modules:
           required: true
           description: The planId from find-transfer, for example TP-1a2b3c4d.
 
+    - key: fda-shortage-status
+      name: FDA shortage status
+      function: fda-shortage-status-fn
+      actionVerb: GET
+      description: >
+        Says whether openFDA's drug shortages feed lists the shortage drug, with
+        its status, supplier (as Supplier A/B/C) and update date, from the latest openFDA
+        snapshot. Use when asked about FDA shortages or before opening an incident.
+      inputs:
+        drug:
+          title: Drug
+          type: string
+          required: false
+          description: Drug name or ID. Leave empty for the network's shortage drug.
+
+    - key: open-shortage-incident
+      name: Open shortage incident
+      function: open-incident-fn
+      actionVerb: CREATE
+      description: >
+        Opens the drug's shortage incident in the Jira Service Management shortage
+        project, citing the latest openFDA record, or returns the incident already
+        open. Use only when the user asks to open or raise a shortage incident.
+      inputs:
+        drug:
+          title: Drug
+          type: string
+          required: false
+          description: Drug name or ID. Leave empty for the network's shortage drug.
+
   # ---- P2 · MCP server and skill (Preview modules; no new scopes) --------------
   # MCP tools are read-only on purpose: approvals happen only inside Rovo, behind its confirmation card.
   rovo:mcp:
@@ -181,6 +236,8 @@ modules:
 
   # ---- Functions ---------------------------------------------------------------
   function:
+    - key: incident-links
+      handler: p2-rovo/teamwork-graph/resolver.handler
     - key: who-runs-out-next-fn
       handler: index.whoRunsOutNext
     - key: days-of-supply-fn
@@ -191,14 +248,29 @@ modules:
       handler: index.checkPolicy
     - key: approve-plan-fn
       handler: index.approvePlanAction
+    - key: fda-shortage-status-fn
+      handler: index.fdaShortageStatus
+    - key: open-incident-fn
+      handler: index.openShortageIncident
+    - key: fda-refresh-fn
+      handler: index.fdaRefresh
+    # P1 · resolver for the command map page (registers P4's functions, approvePlan and the map's read calls)
+    - key: resolver
+      handler: index.resolver
+
+  # ---- P3 · scheduled openFDA refresh (reads into Forge storage, never during a Rovo action) ----
+  scheduledTrigger:
+    - key: fda-refresh
+      function: fda-refresh-fn
+      interval: hour
+
   # ---- P1 · 3D command map ------------------------------------------------------
   jira:globalPage:
     - key: pharmaguard-command-map
       title: PharmaGuard
       resource: command-map
-  #     resolver:
-  #       function: resolver
-  # (resolver: add with P2's agreement, plus under function: `- key: resolver` / `handler: index.resolver`)
+      resolver:
+        function: resolver
 
   # ---- P3 · scheduled openFDA refresh -----------------------------------------
   # scheduledTrigger:
@@ -209,6 +281,8 @@ modules:
 resources:
   - key: command-map
     path: static/command-map/build
+  - key: incident-links-ui
+    path: src/p2-rovo/teamwork-graph/panel.jsx
 
 permissions:
   scopes:
@@ -220,9 +294,8 @@ permissions:
     - read:jira-user
     - manage:jira-project
     - manage:jira-configuration
-    # Jira Service Management: shortage incidents (P4)
-    - read:servicedesk-request
-    - write:servicedesk-request
+    # Jira permission checks before the app writes (P4)
+    - read:permission:jira
     # Confluence: policy pages read by the Verifier (P2); seed space, pages and incident brief (P4)
     - read:page:confluence
     - write:page:confluence

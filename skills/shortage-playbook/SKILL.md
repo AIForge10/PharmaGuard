@@ -50,6 +50,7 @@ Input `hospital` (name or ID such as "Northside General" or "H1"); leave it empt
 - Anything in `notChecked` (for example a weather rule with no forecast data) must be shown to the pharmacist as
   "not checked automatically".
 - Say where the rules came from: `policySources.summary` (the hospital's Confluence pages or the bundled samples).
+- Say where the stock came from when `networkSource` names the built-in demo network, and repeat its advice to seed the site.
 
 ### 4. Propose a plan → `find-transfer`
 Optional input `hospital` to show only the legs to or from one hospital (the plan itself always covers the network).
@@ -68,7 +69,8 @@ Input `planId`: exactly the `planId` from the latest `find-transfer` result. Nev
 - If `records.status` is `failed`, show its message. Once the cause is fixed and the user asks to retry, call
   `approve-plan` again with the same `planId`: it only writes the missing records.
 - After approval, report `records` exactly: which Jira, JSM and Confluence records were written, or that they are
-  waiting or failed.
+  waiting or failed. When `records.status` is `written` and `records.brief` is null, report the Jira incident
+  and tasks and use `records.message` to explain why the Confluence brief was skipped.
 
 ## Example
 
@@ -81,5 +83,5 @@ Input `planId`: exactly the `planId` from the latest `find-transfer` result. Nev
 > courier for 4 h, and PG-CC §3.2 allows the courier only up to 2 h for room-temperature products.
 >
 > **User:** Then what's the plan?
-> **You:** (call `find-transfer`) Proposed plan TP-…: 120 units (10 cases) Hillcrest → Northside, 96 units (8 cases)
-> Lakeview → Riverside. Both end at 3 or more days of supply. A pharmacist must approve it (PG-TR §5.1).
+> **You:** (call `find-transfer`) Proposed plan TP-…: 84 units (7 cases) Lakeview → Northside, 36 units (3 cases)
+> Eastbrook → Northside, and 96 units (8 cases) Eastbrook → Riverside. Both end at 3 or more days of supply. A pharmacist must approve it (PG-TR §5.1).

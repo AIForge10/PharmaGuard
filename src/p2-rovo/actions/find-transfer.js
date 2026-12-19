@@ -3,14 +3,16 @@
 // rules (the Verifier runs first; the planner never uses a blocked move). Read-only (actionVerb GET): it proposes,
 // it never records anything. Approval and records come from approve-plan. Planned as an MCP tool too.
 import { networkInput, findHospital } from '../spike/supply-view.js';
-import { proposeTransfers } from '../spike/greedy-plan.js';
+import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
 import { loadPolicies } from '../verifier/policy-source.js';
+import { loadNetwork } from '../network/network-source.js';
 
-export async function findTransfer(payload = {}, context, { load = loadPolicies } = {}) {
-  const input = networkInput();
+export async function findTransfer(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork } = {}) {
+  const net = await loadNet();
+  const input = networkInput(net);
   const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
   // Fail closed: never propose a plan while a policy rule could not be read.
@@ -27,7 +29,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies 
   let { legs } = plan;
   let focus;
   if (payload.hospital) {
-    focus = findHospital(payload.hospital);
+    focus = findHospital(payload.hospital, net);
     if (!focus) return { error: `No hospital matches "${payload.hospital}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
     legs = legs.filter((l) => l.to === focus.id || l.from === focus.id);
   }
@@ -62,7 +64,8 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies 
     },
     approvalRequired: approval ? { text: approval.text, citation: approval.citation } : null,
     policySources: { summary: policies.summary, policies: policies.sources },
-    source: `${plan.planner}; days of supply from ${input.hospitals[0]?.source}`,
+    networkSource: net.summary,
+    source: `PharmaGuard LP solver; days of supply from ${net.source}`,
     notice: SYNTHETIC_NOTICE,
   };
 }

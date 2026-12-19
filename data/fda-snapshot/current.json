@@ -1,0 +1,3342 @@
+{
+  "bundledAt": "2024-09-21T00:00:00Z",
+  "regeneratedAt": "2026-12-19T03:19:47Z",
+  "source": "Backfill archive capture of openFDA drug shortage pages, nearest-earlier captures to 2024-09-21 (Hurricane Helene pre-landfall snapshot). Historical snapshot, not today's live openFDA feed; see data/backfill-archive/NOTICE.txt.",
+  "note": "Offline fallback used when the live openFDA call cannot be made during the demo. Derived from Internet Archive captures of FDA shortage pages via Backfill (Apache 2.0). Refresh with scripts/data/fetch_fda_snapshot_from_archive.py.",
+  "genericQuery": [
+    "sodium",
+    "dextrose"
+  ],
+  "capturesUsed": [
+    "iv-sodium-chloride-0-9-1000ml.json:2024-09-21",
+    "iv-dextrose-monohydrate.json:2024-09-19"
+  ],
+  "total": 133,
+  "results": [
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, .9 g/100 mL (NDC 0264-7800-00)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-7800-00",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, .9 g/100 mL (NDC 0264-7800-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-7800-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, .9 g/100 mL (NDC 0264-7800-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-7800-20",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, .9 g/100 mL (NDC 0264-7800-09)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-7800-09",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 0264-1800-32)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-1800-32",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 0264-1800-31)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-1800-31",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 0264-1800-36)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-1800-36",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, .45 g/100 mL (NDC 0264-7802-00)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-7802-00",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, .45 g/100 mL (NDC 0264-7802-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0264-7802-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-18)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-18",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-41)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-41",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-48)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-48",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-31)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-31",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-03)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-03",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-04)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-04",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-11)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-11",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-0049-38)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0049-38",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-9543-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9543-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-9543-06)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9543-06",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-9543-04)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9543-04",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0338-0553-11)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0553-11",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 450 mg/100 mL (NDC 0338-9151-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9151-30",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0338-9159-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9159-30",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0338-0553-18)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-0553-18",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-9543-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9543-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-9543-04)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9543-04",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 0338-9543-06)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0338-9543-06",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, 4 meq/1 mL (NDC 63323-095-61)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-095-61",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-186-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-186-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-186-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-186-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-186-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-186-20",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride, Injection, 9 mg/1 mL (NDC 63323-186-00)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-186-00",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Bacteriostatic Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-924-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-924-30",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Bacteriostatic Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-924-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-924-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-623-53)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-623-53",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 63323-623-61)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "63323-623-61",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 65219-472-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "65219-472-20",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 mg/1 mL (NDC 65219-474-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "65219-474-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Guerbet LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, .9 mg/1 mL (NDC 0019-1188-81)",
+      "dosage_form": "Injection",
+      "update_date": "09/10/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0019-1188-81",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Guerbet LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Guerbet LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, .9 mg/1 mL (NDC 0019-1188-27)",
+      "dosage_form": "Injection",
+      "update_date": "09/10/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0019-1188-27",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Guerbet LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hikma Pharmaceuticals USA, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride Injection USP, 0.9%, Injection, 9 mg/1 mL (NDC 0641-0497-25)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0641-0497-25",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hikma Pharmaceuticals USA, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Bacteriostatic Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-1966-12)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-1966-12",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Bacteriostatic Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-1966-05)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-1966-05",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Bacteriostatic Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-1966-07)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-1966-07",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-4888-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-4888-10",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-4888-12)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-4888-12",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-4888-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-4888-20",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9% (9 mg/1 mL) (NDC 0409-4888-50)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-4888-50",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (9%, 9mg/mL) (NDC 0409-7101-66)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-7101-66",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (9%, 9mg/mL) (NDC 0409-7101-67)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-7101-67",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (9%, 9mg/mL) (NDC 0409-7101-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0409-7101-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7984-13)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7984-13",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7984-36)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7984-36",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7984-37)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7984-37",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7984-23)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7984-23",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7984-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7984-20",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7983-03)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7983-03",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7983-09)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7983-09",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7983-61)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7983-61",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7983-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7983-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 900 mg/100 mL (NDC 0990-7983-55)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "0990-7983-55",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, 50 mL Fleboflex Plastic Container, Injection, 0.9% (NDC 79672-613-01)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "79672-613-01",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, 100 mL Fleboflex Plastic Container, Injection, 0.9% (NDC 79672-613-02)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "79672-613-02",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, 250 mL Fleboflex Plastic Container, Injection, 0.9% (NDC 79672-613-03)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "79672-613-03",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, 500 mL Fleboflex Plastic Container, Injection, 0.9% (NDC 79672-613-04)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "79672-613-04",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, 1000 mL Fleboflex Plastic Container, Injection, 0.9% (NDC 79672-613-05)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "79672-613-05",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 76297-001-21)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "76297-001-21",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 76297-001-31)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "76297-001-31",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 76297-001-01)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "76297-001-01",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 76297-001-41)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "76297-001-41",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Laboratorios Grifols, S.A.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9% In Plastic Container, Injection, 9 g/1000 mL (NDC 76297-001-11)",
+      "dosage_form": "Injection",
+      "update_date": "05/18/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "76297-001-11",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Laboratorios Grifols, S.A."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Medefil, Inc.",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, Injection, 9 mg/1 mL (NDC 64253-202-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/15/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "64253-202-30",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Medefil, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Spectra Medical Devices, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, Injection, 9 mg/1 mL (NDC 65282-1510-1)",
+      "dosage_form": "Injection",
+      "update_date": "06/26/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "65282-1510-1",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Spectra Medical Devices, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Spectra Medical Devices, LLC",
+      "generic_name": "Sodium Chloride 0.9% Injection",
+      "presentation": "Sodium Chloride 0.9%, Injection, 9 mg/1 mL (NDC 65282-1505-1)",
+      "dosage_form": "Injection",
+      "update_date": "06/26/2024",
+      "initial_posting_date": "09/21/2024",
+      "package_ndc": "65282-1505-1",
+      "openfda": {
+        "generic_name": [
+          "SODIUM CHLORIDE 0.9% INJECTION"
+        ],
+        "substance_name": [
+          "SODIUM CHLORIDE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Spectra Medical Devices, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Amphastar Pharmaceuticals, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 50%, Injection, 25 g/50 mL (NDC 76329-3302-1)",
+      "dosage_form": "Injection",
+      "update_date": "09/07/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "76329-3302-1",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Amphastar Pharmaceuticals, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-7510-10",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-00)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-7510-00",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Injection, 5 g/100 mL (NDC 0264-7510-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-7510-20",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-32)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-1510-32",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 0264-1510-31)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-1510-31",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-00)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-7520-00",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-7520-10",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "B. Braun Medical Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Injection, 10 g/100 mL (NDC 0264-7520-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/03/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0264-7520-20",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "B. Braun Medical Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0023-02",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-03)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0023-03",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 g/1000 mL (NDC 0338-0023-04)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0023-04",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-10",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-41",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-11)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-11",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-31)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-31",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-48)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-48",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-18)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-18",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-38)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-38",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-11)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0551-11",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50 mL (NDC 0338-9143-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-9143-30",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-9147-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-9147-30",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0551-18)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0551-18",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0070-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0070-10",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-02",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0062-30)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0062-30",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-03)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0017-03",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Baxter Healthcare",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0338-0066-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/05/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0338-0066-20",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Baxter Healthcare"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-61)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-624-61",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-74)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-624-74",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-75)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-624-75",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-624-10",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 50 mg/1 mL (NDC 63323-624-50)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-624-50",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-74)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-824-74",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-75)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-824-75",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Fresenius Kabi USA, LLC",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 100 mg/1 mL (NDC 63323-824-76)",
+      "dosage_form": "Injection",
+      "update_date": "09/04/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "63323-824-76",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Fresenius Kabi USA, LLC"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-7517-16)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-7517-16",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) Syringes (NDC 0409-4902-34)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-4902-34",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose, Injection, 25 g/50 mL (50%, 0.5 g/mL) (NDC 0409-6648-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-6648-02",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Disrupted",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose, Injection, 2.5 g/10mL (25%, 250 mg/ mL) Syringes (NDC 0409-1775-10)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-1775-10",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 2.5 g/50mL (5%, 50mg/mL) (NDC 0409-7100-66)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-7100-66",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100mL (5%) Plastic (NDC 0409-7100-67)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-7100-67",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "Hospira, Inc., a Pfizer Company",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 12.5 g/250mL (5%) (NDC 0409-7100-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/11/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0409-7100-02",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "Hospira, Inc., a Pfizer Company"
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7922-02",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-61)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7922-61",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-13)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7923-13",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-20)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7923-20",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-23)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7923-23",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-36)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7923-36",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7923-37)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7923-37",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-02)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7930-02",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-03)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7930-03",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7930-09)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7930-09",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 10% In Plastic Container, Injection, 10 g/100 mL (NDC 0990-7938-19)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7938-19",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-03)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7922-03",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-55)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7922-55",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    },
+    {
+      "status": "Current",
+      "availability": "Available",
+      "company_name": "ICU Medical, Inc.",
+      "generic_name": "Dextrose Monohydrate Injection",
+      "presentation": "Dextrose 5% In Plastic Container, Injection, 5 g/100 mL (NDC 0990-7922-09)",
+      "dosage_form": "Injection",
+      "update_date": "09/16/2024",
+      "initial_posting_date": "09/19/2024",
+      "package_ndc": "0990-7922-09",
+      "openfda": {
+        "generic_name": [
+          "DEXTROSE MONOHYDRATE INJECTION"
+        ],
+        "substance_name": [
+          "DEXTROSE MONOHYDRATE"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "manufacturer_name": [
+          "ICU Medical, Inc."
+        ]
+      }
+    }
+  ]
+}

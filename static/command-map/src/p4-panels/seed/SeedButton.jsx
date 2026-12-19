@@ -2,6 +2,7 @@
 // First-run panel: "Seed demo hospital network", then "Trigger shortage".
 // Backend: P4_RESOLVER_FUNCTIONS in src/p4-records/handlers.js. P1 registers them on the global page's resolver:
 //   for (const [name, fn] of Object.entries(P4_RESOLVER_FUNCTIONS)) resolver.define(name, fn);
+// Every invoke is wrapped: a thrown error (network, resolver crash) is shown and the buttons stay usable.
 import React, { useEffect, useState } from 'react';
 import { invoke } from '@forge/bridge';
 
@@ -12,75 +13,100 @@ const STEPS = {
   project: 'Shortage project in Jira Service Management',
   issueTypes: 'Incident and task types',
 };
+const allDone = (completed) => Object.keys(STEPS).every((s) => completed.includes(s));
+
+/** invoke() that never throws: returns { ok: false, error } instead. */
+async function call(name, payload) {
+  try {
+    const r = await invoke(name, payload);
+    return r ?? { ok: false, error: `No response from ${name}.` };
+  } catch (err) {
+    return { ok: false, error: err?.message ?? String(err) };
+  }
+}
 
 export default function SeedButton({ onSeeded, onIncident }) {
-  const [phase, setPhase] = useState('checking'); // checking | idle | seeding | seeded | triggering | error
+  const [checking, setChecking] = useState(true);
+  const [busy, setBusy] = useState(null); // null | 'seeding' | 'triggering'
   const [completed, setCompleted] = useState([]);
+  const [confluenceSkipped, setConfluenceSkipped] = useState(false);
   const [projectKind, setProjectKind] = useState(null);
   const [incident, setIncident] = useState(null);
   const [error, setError] = useState(null);
+  const seeded = allDone(completed);
+  const jiraReady = completed.includes('project') && completed.includes('issueTypes');
 
   useEffect(() => {
-    invoke('p4.seedStatus').then((r) => {
-      const done = r.ok && Object.keys(STEPS).every((s) => r.state.completed?.includes(s));
-      setCompleted(r.state?.completed ?? []);
-      setProjectKind(r.state?.project?.kind ?? null);
-      setPhase(done ? 'seeded' : 'idle');
+    call('p4.seedStatus').then((r) => {
+      if (r.ok) {
+        setCompleted(r.state?.completed ?? []);
+        setConfluenceSkipped(r.state?.confluence?.available === false);
+        setProjectKind(r.state?.project?.kind ?? null);
+      } else {
+        setError(`Couldn't read the seed status: ${r.error}`);
+      }
+      setChecking(false);
     });
   }, []);
 
-  const fail = (message) => {
-    setError(message);
-    setPhase('error');
-  };
-
   async function seed() {
-    setPhase('seeding');
+    setBusy('seeding');
     setError(null);
-    for (let round = 0; round < 10; round++) {
-      const r = await invoke('p4.seedDemo');
-      if (!r.ok) return fail(r.error);
-      setCompleted(r.state.completed);
-      if (r.failed) return fail(r.state.errors.map((e) => `${STEPS[e.step]}: ${e.message}`).join('\n'));
-      if (r.done) {
-        setProjectKind(r.state.project?.kind ?? null);
-        setPhase('seeded');
-        onSeeded?.(r.state);
-        return;
+    try {
+      for (let round = 0; round < 10; round++) {
+        const r = await call('p4.seedDemo');
+        if (!r.ok) return setError(r.error);
+        setCompleted(r.state.completed);
+        setConfluenceSkipped(r.state.confluence?.available === false);
+        if (r.failed) return setError(r.state.errors.map((e) => `${STEPS[e.step] ?? e.step}: ${e.message}`).join('\n'));
+        if (r.done) {
+          setProjectKind(r.state.project?.kind ?? null);
+          onSeeded?.(r.state);
+          return;
+        }
       }
+      setError('Seeding took too many rounds. Click Seed again to continue.');
+    } finally {
+      setBusy(null);
     }
-    fail('Seeding took too many rounds. Try again.');
   }
 
   async function trigger() {
-    setPhase('triggering');
-    const r = await invoke('p4.triggerShortage', {});
-    if (!r.ok) return fail(r.error);
-    setIncident(r.incident);
-    setPhase('seeded');
-    onIncident?.(r.incident);
+    setBusy('triggering');
+    setError(null);
+    try {
+      const r = await call('p4.triggerShortage', {});
+      if (!r.ok) return setError(r.error);
+      setIncident(r.incident);
+      onIncident?.(r.incident);
+    } finally {
+      setBusy(null);
+    }
   }
 
-  if (phase === 'checking') return null;
+  if (checking) return null;
 
   return (
     <div style={{ padding: 16, maxWidth: 440 }}>
-      {(phase === 'idle' || phase === 'seeding' || (phase === 'error' && completed.length < 5)) && (
-        <button onClick={seed} disabled={phase === 'seeding'}>
-          {phase === 'seeding' ? 'Seeding…' : 'Seed demo hospital network'}
+      {(!seeded || confluenceSkipped) && (
+        <button data-tour="seed" onClick={seed} disabled={busy !== null}>
+          {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : 'Seed demo hospital network'}
         </button>
       )}
       <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
         {Object.entries(STEPS).map(([key, label]) => (
           <li key={key}>
-            {completed.includes(key) ? '✓' : '○'} {label}
+            {confluenceSkipped && ['space', 'policyPages'].includes(key)
+              ? 'Skipped:'
+              : completed.includes(key) ? '✓' : '○'} {label}
           </li>
         ))}
       </ul>
+      {confluenceSkipped && <p>Confluence is unavailable. You can use Jira with the bundled sample policies and retry Confluence setup when it becomes available.</p>}
       {projectKind === 'jira' && <p>This site has no Jira Service Management, so shortage incidents go to a Jira project instead.</p>}
-      {(phase === 'seeded' || phase === 'triggering') && (
-        <button onClick={trigger} disabled={phase === 'triggering'}>
-          {phase === 'triggering' ? 'Opening incident…' : 'Trigger shortage'}
+      {jiraReady && (
+        <button data-tour="trigger" onClick={trigger} disabled={busy !== null}>
+          {busy === 'triggering' ? 'Opening incident…' : 'Trigger shortage'}
         </button>
       )}
       {incident && (
@@ -92,7 +118,11 @@ export default function SeedButton({ onSeeded, onIncident }) {
           {incident.summary}
         </p>
       )}
-      {phase === 'error' && <pre style={{ whiteSpace: 'pre-wrap', color: '#AE2E24' }}>{error}</pre>}
+      {error && (
+        <pre role="alert" style={{ whiteSpace: 'pre-wrap', color: '#AE2E24' }}>
+          {error}
+        </pre>
+      )}
       <p style={{ fontSize: 12, opacity: 0.7 }}>Synthetic hospital network. No patient data. A pharmacist approves every change.</p>
     </div>
   );

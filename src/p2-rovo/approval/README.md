@@ -5,17 +5,21 @@ button (P1). A pharmacist approves a **plan ID** (`TP-xxxxxxxx`) that `find-tran
 
 1. Recompute the current plan. If its ID differs from the one being approved (stock or policy changed), refuse.
 2. Re-check every leg with the Policy Verifier: no blocked move, no donor below its floor.
-3. Save the approval once in Forge storage (`approval:<planId>`, `FAIL_IF_EXISTS`), so two clicks can't approve
+3. Check that the user may approve: they need Jira access to create, link and comment on issues in the shortage project
+   (P4's `permissions.js`). If not, or if the site isn't seeded or Jira can't answer, refuse and save nothing, so the
+   plan stays open for a pharmacist who has access.
+4. Save the approval once in Forge storage (`approval:<planId>`, `FAIL_IF_EXISTS`), so two clicks can't approve
    twice. The approving user always comes from Forge's `context`, never from the inputs.
-4. Hand the saved approval to P4's writers and store what they return under `records`.
+5. Hand the saved approval to P4's writers and store what they return under `records`.
 
 **Retry:** approving the same plan ID again keeps the original approver and time. If `records.status` isn't `written`,
-it runs step 4 again with the saved approval, so a failed write (or a site seeded later) can be finished. While a write
+it checks the user asking (step 3), then runs step 5 again with the saved approval, so a failed write can be finished. While a write
 is in progress (`writing`, under a minute old) it doesn't start a second one. P4's writers must be safe to re-run.
 
 | File | What it does |
 | --- | --- |
 | `approve-plan.js` | The steps above (`approvePlan`); storage and writers are passed in, so it's tested without Forge |
+| `approver-check.js` | Step 3: may this user approve? Uses P4's permission rule |
 | `plan-id.js` | Deterministic plan ID from the drug and legs |
 | `record-writers.js` | The P2 → P4 seam (placeholder until P4's Coordinator is connected) |
 | `kvs-store.js` | `@forge/kvs` behind `{ get, set }` |
@@ -31,7 +35,7 @@ From the map, `invoke('approvePlan', { planId })`. Show `answer`; when `approved
 ## For P4: the record writers
 Export from `src/p4-records/` (through `src/index.js`):
 ```js
-recordApprovedPlan(approval) → { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url }, message }
+recordApprovedPlan(approval) → { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null, message }
 ```
 then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the approval stays saved with
 `records.status = 'failed'`, and approving the plan again calls it again with the same approval.

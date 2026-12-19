@@ -110,11 +110,12 @@ test('a permission error stops at the project step with a readable message', asy
   assert.match(r.state.errors[0].message, /permission/);
 });
 
-test('seed without a user explains how to pass a project lead', async () => {
-  const { client } = fakeSite();
+test('seed without a signed-in user stops before creating anything on the site', async () => {
+  const { site, client } = fakeSite();
   const r = await runSeed({ client, kv: memoryKv() });
-  assert.equal(r.next, 'project');
-  assert.match(r.state.errors[0].message, /project lead/);
+  assert.equal(r.next, 'space');
+  assert.match(r.state.errors[0].message, /who is signed in/);
+  assert.equal(site.spaces.length + site.projects.length, 0);
 });
 
 test('seed stops at its time budget and resumes on the next call', async () => {
@@ -183,7 +184,8 @@ test("P2's approval flow with P4's writers writes the incident, linked tasks, a 
   assert.ok(site.links.every((l) => l.outwardIssue.key === r.records.incident.key && l.type.name === 'Relates'));
   assert.equal(site.comments.length, 1);
   const task = site.issues[1];
-  assert.match(task.fields.summary, /^Transfer 120 bags \(10 cases\): Hillcrest Regional → Northside General$/);
+  const [leg] = r.legs; // planner-agnostic: the first task describes the first leg of whatever plan was approved
+  assert.equal(task.fields.summary, `Transfer ${leg.units} bags (${leg.cases} cases): ${leg.fromName} → ${leg.toName}`);
   assert.equal(task.fields.duedate, '2026-12-16');
   const brief = site.pages.find((p) => p.title.startsWith('Incident brief'));
   assert.match(brief.body.value, /PG-CC §3\.2/, 'brief cites the blocked move');
@@ -221,7 +223,7 @@ test('recordApprovedPlan on an unseeded site fails clearly, and the approval sta
   const r = await approveWith({ recordApprovedPlan: makeRecordApprovedPlan({ client, kv: memoryKv() }) });
   assert.equal(r.approved, true);
   assert.equal(r.records.status, 'failed');
-  assert.match(r.records.message, /not been seeded/);
+  assert.match(r.records.message, /Seed the demo hospital network first/);
 });
 
 // approvePlan's return value carries legs but not the full approval record; rebuild what P2 stores.

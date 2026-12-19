@@ -30,3 +30,357 @@ body {
   opacity: 0.75;
   border-top: 1px solid #1e293b;
 }
+
+.pg-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.pg-header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pg-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #1e293b;
+  color: #fbbf24;
+}
+
+.pg-drug {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.pg-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+
+/* Full map: the side panel is hidden and the canvas takes the whole width. */
+.pg-main--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pg-side[hidden] {
+  display: none;
+}
+
+.pg-canvas {
+  position: relative;
+}
+
+.pg-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-left: 1px solid #1e293b;
+  overflow-y: auto;
+}
+
+.pg-overlay {
+  position: absolute;
+  z-index: 60; /* above map labels (0..40, DeferredHtml) */
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid #1e293b;
+  font-size: 13px;
+}
+
+.pg-overlay p {
+  margin: 0 0 8px;
+}
+
+.pg-overlay-error {
+  border-color: #ef4444;
+}
+
+.pg-xray {
+  position: absolute;
+  z-index: 60; /* above map labels (0..40, DeferredHtml) */
+  right: 12px;
+  bottom: 12px;
+  max-width: 320px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #2dd4bf;
+  font-size: 12px;
+}
+
+.pg-xray header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pg-xray header button {
+  margin-left: auto;
+}
+
+.pg-xray-empty {
+  display: none;
+}
+
+.pg-xray-value {
+  margin: 6px 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pg-xray-source {
+  margin: 0;
+  opacity: 0.75;
+  white-space: pre-wrap;
+}
+
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pg-button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #111827;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pg-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pg-button:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+.pg-button-primary {
+  background: #134e4a;
+  border-color: #2dd4bf;
+  color: #f0fdfa;
+}
+
+.pg-button-small {
+  padding: 0 6px;
+  font-size: 14px;
+}
+
+.pg-action-result {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+}
+
+.pg-action-error {
+  color: #fca5a5;
+}
+
+@media (max-width: 800px) {
+  .pg-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(320px, 1fr) auto;
+  }
+
+  .pg-side {
+    border-left: 0;
+    border-top: 1px solid #1e293b;
+  }
+}
+
+.pg-banner {
+  position: absolute;
+  z-index: 60; /* above map labels (0..40, DeferredHtml) */
+  top: 12px;
+  left: 12px;
+  width: min(420px, calc(100% - 24px));
+  padding: 10px 12px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-left: 4px solid #ef4444;
+  background: linear-gradient(135deg, rgba(69, 10, 10, 0.92), rgba(15, 23, 42, 0.92) 60%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(239, 68, 68, 0.08);
+  font-size: 13px;
+}
+
+.pg-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.pg-banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px 2px 7px;
+  border-radius: 999px;
+  background: #b91c1c; /* white text on #ef4444 fails WCAG AA; this is 6.5:1 */
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pg-banner-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pg-pulse 1.6s ease-out infinite;
+}
+
+@keyframes pg-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); }
+  100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-banner-pulse { animation: none; }
+}
+
+.pg-banner-drug {
+  font-size: 15px;
+}
+
+.pg-banner-drugname {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.pg-banner-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+
+.pg-stat {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(2, 6, 23, 0.55);
+  border-top: 2px solid #64748b;
+}
+
+.pg-stat--red { border-top-color: #ef4444; }
+.pg-stat--amber { border-top-color: #f59e0b; }
+.pg-stat--plan { border-top-color: #2dd4bf; }
+
+.pg-stat dt {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pg-stat dd {
+  margin: 2px 0 0;
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.pg-stat dd b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.pg-stat-sub {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.pg-banner-source {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.pg-legend {
+  position: absolute;
+  z-index: 60; /* above map labels (0..40, DeferredHtml) */
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #1e293b;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.pg-legend i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.pg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.pg-dot--red { background: #ef4444; }
+.pg-dot--amber { background: #f59e0b; }
+.pg-dot--green { background: #22c55e; }
+.pg-dot--context { background: #64748b; }
+
+.pg-line {
+  width: 18px;
+  height: 0;
+  border-top: 3px solid #2dd4bf;
+}
+
+.pg-line--blocked {
+  border-top: 3px dashed #ef4444;
+}
+
+@media (max-width: 800px) {
+  .pg-legend {
+    display: none;
+  }
+}
+
+/* Tour button sits after the drug name, at the right end of the header. */
+.pg-tour-button {
+  margin-left: 4px;
+}
+
+/* Links to the records P4 wrote after an approval (incident, tasks, brief). */
+.pg-record-links {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.pg-record-links a {
+  color: #7dd3fc;
+}

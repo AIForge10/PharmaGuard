@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 import { approvePlan } from '../../src/p2-rovo/approval/approve-plan.js';
 import { planIdFor } from '../../src/p2-rovo/approval/plan-id.js';
 import { findTransfer } from '../../src/index.js';
+import { makeApproverCheck } from '../../src/p2-rovo/approval/approver-check.js';
+import { makeRecordApprovedPlan } from '../../src/p4-records/record-approved-plan.js';
+import { runSeed } from '../../src/p4-records/seed/seed-network.js';
+import { fakeSite, memoryKv } from '../p4-records/fake-site.mjs';
 
 // Behaves like @forge/kvs for the two calls approve-plan makes, including FAIL_IF_EXISTS.
 function memoryStore() {
@@ -44,7 +48,7 @@ test('approving the current plan saves who, when, channel, legs and the policy c
   assert.equal(saved.approvedBy, 'acc-123');
   assert.equal(saved.approvedAt, NOW());
   assert.equal(saved.channel, 'rovo');
-  assert.deepEqual(saved.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H4->H1:120', 'H3->H2:96']);
+  assert.deepEqual(saved.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H3->H1:84', 'H5->H1:36', 'H5->H2:96']);
   assert.deepEqual(saved.blockedMovesAvoided.map((b) => b.citation), ['PG-CC §3.2']);
   assert.equal(saved.records.status, 'waiting-for-p4');
 });
@@ -166,4 +170,63 @@ test('a second click waits while records are being written, but a write that was
   assert.equal(later.records.status, 'written');
   finish({ status: 'written' });
   await first;
+});
+
+// ---- Who may approve (P4's real permission rule and writers, on P4's fake site) ----
+async function seededSite() {
+  const { site, client } = fakeSite();
+  const kv = memoryKv();
+  const seed = await runSeed({ client, kv, accountId: 'acc-lead' });
+  assert.equal(seed.done, true);
+  const store = memoryStore();
+  const planId = await current();
+  const deps = { store, writers: { recordApprovedPlan: makeRecordApprovedPlan({ client, kv }) }, checkApprover: makeApproverCheck({ client, kv }) };
+  const approve = (approverAccountId, now = NOW) => approvePlan({ planId, approverAccountId, channel: 'rovo', now, ...deps });
+  return { site, store, key: `approval:${planId}`, approve };
+}
+
+test("someone without Jira access can't approve, and doesn't lock the plan for a pharmacist who can", async () => {
+  const { site, store, key, approve } = await seededSite();
+
+  const refused = await approve('acc-stranger');
+  assert.equal(refused.approved, false);
+  assert.match(refused.error, /^Nothing was approved\. .*CREATE_ISSUES.* in PGS/);
+  assert.equal(store.data.size, 0, 'no approval saved');
+  assert.equal(site.issues.length, 0, 'no Jira records written');
+
+  const ok = await approve('acc-pharmacist');
+  assert.equal(ok.approved, true);
+  assert.equal(ok.alreadyApproved, undefined);
+  assert.equal(ok.records.status, 'written');
+  assert.equal(store.data.get(key).approvedBy, 'acc-pharmacist');
+});
+
+test('nothing is approved when Jira cannot answer the permission check or the site is not seeded', async () => {
+  const { site, store, approve } = await seededSite();
+  site.permissionCheckStatus = 401;
+  const unanswered = await approve('acc-pharmacist');
+  assert.equal(unanswered.approved, false);
+  assert.match(unanswered.error, /Could not check Jira permissions/);
+  assert.equal(store.data.size, 0);
+
+  const { client } = fakeSite();
+  const unseeded = await approvePlan({ planId: await current(), approverAccountId: 'acc-pharmacist', channel: 'map', store, checkApprover: makeApproverCheck({ client, kv: memoryKv() }) });
+  assert.equal(unseeded.approved, false);
+  assert.match(unseeded.error, /not been seeded/);
+  assert.equal(store.data.size, 0);
+});
+
+test("someone without access can't retry failed records, but a pharmacist still can", async () => {
+  const { site, store, key, approve } = await seededSite();
+  site.issueCreateStatus = 403; // definite rejection; no issue may have been created
+  assert.equal((await approve('acc-pharmacist')).records.status, 'failed');
+  site.issueCreateStatus = null;
+
+  const refused = await approve('acc-stranger');
+  assert.match(refused.answer, /you can't retry them/);
+  assert.equal(refused.records.status, 'failed');
+  assert.equal(site.issues.length, 0);
+
+  assert.equal((await approve('acc-lead')).records.status, 'written');
+  assert.equal(store.data.get(key).approvedBy, 'acc-pharmacist', 'the original approval stands');
 });
