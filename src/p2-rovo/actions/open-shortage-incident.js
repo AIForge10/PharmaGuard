@@ -67,6 +67,16 @@ export function isoDate(us) {
   return m ? `${m[3]}-${m[1]}-${m[2]}` : us;
 }
 
+/**
+ * Manufacturer names never leave this module: the plan shows suppliers only as "Supplier A/B/C". Letters follow the
+ * alphabetical order of the companies listed for the drug, so the same snapshot always gives the same labels.
+ * The presentation text is left out too, because it can carry a brand name.
+ */
+export function supplierLabels(records) {
+  const companies = [...new Set(records.map((r) => (r.company_name ?? '').trim()).filter(Boolean))].sort();
+  return new Map(companies.map((c, i) => [c, `Supplier ${i < 26 ? String.fromCharCode(65 + i) : i + 1}`]));
+}
+
 /** The FDA record to cite for a drug: the most pressing status, then the most recently updated. Null if none. */
 export function pickFdaRecord(matches, drugId) {
   const records = (matches ?? [])
@@ -78,9 +88,8 @@ export function pickFdaRecord(matches, drugId) {
   return {
     status: r.status,
     availability: r.availability,
-    company: r.company_name,
+    supplier: supplierLabels(records).get((r.company_name ?? '').trim()),
     genericName: r.generic_name,
-    presentation: r.presentation,
     updated: isoDate(r.update_date),
     firstPosted: isoDate(r.initial_posting_date),
     // A query anyone can open to see the same record on openFDA.
@@ -91,7 +100,7 @@ export function pickFdaRecord(matches, drugId) {
 
 function fdaSentence(drug, fda, snap) {
   if (!fda) return `openFDA lists no current shortage for ${drug.name} in ${snap.summary}.`;
-  const detail = [fda.company, fda.updated && `updated ${fda.updated}`].filter(Boolean).join(', ');
+  const detail = [fda.supplier, fda.updated && `updated ${fda.updated}`].filter(Boolean).join(', ');
   const others = fda.otherRecords ? ` ${fda.otherRecords} other record(s) also match this drug.` : '';
   return `openFDA lists ${fda.genericName} as "${fda.status}"${detail ? ` (${detail})` : ''}, from ${snap.summary}.${others}`;
 }
