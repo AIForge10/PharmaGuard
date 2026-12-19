@@ -44,7 +44,7 @@ async function approverProblem(checkApprover, accountId) {
   }
 }
 
-async function alreadyApproved({ key, approval, approverAccountId, store, writers, checkApprover, now }) {
+async function alreadyApproved({ key, approval, store, writers, approverCheck, now }) {
   const { status, startedAt } = approval.records ?? {};
   const retryAt = now();
   const inProgress = status === 'writing' && Date.parse(retryAt) - Date.parse(startedAt) < WRITE_LEASE_MS;
@@ -53,7 +53,7 @@ async function alreadyApproved({ key, approval, approverAccountId, store, writer
     note = 'Its records are still being written; check again in a minute.';
   } else if (status !== 'written' || approval.records.brief === null) {
     const missingBrief = status === 'written';
-    const problem = await approverProblem(checkApprover, approverAccountId);
+    const problem = await approverCheck;
     if (problem) {
       note = missingBrief
         ? `Its Confluence brief is missing, and you can't retry it: ${problem}`
@@ -109,9 +109,12 @@ export async function approvePlan({
   if (!planId) return { approved: false, error: 'Which plan? Give the plan ID that find-transfer returned (for example TP-1a2b3c4d).' };
   if (!approverAccountId) return { approved: false, error: 'Approval needs a signed-in user; PharmaGuard could not tell who is approving.' };
 
-  const network = await loadNet();
+  // These reads don't depend on each other, so they run together: a Rovo action should finish in about 10 s (issue #64).
+  // The approver check only reads too; its answer is used below exactly where it was before.
+  const key = approvalKey(planId);
+  const approverCheck = approverProblem(checkApprover, approverAccountId);
+  const [network, policies, existing] = await Promise.all([loadNet(), load(), store.get(key)]);
   const input = networkInput(network);
-  const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
   if (verification.problems.length) {
     return { approved: false, error: `Refusing to approve: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}` };
@@ -120,9 +123,7 @@ export async function approvePlan({
   if (plan.error) return { approved: false, error: plan.error };
   const currentId = planIdFor(input.drug.id, plan.legs);
 
-  const key = approvalKey(planId);
-  const existing = await store.get(key);
-  if (existing) return alreadyApproved({ key, approval: existing, approverAccountId, store, writers, checkApprover, now });
+  if (existing) return alreadyApproved({ key, approval: existing, store, writers, approverCheck, now });
 
   if (planId !== currentId) {
     return { approved: false, error: `${planId} is not the current plan: stock or policy changed since it was proposed. Ask for a new plan with find-transfer and review it before approving.` };
@@ -131,7 +132,7 @@ export async function approvePlan({
   const violations = policyViolations(plan.legs, verification);
   if (violations.length) return { approved: false, error: `Refusing to approve: ${violations.join(' ')}` };
 
-  const problem = await approverProblem(checkApprover, approverAccountId);
+  const problem = await approverCheck;
   if (problem) return { approved: false, error: `Nothing was approved. ${problem}` };
 
   const rule = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
@@ -160,7 +161,7 @@ export async function approvePlan({
     await store.set(key, approval, { keyPolicy: 'FAIL_IF_EXISTS' });
   } catch (err) {
     const raced = await store.get(key);
-    if (raced) return alreadyApproved({ key, approval: raced, approverAccountId, store, writers, checkApprover, now });
+    if (raced) return alreadyApproved({ key, approval: raced, store, writers, approverCheck, now });
     throw err;
   }
 
