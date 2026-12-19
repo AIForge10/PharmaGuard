@@ -19,7 +19,7 @@ Submission deadline: Dec 21 2026 (one day before the Dec 22 12:00 PM PT deadline
 ### Evidence for each bonus
 
 - **Best Agents:** the Rovo agent `pharmaguard-agent`, its actions (`who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy`, `approve-plan`, `fda-shortage-status`, `open-shortage-incident`), and the `shortage-playbook` `rovo:skill`. All declared in `manifest.yml`.
-- **Best app with Atlassian MCP:** four read-only MCP tools (`who-runs-out-next`, `days-of-supply`, `check-policy`, `find-transfer`) exposed via `rovo:mcp`. `approve-plan` deliberately stays inside Rovo. Open-source `SKILL.md` at `skills/shortage-playbook/`. Testing instructions for external MCP clients in `launch/mcp-testing.md`.
+- **Best app with Atlassian MCP:** four read-only MCP tools (`who-runs-out-next`, `days-of-supply`, `check-policy`, `find-transfer`) exposed via `rovo:mcp`. `approve-plan` and `open-shortage-incident` deliberately stay inside Rovo, behind its confirmation card. Open-source `SKILL.md` at `skills/shortage-playbook/`. Testing instructions for external MCP clients in `launch/testing-instructions.md` (section "MCP tools").
 - **Best apps with Teamwork Graph integration:** Teamwork Graph panel on each shortage incident (`src/p2-rovo/teamwork-graph/`), using `requestTeamworkGraph()` (Preview). Lists linked Jira work items filtered to what the viewer can see, with a fallback to Jira's own links when the graph is busy. Scopes: `read:graph:issue:jira`, `read:graph:project:jira`.
 - **Best Marketplace published app:** listing submitted; see `launch/marketplace/` for listing text, privacy policy, support page, security answers. Review ticket link: _TBD, fill in on Dec 21 when P4 confirms_.
 
