@@ -66,7 +66,7 @@ describe('helpers', () => {
     const rows = hospitalRows(loadedStore().getState());
     expect(rows.map((r) => r.id)).toEqual(['H1', 'H2', 'H5', 'H3', 'H4']);
     expect(rows[0]).toMatchObject({ name: 'Northside General', status: 'red', stockUnits: 120, dailyUseUnits: 80, runsOut: 1.5 });
-    expect(rows[0].runsOutWithPlan).toBeCloseTo(3.0, 1);
+    expect(rows[0].runsOutWithPlan).toBeCloseTo(6.0, 1);
     expect(rows.find((r) => r.id === 'H4').runsOut).toBeNull();
   });
   it('rule rows explain each cited rule and skip unknown keys', () => {
@@ -119,7 +119,7 @@ describe('HospitalList', () => {
     expect(h1.textContent).toContain('On shelf120 bags');
     expect(h1.textContent).toContain('Daily use80 a day');
     expect(h1.textContent).toContain('Runs out, do nothingIn 36 h');
-    expect(h1.textContent).toContain('Runs out, with planDay 3.0');
+    expect(h1.textContent).toContain('Runs out, with planDay 6.0');
     expect(screen.getByTestId('pg-hospital-H4').textContent).toContain('Not within 7 days');
   });
 
@@ -142,16 +142,16 @@ describe('HospitalList', () => {
 });
 
 describe('PlanTable (Transfers)', () => {
-  it('lists every leg of TP-4a34a76c with labelled fields as returned', () => {
+  it('lists every leg of TP-575a6d66 with labelled fields as returned', () => {
     render(<PlanTable store={loadedStore()} />);
     const leg = screen.getByTestId('pg-plan-leg-H3-H1');
     expect(leg.textContent).toContain('Lakeview → Northside');
-    expect(leg.textContent).toContain('Bags84');
-    expect(leg.textContent).toContain('Cases7');
+    expect(leg.textContent).toContain('Bags132');
+    expect(leg.textContent).toContain('Cases11');
     expect(leg.textContent).toContain('Travel1.5 h');
     expect(leg.textContent).toContain('VehicleTemperature-controlled van');
-    expect(screen.getByTestId('pg-plan-leg-H5-H1').textContent).toContain('Bags36');
-    expect(screen.getByTestId('pg-plan-leg-H5-H2').textContent).toContain('VehicleStandard courier');
+    expect(screen.getByTestId('pg-plan-leg-H4-H1').textContent).toContain('Bags228');
+    expect(screen.getByTestId('pg-plan-leg-H3-H2').textContent).toContain('Travel2.5 h');
   });
 
   it('clicking a leg selects its transfer evidence; hover highlights both hospitals', () => {
@@ -159,7 +159,7 @@ describe('PlanTable (Transfers)', () => {
     render(<PlanTable store={store} />);
     const leg = screen.getByTestId('pg-plan-leg-H3-H1');
     fireEvent.click(leg);
-    expect(store.getState().selected).toMatchObject({ kind: 'transferLeg', value: 84 });
+    expect(store.getState().selected).toMatchObject({ kind: 'transferLeg', value: 132 });
     fireEvent.mouseEnter(leg);
     expect(store.getState().highlights).toEqual(['H3', 'H1']);
     fireEvent.mouseLeave(leg);
@@ -198,7 +198,7 @@ describe('ApprovalSection', () => {
     expect(section.textContent).toContain('Waiting for a pharmacist');
     expect(section.textContent).toContain('PG-TR §5.1');
     expect(screen.getByTestId('pg-records-to-write').querySelectorAll('li')).toHaveLength(3);
-    expect(screen.getByTestId('pg-approve').textContent).toBe('Approve TP-4a34a76c');
+    expect(screen.getByTestId('pg-approve').textContent).toBe('Approve TP-575a6d66');
   });
 
   it('shows Approved once the plan is approved', () => {

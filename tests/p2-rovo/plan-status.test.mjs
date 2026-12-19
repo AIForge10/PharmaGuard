@@ -99,6 +99,6 @@ test('the live feed does not call an already approved plan "proposed"', async ()
   await approvePlan({ planId: proposed.planId, approverAccountId: 'acc-1', channel: 'map', store, writers: written, now: NOW });
   const [e] = AGENT_EVENTS.findTransfer(await findTransfer({}, undefined, lookIn(store)));
   assert.equal(e.kind, 'info');
-  assert.match(e.subject, new RegExp(`^${proposed.planId} is already approved: 3 transfers, 216 units\\.$`));
+  assert.match(e.subject, new RegExp(`^${proposed.planId} is already approved: 3 transfers, 636 units\\.$`));
   assert.doesNotMatch(e.subject, /Waiting for a pharmacist/);
 });

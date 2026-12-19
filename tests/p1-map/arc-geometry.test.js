@@ -151,14 +151,14 @@ describe('planArcs', () => {
   it('builds exactly the three snapshot plan arcs', () => {
     const arcs = planArcs({ legs: snapshot.plan.legs, positions });
     expect(arcs).toEqual([
-      { key: 'H3->H1', from: 'H3', to: 'H1', units: 84, fromPos: [-3, 0, 6], toPos: [-6, 0, -4] },
-      { key: 'H5->H1', from: 'H5', to: 'H1', units: 36, fromPos: [1, 0, -10], toPos: [-6, 0, -4] },
-      { key: 'H5->H2', from: 'H5', to: 'H2', units: 96, fromPos: [1, 0, -10], toPos: [6, 0, -5] },
+      { key: 'H3->H1', from: 'H3', to: 'H1', units: 132, fromPos: [-3, 0, 6], toPos: [-6, 0, -4] },
+      { key: 'H4->H1', from: 'H4', to: 'H1', units: 228, fromPos: [9, 0, 5], toPos: [-6, 0, -4] },
+      { key: 'H3->H2', from: 'H3', to: 'H2', units: 276, fromPos: [-3, 0, 6], toPos: [6, 0, -5] },
     ]);
   });
   it('skips legs whose hospitals have no position, and accepts a Map', () => {
     const { H1, ...noH1 } = positions;
-    expect(planArcs({ legs: snapshot.plan.legs, positions: noH1 }).map((a) => a.key)).toEqual(['H5->H2']);
+    expect(planArcs({ legs: snapshot.plan.legs, positions: noH1 }).map((a) => a.key)).toEqual(['H3->H2']);
     expect(planArcs({ legs: snapshot.plan.legs, positions: new Map(Object.entries(positions)) })).toHaveLength(3);
     expect(planArcs({ legs: snapshot.plan.legs, positions: {} })).toEqual([]);
   });

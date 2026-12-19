@@ -57,11 +57,13 @@ not "cold chain". The policy pages are sample policies for the synthetic network
 
 **On screen:** the do-nothing slider (both red hospitals hit zero within two days), then the optimised plan with arcs.
 
-> Do nothing, and both hospitals run dry in about thirty-six hours. The Optimizer doesn't guess. It solves a linear program: whole cases of twelve bags only, no donor below its own safety stock, no route the policy blocks. Its answer is three transfers. Eighty-four bags from Lakeview Community to Northside. Thirty-six from Eastbrook Children's to Northside. Ninety-six from Eastbrook to Riverside. Every hospital ends at or above three days of supply, and the longest trip is ninety minutes. [78 words]
+> Do nothing, and both hospitals run dry in about thirty-six hours. The Optimizer doesn't guess. It solves a linear program: whole cases of twelve bags only, no donor below its own safety stock, no route the policy blocks. Its answer is three transfers, from the hospitals with the most to spare. A hundred and thirty-two bags from Lakeview Community to Northside. Two hundred and twenty-eight from Hillcrest to Northside. Two hundred and seventy-six from Lakeview to Riverside. Both hospitals get about six days of supply, Eastbrook Children's keeps all of its stock, and no hospital runs out sooner than if we did nothing. [92 words]
 
-**Fact check (P3 solver, PR #21; plan seen on p4-dev Dec 17):** 84 bags (7 cases) H3 → H1; 36 bags (3 cases) H5 → H1;
-96 bags (8 cases) H5 → H2; total 216 bags. Days of supply with plan: Northside 3.0, Riverside 3.1, Eastbrook 3.2,
-Lakeview 11.7. Longest trip 1.5 h. 1.5 days ≈ 36 hours. Case size 12 (PG-TR §2.4).
+**Fact check (P3 solver; plan TP-575a6d66, Dec 19):** 132 bags (11 cases) H3 → H1; 228 bags (19 cases) H4 → H1;
+276 bags (23 cases) H3 → H2; total 636 bags. Days of supply with plan: Northside 6.0, Riverside 6.1, Lakeview 7.0,
+Hillcrest 11.7, Eastbrook 6.5 (unchanged). Day 4 on the slider: 0 hospitals out of stock with the plan, 2 doing nothing.
+Longest trip 3 h (Hillcrest → Northside, temperature-controlled van). 1.5 days ≈ 36 hours. Case size 12 (PG-TR §2.4).
+(The earlier plan TP-4a34a76c drained Eastbrook to 3.2 days, so on day 4 it had 3 hospitals out against 2 doing nothing.)
 **Depends on:** P1 do-nothing slider and arcs. **Fallback:** show Rovo's plan answer with its outcome table.
 
 ---
@@ -109,9 +111,9 @@ incident brief shows…".
 
 > Back to today. The network is out of the red, every move is on record, and PharmaGuard is already watching the live FDA feed for the next shortage. [28 words]
 
-**Fact check:** after the plan, Northside 3.0 and Riverside 3.1 days are *at* safety stock. With the colour rule P2 and P4
-use (red below 3 days, amber below 6), they show **amber, not green**. That's why the line says "out of the red". Don't
-say "green" unless the team changes the colour rule. Only say "live" if P3's Scout is on the live openFDA feed when
+**Fact check:** after the plan, Northside 6.0 and Riverside 6.1 days are right on the amber/green line (red below 3 days,
+amber below 6). The map uses bags while they travel, so a few hours after arrival it shows them **amber** (Riverside 5.975
+displays as 6.0). That's why the line says "out of the red". Don't say "green". Only say "live" if P3's Scout is on the live openFDA feed when
 filming; otherwise say "is already watching the FDA feed".
 
 ---

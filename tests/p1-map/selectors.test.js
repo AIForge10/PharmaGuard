@@ -92,21 +92,21 @@ describe('selectProjection: do nothing', () => {
 
 describe('selectProjection: with plan', () => {
   it('day 0: donors give at departure, recipients still in transit', () => {
-    expect(days(loaded({ mode: 'plan' }))).toEqual({ H1: 1.5, H2: 1.5, H3: 11.7, H4: 14, H5: 3.2 });
+    expect(days(loaded({ mode: 'plan' }))).toEqual({ H1: 1.5, H2: 1.5, H3: 7, H4: 11.7, H5: 6.5 });
   });
   it('day 0.125 (3 h): all three legs have arrived', () => {
     const s = loaded({ mode: 'plan', day: 0.125 });
-    expect(days(s)).toMatchObject({ H1: 2.9, H2: 3 });
-    // H2 holds 178.5 units = 2.975 d: it displays as 3.0 but status uses the unrounded value, so it is still red.
-    expect(statuses(s)).toMatchObject({ H1: 'red', H2: 'red' });
-    expect(byId(selectProjection(s)).H2.stockUnits).toBe(178.5);
+    expect(days(s)).toMatchObject({ H1: 5.9, H2: 6 });
+    // H2 holds 358.5 units = 5.975 d: it displays as 6.0 but status uses the unrounded value, so it is still amber.
+    expect(statuses(s)).toMatchObject({ H1: 'amber', H2: 'amber' });
+    expect(byId(selectProjection(s)).H2.stockUnits).toBe(358.5);
   });
   it('day 1', () => {
-    expect(days(loaded({ mode: 'plan', day: 1 }))).toMatchObject({ H1: 2, H2: 2.1 });
+    expect(days(loaded({ mode: 'plan', day: 1 }))).toMatchObject({ H1: 5, H2: 5.1 });
   });
   it('day 2 and day 4', () => {
-    expect(days(loaded({ mode: 'plan', day: 2 }))).toMatchObject({ H1: 1, H2: 1.1, H5: 1.2 });
-    expect(days(loaded({ mode: 'plan', day: 4 }))).toMatchObject({ H1: 0, H2: 0, H5: 0 });
+    expect(days(loaded({ mode: 'plan', day: 2 }))).toMatchObject({ H1: 4, H2: 4.1, H5: 4.5 });
+    expect(days(loaded({ mode: 'plan', day: 4 }))).toMatchObject({ H1: 2, H2: 2.1, H5: 2.5 });
   });
 });
 
@@ -126,9 +126,13 @@ describe('selectSummary', () => {
     expect(s.belowSafety).toBe(0);
     expect(s.text).toBe('Day 2, do nothing: 2 hospitals out of stock, 0 below safety stock');
   });
-  it('day 2 with plan: nobody out, 3 below safety (Eastbrook gave 132 bags)', () => {
+  it('day 2 with plan: nobody out and nobody below safety (Lakeview and Hillcrest gave, Eastbrook kept its stock)', () => {
     const s = selectSummary(loaded({ day: 2, mode: 'plan' }));
-    expect(s.text).toBe('Day 2, with plan TP-4a34a76c: 0 hospitals out of stock, 3 below safety stock');
+    expect(s.text).toBe('Day 2, with plan TP-575a6d66: 0 hospitals out of stock, 0 below safety stock');
+  });
+  it('day 4 with plan: nobody out of stock, against 2 doing nothing', () => {
+    expect(selectSummary(loaded({ day: 4, mode: 'plan' })).outOfStock).toBe(0);
+    expect(selectSummary(loaded({ day: 4 })).outOfStock).toBe(2);
   });
   it('day 4 do nothing uses the singular and decimals', () => {
     expect(selectSummary(loaded({ day: 4 })).text).toBe(
@@ -146,11 +150,11 @@ describe('selectSummary', () => {
 describe('selectStockOutComparison', () => {
   it('golden stock-out days', () => {
     expect(selectStockOutComparison(loaded())).toEqual([
-      { hospitalId: 'H1', hospitalName: 'Northside General', doNothing: 1.5, withPlan: 3 },
-      { hospitalId: 'H2', hospitalName: 'Riverside Medical Center', doNothing: 1.5, withPlan: 3.1 },
+      { hospitalId: 'H1', hospitalName: 'Northside General', doNothing: 1.5, withPlan: 6 },
+      { hospitalId: 'H2', hospitalName: 'Riverside Medical Center', doNothing: 1.5, withPlan: 6.1 },
       { hospitalId: 'H3', hospitalName: 'Lakeview Community Hospital', doNothing: null, withPlan: null },
       { hospitalId: 'H4', hospitalName: 'Hillcrest Regional', doNothing: null, withPlan: null },
-      { hospitalId: 'H5', hospitalName: "Eastbrook Children's Hospital", doNothing: 6.5, withPlan: 3.2 },
+      { hospitalId: 'H5', hospitalName: "Eastbrook Children's Hospital", doNothing: 6.5, withPlan: 6.5 },
     ]);
   });
   it('does not depend on the current mode or day', () => {
@@ -167,7 +171,7 @@ describe('plan legs, blocked moves, plan id', () => {
     expect(selectPlanLegs(loaded())).toEqual([]);
     const legs = selectPlanLegs(loaded({ mode: 'plan' }));
     expect(legs).toHaveLength(3);
-    expect(legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H3->H1:84', 'H5->H1:36', 'H5->H2:96']);
+    expect(legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H3->H1:132', 'H4->H1:228', 'H3->H2:276']);
   });
   it('blocked moves are available in both modes', () => {
     for (const mode of ['doNothing', 'plan']) {
@@ -177,7 +181,7 @@ describe('plan legs, blocked moves, plan id', () => {
     }
   });
   it('plan id', () => {
-    expect(selectPlanId(loaded())).toBe('TP-4a34a76c');
+    expect(selectPlanId(loaded())).toBe('TP-575a6d66');
   });
 });
 

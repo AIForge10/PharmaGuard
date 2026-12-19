@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { collectErrors, waitForCanvas, waitForStoreReady } from './helpers.js';
 
-const PLAN_ID = 'TP-4a34a76c';
+const PLAN_ID = 'TP-575a6d66';
 
 test.describe('approve plan', () => {
   test.beforeEach(async ({ page }) => {

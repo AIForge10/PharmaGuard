@@ -42,7 +42,7 @@ describe('createBridgeApi (live)', () => {
     ['getSupply', [], 'p2.daysOfSupply', {}],
     ['getPlan', [], 'p2.findTransfer', {}],
     ['getPolicy', [], 'p2.checkPolicy', {}],
-    ['approvePlan', ['TP-4a34a76c'], 'approvePlan', { planId: 'TP-4a34a76c' }],
+    ['approvePlan', ['TP-575a6d66'], 'approvePlan', { planId: 'TP-575a6d66' }],
     ['seedStatus', [], 'p4.seedStatus', {}],
     ['seedDemo', [], 'p4.seedDemo', {}],
     ['triggerShortage', [{ drugId: 'd1', source: 'fda' }], 'p4.triggerShortage', { drugId: 'd1', source: 'fda' }],
@@ -109,7 +109,7 @@ describe('createBridgeApi (mock)', () => {
   it('never calls invoke', async () => {
     const invoke = vi.fn();
     const m = createBridgeApi({ mode: 'mock', invoke });
-    for (const method of METHODS) await m[method]('TP-4a34a76c');
+    for (const method of METHODS) await m[method]('TP-575a6d66');
     expect(invoke).not.toHaveBeenCalled();
   });
 
@@ -122,33 +122,33 @@ describe('createBridgeApi (mock)', () => {
     expect(b).not.toBe(a);
     const plan = await api.getPlan();
     plan.legs[0].units = 1;
-    expect((await api.getPlan()).legs[0].units).toBe(84);
-    expect(snapshot.plan.legs[0].units).toBe(84);
+    expect((await api.getPlan()).legs[0].units).toBe(132);
+    expect(snapshot.plan.legs[0].units).toBe(132);
   });
 
   it('uses fixtures passed in', async () => {
     const m = createBridgeApi({ mode: 'mock', fixtures: { supply: { hospitals: [] } } });
     expect(await m.getSupply()).toEqual({ hospitals: [] });
     expect(await m.getNetwork()).toBeUndefined();
-    expect(await m.approvePlan('TP-4a34a76c')).toMatchObject({ approved: false });
+    expect(await m.approvePlan('TP-575a6d66')).toMatchObject({ approved: false });
   });
 
   it('approvePlan approves the snapshot plan', async () => {
-    const result = await api.approvePlan('TP-4a34a76c');
+    const result = await api.approvePlan('TP-575a6d66');
     expect(result).toMatchObject({
       approved: true,
-      planId: 'TP-4a34a76c',
+      planId: 'TP-575a6d66',
       legs: snapshot.plan.legs,
       records: { status: 'mock' },
     });
     expect(typeof result.answer).toBe('string');
-    expect(result.answer).toContain('TP-4a34a76c');
+    expect(result.answer).toContain('TP-575a6d66');
     expect(typeof result.records.message).toBe('string');
     result.legs[0].units = 0;
-    expect(snapshot.plan.legs[0].units).toBe(84);
+    expect(snapshot.plan.legs[0].units).toBe(132);
   });
 
-  it.each(['TP-00000000', '', undefined, 'tp-4a34a76c'])('approvePlan(%s) is refused with an error', async (id) => {
+  it.each(['TP-00000000', '', undefined, 'tp-575a6d66'])('approvePlan(%s) is refused with an error', async (id) => {
     const result = await api.approvePlan(id);
     expect(result.approved).toBe(false);
     expect(typeof result.error).toBe('string');

@@ -37,16 +37,17 @@ test.describe('time machine', () => {
     await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/4\.5 d/);
   });
 
-  test('plan mode shows plan TP-4a34a76c with its three legs', async ({ page }) => {
+  test('plan mode shows plan TP-575a6d66 with its three legs', async ({ page }) => {
     await page.getByTestId('pg-mode-plan').click();
     const state = await storeState(page);
     expect(state.mode).toBe('plan');
-    expect(state.plan.planId).toBe('TP-4a34a76c');
-    expect(state.plan.legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H3->H1:84', 'H5->H1:36', 'H5->H2:96']);
-    await expect(page.getByTestId('pg-summary')).toContainText('TP-4a34a76c');
-    // Donors give at departure: day 0 with plan shows H3 11.7 d and H5 3.2 d (amber).
-    await expect(page.getByTestId('pg-ring-value-H3')).toHaveText(/11\.7 d/);
-    await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/3\.2 d/);
+    expect(state.plan.planId).toBe('TP-575a6d66');
+    expect(state.plan.legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H3->H1:132', 'H4->H1:228', 'H3->H2:276']);
+    await expect(page.getByTestId('pg-summary')).toContainText('TP-575a6d66');
+    // Donors give at departure: day 0 with plan shows H3 7.0 d and H4 11.7 d; H5 gives nothing and keeps 6.5 d.
+    await expect(page.getByTestId('pg-ring-value-H3')).toHaveText(/7\.0 d/);
+    await expect(page.getByTestId('pg-ring-value-H4')).toHaveText(/11\.7 d/);
+    await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/6\.5 d/);
     await page.getByTestId('pg-mode-doNothing').click();
     expect((await storeState(page)).mode).toBe('doNothing');
   });

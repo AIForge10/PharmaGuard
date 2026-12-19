@@ -284,9 +284,9 @@
     "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
   },
   "plan": {
-    "answer": "Proposed plan TP-4a34a76c, not yet approved: 84 units (7 cases) Lakeview Community Hospital → Northside General, 1.5 h by temperature-controlled van; 36 units (3 cases) Eastbrook Children's Hospital → Northside General, 1 h by standard courier; 96 units (8 cases) Eastbrook Children's Hospital → Riverside Medical Center, 1.5 h by standard courier. Not used because policy blocks it: H4 → H2 (PG-CC §3.2). A pharmacist must approve before anything moves (PG-TR §5.1).",
+    "answer": "Proposed plan TP-575a6d66, not yet approved: 132 units (11 cases) Lakeview Community Hospital → Northside General, 1.5 h by temperature-controlled van; 228 units (19 cases) Hillcrest Regional → Northside General, 3 h by temperature-controlled van; 276 units (23 cases) Lakeview Community Hospital → Riverside Medical Center, 2.5 h by temperature-controlled van. Not used because policy blocks it: H4 → H2 (PG-CC §3.2). A pharmacist must approve before anything moves (PG-TR §5.1).",
     "status": "proposed",
-    "planId": "TP-4a34a76c",
+    "planId": "TP-575a6d66",
     "approval": null,
     "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
     "legs": [
@@ -295,33 +295,33 @@
         "fromName": "Lakeview Community Hospital",
         "to": "H1",
         "toName": "Northside General",
-        "units": 84,
-        "cases": 7,
+        "units": 132,
+        "cases": 11,
         "transitHours": 1.5,
         "vehicle": "tc-van",
-        "cost": 96.6
+        "cost": 151.8
       },
       {
-        "from": "H5",
-        "fromName": "Eastbrook Children's Hospital",
+        "from": "H4",
+        "fromName": "Hillcrest Regional",
         "to": "H1",
         "toName": "Northside General",
-        "units": 36,
-        "cases": 3,
-        "transitHours": 1,
-        "vehicle": "standard-courier",
-        "cost": 39.6
+        "units": 228,
+        "cases": 19,
+        "transitHours": 3,
+        "vehicle": "tc-van",
+        "cost": 296.4
       },
       {
-        "from": "H5",
-        "fromName": "Eastbrook Children's Hospital",
+        "from": "H3",
+        "fromName": "Lakeview Community Hospital",
         "to": "H2",
         "toName": "Riverside Medical Center",
-        "units": 96,
-        "cases": 8,
-        "transitHours": 1.5,
-        "vehicle": "standard-courier",
-        "cost": 110.4
+        "units": 276,
+        "cases": 23,
+        "transitHours": 2.5,
+        "vehicle": "tc-van",
+        "cost": 345
       }
     ],
     "outcome": [
@@ -329,27 +329,74 @@
         "hospitalId": "H1",
         "hospitalName": "Northside General",
         "daysOfSupplyDoNothing": 1.5,
-        "daysOfSupplyWithPlan": 3
+        "daysOfSupplyWithPlan": 6
       },
       {
         "hospitalId": "H2",
         "hospitalName": "Riverside Medical Center",
         "daysOfSupplyDoNothing": 1.5,
-        "daysOfSupplyWithPlan": 3.1
-      },
-      {
-        "hospitalId": "H5",
-        "hospitalName": "Eastbrook Children's Hospital",
-        "daysOfSupplyDoNothing": 6.5,
-        "daysOfSupplyWithPlan": 3.2
+        "daysOfSupplyWithPlan": 6.1
       },
       {
         "hospitalId": "H3",
         "hospitalName": "Lakeview Community Hospital",
         "daysOfSupplyDoNothing": 12.9,
+        "daysOfSupplyWithPlan": 7
+      },
+      {
+        "hospitalId": "H4",
+        "hospitalName": "Hillcrest Regional",
+        "daysOfSupplyDoNothing": 14,
         "daysOfSupplyWithPlan": 11.7
       }
     ],
+    "timeline": {
+      "horizonDays": 7,
+      "days": [
+        {
+          "day": 0,
+          "outWithPlan": 0,
+          "outDoingNothing": 0
+        },
+        {
+          "day": 1,
+          "outWithPlan": 0,
+          "outDoingNothing": 0
+        },
+        {
+          "day": 2,
+          "outWithPlan": 0,
+          "outDoingNothing": 2
+        },
+        {
+          "day": 3,
+          "outWithPlan": 0,
+          "outDoingNothing": 2
+        },
+        {
+          "day": 4,
+          "outWithPlan": 0,
+          "outDoingNothing": 2
+        },
+        {
+          "day": 5,
+          "outWithPlan": 0,
+          "outDoingNothing": 2
+        },
+        {
+          "day": 6,
+          "outWithPlan": 1,
+          "outDoingNothing": 2
+        },
+        {
+          "day": 7,
+          "outWithPlan": 3,
+          "outDoingNothing": 3
+        }
+      ],
+      "worseOn": [],
+      "soonerWithPlan": []
+    },
     "shortfalls": [],
     "blockedMovesAvoided": [
       {

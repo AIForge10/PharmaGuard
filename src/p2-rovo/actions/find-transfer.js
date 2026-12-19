@@ -13,6 +13,8 @@ import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
 import { kvsStore } from '../approval/kvs-store.js';
 import { approvalKey } from '../../shared/storage-keys.js';
+import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
+import { KEEP_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
 
 const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
 
@@ -86,6 +88,8 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
     .map(({ from, to, ruleId, citation, reason, quote }) => ({ from, to, ruleId, citation, reason, quote }));
   const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const planId = plan.legs.length ? planIdFor(input.drug.id, plan.legs) : null;
+  // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).
+  const timeline = compareToDoNothing({ hospitals: input.hospitals, legs: plan.legs, horizonDays: KEEP_DAYS });
   const saved = planId ? await savedApproval(getApproval, planId) : { record: null };
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
   const status = shown?.status ?? 'proposed';
@@ -98,7 +102,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
   else if (status === 'superseded') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It was approved earlier and then superseded by ${shown.supersededBy}, so it can't be approved again.`;
   else {
     const notYet = saved.unknown ? ' (PharmaGuard could not check whether it is already approved)' : ', not yet approved';
-    head = `Proposed plan ${planId}${scope}${notYet}: ${summary.join('; ')}.${blockedText} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.`;
+    head = `Proposed plan ${planId}${scope}${notYet}: ${summary.join('; ')}.${blockedText} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.${worseDaySentence(timeline)}`;
   }
   const answer = legs.length
     ? head
@@ -114,6 +118,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
     drug: input.drug.name,
     legs,
     outcome: plan.outcome,
+    timeline, // out-of-stock count per day with the plan and doing nothing; worseOn lists any day the plan is worse
     shortfalls: plan.shortfalls,
     blockedMovesAvoided: blockedNearby,
     rules: {

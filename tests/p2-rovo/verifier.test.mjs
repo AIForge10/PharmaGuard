@@ -91,8 +91,9 @@ test('only substitutions written on the page are allowed, for the drug they name
 test('find-transfer avoids the blocked route and respects safety stock and whole cases', async () => {
   const r = await findTransfer({});
   assert.equal(r.status, 'proposed');
-  assert.deepEqual(r.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H3->H1:84', 'H5->H1:36', 'H5->H2:96']);
+  assert.deepEqual(r.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H3->H1:132', 'H4->H1:228', 'H3->H2:276']);
   assert.ok(r.legs.every((l) => l.units % 12 === 0));
+  assert.deepEqual(r.timeline.worseOn, [], 'never worse than doing nothing within the timeline');
   assert.ok(r.outcome.every((h) => h.daysOfSupplyWithPlan >= 3));
   assert.match(r.source, /LP solver/);
   assert.doesNotMatch(r.source, /src\//);
@@ -104,7 +105,7 @@ test('find-transfer avoids the blocked route and respects safety stock and whole
 
 test('find-transfer can focus on one hospital', async () => {
   const r = await findTransfer({ hospital: 'Riverside' });
-  assert.deepEqual(r.legs.map((l) => l.from), ['H5']);
+  assert.deepEqual(r.legs.map((l) => l.from), ['H3']);
   assert.match((await findTransfer({ hospital: 'Nowhere' })).error, /No hospital matches/);
 });
 
