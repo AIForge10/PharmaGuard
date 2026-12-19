@@ -14,6 +14,11 @@ import {
   buildingHeight,
   cameraLimitsFor,
   emissiveFor,
+  FOCUS_DISTANCE,
+  FOCUS_MIN_ELEVATION,
+  FOCUS_ZOOM,
+  focusDistanceFor,
+  focusViewFor,
   nodesOf,
   positionsFor,
   unwrapNetwork,
@@ -198,5 +203,36 @@ describe('emissiveFor', () => {
     expect(emissiveFor('H1')).toBe(EMISSIVE.base);
     expect(emissiveFor(null, { focusedHospitalId: null, highlights: [null] })).toBe(EMISSIVE.base);
     expect(emissiveFor('H1', { highlights: 'H1' })).toBe(EMISSIVE.base);
+  });
+});
+
+describe('focusViewFor: the camera flies to a focused hospital', () => {
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  it('centres on the hospital at FOCUS_DISTANCE and keeps the viewing direction', () => {
+    const v = focusViewFor([4, 0, 11], { position: [0, 20, 30], controlsTarget: [0, 0, 10] });
+    expect(v.target).toEqual([4, 0, 11]);
+    expect(dist(v.position, v.target)).toBeCloseTo(FOCUS_DISTANCE, 1);
+    // Same heading (from the south, x unchanged) and elevation (45°) as before.
+    expect(v.position[0]).toBeCloseTo(4, 2);
+    expect(v.position[1]).toBeCloseTo(v.position[2] - 11, 1);
+  });
+  it('lifts a camera that looks from too low, so the ring is not seen edge-on', () => {
+    const v = focusViewFor([0, 0, 0], { position: [0, 0.5, 20], controlsTarget: [0, 0, 0] });
+    expect(Math.asin(v.position[1] / FOCUS_DISTANCE)).toBeCloseTo(FOCUS_MIN_ELEVATION, 2);
+  });
+  it('without a camera, looks from the south at the default angle', () => {
+    const v = focusViewFor([1, 2, 3]);
+    expect(v.target).toEqual([1, 0, 3]);
+    expect(v.position[0]).toBeCloseTo(1, 2);
+    expect(v.position[2]).toBeGreaterThan(3);
+    expect(v.position[1]).toBeGreaterThan(0);
+  });
+});
+
+describe('focusDistanceFor', () => {
+  it('zooms in to a share of the overview distance, never nearer than FOCUS_DISTANCE', () => {
+    expect(focusDistanceFor({ position: [0, 60, 80], target: [0, 0, 0] })).toBeCloseTo(100 * FOCUS_ZOOM, 6);
+    expect(focusDistanceFor({ position: [0, 6, 8], target: [0, 0, 0] })).toBe(FOCUS_DISTANCE);
+    expect(focusDistanceFor(undefined)).toBe(FOCUS_DISTANCE);
   });
 });

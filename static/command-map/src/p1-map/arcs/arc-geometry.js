@@ -79,6 +79,55 @@ export function vehicleEvidence(rule) {
   };
 }
 
+// Where along an arc its "N units" label goes. Labels float above the arc, and the camera looks north and down at
+// about 49°, so a point at height y shows on screen where the ground point y·cot(49°) further north would: `seenAt`.
+// A hospital (or the depot) covers the screen from its name above the building (north) to its ring and day badge
+// (south), so it is a north-south segment. The label goes to the point in [from, to] whose seen position is farthest
+// from every such segment and from the labels already placed; ties keep the point nearest `prefer`. Deterministic.
+export const VIEW_COT = 1 / Math.tan(0.85);
+export const NODE_NORTH = 2.6; // name label above the building, as seen on screen
+export const NODE_SOUTH = 2.3; // ring (radius 1.4) and the day badge below it
+export const seenAt = (p) => [p.x, 0, p.z - p.y * VIEW_COT];
+
+function clearanceTo([x, , z], node) {
+  const dz = z < node[2] - NODE_NORTH ? node[2] - NODE_NORTH - z : z > node[2] + NODE_SOUTH ? z - node[2] - NODE_SOUTH : 0;
+  return Math.hypot(x - node[0], dz);
+}
+
+export function labelT(curve, avoid = [], { from = 0.2, to = 0.85, steps = 26, prefer = 0.65, labels = [] } = {}) {
+  const nodes = [...avoid].filter((p) => Array.isArray(p) && p.length >= 3);
+  if (!curve || (nodes.length === 0 && labels.length === 0)) return prefer;
+  let best = prefer;
+  let bestScore = -Infinity;
+  for (let i = 0; i <= steps; i += 1) {
+    const t = from + ((to - from) * i) / steps;
+    const seen = seenAt(curve.getPoint(t));
+    const clearance = Math.min(
+      ...nodes.map((n) => clearanceTo(seen, n)),
+      ...labels.map((l) => Math.hypot(seen[0] - l[0], seen[2] - l[2]) / 1.5), // a label is wider than it is tall
+    );
+    const score = Math.round(clearance * 100) / 100;
+    if (score > bestScore || (score === bestScore && Math.abs(t - prefer) < Math.abs(best - prefer))) {
+      best = t;
+      bestScore = score;
+    }
+  }
+  return Math.round(best * 1000) / 1000;
+}
+
+// Label positions for all plan arcs, placed one after another so later labels also avoid earlier ones.
+export function arcLabelTs(arcs = [], nodes = []) {
+  const placed = [];
+  const out = new Map();
+  for (const a of arcs) {
+    const curve = arcCurve(a.fromPos, a.toPos);
+    const t = labelT(curve, nodes, { labels: placed });
+    out.set(a.key, t);
+    placed.push(seenAt(curve.getPoint(t)));
+  }
+  return out;
+}
+
 export function blockedEvidence(move) {
   return {
     kind: 'blockedMove',

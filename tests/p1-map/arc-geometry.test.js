@@ -6,8 +6,10 @@ import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
 import { BLOCKED_MOVE, BLOCKED_MOVES } from './blocked-move-fixture.js';
 import {
   ARC_HEIGHT_RATIO, MIN_ARC_HEIGHT, MAX_ARC_HEIGHT, MIN_RADIUS, MAX_RADIUS, DEFAULT_FLOW_SPEED,
-  toVec3, arcHeight, arcCurve, arcThickness, flowOffset, legEvidence, blockedEvidence, planArcs, blockedArcs,
+  toVec3, arcHeight, arcCurve, arcThickness, flowOffset, legEvidence, blockedEvidence, planArcs, blockedArcs, labelT, arcLabelTs, seenAt, VIEW_COT, NODE_NORTH, NODE_SOUTH,
 } from '../../static/command-map/src/p1-map/arcs/arc-geometry.js';
+import { placeOnArizona } from '../../static/command-map/src/p1-map/geo/arizona.js';
+import { positionsFor } from '../../static/command-map/src/p1-map/scene/layout.js';
 
 const net = snapshot.network.network;
 const positions = Object.fromEntries(
@@ -201,5 +203,48 @@ describe('blockedArcs', () => {
   it('handles missing input', () => {
     expect(blockedArcs()).toEqual([]);
     expect(blockedArcs({ blockedMoves: BLOCKED_MOVES, positions })).toHaveLength(1);
+  });
+});
+
+describe('labelT / arcLabelTs: arc labels keep clear of hospitals, the depot and each other', () => {
+  const az = placeOnArizona(snapshot.network);
+  const at = positionsFor(az);
+  const nodes = [...az.network.hospitals.map((h) => h.id), az.network.depot.id].map((id) => at.get(id));
+  // On-screen clearance from a hospital's footprint: its name above (north) to its ring and badge below (south).
+  const clearance = (seen, n) => {
+    const dz = seen[2] < n[2] - NODE_NORTH ? n[2] - NODE_NORTH - seen[2] : seen[2] > n[2] + NODE_SOUTH ? seen[2] - n[2] - NODE_SOUTH : 0;
+    return Math.hypot(seen[0] - n[0], dz);
+  };
+
+  it('without anything to avoid, keeps the preferred point', () => {
+    const c = arcCurve([0, 0, 0], [10, 0, 0]);
+    expect(labelT(c, [])).toBe(0.65);
+    expect(labelT(null, nodes)).toBe(0.65);
+  });
+
+  it('moves the label away from a hospital that sits under the preferred point', () => {
+    const c = arcCurve([0, 0, 0], [10, 0, 0]);
+    const t = labelT(c, [[6.5, 0, 0]]);
+    expect(Math.abs(t - 0.65)).toBeGreaterThan(0.1);
+  });
+
+  it('measures where the label shows on screen: a raised point shows further north', () => {
+    expect(seenAt({ x: 1, y: 0, z: 5 })).toEqual([1, 0, 5]);
+    expect(seenAt({ x: 1, y: 2, z: 5 })[2]).toBeCloseTo(5 - 2 * VIEW_COT, 6);
+  });
+
+  it('on the Arizona map, every plan label clears every hospital and the depot, and the other labels', () => {
+    const arcs = planArcs({ legs: snapshot.plan.legs, positions: at });
+    const ts = arcLabelTs(arcs, nodes);
+    const seen = arcs.map((a) => seenAt(arcCurve(a.fromPos, a.toPos).getPoint(ts.get(a.key))));
+    for (const [i, s] of seen.entries()) {
+      for (const n of nodes) expect(clearance(s, n), `${arcs[i].key}`).toBeGreaterThan(1.2);
+      for (const [j, o] of seen.entries()) if (j > i) expect(Math.hypot(s[0] - o[0], s[2] - o[2])).toBeGreaterThan(2.5);
+    }
+  });
+
+  it('is deterministic', () => {
+    const arcs = planArcs({ legs: snapshot.plan.legs, positions: at });
+    expect([...arcLabelTs(arcs, nodes)]).toEqual([...arcLabelTs(arcs, nodes)]);
   });
 });

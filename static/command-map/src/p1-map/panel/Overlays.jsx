@@ -1,7 +1,9 @@
 // Owner: P1 · 3D map
 // HTML over the canvas: what is happening (shortage banner) and how to read the map (legend).
 // The shortage source is labelled "Demo scenario" until P3's FDA Scout supplies a real record.
-import React from 'react';
+// The banner can be collapsed to one line (tag, drug, "2 of 5 below safety stock"); on a narrow screen it starts that way
+// so it doesn't cover the map.
+import React, { useState } from 'react';
 import { selectProjection, selectStockOutComparison } from '../../store/selectors.js';
 
 // Hours shown on the banner: whole hours, as the rings do ("36 h left").
@@ -31,21 +33,50 @@ export function bannerFacts(state) {
   };
 }
 
+// Below this width the banner starts collapsed (same breakpoint as the stacked layout in styles.css).
+export const NARROW_SCREEN = '(max-width: 800px)';
+export function startsCollapsed(win = typeof window !== 'undefined' ? window : undefined) {
+  return Boolean(win?.matchMedia?.(NARROW_SCREEN)?.matches);
+}
+
 export default function Overlays({ state }) {
+  const [collapsed, setCollapsed] = useState(() => startsCollapsed());
   if (state.status !== 'ready') return null;
   const f = bannerFacts(state);
   const firstShort = f.firstOut?.name?.split(' ')[0];
   return (
     <>
-      <section className="pg-banner" data-testid="pg-banner" role="status" aria-label="Shortage alert">
+      <section
+        className={`pg-banner${collapsed ? ' pg-banner--collapsed' : ''}`}
+        data-testid="pg-banner"
+        role="status"
+        aria-label="Shortage alert"
+      >
         <header className="pg-banner-head">
           <span className="pg-banner-tag">
             <i className="pg-banner-pulse" aria-hidden="true" />
             Shortage
           </span>
           <strong className="pg-banner-drug">{f.drug}</strong>
-          {f.drugName && f.drugName !== f.drug && <span className="pg-banner-drugname">{f.drugName}</span>}
+          {!collapsed && f.drugName && f.drugName !== f.drug && <span className="pg-banner-drugname">{f.drugName}</span>}
+          {collapsed && (
+            <span className="pg-banner-summary" data-testid="pg-banner-summary">
+              {f.atRisk} of {f.total} below safety stock
+            </span>
+          )}
+          <button
+            type="button"
+            className="pg-banner-toggle"
+            data-testid="pg-banner-toggle"
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? 'Show shortage details' : 'Hide shortage details'}
+            onClick={() => setCollapsed((c) => !c)}
+          >
+            {collapsed ? 'Details' : 'Hide'}
+          </button>
         </header>
+        {!collapsed && (
+        <>
         <dl className="pg-banner-stats">
           <div className="pg-stat pg-stat--red" data-testid="pg-banner-risk">
             <dt>Below safety stock</dt>
@@ -74,6 +105,8 @@ export default function Overlays({ state }) {
           )}
         </dl>
         <p className="pg-banner-source">{f.source}, synthetic Arizona network</p>
+        </>
+        )}
       </section>
       <ul className="pg-legend" aria-label="Legend">
         <li><i className="pg-dot pg-dot--red" /> below safety stock (&lt; 3 days)</li>

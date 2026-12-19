@@ -9,16 +9,17 @@ import './arcs.css';
 export const ARC_COLOR = '#2dd4bf';
 export const PARTICLE_COUNT = 4;
 export const TUBE_SEGMENTS = 48;
-// Where along the arc the "N units" label sits (0 = donor, 1 = recipient). Past the middle, so on short arcs it clears
-// the donor's day badge, which sits just below the donor hospital.
+// Where along the arc the "N units" label sits (0 = donor, 1 = recipient) when there is nothing to avoid. Past the
+// middle, so on short arcs it clears the donor's day badge, which sits just below the donor hospital. The map passes
+// `labelAtT` from arcLabelTs, which keeps every label clear of the hospitals, the depot and the other labels.
 export const LABEL_T = 0.65;
 
 export default function TransferArc({
-  from, to, fromPos, toPos, units, maxUnits, approved = false, source, onSelect, showLabel = true,
+  from, to, fromPos, toPos, units, maxUnits, approved = false, source, onSelect, showLabel = true, labelAtT = LABEL_T,
 }) {
   const curve = useMemo(() => arcCurve(fromPos, toPos), [fromPos, toPos]);
   const radius = arcThickness(units, maxUnits);
-  const labelAt = useMemo(() => curve.getPoint(LABEL_T), [curve]);
+  const labelAt = useMemo(() => curve.getPoint(labelAtT), [curve, labelAtT]);
   const particles = useRef([]);
   const elapsed = useRef(0);
 

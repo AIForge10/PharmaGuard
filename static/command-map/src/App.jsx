@@ -8,6 +8,7 @@ import bridgeApi from './shared/bridge-api.js';
 import { useMapStore } from './store/useMapStore.js';
 import { selectBlockedMoves, selectPlanLegs, selectProjection, selectSafetyStockDays } from './store/selectors.js';
 import NetworkScene, { CameraRig } from './p1-map/scene/NetworkScene.jsx';
+import CameraFocus from './p1-map/scene/CameraFocus.jsx';
 import { boundsFor, cameraLimitsFor, positionsFor } from './p1-map/scene/layout.js';
 import ArizonaTerrain from './p1-map/geo/ArizonaTerrain.jsx';
 import { outlinePoints, placeOnArizona } from './p1-map/geo/arizona.js';
@@ -18,7 +19,7 @@ import { ringCaption } from './p1-map/display.js';
 import SupplyRing from './p1-map/rings/SupplyRing.jsx';
 import TransferArc from './p1-map/arcs/TransferArc.jsx';
 import BlockedArc from './p1-map/arcs/BlockedArc.jsx';
-import { blockedArcs, planArcs } from './p1-map/arcs/arc-geometry.js';
+import { arcLabelTs, blockedArcs, planArcs } from './p1-map/arcs/arc-geometry.js';
 import SidePanel from './p1-map/panel/SidePanel.jsx';
 import { displayDays } from './p1-map/display.js';
 
@@ -55,12 +56,13 @@ export function tourFocus(store, focus) {
 export const SAFETY_NOTICE =
   'Synthetic hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change.';
 
-function MapContents({ state, positions }) {
+function MapContents({ state, positions, labelAvoid }) {
   const safety = selectSafetyStockDays(state);
   const projection = selectProjection(state);
   const legs = selectPlanLegs(state);
   const maxUnits = Math.max(0, ...legs.map((l) => l.units));
   const arcs = planArcs({ legs, positions });
+  const labelTs = arcLabelTs(arcs, labelAvoid);
   const blocked = state.mode === 'plan' ? blockedArcs({ blockedMoves: selectBlockedMoves(state), positions, legs }) : [];
   const blockedById = new Map(selectBlockedMoves(state).map((m) => [`${m.from}->${m.to}`, m]));
   const approved = state.plan?.status === 'approved';
@@ -91,6 +93,7 @@ function MapContents({ state, positions }) {
           key={a.key}
           {...a}
           maxUnits={maxUnits}
+          labelAtT={labelTs.get(a.key)}
           approved={approved}
           source={state.plan?.source}
           onSelect={state.select}
@@ -165,6 +168,14 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
     return { bounds, near, far };
   }, [network, positions]);
 
+  // Arc labels keep clear of every hospital and the depot (their rings and names).
+  const labelAvoid = useMemo(() => {
+    const ids = (network?.network?.hospitals ?? []).map((h) => h.id).concat(network?.network?.depot?.id ?? []);
+    return ids.map((id) => positions.get(id)).filter(Boolean);
+  }, [network, positions]);
+  // The camera flies to the focused hospital (map click or its card) and back to the overview when cleared.
+  const focusPosition = state.focusedHospitalId ? positions.get(state.focusedHospitalId) ?? null : null;
+
   useEffect(() => {
     if (api.mode === 'mock' && typeof window !== 'undefined') window.__PG_STORE__ = store;
     state.load(api);
@@ -201,9 +212,10 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
               focusedHospitalId={state.focusedHospitalId}
               highlights={state.highlights}
             >
-              <MapContents state={state} positions={positions} />
+              <MapContents state={state} positions={positions} labelAvoid={labelAvoid} />
             </NetworkScene>
             <CameraRig network={network} bounds={framing.bounds} />
+            <CameraFocus focus={focusPosition} home={framing.near} paused={state.paused} />
             <FlyIn
               from={framing.far.position}
               to={framing.near.position}
