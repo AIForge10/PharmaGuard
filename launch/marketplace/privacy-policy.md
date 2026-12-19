@@ -3,7 +3,7 @@
 **Effective date:** 18 December 2026 · **App:** PharmaGuard, an Atlassian Forge app for Jira, Jira Service Management,
 Confluence and Rovo · **Provided by:** PharmaGuard team · **Contact:** satyabratadas996@gmail.com
 
-> Published at https://gist.github.com/Satyabratadas/2aef34be054537aa619b1d444ac45e24 (a gist on P2's GitHub account). Edit the gist whenever this file changes, and update the effective date.
+> Published at https://drive.google.com/file/d/1Pmsb4p03W00ujV-b3SzJjkl8e5FykqGO/view (a PDF on P2's Google Drive, shared with anyone who has the link). Update the PDF whenever this file changes, and update the effective date.
 
 ## 1. Summary
 
