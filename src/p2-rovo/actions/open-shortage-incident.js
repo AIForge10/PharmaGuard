@@ -4,7 +4,9 @@
 //   open-shortage-incident (actionVerb CREATE: Rovo asks the user to confirm before it runs) opens the drug's JSM
 //                          shortage incident, or returns the one already open, citing that FDA record.
 // The FDA record comes from P3's Scout snapshot in Forge storage (refreshed hourly), never from a call to openFDA
-// during the action; without a usable snapshot it uses P3's bundled offline snapshot and says so. The incident is
+// during the action; without a usable snapshot it uses P3's bundled offline copy and says so. That copy is historical:
+// FDA shortage pages as archived on one date (Backfill, from Internet Archive captures), so answers built on it say
+// "archived" and never present it as today's list. The incident is
 // opened by P4's "Trigger shortage", which first checks that the signed-in user may browse and create issues in the
 // shortage project (fails closed). The user always comes from Forge's context, never from the inputs.
 import { kvs } from '@forge/kvs';
@@ -21,6 +23,10 @@ const STATUS_RANK = { current: 0, 'to be discontinued': 1 };
 
 const norm = (s) => (s ?? '').toString().trim().toLowerCase();
 const day = (d) => d?.slice(0, 10);
+
+// How the bundled offline copy is named on screen. P3 rebuilds it from Backfill's archive (data/fda-snapshot/).
+export const archivedCopy = (bundledAt = CACHED_SNAPSHOT?.bundledAt) =>
+  `PharmaGuard's offline copy of the FDA shortage list as archived on ${day(bundledAt) ?? 'an earlier date'} (Backfill, from Internet Archive captures), not today's list`;
 
 /** The seeded drug the user means (ID, name, short name or FDA generic name), or the demo shortage drug. */
 export function findDrug(query, drugs = SEED_INVENTORY.drugs) {
@@ -46,7 +52,7 @@ export async function loadFdaSnapshot({ get = (key) => kvs.get(key) } = {}) {
         matches: snap.matches,
         summary: live
           ? `the live openFDA drug shortages feed, refreshed ${day(snap.asOf)}`
-          : `PharmaGuard's cached openFDA snapshot from ${day(snap.cachedBundledAt) ?? 'its build'} (the live feed could not be read at the ${day(snap.asOf)} refresh)`,
+          : `${archivedCopy(snap.cachedBundledAt)}, because the live openFDA feed could not be read at the ${day(snap.asOf)} refresh`,
       };
     }
     if (snap) why = 'the saved openFDA snapshot is unreadable';
@@ -57,7 +63,7 @@ export async function loadFdaSnapshot({ get = (key) => kvs.get(key) } = {}) {
     source: 'cached',
     asOf: CACHED_SNAPSHOT?.bundledAt,
     matches: matchRecords(CACHED_RESULTS),
-    summary: `PharmaGuard's bundled openFDA snapshot from ${day(CACHED_SNAPSHOT?.bundledAt) ?? 'its build'}, because ${why}`,
+    summary: `${archivedCopy()}, because ${why}`,
   };
 }
 
@@ -99,10 +105,12 @@ export function pickFdaRecord(matches, drugId) {
 }
 
 function fdaSentence(drug, fda, snap) {
-  if (!fda) return `openFDA lists no current shortage for ${drug.name} in ${snap.summary}.`;
+  // The archived copy is history, so it gets the past tense.
+  const lists = snap.source === 'live' ? 'openFDA lists' : 'The archived FDA list showed';
+  if (!fda) return `${lists} no current shortage for ${drug.name}, from ${snap.summary}.`;
   const detail = [fda.supplier, fda.updated && `updated ${fda.updated}`].filter(Boolean).join(', ');
   const others = fda.otherRecords ? ` ${fda.otherRecords} other record(s) also match this drug.` : '';
-  return `openFDA lists ${fda.genericName} as "${fda.status}"${detail ? ` (${detail})` : ''}, from ${snap.summary}.${others}`;
+  return `${lists} ${fda.genericName} as "${fda.status}"${detail ? ` (${detail})` : ''}, from ${snap.summary}.${others}`;
 }
 
 async function lookUp(query, getSnapshot) {
