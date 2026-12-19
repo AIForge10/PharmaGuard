@@ -1,9 +1,10 @@
 // Owner: P2 · Rovo agents
 // Rovo action `check-policy`: runs the Policy Verifier. With a donor and a recipient it answers "may this move
-// happen?" with citations; with no input it lists every blocked move, donor limit and allowed option in the network.
+// happen?" with citations (and which vehicle it must use); with no input it lists every blocked move, vehicle rule,
+// donor limit and allowed option in the network.
 // Read-only (actionVerb GET).
 import { networkInput, findHospital } from '../spike/supply-view.js';
-import { expandRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
+import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
@@ -24,15 +25,16 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
 
   if (!from && !to) {
     const routes = v.blockedMoves.map((m) => `${m.from} → ${m.to} (${m.citation})`);
+    const vans = v.vehicleChanges.map((c) => `${c.from} → ${c.to} (${c.citation})`);
     return {
       answer: warn(
-        routes.length
-          ? `${routes.length} move(s) blocked by policy: ${routes.join('; ')}.`
-          : 'No move in the network is blocked by policy.',
+        (routes.length ? `${routes.length} move(s) blocked by policy: ${routes.join('; ')}.` : 'No move in the network is blocked by policy.') +
+          (vans.length ? ` ${vans.length} route(s) must use a ${vehicleLabel('tc-van')} instead of the courier: ${vans.join('; ')}.` : ''),
       ),
       policySources,
       networkSource,
       blockedMoves: v.blockedMoves,
+      vehicleChanges: v.vehicleChanges,
       donorLimits: v.donorLimits.map(({ hospitalId, hospitalName, maxDonateUnits, floorUnits, citation }) => ({
         hospitalId,
         hospitalName,
@@ -60,7 +62,8 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
     return { error: `No hospital matches "${donor ? to : from}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
   }
 
-  const route = expandRoutes(input.routes).find((r) => r.from === donor.id && r.to === recipient.id);
+  const route = plannableRoutes(input.routes, v).find((r) => r.from === donor.id && r.to === recipient.id);
+  const changed = v.vehicleChanges.find((c) => c.from === donor.id && c.to === recipient.id);
   if (!route) {
     return {
       allowed: false,
@@ -81,10 +84,13 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
     allowed,
     answer: warn(
       allowed
-        ? `${donor.name} → ${recipient.name} is allowed: ${route.transitHours} h by ${vehicleLabel(route.vehicle)}, up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
+        ? changed
+          ? `${donor.name} → ${recipient.name} is allowed only by ${vehicleLabel(route.vehicle)}: the route's ${vehicleLabel(changed.instead)} takes ${route.transitHours} h, and room-temperature products may use the courier only up to ${v.parameters.courierMaxTransitHours?.value} h (${changed.citation}). Up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
+          : `${donor.name} → ${recipient.name} is allowed: ${route.transitHours} h by ${vehicleLabel(route.vehicle)}, up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
         : `${donor.name} → ${recipient.name} is not allowed. ${reasons.join(' ')}`,
     ),
-    route,
+    route, // with the vehicle policy requires
+    vehicleRequired: changed ?? null,
     blockedBy,
     donorLimit: limit ? { maxDonateUnits: limit.maxDonateUnits, floorUnits: limit.floorUnits, citation: limit.citation } : null,
     requirements: v.requirements.map(brief),

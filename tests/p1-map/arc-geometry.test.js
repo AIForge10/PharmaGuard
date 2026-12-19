@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
+import { BLOCKED_MOVE, BLOCKED_MOVES } from './blocked-move-fixture.js';
 import {
   ARC_HEIGHT_RATIO, MIN_ARC_HEIGHT, MAX_ARC_HEIGHT, MIN_RADIUS, MAX_RADIUS, DEFAULT_FLOW_SPEED,
   toVec3, arcHeight, arcCurve, arcThickness, flowOffset, legEvidence, blockedEvidence, planArcs, blockedArcs,
@@ -136,7 +137,7 @@ describe('evidence', () => {
     expect(legEvidence({ from: 'H3', to: 'H2', units: 96 }).source).toBeNull();
   });
   it('blockedEvidence prefers the policy quote, then the source', () => {
-    const move = snapshot.policy.blockedMoves[0];
+    const move = BLOCKED_MOVE;
     expect(blockedEvidence(move)).toEqual({
       kind: 'blockedMove', id: 'H4->H2', value: 'PG-CC §3.2', source: move.quote,
     });
@@ -171,7 +172,7 @@ describe('planArcs', () => {
 
 describe('blockedArcs', () => {
   it('builds exactly one H4->H2 arc from the snapshot policy', () => {
-    const arcs = blockedArcs({ blockedMoves: snapshot.policy.blockedMoves, positions, legs: snapshot.plan.legs });
+    const arcs = blockedArcs({ blockedMoves: BLOCKED_MOVES, positions, legs: snapshot.plan.legs });
     expect(arcs).toHaveLength(1);
     expect(arcs[0]).toMatchObject({
       key: 'H4->H2', from: 'H4', to: 'H2', citation: 'PG-CC §3.2', fromPos: [9, 0, 5], toPos: [6, 0, -5],
@@ -181,18 +182,18 @@ describe('blockedArcs', () => {
   it('never returns a move that is also a plan leg', () => {
     const dup = { from: 'H3', to: 'H1', citation: 'PG-XX §1' };
     const arcs = blockedArcs({
-      blockedMoves: [dup, ...snapshot.policy.blockedMoves], positions, legs: snapshot.plan.legs,
+      blockedMoves: [dup, ...BLOCKED_MOVES], positions, legs: snapshot.plan.legs,
     });
     expect(arcs.map((a) => a.key)).toEqual(['H4->H2']);
   });
   it('skips moves without positions and duplicate moves', () => {
     const { H2, ...noH2 } = positions;
-    expect(blockedArcs({ blockedMoves: snapshot.policy.blockedMoves, positions: noH2, legs: [] })).toEqual([]);
-    const m = snapshot.policy.blockedMoves[0];
+    expect(blockedArcs({ blockedMoves: BLOCKED_MOVES, positions: noH2, legs: [] })).toEqual([]);
+    const m = BLOCKED_MOVE;
     expect(blockedArcs({ blockedMoves: [m, m], positions })).toHaveLength(1);
   });
   it('handles missing input', () => {
     expect(blockedArcs()).toEqual([]);
-    expect(blockedArcs({ blockedMoves: snapshot.policy.blockedMoves, positions })).toHaveLength(1);
+    expect(blockedArcs({ blockedMoves: BLOCKED_MOVES, positions })).toHaveLength(1);
   });
 });

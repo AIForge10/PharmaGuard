@@ -124,12 +124,13 @@ test('Scout: days of supply, one hospital and all', async () => {
   assert.match(none[0].subject, /Could not read days of supply/);
 });
 
-test('Verifier: a blocked move carries its citation', async () => {
+test('Verifier: a policy answer carries its citation (Hillcrest → Riverside only by van, PG-CC §3.2)', async () => {
   const events = AGENT_EVENTS.checkPolicy(await rawCheckPolicy({ from: 'Hillcrest', to: 'Riverside' }));
   assertValidEvents(events);
   assert.equal(events[0].kind, 'policy.checked');
-  assert.equal(events[0].detail.allowed, false);
+  assert.equal(events[0].detail.allowed, true);
   assert.ok(events[0].detail.citations.includes('PG-CC §3.2'));
+  assert.match(events[0].subject, /only by temperature-controlled van/);
 });
 
 test('Optimizer: a proposed plan lists its legs', async () => {

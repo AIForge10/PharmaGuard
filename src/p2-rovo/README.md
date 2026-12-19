@@ -51,7 +51,8 @@ Done (Dec 16):
 - App registered in the PharmaGuard Developer Space, deployed to `development`, installed on the demo site.
 - Actions `who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy` (all GET, `forge lint` clean).
 - **Policy Verifier** (`verifier/`): reads the four policy pages; their Rules tables and PG-CC Appendix A decide
-  what is blocked, with citations ("PG-CC §3.2") and quoted text. Output contract:
+  what is blocked and which routes must use a temperature-controlled van (`vehicleChanges`, PG-CC §3.2), with
+  citations ("PG-CC §3.2") and quoted text. Output contract:
   `src/shared/contracts/blocked-move.schema.json` (draft, needs P3 review).
 - `find-transfer` and `approve-plan` plan with **P3's LP solver** (`src/p3-data-solver/solver/transfer-solver.js`, Dec 17);
   the old spike planner (`spike/greedy-plan.js`) is kept only for reference and is no longer used.

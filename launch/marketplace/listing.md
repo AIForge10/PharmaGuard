@@ -45,7 +45,7 @@ shortage incident in Jira Service Management, so the response starts in one plac
 ### 2. Every move checked against your policy
 **Text:** The PharmaGuard Rovo agent proposes transfers in whole cases, never takes a donor below safety stock, and blocks
 any move your Confluence policy forbids, quoting the exact section.
-**Screenshot:** Rovo chat showing a plan and the blocked Hillcrest → Riverside move citing PG-CC §3.2.
+**Screenshot:** Rovo chat showing a plan, and Hillcrest → Riverside allowed only by temperature-controlled van, citing PG-CC §3.2.
 **Caption:** Ask Rovo for a transfer plan. Blocked moves cite the policy section that blocks them, such as a cold-chain limit.
 
 ### 3. A pharmacist approves, the work lands in Jira
@@ -113,7 +113,7 @@ the same site. **[TEAM: confirm how a Marketplace customer adds that, or keep th
 | --- | --- | --- |
 | 1 | Command map with rings | Jira → Apps → PharmaGuard |
 | 2 | Shortage incident PGS-1 with days-of-supply table | Jira Service Management |
-| 3 | Rovo plan with the PG-CC §3.2 block | Rovo chat, PharmaGuard agent |
+| 3 | Rovo plan with the PG-CC §3.2 van rule | Rovo chat, PharmaGuard agent |
 | 4 | Rovo confirmation card for approve-plan | Rovo chat |
 | 5 | Incident with linked transfer tasks | Jira |
 | 6 | Confluence incident brief | Confluence, PGPOL space |

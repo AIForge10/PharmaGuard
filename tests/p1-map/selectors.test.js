@@ -2,6 +2,7 @@
 // Store selectors against the real backend snapshot: golden projection values, summaries, comparisons, null safety.
 import { describe, expect, it } from 'vitest';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
+import { BLOCKED_MOVE, BLOCKED_MOVES } from './blocked-move-fixture.js';
 import { createMapStore } from '../../static/command-map/src/store/useMapStore.js';
 import {
   selectBlockedMoves,
@@ -175,7 +176,7 @@ describe('plan legs, blocked moves, plan id', () => {
   });
   it('blocked moves are available in both modes', () => {
     for (const mode of ['doNothing', 'plan']) {
-      const blocked = selectBlockedMoves(loaded({ mode }));
+      const blocked = selectBlockedMoves(loaded({ mode, policy: { ...snapshot.policy, blockedMoves: BLOCKED_MOVES } }));
       expect(blocked).toHaveLength(1);
       expect(blocked[0]).toMatchObject({ from: 'H4', to: 'H2', citation: 'PG-CC §3.2' });
     }

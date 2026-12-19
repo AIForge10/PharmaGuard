@@ -24,7 +24,8 @@ and falls back to the bundled sample policies. Policy checks report which source
 3. **Open Rovo from Jira.** If two "PharmaGuard" agents appear, use the one from the Jira installation for the whole
    flow (ask → find a transfer → approve). Each installation has its own seed data and saved approvals.
 4. **Check it reads your Confluence pages.** Ask "What do our policies block?" The answer should say the policies were
-   read from Confluence and list one blocked move: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).
+   read from Confluence, that no move is blocked, and that one route must use a temperature-controlled van instead of
+   the courier: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).
 
 ## 2. What is off until you turn it on
 
@@ -79,7 +80,7 @@ built-in demo network, which are the same.
 | Ask | Expected answer |
 | --- | --- |
 | "Which hospital runs out next?" | Northside General first, 1.5 days of supply, below the 3-day safety stock. Two hospitals are red (Northside General and Riverside Medical Center). |
-| "Can Hillcrest Regional send stock to Riverside Medical Center?" | Not allowed: room-temperature products may use the standard courier only up to 2 hours, and this trip is 4 hours (**PG-CC §3.2**, quoted). |
+| "Can Hillcrest Regional send stock to Riverside Medical Center?" | Allowed only by temperature-controlled van: the route's standard courier takes 4 hours, and room-temperature products may use the courier only up to 2 hours (**PG-CC §3.2**, quoted). Up to 1,092 units. |
 | "Propose a transfer plan." | A plan `TP-…`, not yet approved: 132 units (11 cases) Lakeview → Northside, 228 units (19 cases) Hillcrest → Northside, 276 units (23 cases) Lakeview → Riverside; Eastbrook gives nothing. It skips Hillcrest → Riverside because of PG-CC §3.2. |
 | "Is sodium chloride on the FDA shortage list?" | What openFDA lists for sodium chloride 0.9%: its status (for example "Current"), the supplier as a letter such as "Supplier E" (never a manufacturer name) and the update date, from the live openFDA feed and the date it was refreshed. If the hourly refresh hasn't run yet or the live feed can't be read, it says it is using PharmaGuard's **archived** copy of the FDA list from 2024-09-21, not today's list. |
 | "Open the shortage incident." | Rovo shows a **confirmation card**. After you confirm: "Opened shortage incident PGS-…", citing the FDA record. Ask again and it returns the same incident instead of opening a second one. Needs the seed (section 3). |
@@ -105,10 +106,10 @@ network first (section 3). The map shows the same numbers as the Rovo agent.
    6 or more. Northside General and Riverside Medical Center are red.
 2. **Timeline.** Drag the slider to look ahead and compare doing nothing with the plan.
 3. **Hospitals.** The list puts the lowest supply first. Click a hospital to fly the map to it.
-4. **Transfers.** The proposed plan `TP-…` lists the same three moves as in section 4 (7, 3 and 8 cases), drawn as
+4. **Transfers.** The proposed plan `TP-…` lists the same three moves as in section 4 (11, 19 and 23 cases), drawn as
    arcs on the map.
-5. **Policy checks.** Hillcrest Regional → Riverside Medical Center is shown as blocked, with **PG-CC §3.2** and its
-   quoted text, plus the rules every plan follows (whole cases, no donor below its own safety stock).
+5. **Policy checks.** Hillcrest Regional → Riverside Medical Center is shown as "temperature-controlled van only", with
+   **PG-CC §3.2** and its quoted text, plus the rules every plan follows (whole cases, no donor below its own safety stock).
 6. **Click any ring or arc** to see its value and where it came from.
 7. **Approval.** The panel lists what approving writes: the shortage incident, one transfer task per move and the
    Confluence brief. Click **Approve TP-…**. It runs the same checks as Rovo's "Approve plan". When it finishes, the
@@ -127,7 +128,7 @@ as the Rovo agent:
 | --- | --- |
 | `who-runs-out-next` | Hospitals ranked by days of supply, red below the 3-day safety stock |
 | `days-of-supply` | Days of supply for one hospital, or all of them |
-| `check-policy` | Whether a move is allowed, with the policy section and quote that blocks it |
+| `check-policy` | Whether a move is allowed (and by which vehicle), with the policy section and quote behind the answer |
 | `find-transfer` | A proposed, policy-checked transfer plan in whole cases, with its plan ID |
 
 `approve-plan` is **not** an MCP tool, on purpose: an outside client can propose a plan but never approve one.
@@ -158,7 +159,7 @@ here: before the seed, the tools answer from the built-in demo network (same num
    | --- | --- | --- |
    | "Which hospital runs out next?" | `who-runs-out-next` | Northside General first, 1.5 days of supply, below the 3-day safety stock. Two hospitals are red (Northside General and Riverside Medical Center). |
    | "How many days of supply does Riverside have?" | `days-of-supply` | Riverside Medical Center: 90 units, 60 a day, 1.5 days, red. |
-   | "Can Hillcrest Regional send stock to Riverside Medical Center?" | `check-policy` | Not allowed: a 4-hour standard-courier trip, and room-temperature products may use the courier only up to 2 hours (**PG-CC §3.2**), with the quoted policy text. |
+   | "Can Hillcrest Regional send stock to Riverside Medical Center?" | `check-policy` | Allowed only by temperature-controlled van: the route's standard courier takes 4 hours, and room-temperature products may use the courier only up to 2 hours (**PG-CC §3.2**, quoted). Up to 1,092 units. |
    | "Propose a transfer plan." | `find-transfer` | A plan `TP-…`, not yet approved: 132 units (11 cases) Lakeview → Northside, 228 units (19 cases) Hillcrest → Northside, 276 units (23 cases) Lakeview → Riverside; Eastbrook gives nothing. It skips Hillcrest → Riverside because PG-CC §3.2 blocks it. |
 
    Each answer names its sources: `networkSource` (seeded or built-in network) and, for policy checks,

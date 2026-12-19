@@ -224,6 +224,17 @@
   font-weight: 600;
 }
 
+.pg-plan-vehicle .pg-plan-row {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(69, 39, 10, 0.35);
+}
+
+.pg-plan-vehicle-route {
+  display: block;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
 .pg-plan-blocked-reason {
   display: block;
   margin: 2px 0;

@@ -1,10 +1,11 @@
 // Owner: P1 · 3D map
-// Policy checks section: the routes policy blocked (P2's check-policy reason + citation), the rules the plan follows
+// Policy checks section: the routes policy blocked (P2's check-policy reason + citation), routes that must use a
+// temperature-controlled van instead of the courier (check-policy `vehicleChanges`), the rules the plan follows
 // (P2's find-transfer `rules` citations), and where the policies and network were read from. Display only.
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
-import { selectBlockedMoves, selectSafetyStockDays } from '../../store/selectors.js';
-import { blockedEvidence } from '../arcs/arc-geometry.js';
+import { selectBlockedMoves, selectSafetyStockDays, selectVehicleRules } from '../../store/selectors.js';
+import { blockedEvidence, vehicleEvidence } from '../arcs/arc-geometry.js';
 import { hospitalNames, shortName } from './PlanTable.jsx';
 
 // What each rule in find-transfer's `rules` means, in words. The citation comes from P2's result.
@@ -23,10 +24,11 @@ export function ruleRows(rules, safetyStockDays) {
 export default function PolicyChecks({ store = useMapStore }) {
   const state = store((s) => s);
   const blocked = selectBlockedMoves(state);
+  const vans = selectVehicleRules(state);
   const rules = ruleRows(state.plan?.rules, selectSafetyStockDays(state));
   const policySource = state.plan?.policySources?.summary ?? state.policy?.policySources?.summary;
   const networkSource = state.plan?.networkSource;
-  if (blocked.length === 0 && rules.length === 0 && !policySource) return null;
+  if (blocked.length === 0 && vans.length === 0 && rules.length === 0 && !policySource) return null;
   const names = hospitalNames(state);
   const nameOf = (id) => shortName(names.get(id) ?? id);
 
@@ -52,6 +54,30 @@ export default function PolicyChecks({ store = useMapStore }) {
                 </span>
                 {m.reason && <span className="pg-plan-blocked-reason">{m.reason}</span>}
                 {m.citation && <cite className="pg-cite">{m.citation}</cite>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {vans.length > 0 && (
+        <ul className="pg-plan-blocked pg-plan-vehicle" aria-label="Routes that must use a temperature-controlled van">
+          {vans.map((v) => (
+            <li key={`${v.from}->${v.to}`}>
+              <button
+                type="button"
+                className="pg-plan-row"
+                data-testid={`pg-plan-vehicle-${v.from}-${v.to}`}
+                onClick={() => state.select(vehicleEvidence(v))}
+                onMouseEnter={() => state.highlight([v.from, v.to])}
+                onMouseLeave={() => state.highlight([])}
+                onFocus={() => state.highlight([v.from, v.to])}
+                onBlur={() => state.highlight([])}
+              >
+                <span className="pg-plan-vehicle-route">
+                  {nameOf(v.from)} <span aria-label="to">→</span> {nameOf(v.to)}: temperature-controlled van only
+                </span>
+                {v.reason && <span className="pg-plan-blocked-reason">{v.reason}</span>}
+                {v.citation && <cite className="pg-cite">{v.citation}</cite>}
               </button>
             </li>
           ))}

@@ -6,7 +6,7 @@
 // or the question is asked, not only after someone clicks Approve again. Who approved is never returned.
 import { networkInput, findHospital } from '../spike/supply-view.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
-import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
+import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
 import { loadPolicies } from '../verifier/policy-source.js';
@@ -71,7 +71,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
       policySources: { summary: policies.summary, policies: policies.sources },
     };
   }
-  const plan = proposeTransfers({ ...input, verification });
+  const plan = proposeTransfers({ ...input, routes: plannableRoutes(input.routes, verification), verification });
   if (plan.error) return { error: plan.error, problems: verification.problems };
 
   let { legs } = plan;
@@ -86,6 +86,10 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
   const blockedNearby = verification.blockedMoves
     .filter((m) => (focus ? m.to === focus.id : recipients.has(m.to)))
     .map(({ from, to, ruleId, citation, reason, quote }) => ({ from, to, ruleId, citation, reason, quote }));
+  // Routes policy lets through only with a different vehicle, for the same hospitals (said, so nobody books the courier).
+  const vehicleRules = verification.vehicleChanges
+    .filter((c) => (focus ? c.to === focus.id || c.from === focus.id : recipients.has(c.to)))
+    .map(({ from, to, instead, vehicle, ruleId, citation, reason, quote }) => ({ from, to, instead, vehicle, ruleId, citation, reason, quote }));
   const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const planId = plan.legs.length ? planIdFor(input.drug.id, plan.legs) : null;
   // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).
@@ -96,7 +100,9 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
 
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
   const scope = focus ? ' (whole-network plan; showing ' + focus.name + ')' : '';
-  const blockedText = blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : '';
+  const blockedText =
+    (blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : '') +
+    (vehicleRules.length ? ` Policy requires a ${vehicleLabel('tc-van')} on ${vehicleRules.map((c) => `${c.from} → ${c.to} (${c.citation})`).join('; ')}, not the courier.` : '');
   let head;
   if (status === 'approved') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It is ${approvedSentence(shown)}`;
   else if (status === 'superseded') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It was approved earlier and then superseded by ${shown.supersededBy}, so it can't be approved again.`;
@@ -121,6 +127,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
     timeline, // out-of-stock count per day with the plan and doing nothing; worseOn lists any day the plan is worse
     shortfalls: plan.shortfalls,
     blockedMovesAvoided: blockedNearby,
+    vehicleRules, // routes allowed only with another vehicle (PG-CC §3.2), with citations
     rules: {
       safetyStockDays: verification.parameters.safetyStockDays?.citation,
       caseSize: verification.parameters.caseSize?.citation,

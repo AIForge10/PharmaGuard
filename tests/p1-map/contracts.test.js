@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
+import { BLOCKED_MOVE, BLOCKED_MOVES } from './blocked-move-fixture.js';
 
 const dir = fileURLToPath(new URL('../../src/shared/contracts/', import.meta.url));
 const schemaFiles = readdirSync(dir).filter((f) => f.endsWith('.schema.json'));
@@ -102,14 +103,20 @@ describe('policy (p2.checkPolicy) against blocked-move.schema.json', () => {
   // blockedMoves items are checked, against that schema's item definition.
   const validateItem = ajv.getSchema('pharmaguard/blocked-move.schema.json#/properties/blockedMoves/items');
 
-  it('has at least one blocked move (H4 → H2)', () => {
-    expect(snapshot.policy.blockedMoves.map((m) => `${m.from}-${m.to}`)).toEqual(['H4-H2']);
+  const validateVehicle = ajv.getSchema('pharmaguard/blocked-move.schema.json#/properties/vehicleChanges/items');
+
+  it('blocks nothing on the seed; H4 → H2 must go by temperature-controlled van (PG-CC §3.2)', () => {
+    expect(snapshot.policy.blockedMoves).toEqual([]);
+    expect(snapshot.policy.vehicleChanges.map((m) => `${m.from}-${m.to}:${m.vehicle}`)).toEqual(['H4-H2:tc-van']);
   });
-  it.each(snapshot.policy.blockedMoves.map((m) => [`${m.from} → ${m.to}`, m]))('blocked move %s validates', (_, move) => {
+  it.each(snapshot.policy.vehicleChanges.map((m) => [`${m.from} → ${m.to}`, m]))('vehicle change %s validates', (_, change) => {
+    expect(validateVehicle(change), ajv.errorsText(validateVehicle.errors)).toBe(true);
+  });
+  it.each(BLOCKED_MOVES.map((m) => [`${m.from} → ${m.to}`, m]))('blocked move %s (an older blocking page) validates', (_, move) => {
     expect(validateItem(move), ajv.errorsText(validateItem.errors)).toBe(true);
   });
   it('rejects a blocked move without its citation evidence', () => {
-    const bad = structuredClone(snapshot.policy.blockedMoves[0]);
+    const bad = structuredClone(BLOCKED_MOVE);
     delete bad.quote;
     expect(validateItem(bad)).toBe(false);
   });

@@ -188,7 +188,7 @@ test("P2's approval flow with P4's writers writes the incident, linked tasks, a 
   assert.equal(task.fields.summary, `Transfer ${leg.units} bags (${leg.cases} cases): ${leg.fromName} → ${leg.toName}`);
   assert.equal(task.fields.duedate, '2026-12-16');
   const brief = site.pages.find((p) => p.title.startsWith('Incident brief'));
-  assert.match(brief.body.value, /PG-CC §3\.2/, 'brief cites the blocked move');
+  assert.match(brief.body.value, /<h2>Vehicle policy requires<\/h2><ul><li>H4 → H2: temperature-controlled van only, by <strong>PG-CC §3\.2<\/strong>/, 'brief cites the van rule');
   assert.match(brief.body.value, /ri:account-id="acc-pharmacist"/);
   assert.ok(site.pages.find((p) => p.title === 'PharmaGuard Incident Briefs'));
 });

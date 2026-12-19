@@ -63,14 +63,20 @@ test('Confluence pages are used when present, with their source', async () => {
   assert.deepEqual(r.pages.map(comparable), loadBundledPolicyPages().map(comparable));
 });
 
-test('editing the Confluence page changes what PharmaGuard blocks', async () => {
+test('editing the Confluence page changes which routes need a van', async () => {
   const stricter = fakeConfluence((md) => md.replace('transit > 2 h', 'transit > 1 h'));
   const load = () => loadPolicies({ fetchPage: stricter });
   const r = await checkPolicy({}, undefined, { load });
-  assert.deepEqual(r.blockedMoves.map((m) => `${m.from}->${m.to}`).sort(), ['H3->H5', 'H4->H2', 'H5->H2', 'H5->H3']);
-  assert.match(r.blockedMoves[0].source, /^Confluence page "Cold-Chain/);
+  assert.deepEqual(r.vehicleChanges.map((m) => `${m.from}->${m.to}`).sort(), ['H3->H5', 'H4->H2', 'H5->H2', 'H5->H3']);
+  assert.match(r.vehicleChanges[0].source, /^Confluence page "Cold-Chain/);
   const plan = await findTransfer({}, undefined, { load });
-  assert.ok(!plan.legs.some((l) => `${l.from}->${l.to}` === 'H5->H2'));
+  const vans = new Set(r.vehicleChanges.map((m) => `${m.from}->${m.to}`));
+  assert.ok(plan.legs.every((l) => !vans.has(`${l.from}->${l.to}`) || l.vehicle === 'tc-van'), 'a leg on such a route goes by van');
+
+  // A Confluence page that still says "Block the route" blocks those routes instead.
+  const blocking = fakeConfluence((md) => md.replace('transit > 2 h', 'transit > 1 h').replace('Use a temperature-controlled van instead', 'Block the route'));
+  const old = await checkPolicy({}, undefined, { load: () => loadPolicies({ fetchPage: blocking }) });
+  assert.deepEqual(old.blockedMoves.map((m) => `${m.from}->${m.to}`).sort(), ['H3->H5', 'H4->H2', 'H5->H2', 'H5->H3']);
   assert.equal(plan.policySources.summary, 'All policies read from Confluence.');
 });
 
@@ -110,8 +116,8 @@ test('a Confluence page missing a rule, or with an unreadable number, is not use
   ]) {
     const load = () => loadPolicies({ fetchPage: fakeConfluence((md) => (md.includes('Policy ID | PG-CC') ? edit(md) : md)) });
     const r = await checkPolicy({}, undefined, { load });
-    assert.deepEqual(r.blockedMoves.map((m) => `${m.from}->${m.to}`), ['H4->H2'], label);
-    assert.match(r.blockedMoves[0].source, /^Sample policy page/, `${label}: the bundled PG-CC is used`);
+    assert.deepEqual(r.vehicleChanges.map((m) => `${m.from}->${m.to}`), ['H4->H2'], `${label}: the rule stays on`);
+    assert.match(r.vehicleChanges[0].source, /^Sample policy page/, `${label}: the bundled PG-CC is used`);
     assert.match(r.policySources.summary, /3 of 4 policies read from Confluence/);
     assert.match(r.policySources.summary, why);
     assert.match(r.answer, /Warning:/, `${label}: the answer itself carries the warning`);

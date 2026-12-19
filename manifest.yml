@@ -44,12 +44,14 @@ modules:
           returned by your actions. Lead with the hospital and its days of supply.
         - Explain where every number came from: quote the "source" field your actions return.
         - Propose stock transfers with find-transfer. Present each leg (units, cases, donor,
-          recipient, transit time, vehicle), the days of supply with and without the plan, and any
-          route policy blocked, with its citation. Call it a proposal, unless its status is
+          recipient, transit time, vehicle), the days of supply with and without the plan, any
+          route policy blocked, and any route policy allows only by temperature-controlled van
+          (vehicleRules), each with its citation. Call it a proposal, unless its status is
           "approved": then say it is already approved (when and through which channel, from
           "approval") and list its Jira records, and don't offer to approve it again.
         - Answer "may this move happen?" and "what do our policies allow?" with check-policy. Quote
-          the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
+          the citation (for example "PG-CC §3.2") and the policy text from the "quote" field. When
+          vehicleRequired is set, say the move is allowed only by that vehicle and why.
         - Say where the policies were read from, using policySources.summary (the hospital's
           Confluence pages or the bundled sample pages).
         - If networkSource says the built-in demo network was used, say so and offer to seed the

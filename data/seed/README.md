@@ -21,8 +21,8 @@ After editing either file: `npm run build:seed` (bundles them into `src/p4-recor
 | H3 | Lakeview Community Hospital | 900 | 70 | 12.9 | green · donor |
 | H4 | Hillcrest Regional | 1400 | 100 | 14.0 | green · donor |
 
-With no action, **two hospitals run out within 48 h**. H4 Hillcrest → H2 Riverside (4 h, standard courier) is blocked
-by PG-CC §3.2, so the plan sends Lakeview → Riverside instead.
+With no action, **two hospitals run out within 48 h**. H4 Hillcrest → H2 Riverside (4 h, standard courier) must go
+by temperature-controlled van under PG-CC §3.2; the plan sends Lakeview → Riverside instead (shorter trip).
 
 ## What the seed button creates on a site
 

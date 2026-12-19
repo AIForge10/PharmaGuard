@@ -59,6 +59,7 @@ then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the app
   approvedBy: '<Atlassian accountId>', approvedAt: '<ISO time>', channel: 'rovo' | 'map',
   approvalRule: { citation: 'PG-TR §5.1', quote },
   blockedMovesAvoided: [{ from, to, citation, reason }],
+  vehicleRules: [{ from, to, instead, vehicle, citation, reason }],   // routes policy allows only by another vehicle (PG-CC §3.2)
   supersedes: { planIds: ['TP-…'], tasks: [{ key, id, planId }] } | null,   // earlier plan(s) this one replaced
   planner: '<which planner made the plan>',
   records: { status: 'writing' | 'waiting-for-p4' | 'written' | 'failed', ...whatever P4 returns },

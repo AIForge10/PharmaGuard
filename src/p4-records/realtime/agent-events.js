@@ -55,7 +55,7 @@ export const AGENT_EVENTS = {
   checkPolicy(r) {
     const source = `${ACTIONS}/check-policy`;
     if (r?.error) return failed('verifier', 'Policy check failed', r, source);
-    const blocked = r?.blockedBy ?? r?.blockedMoves ?? [];
+    const blocked = [...(r?.blockedBy ?? r?.blockedMoves ?? []), ...(r?.vehicleRequired ? [r.vehicleRequired] : r?.vehicleChanges ?? [])];
     return [
       {
         actor: 'verifier',
