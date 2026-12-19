@@ -5,7 +5,9 @@
 import React, { useState } from 'react';
 import { selectPlanId } from '../../store/selectors.js';
 
-export const AGENT = Object.freeze({ type: 'forge', agentKey: 'pharmaguard-agent', agentName: 'PharmaGuard' });
+// The agent's name comes from the same deploy-time variable as the manifest's (npm run deploy: "PharmaGuard Dev").
+export const AGENT_NAME = import.meta.env?.VITE_PHARMAGUARD_AGENT_NAME || 'PharmaGuard';
+export const AGENT = Object.freeze({ type: 'forge', agentKey: 'pharmaguard-agent', agentName: AGENT_NAME });
 export const ROVO_PROMPT = 'Which hospital runs out next?';
 
 // The links in an approval's `records` (recordApprovedPlan's shape); brief is null on a Jira-only install.
@@ -14,7 +16,9 @@ export function recordLinks(records) {
   const links = [];
   if (records.incident?.url) links.push({ key: records.incident.key, url: records.incident.url, label: `Incident ${records.incident.key}` });
   for (const t of records.tasks ?? []) {
-    if (t?.url) links.push({ key: t.key, url: t.url, label: `Task ${t.key}${t.from && t.to ? ` (${t.from} → ${t.to})` : ''}` });
+    const from = t?.fromName ?? t?.from;
+    const to = t?.toName ?? t?.to;
+    if (t?.url) links.push({ key: t.key, url: t.url, label: `Task ${t.key}${from && to ? ` (${from} → ${to})` : ''}` });
   }
   if (records.brief?.url) links.push({ key: 'brief', url: records.brief.url, label: 'Confluence incident brief' });
   return links;
@@ -34,11 +38,20 @@ function openLink(event, url, mode) {
     .catch(() => window.open(url, '_blank', 'noopener'));
 }
 
+// An ISO time in the viewer's own time zone, with the zone named, for example "19 Dec 2026, 13:22 GMT+5:30".
+export function localTime(iso, timeZone) {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short', timeZone,
+  }).format(d);
+}
+
 // What the page already knows when it opens: find-transfer returns the plan's saved approval (P2).
 export function savedApproval(plan) {
   if (plan?.status !== 'approved' || !plan.approval) return null;
   const records = plan.approval.records;
-  const when = plan.approval.approvedAt ? ` on ${String(plan.approval.approvedAt).slice(0, 16).replace('T', ' ')} UTC` : '';
+  const when = plan.approval.approvedAt ? ` on ${localTime(plan.approval.approvedAt)}` : '';
   const finished = records?.status === 'written';
   return {
     finished, // false: the records still need writing, so Approve stays available to finish them

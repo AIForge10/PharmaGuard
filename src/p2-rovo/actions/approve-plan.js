@@ -3,6 +3,7 @@
 // for the map's Approve button. The approving user always comes from Forge's context, never from the inputs.
 import { approvePlan } from '../approval/approve-plan.js';
 import { makeApproverCheck } from '../approval/approver-check.js';
+import { userTimeZone } from '../approval/local-time.js';
 import { kvsStore } from '../approval/kvs-store.js';
 import { forgeClient } from '../../p4-records/forge-client.js';
 import { P4_WRITERS } from '../../p4-records/handlers.js'; // P4 hand-off: JSM incident, Jira tasks, Confluence brief
@@ -11,8 +12,10 @@ const accountIdOf = (context) => context?.accountId ?? context?.principal?.accou
 
 // Both entry points go through here, so neither can skip the approver check.
 function approve({ planId, context, channel }) {
-  const checkApprover = makeApproverCheck({ client: forgeClient({ allowUser: true }), kv: kvsStore });
-  return approvePlan({ planId, approverAccountId: accountIdOf(context), channel, store: kvsStore, writers: P4_WRITERS, checkApprover });
+  const client = forgeClient({ allowUser: true });
+  const checkApprover = makeApproverCheck({ client, kv: kvsStore });
+  const timeZoneOf = (accountId) => userTimeZone(client, accountId);
+  return approvePlan({ planId, approverAccountId: accountIdOf(context), channel, store: kvsStore, writers: P4_WRITERS, checkApprover, timeZoneOf });
 }
 
 export async function approvePlanAction(payload = {}, context) {

@@ -13,6 +13,7 @@ import { bullets, doc, mention, para, strong, text } from '../adf.js';
 import { LABELS } from '../config.js';
 import { resolveProject } from '../seed/seed-network.js';
 import { errorMessage, expectOk } from '../http.js';
+import { formatLocalTime } from '../../p2-rovo/approval/local-time.js';
 
 const PLAN_ID = /TP-[0-9a-f]{8}/;
 const PLAN_LABEL = 'plan-tp-';
@@ -133,7 +134,7 @@ async function closeTask({ client, task, approval, incidentKey }) {
     if (status.fields?.status?.statusCategory?.key === 'done') return { key: task.key, closed: true, already: true };
     const by = approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')];
     const body = doc(
-      para(strong(`Superseded by plan ${approval.planId}`), text(' (approved by '), ...by, text(` at ${approval.approvedAt}).`)),
+      para(strong(`Superseded by plan ${approval.planId}`), text(' (approved by '), ...by, text(` at ${formatLocalTime(approval.approvedAt, approval.timeZone)}).`)),
       bullets([
         `Do not move stock for this task. Plan ${task.planId ?? 'shown on this task'} was replaced before any of its transfers were done.`,
         `The new plan's transfer tasks are linked to ${incidentKey}.`,

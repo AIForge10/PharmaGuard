@@ -21,8 +21,10 @@ and falls back to the bundled sample policies. Policy checks report which source
 1. **Install it in Jira, then in Confluence**, from the sharing link (pick each app in turn), on the same site.
 2. **In Jira, run Seed demo hospital network** (section 3). Wait for it to finish publishing the policy pages to
    Confluence and setting up the shortage project.
-3. **Open Rovo from Jira.** If two "PharmaGuard" agents appear, use the one from the Jira installation for the whole
-   flow (ask → find a transfer → approve). Each installation has its own seed data and saved approvals.
+3. **Open Rovo from Jira and pick the PharmaGuard agent.** Default Rovo chat may answer from general knowledge
+   without calling PharmaGuard (then nothing appears in the map's Live activity). If two "PharmaGuard" agents appear,
+   use the one from the Jira installation for the whole flow (ask → find a transfer → approve). Each installation has
+   its own seed data and saved approvals.
 4. **Check it reads your Confluence pages.** Ask "What do our policies block?" The answer should say the policies were
    read from Confluence, that no move is blocked, and that one route must use a temperature-controlled van instead of
    the courier: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).
@@ -74,8 +76,10 @@ first", and nothing is written.
 
 ## 4. Ask the PharmaGuard agent in Rovo
 
-Open Rovo chat from Jira and pick the **PharmaGuard** agent. The numbers below are for the seeded network or the
-built-in demo network, which are the same.
+Open Rovo chat from Jira and **pick the PharmaGuard agent** in the agent list (or click **Ask Rovo** on the map, which
+opens it for you). Don't use the default Rovo chat: it may answer from general knowledge without calling PharmaGuard,
+and then nothing appears in the map's Live activity. The numbers below are for the seeded network or the built-in demo
+network, which are the same.
 
 | Ask | Expected answer |
 | --- | --- |
