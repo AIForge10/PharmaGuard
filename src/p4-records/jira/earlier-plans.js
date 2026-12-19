@@ -4,7 +4,8 @@
 //   - an earlier plan whose tasks are all still open        → superseded: the new approval closes its tasks
 //   - an earlier plan with some tasks done and some open    → blocks the approval (stock has partly moved under it)
 //   - an earlier plan whose tasks are all done              → finished, nothing to do
-//   - open tasks of the plan being approved (approved from the other installation) → blocks the approval
+//   - tasks of the plan being approved (approved from the other installation), open or done → blocks the approval:
+//     it is already recorded, so approving it again would write a second set of tasks and move stock twice (#77)
 // Jira is the source of truth, not Forge storage, so this works across the Jira and Confluence installations and for
 // tasks written before this check existed. Each task is read with GET /issue (not search), so a status a pharmacist
 // just changed is seen at once.
@@ -76,11 +77,21 @@ export async function findEarlierPlans({ client, kv, drugId, planId }) {
     byPlan.get(id).push(t);
   }
 
-  const sameOpen = (byPlan.get(planId) ?? []).filter((t) => !t.done);
+  const same = byPlan.get(planId) ?? [];
+  const sameOpen = same.filter((t) => !t.done);
   if (sameOpen.length) {
     return {
       incidentKey: incident.key,
       blocked: `${planId} is already approved on ${incident.key}: its transfer tasks ${keysOf(sameOpen)} are open. Nothing new was approved.`,
+      supersede: null,
+    };
+  }
+  if (same.length) {
+    return {
+      incidentKey: incident.key,
+      blocked:
+        `${planId} is already approved and carried out on ${incident.key}: its transfer tasks ${keysOf(same)} are all done. ` +
+        `Approving it again would move the same stock twice. If more stock is needed, ask for a new plan with find-transfer.`,
       supersede: null,
     };
   }
@@ -124,14 +135,31 @@ async function closingTransition(client, key) {
   return done.find((t) => CANCEL_NAMES.test(`${t.name} ${t.to?.name ?? ''}`)) ?? done[0] ?? null;
 }
 
+// JSM shows a comment to customers unless it carries this property, and service projects often have an automation rule
+// that reopens a done request when it gets a public comment (#83). The superseded note is for staff only anyway.
+export const INTERNAL_COMMENT = [{ key: 'sd.public.comment', value: { internal: true } }];
+// How long to wait before checking that closed tasks stayed closed: automation rules run a second or so after the event.
+export const SETTLE_MS = 2000;
+const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const isDone = async (client, key) =>
+  expectOk(await client.jira(client.route`/rest/api/3/issue/${key}?fields=status`), `Read ${key}`).fields?.status?.statusCategory?.key === 'done';
+
+async function transitionToDone(client, key) {
+  const transition = await closingTransition(client, key);
+  if (!transition) return 'its workflow has no transition to a done status';
+  const res = await client.jira(client.route`/rest/api/3/issue/${key}/transitions`, { method: 'POST', body: { transition: { id: transition.id } } });
+  return res.ok ? null : errorMessage(res);
+}
+
 /**
- * Closes one superseded task: a comment saying why and what replaces it, then a transition into a done status.
- * Never throws: returns { key, closed: true } or { key, closed: false, error } so one task can't stop the others.
+ * Closes one superseded task: an internal comment saying why and what replaces it, then a transition into a done status.
+ * Never throws: returns { key, closed: true, already? }, { key, transitioned: true } (to be checked) or
+ * { key, closed: false, error } so one task can't stop the others.
  */
 async function closeTask({ client, task, approval, incidentKey }) {
   try {
-    const status = expectOk(await client.jira(client.route`/rest/api/3/issue/${task.key}?fields=status`), `Read ${task.key}`);
-    if (status.fields?.status?.statusCategory?.key === 'done') return { key: task.key, closed: true, already: true };
+    if (await isDone(client, task.key)) return { key: task.key, closed: true, already: true };
     const by = approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')];
     const body = doc(
       para(strong(`Superseded by plan ${approval.planId}`), text(' (approved by '), ...by, text(` at ${formatLocalTime(approval.approvedAt, approval.timeZone)}).`)),
@@ -140,24 +168,43 @@ async function closeTask({ client, task, approval, incidentKey }) {
         `The new plan's transfer tasks are linked to ${incidentKey}.`,
       ])
     );
-    expectOk(await client.jira(client.route`/rest/api/3/issue/${task.key}/comment`, { method: 'POST', body: { body } }), `Comment on ${task.key}`);
-    const transition = await closingTransition(client, task.key);
-    if (!transition) return { key: task.key, closed: false, error: 'its workflow has no transition to a done status' };
-    const res = await client.jira(client.route`/rest/api/3/issue/${task.key}/transitions`, { method: 'POST', body: { transition: { id: transition.id } } });
-    if (!res.ok) return { key: task.key, closed: false, error: errorMessage(res) };
-    return { key: task.key, closed: true };
+    const comment = await client.jira(client.route`/rest/api/3/issue/${task.key}/comment`, { method: 'POST', body: { body, properties: INTERNAL_COMMENT } });
+    expectOk(comment, `Comment on ${task.key}`);
+    const error = await transitionToDone(client, task.key);
+    return error ? { key: task.key, closed: false, error } : { key: task.key, transitioned: true };
   } catch (err) {
     return { key: task.key, closed: false, error: err.message };
   }
 }
 
 /**
- * Closes the tasks of the plans `approval.supersedes` names, all at the same time. Safe to re-run: a task already in a
- * done status is left alone. Returns { planIds, closed: [keys], notClosed: [{ key, error }] }.
+ * A closed task must stay closed: Jira reports "closed" only once it re-reads the task as done. A task an automation
+ * rule reopened is closed once more (no new comment, so a comment rule doesn't fire again) and checked again.
  */
-export async function supersedeEarlierPlans({ client, approval, incidentKey }) {
+async function confirmClosed({ client, key, sleep, settleMs }) {
+  try {
+    if (await isDone(client, key)) return { key, closed: true };
+    const error = await transitionToDone(client, key);
+    if (error) return { key, closed: false, error: `it was reopened right after closing and could not be closed again (${error})` };
+    await sleep(settleMs);
+    if (await isDone(client, key)) return { key, closed: true, reclosed: true };
+    return { key, closed: false, error: 'it was reopened right after closing, probably by a Jira automation rule in the project' };
+  } catch (err) {
+    return { key, closed: false, error: err.message };
+  }
+}
+
+/**
+ * Closes the tasks of the plans `approval.supersedes` names, all at the same time, then checks that they stayed closed.
+ * Safe to re-run: a task already in a done status is left alone. Returns { planIds, closed: [keys], notClosed: [{ key, error }] }.
+ */
+export async function supersedeEarlierPlans({ client, approval, incidentKey, sleep = defaultSleep, settleMs = SETTLE_MS }) {
   const { planIds = [], tasks = [] } = approval.supersedes ?? {};
-  const results = await Promise.all(tasks.map((task) => closeTask({ client, task, approval, incidentKey })));
+  let results = await Promise.all(tasks.map((task) => closeTask({ client, task, approval, incidentKey })));
+  if (results.some((r) => r.transitioned)) {
+    await sleep(settleMs);
+    results = await Promise.all(results.map((r) => (r.transitioned ? confirmClosed({ client, key: r.key, sleep, settleMs }) : r)));
+  }
   return {
     planIds,
     closed: results.filter((r) => r.closed).map((r) => r.key),

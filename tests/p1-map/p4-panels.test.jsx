@@ -112,3 +112,45 @@ describe('SeedButton (Demo setup)', () => {
     expect(container.textContent).not.toMatch(/Synthetic hospital network/);
   });
 });
+
+describe('Tour and the map (#84)', async () => {
+  const { tourFocus, tourReset, sidePanelHidden } = await import('../../static/command-map/src/p4-panels/tour/tour-map.js');
+  const { createMapStore } = await import('../../static/command-map/src/store/useMapStore.js');
+  const { createBridgeApi } = await import('../../static/command-map/src/shared/bridge-api.js');
+  const loadedStore = async () => {
+    const store = createMapStore();
+    await store.getState().load(createBridgeApi({ mode: 'mock' }));
+    return store;
+  };
+
+  it('each step starts from the overview: a focused hospital is cleared, then red or plan is shown', async () => {
+    const store = await loadedStore();
+    store.getState().focusHospital('H3');
+    tourFocus(store, 'red');
+    expect(store.getState().focusedHospitalId).toBe(null);
+    expect(store.getState().mode).toBe('doNothing');
+    expect(store.getState().highlights.length).toBeGreaterThan(0);
+    tourFocus(store, 'arcs');
+    expect(store.getState().mode).toBe('plan');
+  });
+
+  it('closing the tour after the plan step restores a clean overview: today, do nothing, camera home', async () => {
+    const store = await loadedStore();
+    store.getState().setDay(3);
+    tourFocus(store, 'arcs');
+    store.getState().focusHospital('H1');
+    tourReset(store);
+    const s = store.getState();
+    expect(s.mode).toBe('doNothing');
+    expect(s.day).toBe(0);
+    expect(s.highlights).toEqual([]);
+    expect(s.focusedHospitalId).toBe(null);
+  });
+
+  it('the side panel stays visible during the tour, even in Full map, so steps never point at hidden items', () => {
+    expect(sidePanelHidden({ fullMap: true, touring: true })).toBe(false);
+    expect(sidePanelHidden({ fullMap: true, touring: false })).toBe(true);
+    expect(sidePanelHidden({ fullMap: false, touring: true })).toBe(false);
+    for (const target of ['seed', 'approve', 'feed']) expect(TOUR_STEPS.some((st) => [].concat(st.target).includes(target))).toBe(true);
+  });
+});

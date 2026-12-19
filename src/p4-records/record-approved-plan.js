@@ -4,7 +4,8 @@
 //   0. checks the approver may create, link and comment on issues in the shortage project
 //   1. the JSM shortage incident for the drug (reuses the open one)
 //   2. if the approval supersedes an earlier plan (approval.supersedes, from findEarlierPlans), closes that plan's open
-//      tasks with a comment, so stock never moves under two plans (jira/earlier-plans.js)
+//      tasks with an internal comment and checks they stayed closed, so stock never moves under two plans
+//      (jira/earlier-plans.js)
 //   3. one Jira task per leg (created at the same time)
 //   4. at the same time: links each task to the incident, a comment on the incident listing the plan and tasks, the
 //      Confluence incident brief, and a "superseded" banner on the earlier plan's brief
@@ -34,7 +35,7 @@ function saveQueue(write) {
   };
 }
 
-export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = console }) {
+export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = console, sleep }) {
   return async function recordApprovedPlan(approval) {
     if (!approval?.planId || !Array.isArray(approval.legs) || approval.legs.length === 0) {
       throw new Error('recordApprovedPlan needs an approval with a planId and at least one leg.');
@@ -85,7 +86,7 @@ export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = conso
 
     // Before the new tasks exist, so the old plan's tasks are closed first.
     if (approval.supersedes?.tasks?.length && !progress.superseded) {
-      progress.superseded = await supersedeEarlierPlans({ client, approval, incidentKey: incident.key });
+      progress.superseded = await supersedeEarlierPlans({ client, approval, incidentKey: incident.key, sleep });
       await save();
       lap(`closed ${progress.superseded.closed.length} superseded task(s)`);
     }

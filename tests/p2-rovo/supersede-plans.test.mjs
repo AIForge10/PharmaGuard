@@ -47,7 +47,7 @@ async function siteWithOldPlan(opts) {
   const { site, client } = fakeSite(opts);
   const kv = memoryKv();
   assert.equal((await runSeed({ client, kv, accountId: 'acc-lead' })).done, true);
-  const record = makeRecordApprovedPlan({ client, kv, log: quiet });
+  const record = makeRecordApprovedPlan({ client, kv, log: quiet, sleep: async () => {} });
   const old = await record(oldApproval);
   assert.deepEqual(old.tasks.map((t) => t.key), ['PGS-2', 'PGS-3']);
   const store = memoryStore();
@@ -74,6 +74,7 @@ test('approving a new plan supersedes the earlier one: its tasks are closed firs
     const comment = site.comments.find((c) => c.key === key);
     assert.match(JSON.stringify(comment.body), new RegExp(`Superseded by plan ${planId}`));
     assert.match(JSON.stringify(comment.body), /Do not move stock for this task/);
+    assert.equal(comment.internal, true, 'the superseded note is an internal comment, never public (#83)');
   }
   // Closed before the new tasks were created.
   const firstNewCreate = site.calls.findIndex((c, i) => c === 'jira POST /rest/api/3/issue' && i > site.calls.indexOf('jira POST /rest/api/3/issue/PGS-3/transitions'));
@@ -133,6 +134,62 @@ test('open tasks of the same plan (approved from the other installation) block a
   assert.equal(r.approved, false);
   assert.match(r.error, new RegExp(`${planId} is already approved on PGS-1: its transfer tasks PGS-4, PGS-5, PGS-6, PGS-7 are open`));
   assert.equal(site.issues.length, createdBefore);
+});
+
+test('a plan whose tasks are all done is not approved again from the other installation (#77)', async () => {
+  const { site, approve, planId, issue } = await siteWithOldPlan();
+  for (const key of ['PGS-2', 'PGS-3']) issue(key).status = 'done';
+  const first = await approve();
+  assert.equal(first.approved, true, first.error);
+  const tasks = first.records.tasks.map((t) => t.key);
+  for (const key of tasks) issue(key).status = 'done'; // every transfer of the plan is carried out
+  const createdBefore = site.issues.length;
+  const commentsBefore = site.comments.length;
+  // The other installation has its own Forge storage, so it has no saved approval for this plan.
+  const r = await approve(memoryStore());
+  assert.equal(r.approved, false);
+  assert.match(r.error, new RegExp(`^Nothing was approved\\. ${planId} is already approved and carried out on PGS-1: its transfer tasks ${tasks.join(', ')} are all done\\.`));
+  assert.match(r.error, /move the same stock twice/);
+  assert.equal(site.issues.length, createdBefore, 'no second set of tasks');
+  assert.equal(site.comments.length, commentsBefore, 'nothing written');
+});
+
+test('superseded tasks stay closed when a reopen-on-public-comment rule exists: the note is internal (#83)', async () => {
+  const { approve, issue } = await siteWithOldPlan({ reopenOnComment: 'public' });
+  const r = await approve();
+  assert.equal(r.approved, true, r.error);
+  assert.deepEqual(r.records.superseded.closed, ['PGS-2', 'PGS-3']);
+  for (const key of ['PGS-2', 'PGS-3']) {
+    assert.equal(issue(key).status, 'done');
+    assert.equal(issue(key).reopenedTimes ?? 0, 0, 'the rule never fired');
+  }
+});
+
+test('a task an automation rule reopens right after closing is closed again, and only then reported closed (#83)', async () => {
+  const { site, approve, issue } = await siteWithOldPlan({ reopenOnComment: 'any' });
+  const r = await approve();
+  assert.equal(r.approved, true, r.error);
+  assert.deepEqual(r.records.superseded.closed, ['PGS-2', 'PGS-3']);
+  for (const key of ['PGS-2', 'PGS-3']) {
+    assert.equal(issue(key).reopenedTimes, 1, 'the rule reopened it once');
+    assert.equal(issue(key).status, 'done', 'closed again, and it stayed closed');
+    assert.equal(site.comments.filter((c) => c.key === key).length, 1, 'closed again without a second comment');
+  }
+  const incidentComment = site.comments.filter((c) => c.key === 'PGS-1').at(-1);
+  assert.match(JSON.stringify(incidentComment.body), /closed PGS-2, PGS-3, so stock moves only once/);
+});
+
+test("a task that keeps being reopened is never reported closed, and the message says so (#83)", async () => {
+  const { site, approve, issue } = await siteWithOldPlan({ reopenEveryClose: true });
+  const r = await approve();
+  assert.equal(r.approved, true, r.error);
+  assert.deepEqual(r.records.superseded.closed, []);
+  assert.deepEqual(r.records.superseded.notClosed.map((t) => t.key), ['PGS-2', 'PGS-3']);
+  assert.match(r.records.superseded.notClosed[0].error, /reopened right after closing/);
+  assert.match(r.answer, /Could not close PGS-2, PGS-3 .*close them by hand so no stock moves under the old plan/);
+  assert.equal(issue('PGS-2').status, 'indeterminate');
+  const incidentComment = site.comments.filter((c) => c.key === 'PGS-1').at(-1);
+  assert.doesNotMatch(JSON.stringify(incidentComment.body), /closed PGS-2/, 'the incident comment never claims a reopened task is closed');
 });
 
 test("nothing is approved when Jira can't say what is already on the incident", async () => {
