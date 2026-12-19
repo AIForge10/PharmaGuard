@@ -182,14 +182,46 @@ test('Trigger shortage and seed', () => {
 });
 
 // ---------- wrapper ----------
-test('withAgentEvent returns the handler result unchanged and publishes in order', async () => {
+test('withAgentEvent returns the handler result unchanged and keeps the order through each event time', async () => {
   const published = [];
   const handler = async (a, b) => ({ a, b });
   const wrapped = withAgentEvent(handler, (r) => [{ actor: 'system', kind: 'info', subject: String(r.a) }, { actor: 'system', kind: 'info', subject: 'second' }], {
-    publish: async (e) => published.push(e.subject),
+    publish: async (e) => published.push(e),
+    now: () => Date.parse('2026-12-18T10:00:00.000Z'),
   });
   assert.deepEqual(await wrapped(1, 2), { a: 1, b: 2 });
-  assert.deepEqual(published, ['1', 'second']);
+  assert.deepEqual(published.map((e) => e.at), ['2026-12-18T10:00:00.000Z', '2026-12-18T10:00:00.001Z']);
+  // The event log (and the feed) sort newest first by `at`, so the second event shows above the first,
+  // even when the two writes land in the opposite order.
+  const log = makeEventLog(memoryEventStore());
+  for (const [i, e] of [...published].reverse().entries()) await log.append({ ...e, id: `e${i}` });
+  assert.deepEqual((await log.recent(10)).map((e) => e.subject), ['second', '1']);
+});
+
+test('withAgentEvent publishes concurrently: two hung publishes add one cap, not two (#38)', async () => {
+  let started = 0;
+  const hung = () => {
+    started += 1;
+    return new Promise(() => {});
+  };
+  const wrapped = withAgentEvent(async () => 'done', () => [{ actor: 'pharmacist', kind: 'plan.approved' }, { actor: 'coordinator', kind: 'records.written' }], {
+    publish: hung,
+    timeoutMs: 100,
+  });
+  const t0 = Date.now();
+  assert.equal(await wrapped(), 'done');
+  const took = Date.now() - t0;
+  assert.equal(started, 2);
+  assert.ok(took >= 90 && took < 180, `took ${took} ms, expected about one 100 ms cap`);
+});
+
+test('withAgentEvent survives a publish that throws', async () => {
+  const wrapped = withAgentEvent(async () => 7, () => [{ actor: 'system', kind: 'info' }], {
+    publish: () => {
+      throw new Error('realtime down');
+    },
+  });
+  assert.equal(await wrapped(), 7);
 });
 
 test('withAgentEvent re-throws handler errors and survives a broken event builder', async () => {
