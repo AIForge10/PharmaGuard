@@ -28,7 +28,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'three', '@react-three/fiber', '@react-three/drei'],
     alias: [
       {
-        find: /^(react|react-dom|@testing-library\/react|@testing-library\/dom|zustand)(\/.*)?$/,
+        find: /^(react|react-dom|@testing-library\/react|@testing-library\/dom|zustand|@forge\/bridge)(\/.*)?$/,
         replacement: `${localModules}$1$2`,
       },
     ],

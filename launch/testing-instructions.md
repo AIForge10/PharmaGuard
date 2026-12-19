@@ -67,7 +67,7 @@ first", and nothing is written.
 **Or seed from the command map.** In Jira, open **Apps → PharmaGuard**.
 
 1. On your first visit a **guided tour** starts. Follow it or skip it; **Tour** in the page header starts it again.
-2. In the side panel, under **Live activity**, click **Seed demo hospital network**. A checklist ticks off five steps:
+2. In the side panel, under **Demo setup**, click **Seed demo hospital network**. A checklist ticks off five steps:
    hospital network, policy space in Confluence, sample policy pages, shortage project, incident and task types.
    Without the Confluence installation, the two Confluence steps show **Skipped** and a **Retry Confluence setup**
    button appears for later.
@@ -119,7 +119,7 @@ network first (section 3). The map shows the same numbers as the Rovo agent.
    Confluence brief. Click **Approve TP-…**. It runs the same checks as Rovo's "Approve plan". When it finishes, the
    panel shows links to the incident, each task and the Confluence brief. Clicking again creates nothing twice. A
    user without permission to create, link and comment on issues in PGS is refused, and nothing is saved.
-8. **Live activity.** The feed lists each agent step as it happens, newest first, whether it came from Rovo chat, an
+8. **Live agent feed.** The feed lists each agent step as it happens, newest first, whether it came from Rovo chat, an
    MCP client or this page, with links to the records. When a step changes the data (for example an approval in
    Rovo), the map reloads by itself.
 9. **Ask Rovo** opens Rovo chat with the PharmaGuard agent, ready to ask "Which hospital runs out next?".

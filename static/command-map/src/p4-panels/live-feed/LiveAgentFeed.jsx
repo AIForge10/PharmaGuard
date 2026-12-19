@@ -12,14 +12,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import { invoke } from '@forge/bridge';
 import { AGENT_EVENTS_CHANNEL, subscribeAgentEvents } from '../../shared/realtime-client.js';
 
-const ACTORS = {
-  scout: { label: 'Scout', color: '#0055CC' },
-  verifier: { label: 'Verifier', color: '#6E5DC6' },
-  optimizer: { label: 'Optimizer', color: '#1F845A' },
-  pharmacist: { label: 'Pharmacist', color: '#C25100' },
-  coordinator: { label: 'Coordinator', color: '#0B6E99' },
-  system: { label: 'System', color: '#626F86' },
+// Light tints: the map's panel is dark (#0f172a), and each one reads at 4.5:1 or better there.
+export const ACTORS = {
+  scout: { label: 'Scout', color: '#7dd3fc' },
+  verifier: { label: 'Verifier', color: '#c4b5fd' },
+  optimizer: { label: 'Optimizer', color: '#6ee7b7' },
+  pharmacist: { label: 'Pharmacist', color: '#fdba74' },
+  coordinator: { label: 'Coordinator', color: '#5eead4' },
+  system: { label: 'System', color: '#cbd5e1' },
 };
+export const LINK_COLOR = '#7dd3fc'; // same as the record links under Approval
+const ERROR_COLOR = '#fca5a5';
 
 const KIND_LABEL = {
   'shortage.detected': 'Shortage',
@@ -54,7 +57,7 @@ function Links({ event }) {
   return (
     <div style={{ marginTop: 4, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
       {links.map((l) => (
-        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" style={{ fontSize: 12 }}>
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: LINK_COLOR }}>
           {l.text}
         </a>
       ))}
@@ -70,8 +73,8 @@ function EventRow({ event, fresh }) {
     <li
       style={{
         padding: '8px 10px',
-        borderLeft: `3px solid ${isError ? '#C9372C' : actor.color}`,
-        background: fresh ? 'rgba(12, 102, 228, 0.08)' : 'transparent',
+        borderLeft: `3px solid ${isError ? ERROR_COLOR : actor.color}`,
+        background: fresh ? 'rgba(45, 212, 191, 0.12)' : 'transparent',
         transition: 'background 1.5s ease',
         marginBottom: 6,
       }}
@@ -88,7 +91,8 @@ function EventRow({ event, fresh }) {
   );
 }
 
-export default function LiveAgentFeed({ limit = 20, onEvent, title = 'Live agent feed' }) {
+// showTitle={false} when the map's side panel already titles the section "Live agent feed" (the status still shows).
+export default function LiveAgentFeed({ limit = 20, onEvent, title = 'Live agent feed', showTitle = true }) {
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState('connecting'); // connecting | live | offline
   const [error, setError] = useState(null);
@@ -156,13 +160,13 @@ export default function LiveAgentFeed({ limit = 20, onEvent, title = 'Live agent
     };
   }, [limit]);
 
-  const dot = { connecting: '#B38600', live: '#1F845A', offline: '#C9372C' }[status];
+  const dot = { connecting: '#fbbf24', live: '#34d399', offline: ERROR_COLOR }[status];
   const statusText = { connecting: 'Connecting…', live: 'Live', offline: 'Offline: showing saved events' }[status];
 
   return (
-    <section data-tour="feed" aria-label={title} style={{ padding: 12, maxWidth: 420 }}>
+    <section data-tour="feed" aria-label={title} style={{ padding: showTitle ? 12 : 0, maxWidth: 420 }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <h3 style={{ margin: 0, fontSize: 14 }}>{title}</h3>
+        {showTitle && <h3 style={{ margin: 0, fontSize: 14 }}>{title}</h3>}
         <span style={{ marginLeft: 'auto', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
           <span aria-hidden style={{ width: 8, height: 8, borderRadius: 4, background: dot, display: 'inline-block' }} />
           {statusText}
@@ -180,11 +184,10 @@ export default function LiveAgentFeed({ limit = 20, onEvent, title = 'Live agent
         </ol>
       )}
       {error && (
-        <p role="status" style={{ fontSize: 12, color: '#AE2E24' }}>
+        <p role="status" style={{ fontSize: 12, color: ERROR_COLOR }}>
           {error}
         </p>
       )}
-      <p style={{ fontSize: 11, opacity: 0.6, margin: '6px 0 0' }}>Synthetic hospital network. A pharmacist approves every change.</p>
     </section>
   );
 }

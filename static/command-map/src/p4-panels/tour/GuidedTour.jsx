@@ -1,18 +1,17 @@
 // Owner: P4 · Records and launch
 // Guided tour of the demo moments. Skip is always visible; Esc skips, ← and → move between steps.
 //
-// It needs nothing from the map's internals. Each step points at an element by its data-tour attribute; P1 adds those
-// to the map's controls (list below). A step whose element isn't on the page yet shows as a centred card instead, so
-// the tour works before every control exists and never blocks the page.
+// It needs nothing from the map's internals. Each step points at an element by its data-tour attribute (a list: the
+// first one on the page wins), which gets a highlight ring. The card itself stays docked in one place (bottom left, or
+// along the bottom on a narrow screen) and grows upwards, so Next and Back never move between steps. It sits just above
+// the page's safety notice (data-testid="pg-notice"), so that stays readable during the tour.
 //
 //   data-tour="map"           the 3D canvas wrapper                       (P1)
-//   data-tour="seed"          Seed demo hospital network button           (P4, SeedButton wrapper)
-//   data-tour="trigger"       Trigger shortage button                     (P4, SeedButton wrapper)
+//   data-tour="seed"          Seed demo hospital network button           (P4, SeedButton)
+//   data-tour="trigger"       Trigger shortage button                     (P4, SeedButton)
 //   data-tour="do-nothing"    do-nothing slider                           (P1)
-//   data-tour="feed"          live agent feed                             (P4, set by LiveAgentFeed)
 //   data-tour="approve"       the map's Approve button                    (P1)
-//   data-tour="xray"          X-ray panel or its toggle                   (P3)
-//   data-tour="time-machine"  Time Machine slider                         (P1)
+//   data-tour="feed"          live agent feed                             (P4, set by LiveAgentFeed)
 //
 // P1, in App.jsx:
 //   const [touring, setTouring] = useState(shouldStartTour());
@@ -21,83 +20,49 @@
 // onStep(step) fires on each step, so the map can move its camera (step.focus: 'network' | 'red' | 'arcs' | null).
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
+// Six steps, one per demo moment (it had eleven; two pointed at controls the page doesn't have).
 export const TOUR_STEPS = [
   {
     id: 'welcome',
-    target: 'map',
+    target: ['map'],
     focus: 'network',
     title: 'The PharmaGuard command map',
-    body: 'A synthetic network of hospitals sharing one drug supply. Four agents watch it during a shortage. PharmaGuard supports operations only: it never makes clinical decisions, and a pharmacist approves every change.',
+    body: 'A synthetic network of hospitals sharing one drug supply, watched by four agents during a shortage. PharmaGuard supports operations only: it never makes clinical decisions, and a pharmacist approves every change.',
   },
   {
-    id: 'seed',
-    target: 'seed',
+    id: 'setup',
+    target: ['seed', 'trigger'],
     focus: null,
-    title: 'Seed the demo network',
-    body: 'One click creates the synthetic hospitals and stock, a Confluence space with the hospital policies, and a Jira Service Management project for shortage incidents.',
+    title: 'Set up the demo',
+    body: 'Seed demo hospital network creates the synthetic hospitals and stock, the policy pages in Confluence and the shortage project in Jira. Trigger shortage then opens the shortage incident from the FDA record.',
   },
   {
-    id: 'shortage',
-    target: 'trigger',
-    focus: null,
-    title: 'A shortage arrives',
-    body: 'The Scout matches an FDA drug shortage record to the formulary and opens a shortage incident in Jira Service Management.',
-  },
-  {
-    id: 'rings',
-    target: 'map',
+    id: 'who-runs-out',
+    target: ['do-nothing'],
     focus: 'red',
     title: 'Who runs out first',
-    body: 'Each ring shows days of supply. Red means below the 3-day safety stock. Northside General and Riverside Medical Center are red.',
-  },
-  {
-    id: 'do-nothing',
-    target: 'do-nothing',
-    focus: 'red',
-    title: 'What if nobody acts?',
-    body: 'Drag the do-nothing slider to see the days of supply fall over time without any transfers.',
-  },
-  {
-    id: 'policy',
-    target: 'feed',
-    focus: null,
-    title: 'The Verifier reads your policies',
-    body: 'Hospital policy lives in Confluence. The Verifier cites the section behind every rule it applies. Hillcrest Regional → Riverside Medical Center is a 4-hour courier trip, too long for room-temperature stock under PG-CC §3.2, so that route must use a temperature-controlled van.',
+    body: 'Each ring shows days of supply; red is below the 3-day safety stock. Drag the timeline to see what happens if nobody acts: Northside General and Riverside Medical Center run out within two days.',
   },
   {
     id: 'plan',
-    target: 'map',
+    target: ['map'],
     focus: 'arcs',
-    title: 'A transfer plan, computed, not guessed',
-    body: 'The Optimizer solves a linear program: whole cases only, no donor below its safety stock, no blocked route. The arcs show each proposed transfer.',
+    title: 'A plan that follows your policies',
+    body: 'The Verifier checks every route against the hospital\'s Confluence policies and cites the section (for example PG-CC §3.2 for room-temperature transit). The Optimizer then plans the whole week in whole cases: every hospital stays stocked for 7 days, and each donor keeps a week of its own. The arcs are the proposed transfers.',
   },
   {
     id: 'approve',
-    target: 'approve',
+    target: ['approve'],
     focus: 'arcs',
     title: 'A pharmacist approves',
-    body: 'Approve in Rovo chat behind its confirmation card, or with the Approve button here. Only then does the Coordinator write the Jira tasks, the incident comment and the Confluence brief.',
+    body: 'Approve here or in Rovo chat behind its confirmation card. Only then does the Coordinator write the Jira tasks, the incident comment and the Confluence brief.',
   },
   {
     id: 'feed',
-    target: 'feed',
+    target: ['feed'],
     focus: null,
-    title: 'Every step, live',
-    body: 'The live feed shows each agent step as it happens, from Rovo chat, MCP clients or this page, with links to the Jira and Confluence records.',
-  },
-  {
-    id: 'xray',
-    target: 'xray',
-    focus: null,
-    title: 'X-ray: where every number came from',
-    body: 'Open the X-ray to trace any number back to its source: the solver inputs, the Confluence page and section, or the FDA record.',
-  },
-  {
-    id: 'time-machine',
-    target: 'time-machine',
-    focus: 'network',
-    title: 'Time Machine',
-    body: 'Replay a past shortage from archived FDA history and watch how the network would have held up.',
+    title: 'Every step, on record',
+    body: 'The live agent feed shows each step as it happens, from Rovo chat, MCP clients or this page, with links to the Jira and Confluence records. Click any ring or arc on the map to see where its number came from.',
   },
 ];
 
@@ -120,31 +85,37 @@ function markSeen() {
   }
 }
 
-const CARD_W = 340;
+const CARD_W = 360;
 const GAP = 12;
+export const NARROW = 640;
 
-/** Where the card goes for a target rectangle: below it, else above it, else centred. */
-export function placeCard(rect, viewport, cardHeight = 200) {
-  const center = { left: Math.max(GAP, (viewport.width - CARD_W) / 2), top: Math.max(GAP, (viewport.height - cardHeight) / 2) };
-  if (!rect) return center;
-  const left = Math.min(Math.max(GAP, rect.left), Math.max(GAP, viewport.width - CARD_W - GAP));
-  if (rect.bottom + GAP + cardHeight <= viewport.height) return { left, top: rect.bottom + GAP };
-  if (rect.top - GAP - cardHeight >= 0) return { left, top: rect.top - GAP - cardHeight };
-  return center;
+/** Where the card is docked: bottom left, or across the bottom on a narrow screen, above the footer. Same for every step. */
+export function dockCard(viewport, footerHeight = 0) {
+  const bottom = GAP + Math.max(0, footerHeight || 0);
+  if (viewport.width <= NARROW) return { left: GAP, right: GAP, bottom };
+  return { left: GAP, bottom, width: CARD_W };
 }
 
-function findTarget(target) {
-  if (!target || typeof document === 'undefined') return null;
-  const el = document.querySelector(`[data-tour="${target}"]`);
-  if (!el) return null;
-  const r = el.getBoundingClientRect();
-  return r.width > 0 && r.height > 0 ? { el, rect: r } : null;
+function footerHeight() {
+  if (typeof document === 'undefined') return 0;
+  return document.querySelector('[data-testid="pg-notice"]')?.getBoundingClientRect().height ?? 0;
+}
+
+function findTarget(targets) {
+  if (typeof document === 'undefined') return null;
+  for (const target of [].concat(targets ?? [])) {
+    const el = document.querySelector(`[data-tour="${target}"]`);
+    const r = el?.getBoundingClientRect();
+    if (r && r.width > 0 && r.height > 0) return { el, rect: r };
+  }
+  return null;
 }
 
 export default function GuidedTour({ steps = TOUR_STEPS, startAt = 0, onClose, onStep }) {
   const [index, setIndex] = useState(Math.min(Math.max(0, startAt), steps.length - 1));
   const [rect, setRect] = useState(null);
   const [viewport, setViewport] = useState({ width: 1024, height: 768 });
+  const [footer, setFooter] = useState(0);
   const step = steps[index];
   const last = index === steps.length - 1;
 
@@ -166,12 +137,13 @@ export default function GuidedTour({ steps = TOUR_STEPS, startAt = 0, onClose, o
   useLayoutEffect(() => {
     const measure = () => {
       setViewport({ width: window.innerWidth, height: window.innerHeight });
+      setFooter(footerHeight());
       const found = findTarget(step?.target);
       setRect(found ? found.rect : null);
     };
     measure();
     const found = findTarget(step?.target);
-    found?.el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    found?.el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
     const timers = [150, 500, 1000].map((ms) => setTimeout(measure, ms));
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', measure, true);
@@ -193,13 +165,14 @@ export default function GuidedTour({ steps = TOUR_STEPS, startAt = 0, onClose, o
   }, [close, next, back]);
 
   if (!step) return null;
-  const pos = placeCard(rect, viewport);
+  const dock = dockCard(viewport, footer);
 
   return (
     <div role="dialog" aria-modal="false" aria-labelledby="pg-tour-title" style={{ position: 'fixed', inset: 0, zIndex: 1000, pointerEvents: 'none' }}>
       {rect && (
         <div
           aria-hidden
+          data-testid="pg-tour-highlight"
           style={{
             position: 'fixed',
             left: rect.left - 6,
@@ -207,44 +180,33 @@ export default function GuidedTour({ steps = TOUR_STEPS, startAt = 0, onClose, o
             width: rect.width + 12,
             height: rect.height + 12,
             borderRadius: 8,
-            boxShadow: '0 0 0 3px #0C66E4, 0 0 0 9999px rgba(9, 30, 66, 0.35)',
+            boxShadow: '0 0 0 3px #2dd4bf, 0 0 0 9999px rgba(2, 6, 23, 0.45)',
             transition: 'all 0.25s ease',
           }}
         />
       )}
       <div
-        style={{
-          position: 'fixed',
-          left: pos.left,
-          top: pos.top,
-          width: CARD_W,
-          maxWidth: `calc(100vw - ${2 * GAP}px)`,
-          background: '#FFFFFF',
-          color: '#172B4D',
-          borderRadius: 8,
-          boxShadow: '0 8px 24px rgba(9, 30, 66, 0.3)',
-          padding: 16,
-          pointerEvents: 'auto',
-          transition: 'top 0.25s ease, left 0.25s ease',
-        }}
+        className="pg-tour-card"
+        data-testid="pg-tour-card"
+        style={{ position: 'fixed', ...dock, maxWidth: `calc(100vw - ${2 * GAP}px)`, pointerEvents: 'auto' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', marginBottom: 6 }}>
-          <span style={{ fontSize: 12, opacity: 0.7 }}>
+        <div className="pg-tour-top">
+          <span className="pg-tour-count">
             Step {index + 1} of {steps.length}
           </span>
-          <button onClick={() => close(false)} style={{ marginLeft: 'auto' }} aria-label="Skip the tour">
+          <button type="button" className="pg-button pg-button-small pg-tour-skip" onClick={() => close(false)} aria-label="Skip the tour">
             Skip tour
           </button>
         </div>
-        <h3 id="pg-tour-title" style={{ margin: '0 0 6px', fontSize: 16 }}>
+        <h3 id="pg-tour-title" className="pg-tour-title">
           {step.title}
         </h3>
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>{step.body}</p>
-        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-          <button onClick={back} disabled={index === 0}>
+        <p className="pg-tour-body">{step.body}</p>
+        <div className="pg-tour-actions">
+          <button type="button" className="pg-button" onClick={back} disabled={index === 0} data-testid="pg-tour-back">
             Back
           </button>
-          <button onClick={next} style={{ marginLeft: 'auto', fontWeight: 600 }} autoFocus>
+          <button type="button" className="pg-button pg-button-primary" onClick={next} autoFocus data-testid="pg-tour-next">
             {last ? 'Finish' : 'Next'}
           </button>
         </div>

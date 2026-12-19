@@ -249,11 +249,17 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
           <SidePanel
             store={store}
             api={api}
-            live={
+            setup={
               api.mode === 'live' ? (
                 <Suspense fallback={null}>
                   <SeedButton onSeeded={() => state.refresh(api)} onIncident={() => state.refresh(api, { quiet: true })} />
-                  <LiveAgentFeed onEvent={onFeedEvent} />
+                </Suspense>
+              ) : null
+            }
+            feed={
+              api.mode === 'live' ? (
+                <Suspense fallback={null}>
+                  <LiveAgentFeed onEvent={onFeedEvent} showTitle={false} />
                 </Suspense>
               ) : null
             }
