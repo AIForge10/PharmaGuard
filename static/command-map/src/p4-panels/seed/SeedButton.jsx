@@ -3,6 +3,7 @@
 // Backend: P4_RESOLVER_FUNCTIONS in src/p4-records/handlers.js. P1 registers them on the global page's resolver:
 //   for (const [name, fn] of Object.entries(P4_RESOLVER_FUNCTIONS)) resolver.define(name, fn);
 // Every invoke is wrapped: a thrown error (network, resolver crash) is shown and the buttons stay usable.
+// The safety notice is the page footer's (App.jsx); the panel doesn't repeat it.
 import React, { useEffect, useState } from 'react';
 import { invoke } from '@forge/bridge';
 
@@ -87,15 +88,15 @@ export default function SeedButton({ onSeeded, onIncident }) {
   if (checking) return null;
 
   return (
-    <div style={{ padding: 16, maxWidth: 440 }}>
+    <div className="pg-setup" style={{ maxWidth: 440 }}>
       {(!seeded || confluenceSkipped) && (
-        <button data-tour="seed" onClick={seed} disabled={busy !== null}>
+        <button type="button" className="pg-button pg-button-primary" data-tour="seed" onClick={seed} disabled={busy !== null}>
           {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : 'Seed demo hospital network'}
         </button>
       )}
-      <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
+      <ul className="pg-setup-steps" aria-label="Setup checklist">
         {Object.entries(STEPS).map(([key, label]) => (
-          <li key={key}>
+          <li key={key} className={completed.includes(key) ? 'pg-setup-done' : undefined}>
             {confluenceSkipped && ['space', 'policyPages'].includes(key)
               ? 'Skipped:'
               : completed.includes(key) ? '✓' : '○'} {label}
@@ -105,25 +106,24 @@ export default function SeedButton({ onSeeded, onIncident }) {
       {confluenceSkipped && <p>Confluence is unavailable. You can use Jira with the bundled sample policies and retry Confluence setup when it becomes available.</p>}
       {projectKind === 'jira' && <p>This site has no Jira Service Management, so shortage incidents go to a Jira project instead.</p>}
       {jiraReady && (
-        <button data-tour="trigger" onClick={trigger} disabled={busy !== null}>
+        <button type="button" className="pg-button pg-button-primary" data-tour="trigger" onClick={trigger} disabled={busy !== null}>
           {busy === 'triggering' ? 'Opening incident…' : 'Trigger shortage'}
         </button>
       )}
       {incident && (
         <p>
           {incident.created ? 'Opened' : 'Already open:'}{' '}
-          <a href={incident.url} target="_blank" rel="noreferrer">
+          <a href={incident.url} target="_blank" rel="noreferrer" style={{ color: '#7dd3fc' }}>
             {incident.key}
           </a>{' '}
           {incident.summary}
         </p>
       )}
       {error && (
-        <pre role="alert" style={{ whiteSpace: 'pre-wrap', color: '#AE2E24' }}>
+        <pre role="alert" style={{ whiteSpace: 'pre-wrap', color: '#fca5a5', font: 'inherit', fontSize: 12 }}>
           {error}
         </pre>
       )}
-      <p style={{ fontSize: 12, opacity: 0.7 }}>Synthetic hospital network. No patient data. A pharmacist approves every change.</p>
     </div>
   );
 }

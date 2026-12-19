@@ -5,7 +5,8 @@
 //   3 Transfers       what the plan moves (PlanTable)
 //   4 Policy checks   why the plan looks like this: blocked routes, rules, sources (PolicyChecks)
 //   5 Approval        what approving does, and the Approve button (ApprovalSection)
-//   (live mode)       P4's seed buttons and live agent feed, passed in as `live`
+//   (live mode)       Demo setup: P4's seed checklist and Trigger shortage, passed in as `setup`
+//   (live mode)       Live agent feed: P4's feed, passed in as `feed`
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
 import DoNothingSlider from '../sliders/DoNothingSlider.jsx';
@@ -29,7 +30,7 @@ export function PanelSection({ n, title, hint, aside, children, testId }) {
   );
 }
 
-export default function SidePanel({ store = useMapStore, api, live = null }) {
+export default function SidePanel({ store = useMapStore, api, setup = null, feed = null }) {
   const plan = store((s) => s.plan);
   const ready = store((s) => s.status === 'ready');
   const hasPlan = Boolean(plan?.planId);
@@ -63,9 +64,14 @@ export default function SidePanel({ store = useMapStore, api, live = null }) {
       <PanelSection n={hasPlan ? 5 : 3} title="Approval" testId="pg-section-approval">
         <ApprovalSection store={store} api={api} />
       </PanelSection>
-      {live && (
-        <PanelSection n={hasPlan ? 6 : 4} title="Live activity" testId="pg-section-live">
-          {live}
+      {setup && (
+        <PanelSection n={(hasPlan ? 6 : 4)} title="Demo setup" testId="pg-section-setup">
+          {setup}
+        </PanelSection>
+      )}
+      {feed && (
+        <PanelSection n={(hasPlan ? 6 : 4) + (setup ? 1 : 0)} title="Live agent feed" testId="pg-section-live">
+          {feed}
         </PanelSection>
       )}
     </>
