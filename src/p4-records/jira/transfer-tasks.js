@@ -7,6 +7,7 @@ import { bullets, doc, em, heading, mention, para, strong, text } from '../adf.j
 import { LABELS, PICKUP_HOURS } from '../config.js';
 import { issueUrl } from '../site.js';
 import { settleAll } from '../settle-all.js';
+import { formatLocalTime } from '../../p2-rovo/approval/local-time.js';
 
 const VEHICLE = { 'tc-van': 'temperature-controlled van', 'standard-courier': 'standard courier (no temperature control)' };
 
@@ -24,6 +25,7 @@ export function legTimes(approvedAt, leg) {
 
 export function taskDescription(approval, leg, incidentKey) {
   const { pickupBy, arriveBy } = legTimes(approval.approvedAt, leg);
+  const at = (iso) => formatLocalTime(iso, approval.timeZone);
   const approver = approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')];
   return doc(
     para(em('Created by PharmaGuard from an approved plan. Synthetic demo network.')),
@@ -31,8 +33,8 @@ export function taskDescription(approval, leg, incidentKey) {
     para(strong('Drug: '), text(approval.drugName)),
     para(strong('Move: '), text(`${leg.units} bags (${leg.cases} cases of 12) from ${leg.fromName} (${leg.from}) to ${leg.toName} (${leg.to})`)),
     para(strong('Route: '), text(`${leg.transitHours} h by ${VEHICLE[leg.vehicle] ?? leg.vehicle}`)),
-    para(strong('Pick up by: '), text(`${pickupBy} (PG-TR §3.3) · expected arrival ${arriveBy}`)),
-    para(strong('Approved: '), ...approver, text(` via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${approval.approvedAt}`)),
+    para(strong('Pick up by: '), text(`${at(pickupBy)} (PG-TR §3.3) · expected arrival ${at(arriveBy)}`)),
+    para(strong('Approved: '), ...approver, text(` via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${at(approval.approvedAt)}`)),
     heading(4, 'Donating pharmacist'),
     bullets([
       'Send only unopened product in its original packaging (PG-TR §4.1).',
@@ -80,6 +82,8 @@ export async function createTransferTasks({ client, approval, incident, seed, ba
         url: issueUrl(base, issue.key),
         from: leg.from,
         to: leg.to,
+        fromName: leg.fromName,
+        toName: leg.toName,
         units: leg.units,
         linked: false,
       };
@@ -121,14 +125,18 @@ async function linkToIncident({ client, task, incident }) {
   }
 }
 
+// A task's hospital name; tasks saved before names were recorded take it from the approved legs.
+const hospitalName = (approval, task, side) =>
+  task[`${side}Name`] ?? approval.legs?.find((l) => l[side] === task[side])?.[`${side}Name`] ?? task[side];
+
 /** Comment on the incident listing the approved plan and its tasks. */
 export async function commentOnIncident({ client, approval, incident, tasks, superseded = null }) {
   const replaced = superseded?.planIds?.length
     ? [para(text(`Supersedes ${superseded.planIds.join(', ')}` + (superseded.closed.length ? `: closed ${superseded.closed.join(', ')}, so stock moves only once.` : '.')))]
     : [];
   const body = doc(
-    para(strong(`Plan ${approval.planId} approved`), text(' by '), ...(approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')]), text(` at ${approval.approvedAt}.`)),
-    bullets(tasks.map((t) => `${t.key}: ${t.units} bags ${t.from} → ${t.to}`)),
+    para(strong(`Plan ${approval.planId} approved`), text(' by '), ...(approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')]), text(` at ${formatLocalTime(approval.approvedAt, approval.timeZone)}.`)),
+    bullets(tasks.map((t) => `${t.key}: ${t.units} bags ${hospitalName(approval, t, 'from')} → ${hospitalName(approval, t, 'to')}`)),
     ...replaced,
     para(text('Receiving pharmacists confirm on each task. Approval is not the same as stock moving.'))
   );

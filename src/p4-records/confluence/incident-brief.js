@@ -5,6 +5,7 @@ import { BRIEF_PARENT_TITLE } from '../config.js';
 import { ensurePage, findPage } from '../seed/seed-network.js';
 import { expectOk } from '../http.js';
 import { pageUrl } from '../site.js';
+import { formatLocalTime } from '../../p2-rovo/approval/local-time.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tableHtml = (head, rows) =>
@@ -33,7 +34,7 @@ export function briefStorage({ approval, incident, tasks }) {
     'The hospital network is synthetic. PharmaGuard supports operations only and never makes clinical decisions.</p>',
     '</ac:rich-text-body></ac:structured-macro>',
     `<p><strong>Incident:</strong> ${a(incident.url, incident.key)} · <strong>Plan:</strong> ${esc(approval.planId)} · <strong>Drug:</strong> ${esc(approval.drugName)}</p>`,
-    `<p><strong>Approved by</strong> ${approver} via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${esc(approval.approvedAt)}.</p>`,
+    `<p><strong>Approved by</strong> ${approver} via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${esc(formatLocalTime(approval.approvedAt, approval.timeZone))}.</p>`,
     supersedesHtml(approval.supersedes),
     '<h2>Transfers</h2>',
     tableHtml(['Route', 'Bags', 'Transit', 'Vehicle', 'Jira task'], legs),
@@ -67,7 +68,7 @@ export async function markBriefSuperseded({ client, seed, approval, incident, pl
   if (value.includes(said)) return true; // Confluence drops HTML comments, so look for the banner text itself
   const banner =
     `<ac:structured-macro ac:name="warning"><ac:parameter ac:name="title">Superseded</ac:parameter><ac:rich-text-body>` +
-    `<p>${said} ${esc(approval.planId)}, approved at ${esc(approval.approvedAt)}. ` +
+    `<p>${said} ${esc(approval.planId)}, approved at ${esc(formatLocalTime(approval.approvedAt, approval.timeZone))}. ` +
     `Its transfer tasks were closed before any stock moved. See the brief for ${esc(approval.planId)}.</p></ac:rich-text-body></ac:structured-macro>`;
   expectOk(
     await client.confluence(client.route`/wiki/api/v2/pages/${found.id}`, {

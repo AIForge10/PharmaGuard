@@ -54,6 +54,20 @@ test('approving the current plan saves who, when, channel, legs and the policy c
   assert.equal(saved.records.status, 'waiting-for-p4');
 });
 
+test("the approval answer and record use the approver's time zone from Jira", async () => {
+  const store = memoryStore();
+  const planId = await current();
+  const timeZoneOf = async (accountId) => (accountId === 'acc-123' ? 'Asia/Kolkata' : null);
+  const r = await approvePlan({ planId, approverAccountId: 'acc-123', channel: 'map', store, now: NOW, timeZoneOf });
+  assert.match(r.answer, new RegExp(`^Approved ${planId} on 16 Dec 2026, 15:30 GMT\\+5:30: `));
+  assert.match(r.answer, /444 units Hillcrest Regional → Northside General/);
+  assert.equal(store.data.get(`approval:${planId}`).timeZone, 'Asia/Kolkata');
+  const again = await approvePlan({ planId, approverAccountId: 'acc-9', channel: 'rovo', store, now: NOW, timeZoneOf });
+  assert.match(again.answer, /already approved on 16 Dec 2026, 10:00 UTC\./, 'each reader sees their own zone');
+  const failing = await approvePlan({ planId, approverAccountId: 'acc-123', channel: 'rovo', store: memoryStore(), now: NOW, timeZoneOf: async () => { throw new Error('Jira down'); } });
+  assert.match(failing.answer, /on 16 Dec 2026, 10:00 UTC: /, 'no time zone: UTC, and the approval still goes through');
+});
+
 test('a plan is approved only once, even when two approvals race', async () => {
   const store = memoryStore();
   const planId = await current();
@@ -127,7 +141,7 @@ test('approving again after the records failed retries the writers and keeps the
   const retried = await approve('acc-2', '2026-12-16T10:05:00.000Z');
   assert.equal(retried.alreadyApproved, true);
   assert.equal(retried.records.status, 'written');
-  assert.match(retried.answer, /already approved on 2026-12-16T10:00:00\.000Z\. Recorded on incident PGS-1/);
+  assert.match(retried.answer, /already approved on 16 Dec 2026, 10:00 UTC\. Recorded on incident PGS-1/);
   assert.equal(received[2].approvedBy, 'acc-1');
   assert.deepEqual(received[2].legs, received[0].legs);
 

@@ -44,7 +44,7 @@ your Mac's keychain. You do it once per machine.
 ```sh
 git switch main && git pull
 git switch -c p1/<task>                   # or switch to your existing branch and `git merge main`
-forge deploy -e p1-dev
+npm run deploy -- -e p1-dev              # builds the map; the agent is named "PharmaGuard Dev" outside production
 forge install -e p1-dev                   # first time only: choose Jira, enter your site URL
 forge install -e p1-dev --upgrade         # only when Forge says scopes changed
 ```

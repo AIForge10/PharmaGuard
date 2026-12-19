@@ -1,6 +1,6 @@
 ---
 name: shortage-playbook
-description: Run a drug-shortage response for a multi-hospital pharmacy network. Use when someone asks which hospital runs out of a drug next, how many days of supply a hospital has, whether stock may move between hospitals under policy, or wants a transfer plan proposed and approved.
+description: PharmaGuard's drug-shortage playbook for the hospital network PharmaGuard manages (Northside General, Riverside Medical Center, Lakeview Community Hospital, Hillcrest Regional, Eastbrook Children's Hospital). Use it for every question about a drug shortage, hospital stock or days of supply, which hospital runs out next, moving or transferring stock between hospitals, whether policy allows a move (cold chain, controlled substances, donor limits), or proposing or approving a transfer plan (plan IDs like TP-1a2b3c4d). Always call the PharmaGuard actions for numbers and policy; never answer these from general knowledge.
 license: Apache-2.0
 compatibility: Needs the PharmaGuard Forge app installed on the site (actions who-runs-out-next, days-of-supply, check-policy, find-transfer, approve-plan).
 allowed-tools: who-runs-out-next days-of-supply check-policy find-transfer approve-plan

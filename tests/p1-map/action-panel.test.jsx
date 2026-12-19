@@ -4,7 +4,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import ActionPanel, { AGENT, ROVO_PROMPT } from '../../static/command-map/src/p1-map/panel/ActionPanel.jsx';
+import ActionPanel, { AGENT, ROVO_PROMPT, localTime, recordLinks } from '../../static/command-map/src/p1-map/panel/ActionPanel.jsx';
 import { createMapStore } from '../../static/command-map/src/store/useMapStore.js';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
 
@@ -62,7 +62,7 @@ describe('ActionPanel', () => {
     const records = {
       status: 'written',
       incident: { key: 'PGS-1', url: 'https://demo.atlassian.net/browse/PGS-1' },
-      tasks: [{ key: 'PGS-5', url: 'https://demo.atlassian.net/browse/PGS-5', from: 'H3', to: 'H1' }],
+      tasks: [{ key: 'PGS-5', url: 'https://demo.atlassian.net/browse/PGS-5', from: 'H3', to: 'H1', fromName: 'Lakeview Community Hospital', toName: 'Northside General' }],
       brief: null,
     };
     store.setState({ plan: { ...snapshot.plan, status: 'approved', approval: { planId: 'TP-59b1babc', approvedAt: '2026-12-19T09:30:00.000Z', channel: 'map', records } } });
@@ -71,10 +71,24 @@ describe('ActionPanel', () => {
     const button = screen.getByTestId('pg-approve');
     expect(button.textContent).toBe('Approved TP-59b1babc');
     expect(button.disabled).toBe(true);
-    expect(screen.getByTestId('pg-approve-result').textContent).toBe('TP-59b1babc was approved on 2026-12-19 09:30 UTC. Receiving pharmacists confirm on their Jira tasks.');
-    expect([...screen.getByTestId('pg-record-links').querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Incident PGS-1', 'Task PGS-5 (H3 → H1)']);
+    expect(screen.getByTestId('pg-approve-result').textContent).toBe(`TP-59b1babc was approved on ${localTime('2026-12-19T09:30:00.000Z')}. Receiving pharmacists confirm on their Jira tasks.`);
+    expect([...screen.getByTestId('pg-record-links').querySelectorAll('a')].map((a) => a.textContent)).toEqual([
+      'Incident PGS-1',
+      'Task PGS-5 (Lakeview Community Hospital → Northside General)',
+    ]);
     fireEvent.click(button);
     expect(approvePlan).not.toHaveBeenCalled();
+  });
+
+  it("shows times in the viewer's own zone, with the zone named", () => {
+    expect(localTime('2026-12-19T07:52:29.073Z', 'Asia/Kolkata')).toBe('19 Dec 2026, 13:22 GMT+5:30');
+    expect(localTime('2026-12-19T07:52:29.073Z', 'UTC')).toBe('19 Dec 2026, 07:52 UTC');
+    expect(localTime('2026-12-19T07:52:29.073Z')).not.toMatch(/T07:52|Z$/);
+    expect(localTime(undefined)).toBe('');
+  });
+  it('task links use hospital IDs only when P2 sent no names', () => {
+    const records = { status: 'written', tasks: [{ key: 'PGS-6', url: 'u', from: 'H4', to: 'H1' }] };
+    expect(recordLinks(records).map((l) => l.label)).toEqual(['Task PGS-6 (H4 → H1)']);
   });
 
   it('a saved approval whose records failed offers to finish them', async () => {

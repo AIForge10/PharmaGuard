@@ -24,6 +24,7 @@ import { approvalKey } from '../../shared/storage-keys.js';
 import { planIdFor } from './plan-id.js';
 import { PENDING_WRITERS } from './record-writers.js';
 import { loadPolicies } from '../verifier/policy-source.js';
+import { formatLocalTime } from './local-time.js';
 
 // A record write still marked 'writing' after this long was cut off (Forge stops these functions well before a minute).
 const WRITE_LEASE_MS = 60_000;
@@ -79,12 +80,13 @@ async function approverProblem(checkApprover, accountId) {
   }
 }
 
-async function alreadyApproved({ key, approval, store, writers, approverCheck, now }) {
+async function alreadyApproved({ key, approval, store, writers, approverCheck, now, timeZone }) {
+  const at = (iso) => formatLocalTime(iso, timeZone);
   if (approval.status === 'superseded') {
     return {
       approved: false,
       superseded: true,
-      error: `${approval.planId} was approved on ${approval.approvedAt}, then superseded by ${approval.supersededBy} on ${approval.supersededAt}; its transfer tasks were closed. Ask for a new plan with find-transfer.`,
+      error: `${approval.planId} was approved on ${at(approval.approvedAt)}, then superseded by ${approval.supersededBy} on ${at(approval.supersededAt)}; its transfer tasks were closed. Ask for a new plan with find-transfer.`,
       approval,
       notice: SYNTHETIC_NOTICE,
     };
@@ -115,7 +117,7 @@ async function alreadyApproved({ key, approval, store, writers, approverCheck, n
     approved: true,
     alreadyApproved: true,
     networkSource,
-    answer: `${approval.planId} was already approved on ${approval.approvedAt}. ${note ? note + ' ' : ''}${networkSource}`,
+    answer: `${approval.planId} was already approved on ${at(approval.approvedAt)}. ${note ? note + ' ' : ''}${networkSource}`,
     records: approval.records,
     approval,
     notice: SYNTHETIC_NOTICE,
@@ -146,6 +148,7 @@ export async function approvePlan({
   store,
   writers = PENDING_WRITERS,
   checkApprover = async () => {}, // production passes approver-check.js
+  timeZoneOf = async () => null, // the user's time zone for the times in answers and records (local-time.js)
   load = loadPolicies,
   loadNet = loadNetwork,
   now = () => new Date().toISOString(),
@@ -157,7 +160,8 @@ export async function approvePlan({
   // The approver check only reads too; its answer is used below exactly where it was before.
   const key = approvalKey(planId);
   const approverCheck = approverProblem(checkApprover, approverAccountId);
-  const [network, policies, existing] = await Promise.all([loadNet(), load(), store.get(key)]);
+  const zone = timeZoneOf(approverAccountId).catch(() => null);
+  const [network, policies, existing, timeZone] = await Promise.all([loadNet(), load(), store.get(key), zone]);
   const input = networkInput(network);
   const verification = verifyPolicies({ ...input, pages: policies.pages });
   if (verification.problems.length) {
@@ -167,7 +171,7 @@ export async function approvePlan({
   if (plan.error) return { approved: false, error: plan.error };
   const currentId = planIdFor(input.drug.id, plan.legs);
 
-  if (existing) return alreadyApproved({ key, approval: existing, store, writers, approverCheck, now });
+  if (existing) return alreadyApproved({ key, approval: existing, store, writers, approverCheck, now, timeZone });
 
   if (planId !== currentId) {
     return { approved: false, error: `${planId} is not the current plan: stock or policy changed since it was proposed. Ask for a new plan with find-transfer and review it before approving.` };
@@ -195,6 +199,7 @@ export async function approvePlan({
     outcome: plan.outcome,
     approvedBy: approverAccountId,
     approvedAt,
+    timeZone, // the approver's, so the Jira and Confluence records show the time they approved in their own zone
     channel,
     approvalRule: rule ? { citation: rule.citation, quote: rule.quote } : null,
     blockedMovesAvoided: verification.blockedMoves
@@ -214,7 +219,7 @@ export async function approvePlan({
     await store.set(key, approval, { keyPolicy: 'FAIL_IF_EXISTS' });
   } catch (err) {
     const raced = await store.get(key);
-    if (raced) return alreadyApproved({ key, approval: raced, store, writers, approverCheck, now });
+    if (raced) return alreadyApproved({ key, approval: raced, store, writers, approverCheck, now, timeZone });
     throw err;
   }
 
@@ -223,7 +228,7 @@ export async function approvePlan({
   const legs = plan.legs.map((l) => `${l.units} units ${l.fromName} → ${l.toName}`).join('; ');
   return {
     approved: true,
-    answer: `Approved ${planId}: ${legs}. Approval recorded under ${rule?.citation ?? 'PG-TR §5.1'}; the receiving pharmacists confirm on the Jira tasks. ${network.summary} ${approval.records.message ?? ''}`.trim(),
+    answer: `Approved ${planId} on ${formatLocalTime(approvedAt, timeZone)}: ${legs}. Approval recorded under ${rule?.citation ?? 'PG-TR §5.1'}; the receiving pharmacists confirm on the Jira tasks. ${network.summary} ${approval.records.message ?? ''}`.trim(),
     planId,
     approvedAt: approval.approvedAt,
     networkSource: approval.networkSource,

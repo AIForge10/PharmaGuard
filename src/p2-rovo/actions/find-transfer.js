@@ -15,6 +15,7 @@ import { kvsStore } from '../approval/kvs-store.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
 import { HORIZON_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
+import { formatLocalTime } from '../approval/local-time.js';
 
 const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
 
@@ -27,6 +28,8 @@ async function savedApproval(getApproval, planId) {
   }
 }
 
+const nameIn = (legs, id, side) => (legs ?? []).find((l) => l[side] === id)?.[`${side}Name`] ?? id;
+
 /** What the map and Rovo may show about an approval: when, through which channel, and the records. No account ID. */
 function publicApproval(a) {
   const r = a.records ?? {};
@@ -34,13 +37,18 @@ function publicApproval(a) {
     planId: a.planId,
     status: a.status,
     approvedAt: a.approvedAt,
+    timeZone: a.timeZone ?? null, // the approver's, so times read in their zone
     channel: a.channel,
     supersededBy: a.supersededBy,
     supersededAt: a.supersededAt,
     records: {
       status: r.status ?? 'unknown',
       incident: r.incident ? { key: r.incident.key, url: r.incident.url } : null,
-      tasks: (r.tasks ?? []).map(({ key, url, from, to }) => ({ key, url, from, to })),
+      tasks: (r.tasks ?? []).map(({ key, url, from, to, fromName, toName }) => ({
+        key, url, from, to,
+        fromName: fromName ?? nameIn(a.legs, from, 'from'), // tasks saved before names were recorded
+        toName: toName ?? nameIn(a.legs, to, 'to'),
+      })),
       brief: r.brief ? { id: r.brief.id, url: r.brief.url } : null,
       message: r.message,
     },
@@ -48,7 +56,7 @@ function publicApproval(a) {
 }
 
 function approvedSentence(a) {
-  const when = `${String(a.approvedAt).slice(0, 16).replace('T', ' ')} UTC via ${CHANNEL[a.channel] ?? a.channel}`;
+  const when = `${formatLocalTime(a.approvedAt, a.timeZone)} via ${CHANNEL[a.channel] ?? a.channel}`;
   const r = a.records;
   if (r.status === 'written') {
     const tasks = r.tasks.map((t) => t.key).join(', ');

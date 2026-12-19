@@ -56,7 +56,7 @@ test('once approved, find-transfer says so with when, channel and the Jira recor
   assert.equal(r.approval.channel, 'map');
   assert.equal(r.approval.records.status, 'written');
   assert.deepEqual(r.approval.records.tasks.map((t) => t.key), ['PGS-5', 'PGS-6', 'PGS-7', 'PGS-8']);
-  assert.match(r.answer, new RegExp(`^Plan ${planId}: .* It is already approved \\(2026-12-19 09:30 UTC via the PharmaGuard map\\)\\. The receiving pharmacists confirm on the Jira tasks PGS-5, PGS-6, PGS-7, PGS-8 \\(incident PGS-1\\)`));
+  assert.match(r.answer, new RegExp(`^Plan ${planId}: .* It is already approved \\(19 Dec 2026, 09:30 UTC via the PharmaGuard map\\)\\. The receiving pharmacists confirm on the Jira tasks PGS-5, PGS-6, PGS-7, PGS-8 \\(incident PGS-1\\)`));
   assert.doesNotMatch(r.answer, /Proposed|not yet approved|must approve/);
   assert.doesNotMatch(JSON.stringify(r), /acc-secret/, 'the approver account ID is personal data and stays in storage');
 
@@ -73,7 +73,7 @@ test("an approval whose records weren't written says so and that approving again
   const r = await findTransfer({}, undefined, lookIn(store));
   assert.equal(r.status, 'approved');
   assert.equal(r.approval.records.status, 'failed');
-  assert.match(r.answer, /already approved \(2026-12-19 09:30 UTC via Rovo\), but its Jira records are not written yet .*Approving it again finishes them\./);
+  assert.match(r.answer, /already approved \(19 Dec 2026, 09:30 UTC via Rovo\), but its Jira records are not written yet .*Approving it again finishes them\./);
 });
 
 test("when storage can't be read, the plan is shown as proposed without claiming it isn't approved", async () => {
