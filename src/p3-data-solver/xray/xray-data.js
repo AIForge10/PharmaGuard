@@ -1,6 +1,40 @@
 // Owner: P3 · data and solver
 // X-ray trace: given any number the user clicks on the map, return the inputs and sources that produced it.
 // Keeps the lookup cheap and purely in-memory on the plan/DoS objects P3 already computes.
+//
+// Context can be either live objects (`plan`, `dos`, `verification`) or a frozen solver-inputs
+// snapshot (`solverInputs`, built by src/p3-data-solver/xray/solver-inputs.js). The panel will
+// typically fetch the snapshot from `p3:solver-inputs:<planId>` and pass it as `solverInputs`.
+
+function unpack(ctx) {
+  if (!ctx?.solverInputs) return ctx;
+  const si = ctx.solverInputs;
+  return {
+    ...ctx,
+    plan: ctx.plan ?? {
+      planner: si.planner,
+      caseSize: si.caseSize,
+      safetyStockDays: si.safetyStockDays,
+      legs: si.plan?.legs,
+      objective: si.plan?.objective,
+    },
+    verification: ctx.verification ?? {
+      parameters: si.parameters,
+      donorLimits: si.donorLimits,
+      blockedMoves: si.blockedMoves,
+    },
+    dos: ctx.dos ?? (si.hospitals ? {
+      drugId: si.drugId,
+      rows: si.hospitals.map((h) => ({
+        hospitalId: h.hospitalId,
+        days: h.daysOfSupply,
+        stockUnits: h.stockUnits,
+        dailyUseUnits: h.dailyUseUnits,
+        source: { kind: 'solver-input', id: `dos:${h.hospitalId}:${si.drugId}`, formula: 'stockUnits / dailyUseUnits' },
+      })),
+    } : undefined),
+  };
+}
 
 /**
  * @param {{
@@ -14,9 +48,11 @@
  *   dos?:  any,          // days-of-supply.schema.json
  *   verification?: any,  // blocked-move.schema.json
  *   shortage?: any,      // shortage.schema.json
- * }} ctx
+ *   solverInputs?: any,  // solver-inputs.schema.json (preferred when the plan is from storage)
+ * }} rawCtx
  */
-export function traceNumber(ref, ctx) {
+export function traceNumber(ref, rawCtx) {
+  const ctx = unpack(rawCtx);
   switch (ref.kind) {
     case 'days-of-supply': {
       const row = ctx.dos?.rows?.find((r) => r.hospitalId === ref.hospitalId);

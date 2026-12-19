@@ -1,6 +1,14 @@
 // Owner: P3 · data and solver
 // Pure days-of-supply model: no I/O, no Forge APIs, trivially testable.
-// Status thresholds (plan §Data, §The command map): green ≥ safetyStockDays, amber between 0 and safety, red = 0 (or stockUnits = 0).
+//
+// Status thresholds (agreed Dec 18 with P2 + P4, replaces earlier P3 draft):
+//   red    days < safetyStockDays            (below the safety floor: already at risk)
+//   amber  safetyStockDays ≤ days < 2× it    (within one safety-stock window of failing)
+//   green  days ≥ 2× safetyStockDays         (comfortable)
+//
+// The agent (P2), the JSM incident (P4) and the map (P1) all use this rule, so Riverside at
+// 1.5 days with a safety floor of 3 days is red everywhere, not amber on one surface and red
+// on another.
 
 export function daysOfSupply(stockUnits, dailyUseUnits) {
   if (dailyUseUnits <= 0) throw new Error('dailyUseUnits must be > 0');
@@ -9,8 +17,8 @@ export function daysOfSupply(stockUnits, dailyUseUnits) {
 }
 
 export function statusFor(days, safetyStockDays) {
-  if (days <= 0) return 'red';
-  if (days < safetyStockDays) return 'amber';
+  if (days < safetyStockDays) return 'red';
+  if (days < 2 * safetyStockDays) return 'amber';
   return 'green';
 }
 
@@ -18,31 +26,53 @@ export function round1(n) {
   return Math.round(n * 10) / 10;
 }
 
+// Read a stock row for (hospitalId, drugId) from either P4's seed shape
+// (`inventory.stock[]` filtered by drugId) or P3's earlier draft shape
+// (`inventory.rows[]`, pre-filtered). Returns null when not found.
+function stockRow(inventory, hospitalId) {
+  if (Array.isArray(inventory?.stock)) {
+    const drugId = inventory.drugId;
+    return inventory.stock.find((s) => s.hospitalId === hospitalId && (!drugId || s.drugId === drugId)) ?? null;
+  }
+  if (Array.isArray(inventory?.rows)) {
+    return inventory.rows.find((r) => r.hospitalId === hospitalId) ?? null;
+  }
+  return null;
+}
+
+// Hospital id/name accessor: P4's seed uses `id`/`name`; our earlier draft used `hospitalId`/`hospitalName`.
+const hospId   = (h) => h?.id ?? h?.hospitalId;
+const hospName = (h, fallback) => h?.name ?? h?.hospitalName ?? fallback;
+
 // Produce the per-hospital rows that match days-of-supply.schema.json.
-// Inputs: network ({ safetyStockDays, hospitals }), inventory ({ drugId, rows }).
-// Each row carries a `source.id` that the X-ray can trace back.
-export function perHospital({ network, inventory, asOf = new Date().toISOString() }) {
+// Accepts both shapes:
+//   P4 seed:   { safetyStockDays, hospitals: [{ id, name, ...}] } + { drugId, stock: [{ hospitalId, drugId, stockUnits, dailyUseUnits }] }
+//   P3 draft:  { safetyStockDays, hospitals: [{ hospitalId, hospitalName }] } + { drugId, rows: [{ hospitalId, stockUnits, dailyUseUnits }] }
+// drugId can also be passed explicitly; takes precedence over inventory.drugId when both are present.
+export function perHospital({ network, inventory, drugId, asOf = new Date().toISOString() }) {
   const safetyStockDays = network.safetyStockDays;
-  const invByHospital = new Map(inventory.rows.map((r) => [r.hospitalId, r]));
+  const resolvedDrugId = drugId ?? inventory?.drugId;
+  const inv = resolvedDrugId ? { ...inventory, drugId: resolvedDrugId } : inventory;
 
   const rows = network.hospitals.map((h) => {
-    const inv = invByHospital.get(h.hospitalId);
-    if (!inv) return null;
-    const days = round1(daysOfSupply(inv.stockUnits, inv.dailyUseUnits));
+    const id = hospId(h);
+    const srow = stockRow(inv, id);
+    if (!srow) return null;
+    const days = round1(daysOfSupply(srow.stockUnits, srow.dailyUseUnits));
     return {
-      hospitalId: h.hospitalId,
-      hospitalName: h.hospitalName ?? inv.hospitalName,
-      stockUnits: inv.stockUnits,
-      dailyUseUnits: inv.dailyUseUnits,
+      hospitalId: id,
+      hospitalName: hospName(h, srow.hospitalName),
+      stockUnits: srow.stockUnits,
+      dailyUseUnits: srow.dailyUseUnits,
       days,
       status: statusFor(days, safetyStockDays),
       source: {
         kind: 'solver-input',
-        id: `dos:${h.hospitalId}:${inventory.drugId}`,
+        id: `dos:${id}:${resolvedDrugId}`,
         formula: 'stockUnits / dailyUseUnits',
       },
     };
   }).filter(Boolean);
 
-  return { drugId: inventory.drugId, safetyStockDays, asOf, rows };
+  return { drugId: resolvedDrugId, safetyStockDays, asOf, rows };
 }

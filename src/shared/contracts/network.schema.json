@@ -1,26 +1,25 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/network.schema.json",
-  "title": "Hospital network (synthetic)",
-  "description": "Hospitals, depot and inter-hospital routes. Written by P4's seed into Forge storage key p4:network, read by P1 (map) and P3 (solver, DoS). The spike (src/p2-rovo/spike/demo-network.js) emits the same shape for pre-seed use.",
+  "title": "Hospital network (synthetic, seed shape)",
+  "description": "Hospitals, depot, suppliers and routes. Produced by P4's seed (`data/seed/network.json`) and stored under `p4:network` as `{ network, inventory, seededAt }`. Shape agreed Dec 18 (P3+P4): hospital/depot/supplier nodes all use `id`/`name`/`pos.{x,z}`. The spike (`src/p2-rovo/spike/demo-network.js`) emits the same shape.",
   "type": "object",
-  "required": ["source", "hospitals", "routes", "safetyStockDays"],
+  "required": ["version", "safetyStockDays", "hospitals", "routes"],
   "properties": {
-    "source": { "type": "string", "description": "Where this network came from, e.g. 'p4:network (seed v1)' or the spike notice." },
-    "synthetic": { "type": "boolean", "const": true },
+    "version":      { "type": "integer", "minimum": 1 },
+    "synthetic":    { "type": "boolean", "const": true },
+    "networkName":  { "type": "string" },
+    "source":       { "type": "string" },
     "safetyStockDays": { "type": "number", "minimum": 0 },
+
     "hospitals": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["hospitalId", "hospitalName"],
-        "properties": {
-          "hospitalId": { "type": "string", "examples": ["H1"] },
-          "hospitalName": { "type": "string" },
-          "lat": { "type": "number" },
-          "lng": { "type": "number" }
-        }
-      }
+      "items": { "$ref": "#/$defs/hospitalNode" }
+    },
+    "depot": { "$ref": "#/$defs/depotOrSupplierNode" },
+    "suppliers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/depotOrSupplierNode" }
     },
     "routes": {
       "type": "array",
@@ -28,12 +27,41 @@
         "type": "object",
         "required": ["from", "to", "transitHours", "vehicle"],
         "properties": {
-          "from": { "type": "string" },
-          "to":   { "type": "string" },
+          "from":         { "type": "string" },
+          "to":           { "type": "string" },
           "transitHours": { "type": "number", "minimum": 0 },
-          "vehicle": { "enum": ["tc-van", "standard-courier", "unknown"] },
-          "bothWays": { "type": "boolean" }
+          "vehicle":      { "enum": ["tc-van", "standard-courier", "unknown"] },
+          "bothWays":     { "type": "boolean" }
         }
+      }
+    }
+  },
+
+  "$defs": {
+    "pos": {
+      "type": "object",
+      "required": ["x", "z"],
+      "properties": { "x": { "type": "number" }, "z": { "type": "number" } }
+    },
+    "hospitalNode": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id":   { "type": "string", "examples": ["H1"] },
+        "name": { "type": "string" },
+        "type": { "const": "hospital" },
+        "beds": { "type": "integer", "minimum": 0 },
+        "pos":  { "$ref": "#/$defs/pos" }
+      }
+    },
+    "depotOrSupplierNode": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id":   { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "enum": ["depot", "supplier"] },
+        "pos":  { "$ref": "#/$defs/pos" }
       }
     }
   }
