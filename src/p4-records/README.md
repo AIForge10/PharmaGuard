@@ -12,6 +12,7 @@ Branch prefix: `p4/`.
 | `seed/seed-network.js` → `resolveSite()` | Finds PGS / PGPOL from seed state or on the site by key (works from either installation) | ✅ |
 | `permissions.js` | Permission checks before writing as the app (seed: admin; approve and trigger: PGS access) | ✅ |
 | `jira/transfer-tasks.js` | One Jira task per approved leg, linked to the incident; comment on the incident | ✅ |
+| `jira/earlier-plans.js` | Before an approval: what is already on the drug's incident. Supersedes an earlier plan with no transfer done (closes its tasks), blocks while one is partly carried out | ✅ |
 | `confluence/incident-brief.js` | Confluence incident brief for an approved plan | ✅ |
 | `record-approved-plan.js` | `recordApprovedPlan(approval)`: the P2 → P4 hand-off. Saves progress, so retries never duplicate | ✅ |
 | `handlers.js` | Forge entry points: `recordApprovedPlan`, `P4_WRITERS`, `P4_RESOLVER_FUNCTIONS`, `p4DevWebtrigger` | ✅ |

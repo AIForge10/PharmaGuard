@@ -8,6 +8,15 @@ button (P1). A pharmacist approves a **plan ID** (`TP-xxxxxxxx`) that `find-tran
 3. Check that the user may approve: they need Jira access to create, link and comment on issues in the shortage project
    (P4's `permissions.js`). If not, or if the site isn't seeded or Jira can't answer, refuse and save nothing, so the
    plan stays open for a pharmacist who has access.
+3b. Ask P4 what is already on the drug's open shortage incident (`writers.checkEarlierPlans`, P4's
+   `jira/earlier-plans.js`, read from Jira so both installations and older tasks count):
+   - an earlier plan with **some** tasks done and some open: refuse (stock has partly moved under it);
+   - open tasks of **this** plan (approved from the other installation): refuse;
+   - an earlier plan with **no** task done: it is superseded. The approval saves `supersedes`, and P4 comments on and
+     closes those tasks before it creates the new ones, notes it on the incident and new brief, and puts a
+     "Superseded" banner on the old brief. This installation's approval of the old plan gets `status: 'superseded'`.
+   - an earlier plan with every task done: finished, nothing to do.
+   If Jira can't answer, refuse: never approve without knowing. One incident never carries two live plans.
 4. Save the approval once in Forge storage (`approval:<planId>`, `FAIL_IF_EXISTS`), so two clicks can't approve
    twice. The approving user always comes from Forge's `context`, never from the inputs.
 5. Hand the saved approval to P4's writers and store what they return under `records`.
@@ -50,8 +59,11 @@ then swap `PENDING_WRITERS` in `record-writers.js` for it. If it throws, the app
   approvedBy: '<Atlassian accountId>', approvedAt: '<ISO time>', channel: 'rovo' | 'map',
   approvalRule: { citation: 'PG-TR §5.1', quote },
   blockedMovesAvoided: [{ from, to, citation, reason }],
+  supersedes: { planIds: ['TP-…'], tasks: [{ key, id, planId }] } | null,   // earlier plan(s) this one replaced
   planner: '<which planner made the plan>',
-  records: { status: 'writing' | 'waiting-for-p4' | 'written' | 'failed', ...whatever P4 returns }
+  records: { status: 'writing' | 'waiting-for-p4' | 'written' | 'failed', ...whatever P4 returns },
+  // set later on the old plan's record when a newer plan supersedes it:
+  status: 'superseded', supersededBy: 'TP-…', supersededAt: '<ISO time>'
 }
 ```
 

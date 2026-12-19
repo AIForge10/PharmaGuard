@@ -3,17 +3,21 @@
 // (src/p2-rovo/approval/README.md). It saves progress after each record so a retry never duplicates anything:
 //   0. checks the approver may create, link and comment on issues in the shortage project
 //   1. the JSM shortage incident for the drug (reuses the open one)
-//   2. one Jira task per leg (created at the same time)
-//   3. at the same time: links each task to the incident, a comment on the incident listing the plan and tasks, and
-//      the Confluence incident brief
+//   2. if the approval supersedes an earlier plan (approval.supersedes, from findEarlierPlans), closes that plan's open
+//      tasks with a comment, so stock never moves under two plans (jira/earlier-plans.js)
+//   3. one Jira task per leg (created at the same time)
+//   4. at the same time: links each task to the incident, a comment on the incident listing the plan and tasks, the
+//      Confluence incident brief, and a "superseded" banner on the earlier plan's brief
 // Rovo actions should finish in about 10 s, so steps that don't depend on each other run together (issue #64). Each
 // step's time goes to the log as one "[pharmaguard-records]" line.
-// Returns { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null, message }.
+// Returns { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null,
+//           superseded: { planIds, closed, notClosed } | null, message }.
 // brief is null when PharmaGuard can't reach Confluence on the site.
 import { P4_KEYS } from '../shared/storage-keys.js';
 import { ensureShortageIncident } from './jsm/shortage-incident.js';
 import { commentOnIncident, createTransferTasks, linkTransferTasks } from './jira/transfer-tasks.js';
-import { writeIncidentBrief } from './confluence/incident-brief.js';
+import { markBriefSuperseded, writeIncidentBrief } from './confluence/incident-brief.js';
+import { supersedeEarlierPlans } from './jira/earlier-plans.js';
 import { resolveSite } from './seed/seed-network.js';
 import { issueUrl, siteBaseUrl } from './site.js';
 import { requireApproverAccess } from './permissions.js';
@@ -79,6 +83,13 @@ export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = conso
     const incident = { ...progress.incident, url: issueUrl(base, progress.incident.key) };
     lap('incident');
 
+    // Before the new tasks exist, so the old plan's tasks are closed first.
+    if (approval.supersedes?.tasks?.length && !progress.superseded) {
+      progress.superseded = await supersedeEarlierPlans({ client, approval, incidentKey: incident.key });
+      await save();
+      lap(`closed ${progress.superseded.closed.length} superseded task(s)`);
+    }
+
     progress.tasks = await createTransferTasks({
       client,
       approval,
@@ -97,7 +108,7 @@ export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = conso
     const steps = [linkTransferTasks({ client, tasks: progress.tasks, incident, save })];
     if (!progress.commented) {
       steps.push(
-        commentOnIncident({ client, approval, incident, tasks: progress.tasks }).then(() => {
+        commentOnIncident({ client, approval, incident, tasks: progress.tasks, superseded: progress.superseded }).then(() => {
           progress.commented = true;
           return save();
         })
@@ -112,22 +123,45 @@ export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = conso
         })
       );
     }
+    // The earlier plan's brief gets a "superseded" banner. Best effort: the closed tasks are what stop stock moving.
+    if (progress.superseded?.planIds?.length && seed.space && !progress.oldBriefsMarked) {
+      steps.push(
+        Promise.all(progress.superseded.planIds.map((planId) => markBriefSuperseded({ client, seed, approval, incident, planId })))
+          .then(() => {
+            progress.oldBriefsMarked = true;
+            return save();
+          })
+          .catch(() => {})
+      );
+    }
     await settleAll(steps);
     lap('links, comment and brief');
 
     const unlinked = progress.tasks.filter((t) => !t.linked).map((t) => t.key);
     const taskKeys = progress.tasks.map((t) => t.key).join(', ');
+    const sup = progress.superseded ?? null;
     return {
       status: 'written',
       incident: { key: incident.key, url: incident.url },
       tasks: progress.tasks.map(({ key: k, url, from, to }) => ({ key: k, url, from, to })),
       brief: progress.brief ? { id: progress.brief.id, url: progress.brief.url } : null,
+      superseded: sup,
       message:
         `Recorded on incident ${incident.key}: transfer tasks ${taskKeys}` +
         (progress.brief
           ? ' and a Confluence incident brief.'
           : '. No Confluence incident brief: the Confluence policy space is unavailable to PharmaGuard.') +
+        (sup ? supersededMessage(sup) : '') +
         (unlinked.length ? ` Could not link ${unlinked.join(', ')} to the incident; link them by hand.` : ''),
     };
   }
+}
+
+function supersededMessage({ planIds, closed, notClosed }) {
+  const plans = planIds.length ? planIds.join(', ') : 'the earlier plan';
+  let m = closed.length ? ` Superseded ${plans}: closed its transfer tasks ${closed.join(', ')}.` : ` Superseded ${plans}.`;
+  if (notClosed.length) {
+    m += ` Could not close ${notClosed.map((t) => t.key).join(', ')} (${notClosed[0].error}); close ${notClosed.length === 1 ? 'it' : 'them'} by hand so no stock moves under the old plan.`;
+  }
+  return m;
 }

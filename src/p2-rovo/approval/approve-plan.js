@@ -4,8 +4,13 @@
 //   1. recompute the current plan; refuse if its ID differs from the one the pharmacist reviewed
 //   2. re-check every leg against the Policy Verifier (never approve a blocked move or a donor below its floor)
 //   3. check the user may approve (approver-check.js); if not, save nothing, so the plan stays open for someone who may
+//   3b. ask P4 what is already on the drug's shortage incident (writers.checkEarlierPlans): refuse while an earlier plan
+//       is partly carried out or this plan's tasks are already open; an earlier plan with no transfer done yet is
+//       superseded (approval.supersedes) and P4 closes its tasks before writing the new ones. One incident never
+//       carries two live plans, so confirming every open task can't move stock twice.
 //   4. save the approval once (FAIL_IF_EXISTS): who approved, when, through which channel, with citations
-//   5. hand the approval to P4's record writers; their result is stored with the approval
+//   5. hand the approval to P4's record writers; their result is stored with the approval. Approvals of the superseded
+//      plans saved in this installation are marked status 'superseded'.
 // Approving an already approved plan never changes who approved it or when. If its records were not written (a writer
 // failed, the site wasn't seeded yet, the function timed out), it checks this user too, then runs step 5 again with the saved
 // approval. A Jira-only approval can also fill in a missing brief after Confluence becomes available.
@@ -32,6 +37,36 @@ async function writeRecords({ key, approval, store, writers, previousRecords }) 
       : { status: 'failed', message: `Approval saved, but writing the records failed: ${err.message}` };
   }
   await store.set(key, approval, { keyPolicy: 'OVERRIDE' });
+  if (approval.records?.superseded) await markSuperseded({ store, approval });
+}
+
+/** Marks this installation's approvals of the plans the new approval replaced. Best effort: Jira is the record. */
+async function markSuperseded({ store, approval }) {
+  await Promise.all(
+    (approval.supersedes?.planIds ?? []).map(async (planId) => {
+      try {
+        const old = await store.get(approvalKey(planId));
+        if (!old || old.status === 'superseded') return;
+        await store.set(
+          approvalKey(planId),
+          { ...old, status: 'superseded', supersededBy: approval.planId, supersededAt: approval.approvedAt },
+          { keyPolicy: 'OVERRIDE' }
+        );
+      } catch {
+        // the old plan's Jira tasks are closed either way
+      }
+    })
+  );
+}
+
+/** What is already on the drug's shortage incident (P4). Writers without the check (tests, PENDING_WRITERS) find nothing. */
+async function earlierPlans(writers, drugId, planId) {
+  if (typeof writers.checkEarlierPlans !== 'function') return { blocked: null, supersede: null };
+  try {
+    return await writers.checkEarlierPlans({ drugId, planId });
+  } catch (err) {
+    return { error: err.message };
+  }
 }
 
 /** Why this user may not approve, or null when they may. */
@@ -45,6 +80,15 @@ async function approverProblem(checkApprover, accountId) {
 }
 
 async function alreadyApproved({ key, approval, store, writers, approverCheck, now }) {
+  if (approval.status === 'superseded') {
+    return {
+      approved: false,
+      superseded: true,
+      error: `${approval.planId} was approved on ${approval.approvedAt}, then superseded by ${approval.supersededBy} on ${approval.supersededAt}; its transfer tasks were closed. Ask for a new plan with find-transfer.`,
+      approval,
+      notice: SYNTHETIC_NOTICE,
+    };
+  }
   const { status, startedAt } = approval.records ?? {};
   const retryAt = now();
   const inProgress = status === 'writing' && Date.parse(retryAt) - Date.parse(startedAt) < WRITE_LEASE_MS;
@@ -132,8 +176,13 @@ export async function approvePlan({
   const violations = policyViolations(plan.legs, verification);
   if (violations.length) return { approved: false, error: `Refusing to approve: ${violations.join(' ')}` };
 
-  const problem = await approverCheck;
+  // The earlier-plan check reads Jira only; it runs while the approver check finishes.
+  const [problem, earlier] = await Promise.all([approverCheck, earlierPlans(writers, input.drug.id, planId)]);
   if (problem) return { approved: false, error: `Nothing was approved. ${problem}` };
+  if (earlier.error) {
+    return { approved: false, error: `Nothing was approved: PharmaGuard could not check whether an earlier plan is still open on the shortage incident (${earlier.error}). Try again.` };
+  }
+  if (earlier.blocked) return { approved: false, error: `Nothing was approved. ${earlier.blocked}` };
 
   const rule = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const approvedAt = now();
@@ -154,6 +203,7 @@ export async function approvePlan({
     planner: plan.planner,
     networkSource: network.summary,
     policySources: policies.sources.map(({ policyId, from, source }) => ({ policyId, from, source })),
+    supersedes: earlier.supersede ?? null,
     records: { status: 'writing', startedAt: approvedAt },
   };
 

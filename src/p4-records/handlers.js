@@ -8,6 +8,7 @@ import { P4_KEYS } from '../shared/storage-keys.js';
 import { forgeClient, kvStore } from './forge-client.js';
 import { runSeed, getSeedState, resetSeedState } from './seed/seed-network.js';
 import { makeRecordApprovedPlan } from './record-approved-plan.js';
+import { findEarlierPlans } from './jira/earlier-plans.js';
 import { triggerShortage as runTrigger } from './jsm/trigger-shortage.js';
 import { AGENT_EVENTS, withAgentEvent } from './realtime/agent-events.js';
 import { AGENT_EVENTS_CHANNEL, makeRecentEvents } from './realtime/publish-event.js';
@@ -17,8 +18,11 @@ const fail = (err) => ({ ok: false, error: err?.message ?? String(err) });
 
 export const recordApprovedPlan = (approval) => makeRecordApprovedPlan({ client: forgeClient({ allowUser: true }), kv: kvStore })(approval);
 
+/** Before a new approval is saved: is an earlier plan still live on the drug's incident? (jira/earlier-plans.js) */
+export const checkEarlierPlans = ({ drugId, planId }) => findEarlierPlans({ client: forgeClient({ allowUser: true }), kv: kvStore, drugId, planId });
+
 /** For src/p2-rovo/approval/record-writers.js: `export { P4_WRITERS as PENDING_WRITERS }` or pass as `writers`. */
-export const P4_WRITERS = { recordApprovedPlan };
+export const P4_WRITERS = { recordApprovedPlan, checkEarlierPlans };
 
 export async function seedDemo({ context }) {
   try {

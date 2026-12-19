@@ -2,7 +2,8 @@
 // Writes the Confluence incident brief for an approved plan (PG-TR §5.3), under "PharmaGuard Incident Briefs" in the
 // seeded space. Re-running for the same plan finds the existing page instead of making a second one.
 import { BRIEF_PARENT_TITLE } from '../config.js';
-import { ensurePage } from '../seed/seed-network.js';
+import { ensurePage, findPage } from '../seed/seed-network.js';
+import { expectOk } from '../http.js';
 import { pageUrl } from '../site.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -32,6 +33,7 @@ export function briefStorage({ approval, incident, tasks }) {
     '</ac:rich-text-body></ac:structured-macro>',
     `<p><strong>Incident:</strong> ${a(incident.url, incident.key)} · <strong>Plan:</strong> ${esc(approval.planId)} · <strong>Drug:</strong> ${esc(approval.drugName)}</p>`,
     `<p><strong>Approved by</strong> ${approver} via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${esc(approval.approvedAt)}.</p>`,
+    supersedesHtml(approval.supersedes),
     '<h2>Transfers</h2>',
     tableHtml(['Route', 'Bags', 'Transit', 'Vehicle', 'Jira task'], legs),
     '<h2>Days of supply: do nothing vs plan</h2>',
@@ -42,6 +44,43 @@ export function briefStorage({ approval, incident, tasks }) {
     approval.approvalRule ? `<p><strong>${esc(approval.approvalRule.citation)}:</strong> ${esc(approval.approvalRule.quote)}</p>` : '<p>PG-TR §5.1</p>',
     `<p><em>Planner: ${esc(approval.planner ?? 'unknown')}</em></p>`,
   ].join('');
+}
+
+function supersedesHtml(supersedes) {
+  if (!supersedes?.planIds?.length) return '';
+  const keys = (supersedes.tasks ?? []).map((t) => t.key).join(', ');
+  return `<p><strong>Supersedes:</strong> ${esc(supersedes.planIds.join(', '))}${keys ? `. Its open transfer tasks (${esc(keys)}) were closed, so stock moves only once.` : '.'}</p>`;
+}
+
+/**
+ * Puts a "superseded" banner at the top of an earlier plan's brief on the same incident. Re-running is harmless: a
+ * page that already has the banner is left alone. Returns false when there is no such brief.
+ */
+export async function markBriefSuperseded({ client, seed, approval, incident, planId }) {
+  const found = await findPage(client, { spaceId: seed.space.id, title: briefTitle({ ...approval, planId }, incident) });
+  if (!found) return false;
+  const page = expectOk(await client.confluence(client.route`/wiki/api/v2/pages/${found.id}?body-format=storage`), `Read brief ${found.id}`);
+  const value = page.body?.storage?.value ?? '';
+  const said = `Plan ${esc(planId)} was replaced by plan`;
+  if (value.includes(said)) return true; // Confluence drops HTML comments, so look for the banner text itself
+  const banner =
+    `<ac:structured-macro ac:name="warning"><ac:parameter ac:name="title">Superseded</ac:parameter><ac:rich-text-body>` +
+    `<p>${said} ${esc(approval.planId)}, approved at ${esc(approval.approvedAt)}. ` +
+    `Its transfer tasks were closed before any stock moved. See the brief for ${esc(approval.planId)}.</p></ac:rich-text-body></ac:structured-macro>`;
+  expectOk(
+    await client.confluence(client.route`/wiki/api/v2/pages/${found.id}`, {
+      method: 'PUT',
+      body: {
+        id: String(found.id),
+        status: 'current',
+        title: page.title,
+        body: { representation: 'storage', value: banner + value },
+        version: { number: (page.version?.number ?? 1) + 1, message: `Superseded by ${approval.planId}` },
+      },
+    }),
+    `Mark brief ${found.id} superseded`
+  );
+  return true;
 }
 
 export async function writeIncidentBrief({ client, seed, base, approval, incident, tasks }) {
