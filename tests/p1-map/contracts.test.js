@@ -143,8 +143,8 @@ describe('agent event (Realtime)', () => {
     at: '2026-12-16T09:30:00Z',
     actor: 'optimizer',
     kind: 'plan.proposed',
-    planId: 'TP-575a6d66',
-    subject: 'Proposed TP-575a6d66: 3 transfers.',
+    planId: 'TP-59b1babc',
+    subject: 'Proposed TP-59b1babc: 3 transfers.',
     source: 'p2-rovo/actions/find-transfer',
   };
   it('a hand-written example validates', () => expectValid('agent-event.schema.json', valid));

@@ -19,23 +19,23 @@ const storeWithPlan = () => {
 describe('ActionPanel', () => {
   it('shows the plan id on the Approve button', () => {
     render(<ActionPanel store={storeWithPlan()} api={{ mode: 'mock', approvePlan: vi.fn() }} />);
-    expect(screen.getByTestId('pg-approve').textContent).toBe('Approve TP-575a6d66');
+    expect(screen.getByTestId('pg-approve').textContent).toBe('Approve TP-59b1babc');
   });
 
   it('approves the exact plan id once, even on a double click', async () => {
-    const approvePlan = vi.fn().mockResolvedValue({ approved: true, answer: 'Approved TP-575a6d66: 84 units…' });
+    const approvePlan = vi.fn().mockResolvedValue({ approved: true, answer: 'Approved TP-59b1babc: 84 units…' });
     render(<ActionPanel store={storeWithPlan()} api={{ mode: 'mock', approvePlan }} />);
     const button = screen.getByTestId('pg-approve');
     fireEvent.click(button);
     fireEvent.click(button);
-    await waitFor(() => expect(screen.getByTestId('pg-approve-result').textContent).toContain('Approved TP-575a6d66'));
+    await waitFor(() => expect(screen.getByTestId('pg-approve-result').textContent).toContain('Approved TP-59b1babc'));
     expect(approvePlan).toHaveBeenCalledTimes(1);
-    expect(approvePlan).toHaveBeenCalledWith('TP-575a6d66');
+    expect(approvePlan).toHaveBeenCalledWith('TP-59b1babc');
     expect(button.disabled).toBe(true);
   });
 
   it('shows the backend error and lets the user retry', async () => {
-    const approvePlan = vi.fn().mockResolvedValue({ approved: false, error: 'TP-575a6d66 is not the current plan' });
+    const approvePlan = vi.fn().mockResolvedValue({ approved: false, error: 'TP-59b1babc is not the current plan' });
     render(<ActionPanel store={storeWithPlan()} api={{ mode: 'live', approvePlan }} />);
     fireEvent.click(screen.getByTestId('pg-approve'));
     await waitFor(() => expect(screen.getByTestId('pg-approve-result').textContent).toContain('not the current plan'));
@@ -65,13 +65,13 @@ describe('ActionPanel', () => {
       tasks: [{ key: 'PGS-5', url: 'https://demo.atlassian.net/browse/PGS-5', from: 'H3', to: 'H1' }],
       brief: null,
     };
-    store.setState({ plan: { ...snapshot.plan, status: 'approved', approval: { planId: 'TP-575a6d66', approvedAt: '2026-12-19T09:30:00.000Z', channel: 'map', records } } });
+    store.setState({ plan: { ...snapshot.plan, status: 'approved', approval: { planId: 'TP-59b1babc', approvedAt: '2026-12-19T09:30:00.000Z', channel: 'map', records } } });
     const approvePlan = vi.fn();
     render(<ActionPanel store={store} api={{ mode: 'live', approvePlan }} />);
     const button = screen.getByTestId('pg-approve');
-    expect(button.textContent).toBe('Approved TP-575a6d66');
+    expect(button.textContent).toBe('Approved TP-59b1babc');
     expect(button.disabled).toBe(true);
-    expect(screen.getByTestId('pg-approve-result').textContent).toBe('TP-575a6d66 was approved on 2026-12-19 09:30 UTC. Receiving pharmacists confirm on their Jira tasks.');
+    expect(screen.getByTestId('pg-approve-result').textContent).toBe('TP-59b1babc was approved on 2026-12-19 09:30 UTC. Receiving pharmacists confirm on their Jira tasks.');
     expect([...screen.getByTestId('pg-record-links').querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Incident PGS-1', 'Task PGS-5 (H3 → H1)']);
     fireEvent.click(button);
     expect(approvePlan).not.toHaveBeenCalled();
@@ -79,27 +79,27 @@ describe('ActionPanel', () => {
 
   it('a saved approval whose records failed offers to finish them', async () => {
     const store = storeWithPlan();
-    store.setState({ plan: { ...snapshot.plan, status: 'approved', approval: { planId: 'TP-575a6d66', approvedAt: '2026-12-19T09:30:00.000Z', records: { status: 'failed' } } } });
-    const approvePlan = vi.fn().mockResolvedValue({ approved: true, alreadyApproved: true, answer: 'TP-575a6d66 was already approved…', records: { status: 'written', tasks: [] } });
+    store.setState({ plan: { ...snapshot.plan, status: 'approved', approval: { planId: 'TP-59b1babc', approvedAt: '2026-12-19T09:30:00.000Z', records: { status: 'failed' } } } });
+    const approvePlan = vi.fn().mockResolvedValue({ approved: true, alreadyApproved: true, answer: 'TP-59b1babc was already approved…', records: { status: 'written', tasks: [] } });
     render(<ActionPanel store={store} api={{ mode: 'live', approvePlan }} />);
     const button = screen.getByTestId('pg-approve');
-    expect(button.textContent).toBe('Finish records for TP-575a6d66');
+    expect(button.textContent).toBe('Finish records for TP-59b1babc');
     expect(button.disabled).toBe(false);
     expect(screen.getByTestId('pg-approve-result').textContent).toContain('not written yet');
     fireEvent.click(button);
-    await waitFor(() => expect(button.textContent).toBe('Approved TP-575a6d66'));
-    expect(approvePlan).toHaveBeenCalledWith('TP-575a6d66');
+    await waitFor(() => expect(button.textContent).toBe('Approved TP-59b1babc'));
+    expect(approvePlan).toHaveBeenCalledWith('TP-59b1babc');
   });
 
   it('after a click, the plan in the store is approved, so the approval section and banner change at once', async () => {
     const store = storeWithPlan();
     const records = { status: 'written', tasks: [] };
-    const approvePlan = vi.fn().mockResolvedValue({ approved: true, answer: 'Approved TP-575a6d66', approvedAt: '2026-12-19T09:30:00.000Z', records });
+    const approvePlan = vi.fn().mockResolvedValue({ approved: true, answer: 'Approved TP-59b1babc', approvedAt: '2026-12-19T09:30:00.000Z', records });
     render(<ActionPanel store={store} api={{ mode: 'mock', approvePlan }} />);
     expect(store.getState().plan.status).toBe('proposed');
     fireEvent.click(screen.getByTestId('pg-approve'));
     await waitFor(() => expect(store.getState().plan.status).toBe('approved'));
-    expect(store.getState().plan.approval).toMatchObject({ planId: 'TP-575a6d66', approvedAt: '2026-12-19T09:30:00.000Z', records });
-    expect(screen.getByTestId('pg-approve-result').textContent).toBe('Approved TP-575a6d66');
+    expect(store.getState().plan.approval).toMatchObject({ planId: 'TP-59b1babc', approvedAt: '2026-12-19T09:30:00.000Z', records });
+    expect(screen.getByTestId('pg-approve-result').textContent).toBe('Approved TP-59b1babc');
   });
 });

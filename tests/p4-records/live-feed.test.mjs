@@ -140,7 +140,7 @@ test('Optimizer: a proposed plan lists its legs', async () => {
   assert.equal(e.kind, 'plan.proposed');
   assert.equal(e.planId, plan.planId);
   assert.equal(e.detail.legs.length, plan.legs.length);
-  assert.match(e.subject, /636 units/);
+  assert.match(e.subject, /804 units/);
 });
 
 test('Pharmacist and Coordinator: approval then records, in that order, without the approver id', async () => {

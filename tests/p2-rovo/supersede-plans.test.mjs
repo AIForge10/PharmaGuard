@@ -78,9 +78,9 @@ test('approving a new plan supersedes the earlier one: its tasks are closed firs
   // Closed before the new tasks were created.
   const firstNewCreate = site.calls.findIndex((c, i) => c === 'jira POST /rest/api/3/issue' && i > site.calls.indexOf('jira POST /rest/api/3/issue/PGS-3/transitions'));
   assert.ok(firstNewCreate > 0, 'new tasks are created after the old ones are closed');
-  // New plan: three open tasks on the same incident; the incident comment and new brief name the superseded plan.
+  // New plan: four open tasks on the same incident; the incident comment and new brief name the superseded plan.
   const newTasks = r.records.tasks.map((t) => t.key);
-  assert.deepEqual(newTasks, ['PGS-4', 'PGS-5', 'PGS-6']);
+  assert.deepEqual(newTasks, ['PGS-4', 'PGS-5', 'PGS-6', 'PGS-7']);
   assert.ok(newTasks.every((k) => issue(k).status === 'new'));
   const incidentComment = site.comments.filter((c) => c.key === 'PGS-1').at(-1);
   assert.match(JSON.stringify(incidentComment.body), new RegExp(`Supersedes ${OLD}: closed PGS-2, PGS-3`));
@@ -131,7 +131,7 @@ test('open tasks of the same plan (approved from the other installation) block a
   // The other installation has its own Forge storage: no saved approval there, but the Jira tasks are shared.
   const r = await approve(memoryStore());
   assert.equal(r.approved, false);
-  assert.match(r.error, new RegExp(`${planId} is already approved on PGS-1: its transfer tasks PGS-4, PGS-5, PGS-6 are open`));
+  assert.match(r.error, new RegExp(`${planId} is already approved on PGS-1: its transfer tasks PGS-4, PGS-5, PGS-6, PGS-7 are open`));
   assert.equal(site.issues.length, createdBefore);
 });
 
@@ -152,7 +152,7 @@ test("a task the workflow won't close is reported, and the new plan is still wri
   assert.deepEqual(r.records.superseded.notClosed.map((t) => t.key), ['PGS-2', 'PGS-3']);
   assert.match(r.answer, /Could not close PGS-2, PGS-3 .*close them by hand so no stock moves under the old plan/);
   assert.equal(issue('PGS-2').status, 'new');
-  assert.equal(r.records.tasks.length, 3);
+  assert.equal(r.records.tasks.length, 4);
 });
 
 test('a retry after a failed write closes the old tasks once and never duplicates anything', async () => {
@@ -169,7 +169,7 @@ test('a retry after a failed write closes the old tasks once and never duplicate
   assert.equal(retried.records.status, 'written');
   assert.deepEqual(retried.records.superseded.closed, ['PGS-2', 'PGS-3']);
   assert.equal(site.comments.filter((c) => c.key === 'PGS-2').length, 1, 'one superseded comment per old task');
-  assert.equal(site.issues.length, createsBefore + 3);
+  assert.equal(site.issues.length, createsBefore + 4);
   assert.equal(store.data.get(`approval:${OLD}`).status, 'superseded');
 });
 

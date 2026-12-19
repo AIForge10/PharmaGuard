@@ -59,13 +59,17 @@ not "cold chain". The policy pages are sample policies for the synthetic network
 
 **On screen:** the do-nothing slider (both red hospitals hit zero within two days), then the optimised plan with arcs.
 
-> Do nothing, and both hospitals run dry in about thirty-six hours. The Optimizer doesn't guess. It solves a linear program: whole cases of twelve bags only, no donor below its own safety stock, no route the policy blocks. Its answer is three transfers, from the hospitals with the most to spare. A hundred and thirty-two bags from Lakeview Community to Northside. Two hundred and twenty-eight from Hillcrest to Northside. Two hundred and seventy-six from Lakeview to Riverside. Both hospitals get about six days of supply, Eastbrook Children's keeps all of its stock, and no hospital runs out sooner than if we did nothing. [92 words]
+> Do nothing, and both hospitals run dry in about thirty-six hours. The Optimizer doesn't guess. It solves a linear program for the whole week: whole cases of twelve bags only, the vehicle each route's policy requires, and the donor with the most to spare gives first. Four hundred and forty-four bags from Hillcrest to Northside. Two hundred and seventy-six from Lakeview to Riverside, and sixty more from Hillcrest by temperature-controlled van. Twenty-four from Lakeview to Eastbrook Children's. Every hospital now lasts the full seven days, and both donors keep more than a week. [93 words]
 
-**Fact check (P3 solver; plan TP-575a6d66, Dec 19):** 132 bags (11 cases) H3 → H1; 228 bags (19 cases) H4 → H1;
-276 bags (23 cases) H3 → H2; total 636 bags. Days of supply with plan: Northside 6.0, Riverside 6.1, Lakeview 7.0,
-Hillcrest 11.7, Eastbrook 6.5 (unchanged). Day 4 on the slider: 0 hospitals out of stock with the plan, 2 doing nothing.
-Longest trip 3 h (Hillcrest → Northside, temperature-controlled van). 1.5 days ≈ 36 hours. Case size 12 (PG-TR §2.4).
-(The earlier plan TP-4a34a76c drained Eastbrook to 3.2 days, so on day 4 it had 3 hospitals out against 2 doing nothing.)
+**Fact check (P3 solver; plan TP-59b1babc, Dec 19):** 444 bags (37 cases) H4 → H1; 276 bags (23 cases) H3 → H2;
+60 bags (5 cases) H4 → H2 by temperature-controlled van; 24 bags (2 cases) H3 → H5 by courier; total 804 bags. Days of
+supply with plan: Northside 7.1, Riverside 7.1, Eastbrook 7.1, Lakeview 8.6, Hillcrest 9.0; safety stock is 3 days, so
+neither donor goes near its floor. The slider shows 0 hospitals out
+of stock on every day 0–7 with the plan (2 from day 2 doing nothing, 3 on day 7). Riverside gets 276 from Lakeview and
+60 from Hillcrest; the Hillcrest leg goes by temperature-controlled van because its 4 h courier trip is over the 2 h
+room-temperature limit (PG-CC §3.2). Longest trip 4 h (Hillcrest → Riverside, van).
+1.5 days ≈ 36 hours. Case size 12 (PG-TR §2.4). Earlier plans: TP-6a6acb7d stopped at safety stock (both recipients
+out on day 3), TP-4a34a76c drained Eastbrook, TP-575a6d66 took 408 bags from Lakeview and 228 from Hillcrest.
 **Depends on:** P1 do-nothing slider and arcs. **Fallback:** show Rovo's plan answer with its outcome table.
 
 ---
@@ -113,9 +117,9 @@ incident brief shows…".
 
 > Back to today. The network is out of the red, every move is on record, and PharmaGuard is already watching the live FDA feed for the next shortage. [28 words]
 
-**Fact check:** after the plan, Northside 6.0 and Riverside 6.1 days are right on the amber/green line (red below 3 days,
-amber below 6). The map uses bags while they travel, so a few hours after arrival it shows them **amber** (Riverside 5.975
-displays as 6.0). That's why the line says "out of the red". Don't say "green". Only say "live" if P3's Scout is on the live openFDA feed when
+**Fact check:** after the plan every hospital has about 7 days or more (red below 3 days, amber below 6), so once the
+deliveries arrive (3.5 h at most) all five rings are **green**; on day 2 of the slider the three recipients are amber
+(5.1 days). "Out of the red" stays true either way. Only say "live" if P3's Scout is on the live openFDA feed when
 filming; otherwise say "is already watching the FDA feed".
 
 ---

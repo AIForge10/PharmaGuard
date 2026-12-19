@@ -55,8 +55,8 @@ test('once approved, find-transfer says so with when, channel and the Jira recor
   assert.equal(r.approval.approvedAt, NOW());
   assert.equal(r.approval.channel, 'map');
   assert.equal(r.approval.records.status, 'written');
-  assert.deepEqual(r.approval.records.tasks.map((t) => t.key), ['PGS-5', 'PGS-6', 'PGS-7']);
-  assert.match(r.answer, new RegExp(`^Plan ${planId}: .* It is already approved \\(2026-12-19 09:30 UTC via the PharmaGuard map\\)\\. The receiving pharmacists confirm on the Jira tasks PGS-5, PGS-6, PGS-7 \\(incident PGS-1\\)`));
+  assert.deepEqual(r.approval.records.tasks.map((t) => t.key), ['PGS-5', 'PGS-6', 'PGS-7', 'PGS-8']);
+  assert.match(r.answer, new RegExp(`^Plan ${planId}: .* It is already approved \\(2026-12-19 09:30 UTC via the PharmaGuard map\\)\\. The receiving pharmacists confirm on the Jira tasks PGS-5, PGS-6, PGS-7, PGS-8 \\(incident PGS-1\\)`));
   assert.doesNotMatch(r.answer, /Proposed|not yet approved|must approve/);
   assert.doesNotMatch(JSON.stringify(r), /acc-secret/, 'the approver account ID is personal data and stays in storage');
 
@@ -99,6 +99,6 @@ test('the live feed does not call an already approved plan "proposed"', async ()
   await approvePlan({ planId: proposed.planId, approverAccountId: 'acc-1', channel: 'map', store, writers: written, now: NOW });
   const [e] = AGENT_EVENTS.findTransfer(await findTransfer({}, undefined, lookIn(store)));
   assert.equal(e.kind, 'info');
-  assert.match(e.subject, new RegExp(`^${proposed.planId} is already approved: 3 transfers, 636 units\\.$`));
+  assert.match(e.subject, new RegExp(`^${proposed.planId} is already approved: 4 transfers, 804 units\\.$`));
   assert.doesNotMatch(e.subject, /Waiting for a pharmacist/);
 });

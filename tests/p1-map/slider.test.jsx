@@ -85,7 +85,7 @@ describe('DoNothingSlider', () => {
     render(<DoNothingSlider store={store} />);
     const doNothing = screen.getByTestId('pg-mode-doNothing');
     const plan = screen.getByTestId('pg-mode-plan');
-    expect(plan.textContent).toBe('With plan TP-575a6d66');
+    expect(plan.textContent).toBe('With plan TP-59b1babc');
     expect(plan.disabled).toBe(false);
     expect(doNothing.getAttribute('aria-pressed')).toBe('true');
     expect(plan.getAttribute('aria-pressed')).toBe('false');
@@ -95,7 +95,7 @@ describe('DoNothingSlider', () => {
     expect(plan.getAttribute('aria-pressed')).toBe('true');
     expect(doNothing.getAttribute('aria-pressed')).toBe('false');
     expect(screen.getByTestId('pg-summary').textContent).toBe(
-      'Day 2, with plan TP-575a6d66: 0 hospitals out of stock, 0 below safety stock',
+      'Day 2, with plan TP-59b1babc: 0 hospitals out of stock, 0 below safety stock',
     );
 
     fireEvent.click(doNothing);

@@ -85,5 +85,6 @@ Input `planId`: exactly the `planId` from the latest `find-transfer` result. Nev
 > courier takes 4 h, and PG-CC §3.2 allows the courier only up to 2 h for room-temperature products.
 >
 > **User:** Then what's the plan?
-> **You:** (call `find-transfer`) Proposed plan TP-…: 132 units (11 cases) Lakeview → Northside, 228 units (19 cases)
-> Hillcrest → Northside, and 276 units (23 cases) Lakeview → Riverside. Both end with about 6 days of supply and Eastbrook keeps its stock. A pharmacist must approve it (PG-TR §5.1).
+> **You:** (call `find-transfer`) Proposed plan TP-…: 444 units (37 cases) Hillcrest → Northside, 276 units (23 cases)
+> Lakeview → Riverside, 60 units (5 cases) Hillcrest → Riverside by temperature-controlled van (PG-CC §3.2), and 24 units
+> (2 cases) Lakeview → Eastbrook. Every hospital then lasts at least 7 days, and Hillcrest and Lakeview keep more than a week. A pharmacist must approve it (PG-TR §5.1).

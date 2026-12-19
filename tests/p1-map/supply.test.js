@@ -156,9 +156,9 @@ describe('projectSupply (do nothing)', () => {
 describe('projectSupply (plan)', () => {
   it('day 0: donors give at departure, recipients still in transit', () => {
     const p = project(0, 'plan');
-    // Plan TP-575a6d66: H3 → H1 132, H4 → H1 228, H3 → H2 276 (P3's LP solver). H5 gives nothing.
-    expect(p.H3).toMatchObject({ stockUnits: 492, daysOfSupply: 7, status: 'green' });
-    expect(p.H4).toMatchObject({ stockUnits: 1172, daysOfSupply: 11.7, status: 'green' });
+    // Plan TP-59b1babc: H4 → H1 444, H3 → H2 276, H4 → H2 60 by van, H3 → H5 24 (P3's LP solver). All still on the way.
+    expect(p.H3).toMatchObject({ stockUnits: 600, daysOfSupply: 8.6, status: 'green' });
+    expect(p.H4).toMatchObject({ stockUnits: 896, daysOfSupply: 9, status: 'green' });
     expect(p.H5).toMatchObject({ stockUnits: 260, daysOfSupply: 6.5, status: 'green' });
     expect(p.H1).toMatchObject({ daysOfSupply: 1.5, status: 'red' });
     expect(p.H2).toMatchObject({ daysOfSupply: 1.5, status: 'red' });
@@ -169,17 +169,22 @@ describe('projectSupply (plan)', () => {
     expect(p.H3.daysOfSupply).toBe(outcome.H3.daysOfSupplyWithPlan);
     expect(p.H4.daysOfSupply).toBe(outcome.H4.daysOfSupplyWithPlan);
   });
-  it('day 0.125 (3 h): all three deliveries have arrived', () => {
+  it('day 0.125 (3 h): the 2 h, 2.5 h and 3 h deliveries have arrived, the 4 h van to Riverside has not', () => {
     const p = project(0.125, 'plan');
-    expect(p.H1).toMatchObject({ daysOfSupply: 5.9, status: 'amber' });
-    // H2 holds 358.5 units = 5.975 days: displayed as 6.0 but still amber, because status (like P2's) is taken from the
-    // unrounded value.
+    expect(p.H1).toMatchObject({ stockUnits: 554, daysOfSupply: 6.9, status: 'green' });
     expect(p.H2).toMatchObject({ stockUnits: 358.5, daysOfSupply: 6, status: 'amber' });
+    expect(p.H5).toMatchObject({ stockUnits: 279, daysOfSupply: 7 });
+    expect(project(4 / 24, 'plan').H2).toMatchObject({ stockUnits: 416, daysOfSupply: 6.9, status: 'green' });
   });
   it('day 1 matches the golden values', () => {
     const p = project(1, 'plan');
-    expect(p.H1.daysOfSupply).toBe(5);
-    expect(p.H2.daysOfSupply).toBe(5.1);
+    expect(p.H1.daysOfSupply).toBe(6.1);
+    expect(p.H2.daysOfSupply).toBe(6.1);
+    expect(p.H5.daysOfSupply).toBe(6.1);
+  });
+  it('day 7: every hospital still has stock with the plan', () => {
+    const p = project(7, 'plan');
+    for (const id of ['H1', 'H2', 'H3', 'H4', 'H5']) expect(p[id].stockUnits, id).toBeGreaterThan(0);
   });
   it('treats a leg without transitHours as arriving immediately', () => {
     const [row] = projectSupply({
@@ -231,9 +236,9 @@ describe('projectSupply edge cases', () => {
 
 describe('stockOutDay', () => {
   it.each([
-    ['H1', 1.5, 6],
-    ['H2', 1.5, 6.1],
-    ['H5', 6.5, 6.5],
+    ['H1', 1.5, null],
+    ['H2', 1.5, null],
+    ['H5', 6.5, null],
     ['H3', null, null],
     ['H4', null, null],
   ])('%s: do nothing %s, with plan %s', (id, doNothing, withPlan) => {

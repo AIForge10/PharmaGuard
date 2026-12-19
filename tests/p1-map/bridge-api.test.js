@@ -42,7 +42,7 @@ describe('createBridgeApi (live)', () => {
     ['getSupply', [], 'p2.daysOfSupply', {}],
     ['getPlan', [], 'p2.findTransfer', {}],
     ['getPolicy', [], 'p2.checkPolicy', {}],
-    ['approvePlan', ['TP-575a6d66'], 'approvePlan', { planId: 'TP-575a6d66' }],
+    ['approvePlan', ['TP-59b1babc'], 'approvePlan', { planId: 'TP-59b1babc' }],
     ['seedStatus', [], 'p4.seedStatus', {}],
     ['seedDemo', [], 'p4.seedDemo', {}],
     ['triggerShortage', [{ drugId: 'd1', source: 'fda' }], 'p4.triggerShortage', { drugId: 'd1', source: 'fda' }],
@@ -109,7 +109,7 @@ describe('createBridgeApi (mock)', () => {
   it('never calls invoke', async () => {
     const invoke = vi.fn();
     const m = createBridgeApi({ mode: 'mock', invoke });
-    for (const method of METHODS) await m[method]('TP-575a6d66');
+    for (const method of METHODS) await m[method]('TP-59b1babc');
     expect(invoke).not.toHaveBeenCalled();
   });
 
@@ -122,30 +122,30 @@ describe('createBridgeApi (mock)', () => {
     expect(b).not.toBe(a);
     const plan = await api.getPlan();
     plan.legs[0].units = 1;
-    expect((await api.getPlan()).legs[0].units).toBe(132);
-    expect(snapshot.plan.legs[0].units).toBe(132);
+    expect((await api.getPlan()).legs[0].units).toBe(444);
+    expect(snapshot.plan.legs[0].units).toBe(444);
   });
 
   it('uses fixtures passed in', async () => {
     const m = createBridgeApi({ mode: 'mock', fixtures: { supply: { hospitals: [] } } });
     expect(await m.getSupply()).toEqual({ hospitals: [] });
     expect(await m.getNetwork()).toBeUndefined();
-    expect(await m.approvePlan('TP-575a6d66')).toMatchObject({ approved: false });
+    expect(await m.approvePlan('TP-59b1babc')).toMatchObject({ approved: false });
   });
 
   it('approvePlan approves the snapshot plan', async () => {
-    const result = await api.approvePlan('TP-575a6d66');
+    const result = await api.approvePlan('TP-59b1babc');
     expect(result).toMatchObject({
       approved: true,
-      planId: 'TP-575a6d66',
+      planId: 'TP-59b1babc',
       legs: snapshot.plan.legs,
       records: { status: 'mock' },
     });
     expect(typeof result.answer).toBe('string');
-    expect(result.answer).toContain('TP-575a6d66');
+    expect(result.answer).toContain('TP-59b1babc');
     expect(typeof result.records.message).toBe('string');
     result.legs[0].units = 0;
-    expect(snapshot.plan.legs[0].units).toBe(132);
+    expect(snapshot.plan.legs[0].units).toBe(444);
   });
 
   it.each(['TP-00000000', '', undefined, 'tp-575a6d66'])('approvePlan(%s) is refused with an error', async (id) => {
