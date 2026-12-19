@@ -52,7 +52,7 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 
 ## 2. Partner security questionnaire
 
-Answered once per partner account by whoever owns it **[TEAM]**. It covers company security practices,
+Answered once per partner account by whoever owns it (P2, who owns the PharmaGuard Developer Space and the app). It covers company security practices,
 infrastructure, development process, policies and vulnerability management. For a student hackathon team, answer
 plainly: no separate infrastructure (everything runs on Forge), code review through pull requests, dependency
 scanning (open item 3), secrets in Forge encrypted variables.
@@ -72,7 +72,7 @@ scanning (open item 3), secrets in Forge encrypted variables.
 | 16–17 | CCPA business / service provider? | No / No |
 | 18 | Data Processing Agreement? | No |
 | 19 | Transfer EEA residents' data outside the EEA? | No, apart from Atlassian's own hosting |
-| 21 | Security issues email | **[TEAM]** |
+| 21 | Security issues email | satyabratadas996@gmail.com |
 | 24 | Full-disk encryption for data outside Atlassian? | Not applicable: none stored outside Atlassian |
 | 25 | Access PATs, passwords or shared secrets? | No |
 | 28 | Compliance certifications | No |

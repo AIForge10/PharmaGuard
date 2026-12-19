@@ -1,9 +1,9 @@
 # PharmaGuard Privacy Policy
 
-**Effective date:** [TEAM: date of publishing] · **App:** PharmaGuard (Atlassian Forge app for Jira, Jira Service
-Management, Confluence and Rovo) · **Provided by:** [TEAM: partner name], contact [TEAM: privacy email]
+**Effective date:** 18 December 2026 · **App:** PharmaGuard, an Atlassian Forge app for Jira, Jira Service Management,
+Confluence and Rovo · **Provided by:** PharmaGuard team · **Contact:** satyabratadas996@gmail.com
 
-> Publish this at a public URL and put that URL in the Marketplace listing. Every **[TEAM]** item needs a real value.
+> Publish this at a public URL and put that URL in the Marketplace listing. **[TEAM: public URL not decided yet, see #42.]**
 
 ## 1. Summary
 
@@ -13,7 +13,7 @@ The only outside service PharmaGuard calls is the public openFDA drug-shortage f
 site to it.
 
 PharmaGuard is an operations tool. It is not built to handle patient data and does not ask for any. Please don't enter
-patient information into it.
+patient information into it. The hospital network, stock levels and policies it sets up are synthetic sample data.
 
 ## 2. What data PharmaGuard uses
 
@@ -21,13 +21,15 @@ patient information into it.
 | --- | --- | --- | --- |
 | Hospital network, stock levels and daily use | The "Seed demo hospital network" button (synthetic sample data) | Forge storage for your installation | To compute days of supply and propose transfers |
 | Policy pages | Created by the seed in your Confluence (space PGPOL), editable by you, when PharmaGuard is installed in Confluence | Your Confluence | So the agent can check transfers and cite your policy |
-| Approval records: plan ID, transfers, the approving user's Atlassian account ID, time and channel | Created when a user approves a plan | Forge storage for your installation | Audit trail and to prevent double approval |
-| Shortage incidents, transfer tasks, comments, incident briefs | Created by PharmaGuard after a shortage or an approval (briefs only when PharmaGuard is installed in Confluence) | Your Jira Service Management, Jira and Confluence | So your team can work and audit the response |
-| Seed progress and IDs of what PharmaGuard created | Created by the app | Forge storage for your installation | So the seed can be re-run safely |
-| Drug-shortage records | Public openFDA API (api.fda.gov) | Forge storage for your installation | To detect shortages on your formulary |
+| Approval records: plan ID, transfers, the approving user's Atlassian account ID, time and channel | Created when a user approves a plan | Forge storage for your installation | Audit trail, and to prevent a plan being approved twice |
+| Shortage incidents, transfer tasks, comments and incident briefs | Created by PharmaGuard when a shortage incident is opened or a plan is approved (briefs only when PharmaGuard is installed in Confluence) | Your Jira Service Management, Jira and Confluence | So your team can work and audit the response |
+| Seed progress, and the IDs of the project, space, pages and incident PharmaGuard created | Created by the app | Forge storage for your installation, and Jira project properties of the shortage project | So the seed can be re-run safely and each drug has one open incident |
+| Agent activity events: what each step found (for example an incident key or a plan ID). They contain no account IDs. | Created when the agent or the app runs a step | Forge storage for your installation, deleted automatically after 7 days | To show recent activity in PharmaGuard's live feed |
+| Drug-shortage records | The public openFDA API (api.fda.gov), or an archived copy of FDA shortage pages bundled with the app | Forge storage for your installation | To detect shortages on your formulary |
 
 PharmaGuard refers to people only by their Atlassian account ID (for example, the approver and the project lead). It
-does not collect names, email addresses, passwords or API tokens.
+does not collect names, email addresses, passwords or API tokens. The linked work items shown in PharmaGuard's Jira
+panel are read with the signed-in user's own permissions and are not stored.
 
 ## 3. Who processes the data
 
@@ -38,7 +40,8 @@ does not collect names, email addresses, passwords or API tokens.
 - **openFDA (U.S. Food and Drug Administration).** PharmaGuard requests public drug-shortage records from api.fda.gov.
   The request contains no data from your site; it carries only PharmaGuard's own openFDA API key.
 - **MCP clients you choose.** PharmaGuard offers read-only MCP tools. They are off for outside clients until a site
-  admin turns them on. If you connect another AI tool, data those tools return goes to that tool under its own terms.
+  admin turns them on. If you connect another AI tool, the data those tools return goes to that tool under its own
+  terms.
 
 We do not sell data, use it for advertising, or share it with anyone else.
 
@@ -50,24 +53,25 @@ Confluence, each installation has its own Forge storage.
 
 ## 5. How long data is kept
 
-- Data in your Jira and Confluence (incidents, tasks, comments, pages) stays until you delete it, like any other
-  content on your site.
-- Data in Forge storage stays while PharmaGuard is installed. When you uninstall the app, Atlassian keeps Forge-hosted
-  storage for 28 days so it can be recovered on request, then deletes it.
+- Data in your Jira and Confluence (incidents, tasks, comments, pages, project properties) stays until you delete it,
+  like any other content on your site.
+- Agent activity events are deleted automatically 7 days after they are recorded.
+- Other data in Forge storage stays while PharmaGuard is installed. When you uninstall the app, Atlassian keeps
+  Forge-hosted storage for 28 days so it can be recovered on request, then deletes it.
 
 ## 6. Your choices and rights
 
 - Delete PharmaGuard's records in Jira and Confluence at any time, like any other content.
 - Uninstall PharmaGuard to start deletion of its Forge storage (section 5).
-- To ask about, access or delete data, contact us at [TEAM: privacy email]. We will respond within 30 days.
-  Approval records in Forge storage contain the approver’s Atlassian account ID. PharmaGuard currently has no automated process to erase that ID when an account closes.
-
-**[TEAM: Before publishing, implement and verify personal data reporting and erasure for stored approval records. Update this section to describe the verified process.]**
+- Approval records in Forge storage contain the approver's Atlassian account ID. PharmaGuard does not yet erase that ID
+  automatically when an Atlassian account is closed. Until it does, uninstalling PharmaGuard removes these records
+  (section 5).
+- To ask about, access or delete data, contact us at satyabratadas996@gmail.com. We will respond within 30 days.
 
 ## 7. Security
 
 PharmaGuard uses only the Atlassian permissions it needs, keeps its openFDA key in Forge's encrypted variable
-storage, and never asks for your Atlassian credentials. Report security issues to [TEAM: security email].
+storage, and never asks for your Atlassian credentials. Report security issues to satyabratadas996@gmail.com.
 
 ## 8. Children
 
@@ -79,4 +83,4 @@ We will update this page if PharmaGuard starts handling data differently, and ch
 
 ## 10. Contact
 
-[TEAM: partner name] · [TEAM: privacy email]
+PharmaGuard team · satyabratadas996@gmail.com
