@@ -201,10 +201,35 @@ export const AGENT_EVENTS = {
  * All events of one call are published at the same time, under one shared cap of timeoutMs, so a slow Realtime or
  * storage adds at most ~2 s to the action, however many events it emits (#38). The order survives through each
  * event's `at` time: event i is stamped 1 ms after event i-1, and the feed and the event log both sort by `at`.
+ *
+ * One log line per call, for `forge logs` (#39): how long the action took, how long the feed took, and how many events
+ * were published; plus a warning for each failure ("realtime: …", "event log: …") or when the cap was hit. The lines
+ * carry only the handler name, timings, counts and Forge's error text: never event contents or account IDs.
  */
-export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent, timeoutMs = PUBLISH_TIMEOUT_MS, now = Date.now } = {}) {
+export const FEED_LOG_PREFIX = '[pharmaguard-feed]';
+
+/** { failed: events not fully published, messages: every error text } from the publishers' settled results. */
+function feedFailures(settled) {
+  let failed = 0;
+  const messages = [];
+  for (const s of settled) {
+    if (s.status === 'rejected') {
+      failed += 1;
+      messages.push(s.reason?.message ?? String(s.reason));
+    } else if (s.value && typeof s.value === 'object' && s.value.ok === false) {
+      failed += 1;
+      messages.push(...(s.value.errors?.length ? s.value.errors : ['not published']));
+    }
+  }
+  return { failed, messages };
+}
+
+export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent, timeoutMs = PUBLISH_TIMEOUT_MS, now = Date.now, log = console } = {}) {
+  const name = handler?.name || 'action';
   return async function instrumented(...args) {
+    const started = now();
     const result = await handler(...args);
+    const handled = now();
     let events = [];
     try {
       events = toEvents(result, args) ?? [];
@@ -213,15 +238,28 @@ export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent,
     }
     if (events.length === 0) return result;
 
-    const base = now();
-    const stamped = events.map((e, i) => (e?.at ? e : { ...e, at: new Date(base + i).toISOString() }));
+    const stamped = events.map((e, i) => (e?.at ? e : { ...e, at: new Date(handled + i).toISOString() }));
     let timer;
     const cap = new Promise((resolve) => {
-      timer = setTimeout(resolve, timeoutMs);
+      timer = setTimeout(() => resolve(null), timeoutMs);
     });
     const all = Promise.allSettled(stamped.map((e) => Promise.resolve().then(() => publish(e))));
-    await Promise.race([all, cap]);
+    const settled = await Promise.race([all, cap]);
     clearTimeout(timer);
+
+    try {
+      const tag = `${FEED_LOG_PREFIX} ${name}`;
+      const timing = `action ${handled - started} ms, feed ${now() - handled} ms`;
+      if (!settled) {
+        log.warn(`${tag}: ${timing}; feed gave up after ${timeoutMs} ms, ${stamped.length} event(s) may be missing`);
+      } else {
+        const { failed, messages } = feedFailures(settled);
+        log.log(`${tag}: ${timing}, ${stamped.length - failed}/${stamped.length} event(s) published`);
+        for (const m of messages) log.warn(`${tag}: ${m}`);
+      }
+    } catch {
+      // logging never breaks the action
+    }
     return result;
   };
 }

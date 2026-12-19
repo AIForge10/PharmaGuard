@@ -82,6 +82,7 @@ export const P4_RESOLVER_FUNCTIONS = {
 // GET <webtrigger url>?action=status                       seed progress and ids
 // GET <webtrigger url>?action=incident&lead=<accountId>   open (or return) the demo shortage incident as that user
 // GET <webtrigger url>?action=reset                        forget seed pointers (deletes nothing on the site)
+// GET <webtrigger url>?action=events&limit=5               the live feed's recent events, newest first (#39 check)
 export async function p4DevWebtrigger(request) {
   const q = (name) => request?.queryParameters?.[name]?.[0];
   const client = forgeClient({ allowUser: false });
@@ -96,6 +97,9 @@ export async function p4DevWebtrigger(request) {
         break;
       case 'reset':
         result = await resetSeedState(kvStore);
+        break;
+      case 'events':
+        result = await agentEvents({ payload: { limit: Number(q('limit')) || 20 } });
         break;
       default:
         result = await getSeedState(kvStore);
