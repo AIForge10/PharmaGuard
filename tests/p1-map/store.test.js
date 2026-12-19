@@ -40,7 +40,7 @@ describe('load', () => {
     expect(state().error).toBeNull();
     expect(state().network).toEqual(snapshot.network);
     expect(state().supply).toEqual(snapshot.supply);
-    expect(state().plan.planId).toBe('TP-575a6d66');
+    expect(state().plan.planId).toBe('TP-59b1babc');
     expect(state().policy).toEqual(snapshot.policy);
   });
 

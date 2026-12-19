@@ -94,7 +94,7 @@ test('every action answers from the seeded numbers, not the built-in copy', asyn
 
   const plan = await findTransfer({}, undefined, { loadNet });
   assert.equal(plan.status, 'proposed', plan.error);
-  assert.ok(plan.legs.every((l) => l.to === 'H1'), 'nothing is sent to the restocked hospital');
+  assert.ok(plan.legs.length > 0 && plan.legs.every((l) => l.to !== 'H2'), 'nothing is sent to the restocked hospital');
   assert.ok(plan.outcome.every((h) => h.daysOfSupplyWithPlan >= 3));
   assert.match(plan.source, /seeded network in Forge storage/);
 

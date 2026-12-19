@@ -81,7 +81,7 @@ built-in demo network, which are the same.
 | --- | --- |
 | "Which hospital runs out next?" | Northside General first, 1.5 days of supply, below the 3-day safety stock. Two hospitals are red (Northside General and Riverside Medical Center). |
 | "Can Hillcrest Regional send stock to Riverside Medical Center?" | Allowed only by temperature-controlled van: the route's standard courier takes 4 hours, and room-temperature products may use the courier only up to 2 hours (**PG-CC §3.2**, quoted). Up to 1,092 units. |
-| "Propose a transfer plan." | A plan `TP-…`, not yet approved: 132 units (11 cases) Lakeview → Northside, 228 units (19 cases) Hillcrest → Northside, 276 units (23 cases) Lakeview → Riverside; Eastbrook gives nothing. It skips Hillcrest → Riverside because of PG-CC §3.2. |
+| "Propose a transfer plan." | A plan `TP-…`, not yet approved: 444 units (37 cases) Hillcrest → Northside, 276 units (23 cases) Lakeview → Riverside, 60 units (5 cases) Hillcrest → Riverside by temperature-controlled van (**PG-CC §3.2**), 24 units (2 cases) Lakeview → Eastbrook; every hospital lasts at least 7 days and each donor keeps more than a week of its own. |
 | "Is sodium chloride on the FDA shortage list?" | What openFDA lists for sodium chloride 0.9%: its status (for example "Current"), the supplier as a letter such as "Supplier E" (never a manufacturer name) and the update date, from the live openFDA feed and the date it was refreshed. If the hourly refresh hasn't run yet or the live feed can't be read, it says it is using PharmaGuard's **archived** copy of the FDA list from 2024-09-21, not today's list. |
 | "Open the shortage incident." | Rovo shows a **confirmation card**. After you confirm: "Opened shortage incident PGS-…", citing the FDA record. Ask again and it returns the same incident instead of opening a second one. Needs the seed (section 3). |
 | "Approve plan TP-…" (the plan ID from above) | Rovo shows a **confirmation card**. After you confirm, PharmaGuard creates one Jira transfer task per move, linked to the shortage incident, comments on the incident, and writes a Confluence incident brief. Approving the same plan again doesn't create anything twice. Needs the seed (section 3). |
@@ -106,8 +106,8 @@ network first (section 3). The map shows the same numbers as the Rovo agent.
    6 or more. Northside General and Riverside Medical Center are red.
 2. **Timeline.** Drag the slider to look ahead and compare doing nothing with the plan.
 3. **Hospitals.** The list puts the lowest supply first. Click a hospital to fly the map to it.
-4. **Transfers.** The proposed plan `TP-…` lists the same three moves as in section 4 (11, 19 and 23 cases), drawn as
-   arcs on the map.
+4. **Transfers.** The proposed plan `TP-…` lists the same four moves as in section 4 (37, 23, 5 and 2 cases), drawn as
+   arcs on the map, with each move's travel time and vehicle (the courier only on Lakeview → Eastbrook, 2 h).
 5. **Policy checks.** Hillcrest Regional → Riverside Medical Center is shown as "temperature-controlled van only", with
    **PG-CC §3.2** and its quoted text, plus the rules every plan follows (whole cases, no donor below its own safety stock).
 6. **Click any ring or arc** to see its value and where it came from.
@@ -160,7 +160,7 @@ here: before the seed, the tools answer from the built-in demo network (same num
    | "Which hospital runs out next?" | `who-runs-out-next` | Northside General first, 1.5 days of supply, below the 3-day safety stock. Two hospitals are red (Northside General and Riverside Medical Center). |
    | "How many days of supply does Riverside have?" | `days-of-supply` | Riverside Medical Center: 90 units, 60 a day, 1.5 days, red. |
    | "Can Hillcrest Regional send stock to Riverside Medical Center?" | `check-policy` | Allowed only by temperature-controlled van: the route's standard courier takes 4 hours, and room-temperature products may use the courier only up to 2 hours (**PG-CC §3.2**, quoted). Up to 1,092 units. |
-   | "Propose a transfer plan." | `find-transfer` | A plan `TP-…`, not yet approved: 132 units (11 cases) Lakeview → Northside, 228 units (19 cases) Hillcrest → Northside, 276 units (23 cases) Lakeview → Riverside; Eastbrook gives nothing. It skips Hillcrest → Riverside because PG-CC §3.2 blocks it. |
+   | "Propose a transfer plan." | `find-transfer` | A plan `TP-…`, not yet approved: 444 units (37 cases) Hillcrest → Northside, 276 units (23 cases) Lakeview → Riverside, 60 units (5 cases) Hillcrest → Riverside by temperature-controlled van (**PG-CC §3.2**), 24 units (2 cases) Lakeview → Eastbrook; every hospital lasts at least 7 days and each donor keeps more than a week of its own. |
 
    Each answer names its sources: `networkSource` (seeded or built-in network) and, for policy checks,
    `policySources` (your Confluence pages, or the bundled samples if Confluence can't be read).

@@ -123,24 +123,75 @@ test('no safety stock in parameters → error, no legs', () => {
 // ---- never worse than doing nothing (the TP-4a34a76c bug: Eastbrook drained, Hillcrest unused) ----
 import { compareToDoNothing } from '../../src/p2-rovo/verifier/do-nothing-check.js';
 import { findTransfer } from '../../src/p2-rovo/actions/find-transfer.js';
-import { KEEP_DAYS } from '../../src/p3-data-solver/solver/transfer-solver.js';
+import { HORIZON_DAYS } from '../../src/p3-data-solver/solver/transfer-solver.js';
 
-test('seeded network: donors with the most supply give, and no hospital runs out sooner than doing nothing', async () => {
-  const r = await findTransfer({});
+test('seeded network: every hospital lasts the whole 7 days, the donor with the most spare gives most, donors stay well above their floor', async () => {
+  const r = await findTransfer({}, undefined, { getApproval: async () => null });
+  assert.deepEqual(
+    r.legs.map((l) => `${l.from}->${l.to} ${l.units}`),
+    ['H4->H1 444', 'H3->H2 276', 'H4->H2 60', 'H3->H5 24'],
+    'Hillcrest → Northside, both donors → Riverside (Hillcrest by temperature-controlled van, PG-CC §3.2), Lakeview tops up Eastbrook',
+  );
   const given = new Map();
-  for (const l of r.legs) given.set(l.from, (given.get(l.from) ?? 0) + l.units);
-  assert.equal(given.get('H5') ?? 0, 0, "Eastbrook Children's (6.5 days) keeps its stock");
-  assert.ok((given.get('H4') ?? 0) > 0, 'Hillcrest (14 days) gives');
+  const received = new Map();
+  for (const l of r.legs) {
+    given.set(l.from, (given.get(l.from) ?? 0) + l.units);
+    received.set(l.to, (received.get(l.to) ?? 0) + l.units);
+  }
+  for (const id of given.keys()) assert.ok(!received.has(id), `${id} gives or receives, never both`);
+  assert.ok(given.get('H4') > given.get('H3'), 'Hillcrest (14 days) gives more than Lakeview (12.9 days)');
+  assert.equal(given.get('H5') ?? 0, 0, "Eastbrook Children's (6.5 days) doesn't give");
   const days = new Map(r.outcome.map((o) => [o.hospitalId, o.daysOfSupplyWithPlan]));
-  assert.ok(days.get('H1') >= 2 * SAFETY_STOCK_DAYS && days.get('H2') >= 2 * SAFETY_STOCK_DAYS, 'recipients reach twice safety stock, not just the line');
-  for (const donor of given.keys()) assert.ok(days.get(donor) >= KEEP_DAYS, `${donor} keeps a week of supply`);
+  for (const o of r.outcome) assert.ok(o.daysOfSupplyWithPlan > HORIZON_DAYS, `${o.hospitalName} lasts the whole ${HORIZON_DAYS} days`);
+  for (const donor of given.keys()) assert.ok(days.get(donor) >= HORIZON_DAYS + 1, `${donor} keeps more than a week, far above its 3-day floor`);
+  for (const d of r.timeline.days) assert.equal(d.outWithPlan, 0, `no hospital out of stock on day ${d.day}`);
   assert.deepEqual(r.timeline.worseOn, []);
   assert.deepEqual(r.timeline.soonerWithPlan, []);
-  for (const d of r.timeline.days) assert.ok(d.outWithPlan <= d.outDoingNothing, `day ${d.day}`);
-  assert.deepEqual(r.timeline.days.find((d) => d.day === 4), { day: 4, outWithPlan: 0, outDoingNothing: 2 });
 });
 
-test('when donors are short, safety stock still comes first: a donor may give below a week, down to its floor', () => {
+test('the donor with the most days of supply gives first, until it is down to the next donor', () => {
+  const net = [
+    { id: 'H1', name: 'Northside General', stockUnits: 120, dailyUseUnits: 80 },
+    { id: 'H3', name: 'Lakeview Community Hospital', stockUnits: 900, dailyUseUnits: 70 },
+    { id: 'H4', name: 'Hillcrest Regional', stockUnits: 1400, dailyUseUnits: 100 },
+  ];
+  const hospitals = net.map((h) => ({ hospitalId: h.id, hospitalName: h.name, stockUnits: h.stockUnits, dailyUseUnits: h.dailyUseUnits }));
+  const plan = proposeTransfers({ hospitals, routes: DEMO_ROUTES, verification: verificationFor({ caseSize: 12, hospitals: net }) });
+  const given = Object.fromEntries(plan.legs.map((l) => [l.from, l.units]));
+  const days = Object.fromEntries(plan.outcome.map((o) => [o.hospitalId, o.daysOfSupplyWithPlan]));
+  // Lakeview → Northside is the cheaper trip (1.5 h vs 3 h), but Hillcrest has more to spare, so it gives more and
+  // both donors end within a day of each other instead of Lakeview being drained.
+  assert.ok(given.H4 > given.H3, `Hillcrest ${given.H4} > Lakeview ${given.H3}`);
+  assert.ok(Math.abs(days.H4 - days.H3) <= 1, `donors end level: ${days.H4} and ${days.H3} days`);
+  assert.ok(days.H1 > HORIZON_DAYS);
+  assert.equal(plan.objective.horizonDays, HORIZON_DAYS);
+});
+
+test('a donor keeps 7 days unless another hospital is below safety stock; then it gives only what safety stock needs', () => {
+  const net = [
+    { id: 'H1', name: 'Northside General', stockUnits: 120, dailyUseUnits: 80 },
+    { id: 'H2', name: 'Riverside Medical Center', stockUnits: 300, dailyUseUnits: 60 },
+    { id: 'H3', name: 'Lakeview Community Hospital', stockUnits: 600, dailyUseUnits: 70 },
+  ];
+  const hospitals = net.map((h) => ({ hospitalId: h.id, hospitalName: h.name, stockUnits: h.stockUnits, dailyUseUnits: h.dailyUseUnits }));
+  const plan = proposeTransfers({ hospitals, routes: DEMO_ROUTES, verification: verificationFor({ caseSize: 12, hospitals: net }) });
+  // Lakeview (8.6 days) spares 96 bags above a week; Northside (1.5 days) needs 120 to reach safety stock, so Lakeview
+  // gives 120 (ending at 6.9 days), not the 252 that would level all three hospitals at about 5 days.
+  assert.deepEqual(plan.legs.map((l) => `${l.from}->${l.to} ${l.units}`), ['H3->H1 120']);
+  assert.deepEqual(plan.shortfalls, []);
+  // Safety stock comes first, so Lakeview now runs out inside the week (day 6.9); P2's Verifier says so in the answer.
+  const check = compareToDoNothing({ hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
+  assert.deepEqual(check.worseOn.map((w) => [w.day, w.hospitals]), [[6.9, ['Lakeview Community Hospital']]]);
+
+  // With a little more stock, Lakeview gives only what it has above a week.
+  const more = net.map((h) => (h.id === 'H3' ? { ...h, stockUnits: 800 } : h));
+  const h2 = more.map((h) => ({ hospitalId: h.id, hospitalName: h.name, stockUnits: h.stockUnits, dailyUseUnits: h.dailyUseUnits }));
+  const p2 = proposeTransfers({ hospitals: h2, routes: DEMO_ROUTES, verification: verificationFor({ caseSize: 12, hospitals: more }) });
+  assert.ok(p2.outcome.find((o) => o.hospitalId === 'H3').daysOfSupplyWithPlan >= HORIZON_DAYS, 'Lakeview keeps a week');
+  assert.deepEqual(p2.shortfalls, []);
+});
+
+test('when no hospital lasts 7 days, safety stock still comes first: hospitals above it give, down to their floor', () => {
   const tight = [
     { id: 'H1', name: 'Northside General', stockUnits: 120, dailyUseUnits: 80 },
     { id: 'H2', name: 'Riverside Medical Center', stockUnits: 90, dailyUseUnits: 60 },
@@ -154,6 +205,6 @@ test('when donors are short, safety stock still comes first: a donor may give be
   assert.deepEqual(plan.shortfalls, [], 'every hospital reaches safety stock');
   for (const o of plan.outcome) assert.ok(o.daysOfSupplyWithPlan >= SAFETY_STOCK_DAYS, o.hospitalName);
   // Here a donor has to run out sooner than it would doing nothing; P2's check reports it instead of hiding it.
-  const check = compareToDoNothing({ hospitals, legs: plan.legs, horizonDays: KEEP_DAYS });
+  const check = compareToDoNothing({ hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   assert.ok(check.soonerWithPlan.length > 0);
 });

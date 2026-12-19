@@ -14,7 +14,7 @@ import { loadNetwork } from '../network/network-source.js';
 import { kvsStore } from '../approval/kvs-store.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
-import { KEEP_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
+import { HORIZON_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
 
 const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
 
@@ -93,7 +93,7 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
   const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const planId = plan.legs.length ? planIdFor(input.drug.id, plan.legs) : null;
   // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).
-  const timeline = compareToDoNothing({ hospitals: input.hospitals, legs: plan.legs, horizonDays: KEEP_DAYS });
+  const timeline = compareToDoNothing({ hospitals: input.hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   const saved = planId ? await savedApproval(getApproval, planId) : { record: null };
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
   const status = shown?.status ?? 'proposed';

@@ -149,18 +149,19 @@ describe('evidence', () => {
 });
 
 describe('planArcs', () => {
-  it('builds exactly the three snapshot plan arcs', () => {
+  it('builds exactly the four snapshot plan arcs', () => {
     const arcs = planArcs({ legs: snapshot.plan.legs, positions });
     expect(arcs).toEqual([
-      { key: 'H3->H1', from: 'H3', to: 'H1', units: 132, fromPos: [-3, 0, 6], toPos: [-6, 0, -4] },
-      { key: 'H4->H1', from: 'H4', to: 'H1', units: 228, fromPos: [9, 0, 5], toPos: [-6, 0, -4] },
+      { key: 'H4->H1', from: 'H4', to: 'H1', units: 444, fromPos: [9, 0, 5], toPos: [-6, 0, -4] },
       { key: 'H3->H2', from: 'H3', to: 'H2', units: 276, fromPos: [-3, 0, 6], toPos: [6, 0, -5] },
+      { key: 'H4->H2', from: 'H4', to: 'H2', units: 60, fromPos: [9, 0, 5], toPos: [6, 0, -5] },
+      { key: 'H3->H5', from: 'H3', to: 'H5', units: 24, fromPos: [-3, 0, 6], toPos: positions.H5 },
     ]);
   });
   it('skips legs whose hospitals have no position, and accepts a Map', () => {
     const { H1, ...noH1 } = positions;
-    expect(planArcs({ legs: snapshot.plan.legs, positions: noH1 }).map((a) => a.key)).toEqual(['H3->H2']);
-    expect(planArcs({ legs: snapshot.plan.legs, positions: new Map(Object.entries(positions)) })).toHaveLength(3);
+    expect(planArcs({ legs: snapshot.plan.legs, positions: noH1 }).map((a) => a.key)).toEqual(['H3->H2', 'H4->H2', 'H3->H5']);
+    expect(planArcs({ legs: snapshot.plan.legs, positions: new Map(Object.entries(positions)) })).toHaveLength(4);
     expect(planArcs({ legs: snapshot.plan.legs, positions: {} })).toEqual([]);
   });
   it('handles missing input', () => {
@@ -171,8 +172,11 @@ describe('planArcs', () => {
 });
 
 describe('blockedArcs', () => {
-  it('builds exactly one H4->H2 arc from the snapshot policy', () => {
-    const arcs = blockedArcs({ blockedMoves: BLOCKED_MOVES, positions, legs: snapshot.plan.legs });
+  // BLOCKED_MOVES is a hypothetical block on H4 → H2. In the seeded plan that route runs by temperature-controlled van
+  // (PG-CC §3.2), so these tests drop the van leg where they need the block to be drawn.
+  const legsWithoutVan = snapshot.plan.legs.filter((l) => !(l.from === 'H4' && l.to === 'H2'));
+  it('builds exactly one H4->H2 arc from a blocked move', () => {
+    const arcs = blockedArcs({ blockedMoves: BLOCKED_MOVES, positions, legs: legsWithoutVan });
     expect(arcs).toHaveLength(1);
     expect(arcs[0]).toMatchObject({
       key: 'H4->H2', from: 'H4', to: 'H2', citation: 'PG-CC §3.2', fromPos: [9, 0, 5], toPos: [6, 0, -5],
@@ -180,11 +184,13 @@ describe('blockedArcs', () => {
     expect(arcs[0].quote).toMatch(/2 hours or less/);
   });
   it('never returns a move that is also a plan leg', () => {
-    const dup = { from: 'H3', to: 'H1', citation: 'PG-XX §1' };
+    const dup = { from: 'H4', to: 'H1', citation: 'PG-XX §1' };
     const arcs = blockedArcs({
-      blockedMoves: [dup, ...BLOCKED_MOVES], positions, legs: snapshot.plan.legs,
+      blockedMoves: [dup, ...BLOCKED_MOVES], positions, legs: legsWithoutVan,
     });
     expect(arcs.map((a) => a.key)).toEqual(['H4->H2']);
+    // With the real plan, H4 → H2 is a van leg, so no dashed arc is drawn over it.
+    expect(blockedArcs({ blockedMoves: [dup, ...BLOCKED_MOVES], positions, legs: snapshot.plan.legs })).toEqual([]);
   });
   it('skips moves without positions and duplicate moves', () => {
     const { H2, ...noH2 } = positions;

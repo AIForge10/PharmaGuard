@@ -37,16 +37,16 @@ test.describe('time machine', () => {
     await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/4\.5 d/);
   });
 
-  test('plan mode shows plan TP-575a6d66 with its three legs', async ({ page }) => {
+  test('plan mode shows plan TP-59b1babc with its four legs', async ({ page }) => {
     await page.getByTestId('pg-mode-plan').click();
     const state = await storeState(page);
     expect(state.mode).toBe('plan');
-    expect(state.plan.planId).toBe('TP-575a6d66');
-    expect(state.plan.legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H3->H1:132', 'H4->H1:228', 'H3->H2:276']);
-    await expect(page.getByTestId('pg-summary')).toContainText('TP-575a6d66');
-    // Donors give at departure: day 0 with plan shows H3 7.0 d and H4 11.7 d; H5 gives nothing and keeps 6.5 d.
-    await expect(page.getByTestId('pg-ring-value-H3')).toHaveText(/7\.0 d/);
-    await expect(page.getByTestId('pg-ring-value-H4')).toHaveText(/11\.7 d/);
+    expect(state.plan.planId).toBe('TP-59b1babc');
+    expect(state.plan.legs.map((l) => `${l.from}->${l.to}:${l.units}`)).toEqual(['H4->H1:444', 'H3->H2:276', 'H4->H2:60', 'H3->H5:24']);
+    await expect(page.getByTestId('pg-summary')).toContainText('TP-59b1babc');
+    // Donors give at departure: day 0 with plan shows H3 8.6 d and H4 9.0 d; H5's 24 bags are still on the way (6.5 d).
+    await expect(page.getByTestId('pg-ring-value-H3')).toHaveText(/8\.6 d/);
+    await expect(page.getByTestId('pg-ring-value-H4')).toHaveText(/9\.0 d/);
     await expect(page.getByTestId('pg-ring-value-H5')).toHaveText(/6\.5 d/);
     await page.getByTestId('pg-mode-doNothing').click();
     expect((await storeState(page)).mode).toBe('doNothing');
