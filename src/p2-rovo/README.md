@@ -25,6 +25,9 @@ Owns: app setup, `manifest.yml` scopes and install link, the Rovo agent, actions
   `open-shortage-incident` (CREATE, behind Rovo's confirmation card) open or return the drug's JSM incident through
   P4's Trigger shortage, citing the FDA record. Not MCP tools: outside clients stay read-only, and the MCP list is
   unchanged.
+- [x] Seed from Rovo (Dec 19, #35): `seed-demo-network` (CREATE, behind Rovo's confirmation card) runs P4's seed, the
+  same one as the map's Seed button: Jira admins only, safe to run again. Each call seeds for up to 6 s
+  (`SEED_PASS_BUDGET_MS`) and the agent calls it again until `done`. Not an MCP tool. No new scopes.
 - [ ] Approval flow (1): approval saved, policy-checked, behind Rovo's confirmation card (`approval/`); Jira/JSM/Confluence records wait on P4
 - [x] Policy Verifier with citations (1.5): reads the Confluence policy pages, falls back to the bundled samples per policy
 - [x] rovo:mcp tools (0.5): `pharmaguard-mcp` with 4 read-only tools (`mcp/README.md`)

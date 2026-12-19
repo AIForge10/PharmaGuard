@@ -18,7 +18,9 @@ import { SEED_INVENTORY, SEED_NETWORK } from './seed-data.generated.js';
 export const SEED_STEPS = ['network', 'space', 'policyPages', 'project', 'issueTypes'];
 // Steps that create things on the site as the app: the user running the seed must be a Jira admin.
 const SITE_WRITE_STEPS = new Set(['space', 'policyPages', 'project']);
-const TIME_BUDGET_MS = 15000;
+// Time for one seed call. The map passes nothing (15 s); the Rovo action passes less, because Rovo actions should
+// finish in about 10 s (docs/platform-rules.md rule 12). A step that starts inside the budget runs to the end.
+export const TIME_BUDGET_MS = 15000;
 
 export async function getSeedState(kv) {
   return (await kv.get(P4_KEYS.seedState)) ?? { completed: [], errors: [] };
@@ -30,7 +32,7 @@ export async function resetSeedState(kv) {
   return getSeedState(kv);
 }
 
-export async function runSeed({ client, kv, accountId, now = Date.now }) {
+export async function runSeed({ client, kv, accountId, now = Date.now, budgetMs = TIME_BUDGET_MS }) {
   const started = now();
   const state = await getSeedState(kv);
   state.errors = [];
@@ -43,7 +45,7 @@ export async function runSeed({ client, kv, accountId, now = Date.now }) {
   for (const step of SEED_STEPS) {
     const retrySpace = retryConfluence && step === 'space';
     if (state.completed.includes(step) && !retrySpace) continue;
-    if (now() - started > TIME_BUDGET_MS) break;
+    if (now() - started > budgetMs) break;
     try {
       if (SITE_WRITE_STEPS.has(step) && !adminChecked) {
         await requireSiteAdmin({ client, accountId });
@@ -141,7 +143,7 @@ async function project({ client, state, accountId }) {
     state.project = projectSummary(existing.data, { reused: true });
     return state.project;
   }
-  if (!accountId) throw new Error('Creating the project needs a signed-in user as project lead. Run the seed from the map, or pass ?lead=<accountId> to the dev webtrigger.');
+  if (!accountId) throw new Error('Creating the project needs a signed-in user as project lead. Run the seed from the map or by asking the PharmaGuard agent in Rovo, or pass ?lead=<accountId> to the dev webtrigger.');
 
   const tried = [];
   for (const tpl of PROJECT_TEMPLATES) {
@@ -178,7 +180,7 @@ const STEPS = { network, space, policyPages, project, issueTypes };
 // ---------------- helpers (also used by the incident brief) ----------------
 
 export const NOT_SEEDED =
-  'Seed the demo hospital network first: this site has not been seeded yet (no PharmaGuard shortage project PGS). Run "Seed demo hospital network" on the map.';
+  'Seed the demo hospital network first: this site has not been seeded yet (no PharmaGuard shortage project PGS). Ask the PharmaGuard agent in Rovo to seed the demo network, or run "Seed demo hospital network" on the map.';
 
 async function findProject(client) {
   const res = await client.jira(client.route`/rest/api/3/project/${JIRA_PROJECT.key}`);

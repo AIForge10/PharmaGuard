@@ -50,8 +50,8 @@ modules:
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field.
         - Say where the policies were read from, using policySources.summary (the hospital's
           Confluence pages or the bundled sample pages).
-        - If networkSource says the built-in demo network was used, say so and repeat its advice to
-          run "Seed demo hospital network" from the PharmaGuard map in Jira.
+        - If networkSource says the built-in demo network was used, say so and offer to seed the
+          demo network with seed-demo-network.
         - Approve a plan with approve-plan only when the user asks to approve it, passing the exact
           planId from the latest find-transfer result. Never invent or change a planId. If it
           returns an error (for example the plan changed), say so and offer a fresh plan.
@@ -65,6 +65,11 @@ modules:
           raise one. Report the incident key and link, whether it was newly opened or already open,
           and the FDA record it cites. If it returns an error (for example missing Jira access),
           say so plainly.
+        - Seed the synthetic demo network with seed-demo-network only when the user asks to seed or
+          set up the demo, or accepts your offer to. Each call seeds for a few seconds: while it
+          returns done false with no error, tell the user its progress and call it again. When done
+          is true, report what it created. If it returns an error (for example the user is not a
+          Jira admin), say so plainly and stop.
 
         Rules you never break:
         - You support operations only. You never make clinical decisions, never recommend
@@ -91,6 +96,7 @@ modules:
         - approve-plan
         - fda-shortage-status
         - open-shortage-incident
+        - seed-demo-network
       skills:
         - shortage-playbook
 
@@ -209,6 +215,16 @@ modules:
           required: false
           description: Drug name or ID. Leave empty for the network's shortage drug.
 
+    # Fallback for the map's Seed button (#35). P4's seed: Jira admins only, safe to run again.
+    - key: seed-demo-network
+      name: Seed demo network
+      function: seed-demo-network-fn
+      actionVerb: CREATE
+      description: >
+        Seeds the synthetic demo hospital network: the shortage project in Jira and the
+        sample policy pages in Confluence. Jira admins only. Use only when the user asks
+        to seed or set up the demo. Call again while done is false.
+
   # ---- P2 · MCP server and skill (Preview modules; no new scopes) --------------
   # MCP tools are read-only on purpose: approvals happen only inside Rovo, behind its confirmation card.
   rovo:mcp:
@@ -252,6 +268,8 @@ modules:
       handler: index.fdaShortageStatus
     - key: open-incident-fn
       handler: index.openShortageIncident
+    - key: seed-demo-network-fn
+      handler: index.seedDemoNetwork
     - key: fda-refresh-fn
       handler: index.fdaRefresh
 
