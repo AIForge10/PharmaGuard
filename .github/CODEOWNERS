@@ -1,43 +1,42 @@
 # Each folder has one owner; PRs touching it request that owner's review.
-# TODO: replace the placeholders with real GitHub usernames (e.g. @alice) before pushing.
-# Placeholders contain "_" so they can never match a real GitHub account.
+# P1 = Abishek1801, P2 = Satyabratadas, P3 = SD170, P4 = sabaneriddhi.
 
 # Shared / app-wide (P2 owns setup; any change needs the owner + one more person)
-*                         @REPLACE_P2_GITHUB_USER
-/manifest.yml             @REPLACE_P2_GITHUB_USER
-/src/index.js             @REPLACE_P2_GITHUB_USER
-/src/shared/              @REPLACE_P2_GITHUB_USER @REPLACE_P3_GITHUB_USER
-/docs/data-contracts.md   @REPLACE_P3_GITHUB_USER @REPLACE_P1_GITHUB_USER
+*                         @Satyabratadas
+/manifest.yml             @Satyabratadas
+/src/index.js             @Satyabratadas
+/src/shared/              @Satyabratadas @SD170
+/docs/data-contracts.md   @SD170 @Abishek1801
 
 # P1 · 3D map
-/static/command-map/                    @REPLACE_P1_GITHUB_USER
-/tests/p1-map/                          @REPLACE_P1_GITHUB_USER
-/launch/video/shot-list.md              @REPLACE_P1_GITHUB_USER
+/static/command-map/                    @Abishek1801
+/tests/p1-map/                          @Abishek1801
+/launch/video/shot-list.md              @Abishek1801
 
 # P2 · Rovo agents
-/src/p2-rovo/                           @REPLACE_P2_GITHUB_USER
-/skills/                                @REPLACE_P2_GITHUB_USER
-/data/policies/                         @REPLACE_P2_GITHUB_USER
-/tests/p2-rovo/                         @REPLACE_P2_GITHUB_USER
+/src/p2-rovo/                           @Satyabratadas
+/skills/                                @Satyabratadas
+/data/policies/                         @Satyabratadas
+/tests/p2-rovo/                         @Satyabratadas
 
 # P3 · Data and solver
-/src/p3-data-solver/                    @REPLACE_P3_GITHUB_USER
-/static/command-map/src/p3-xray/        @REPLACE_P3_GITHUB_USER
-/data/fda-snapshot/                     @REPLACE_P3_GITHUB_USER
-/data/backfill-archive/                 @REPLACE_P3_GITHUB_USER
-/scripts/data/                          @REPLACE_P3_GITHUB_USER
-/tests/p3-data-solver/                  @REPLACE_P3_GITHUB_USER
-/launch/devpost/                        @REPLACE_P3_GITHUB_USER
-/NOTICE                                 @REPLACE_P3_GITHUB_USER
+/src/p3-data-solver/                    @SD170
+/static/command-map/src/p3-xray/        @SD170
+/data/fda-snapshot/                     @SD170
+/data/backfill-archive/                 @SD170
+/scripts/data/                          @SD170
+/tests/p3-data-solver/                  @SD170
+/launch/devpost/                        @SD170
+/NOTICE                                 @SD170
 
 # P4 · Atlassian records and launch
-/src/p4-records/                        @REPLACE_P4_GITHUB_USER
-/static/command-map/src/p4-panels/      @REPLACE_P4_GITHUB_USER
-/data/seed/                             @REPLACE_P4_GITHUB_USER
-/tests/p4-records/                      @REPLACE_P4_GITHUB_USER
-/launch/marketplace/                    @REPLACE_P4_GITHUB_USER
-/launch/video/script-and-narration.md   @REPLACE_P4_GITHUB_USER
+/src/p4-records/                        @sabaneriddhi
+/static/command-map/src/p4-panels/      @sabaneriddhi
+/data/seed/                             @sabaneriddhi
+/tests/p4-records/                      @sabaneriddhi
+/launch/marketplace/                    @sabaneriddhi
+/launch/video/script-and-narration.md   @sabaneriddhi
 
 # Agent-attribution guards: keep everyone in the loop
-/.githooks/                             @REPLACE_P1_GITHUB_USER @REPLACE_P2_GITHUB_USER @REPLACE_P3_GITHUB_USER @REPLACE_P4_GITHUB_USER
-/.github/workflows/                     @REPLACE_P1_GITHUB_USER @REPLACE_P2_GITHUB_USER @REPLACE_P3_GITHUB_USER @REPLACE_P4_GITHUB_USER
+/.githooks/                             @Abishek1801 @Satyabratadas @SD170 @sabaneriddhi
+/.github/workflows/                     @Abishek1801 @Satyabratadas @SD170 @sabaneriddhi
