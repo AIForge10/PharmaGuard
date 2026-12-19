@@ -230,3 +230,30 @@ test("someone without access can't retry failed records, but a pharmacist still 
   assert.equal((await approve('acc-lead')).records.status, 'written');
   assert.equal(store.data.get(key).approvedBy, 'acc-pharmacist', 'the original approval stands');
 });
+
+test('#64: the approval reads the network, the policies, the saved approval and the approver check at the same time', async () => {
+  const { loadNetwork } = await import('../../src/p2-rovo/network/network-source.js');
+  const { loadPolicies } = await import('../../src/p2-rovo/verifier/policy-source.js');
+  const started = [];
+  let finished = 0;
+  const slow = (name, fn) => async (...args) => {
+    started.push({ name, before: finished });
+    await new Promise((r) => setTimeout(r, 10));
+    finished += 1;
+    return fn(...args);
+  };
+  const store = memoryStore();
+  const r = await approvePlan({
+    planId: await current(),
+    approverAccountId: 'acc-pharmacist',
+    channel: 'rovo',
+    store: { ...store, get: slow('saved approval', store.get) },
+    loadNet: slow('network', loadNetwork),
+    load: slow('policies', loadPolicies),
+    checkApprover: slow('approver', async () => {}),
+    now: NOW,
+  });
+  assert.equal(r.approved, true, r.error);
+  assert.deepEqual(started.map((s) => s.name).sort(), ['approver', 'network', 'policies', 'saved approval']);
+  assert.ok(started.every((s) => s.before === 0), 'all four started before any finished');
+});

@@ -6,6 +6,7 @@ import { expectOk, errorMessage } from '../http.js';
 import { bullets, doc, em, heading, mention, para, strong, text } from '../adf.js';
 import { LABELS, PICKUP_HOURS } from '../config.js';
 import { issueUrl } from '../site.js';
+import { settleAll } from '../settle-all.js';
 
 const VEHICLE = { 'tc-van': 'temperature-controlled van', 'standard-courier': 'standard courier (no temperature control)' };
 
@@ -48,14 +49,16 @@ export function taskDescription(approval, leg, incidentKey) {
 }
 
 /**
- * Creates the missing tasks for an approval and links each to the incident.
- * `done` holds tasks saved on an earlier attempt (same index as the leg). A saved task is never created again; a saved
- * task that isn't linked yet is linked on this run. `save(tasks)` runs right after each create and each link.
+ * Creates the missing tasks for an approval, all at the same time. Link them with linkTransferTasks.
+ * `done` holds tasks saved on an earlier attempt (same index as the leg). A saved task is never created again.
+ * `save(tasks)` runs right after each create, before any linking, so a crash can never lead to a second task.
+ * Returns the tasks array (one per leg); `save` gets that same array.
  */
 export async function createTransferTasks({ client, approval, incident, seed, base, done = [], save = async () => {} }) {
   const tasks = [...done];
-  for (const [i, leg] of approval.legs.entries()) {
-    if (!tasks[i]) {
+  await settleAll(
+    approval.legs.map(async (leg, i) => {
+      if (tasks[i]) return;
       const fields = {
         project: { key: seed.project.key },
         issuetype: { id: seed.issueTypes.task.id },
@@ -80,13 +83,24 @@ export async function createTransferTasks({ client, approval, incident, seed, ba
         units: leg.units,
         linked: false,
       };
-      await save(tasks); // saved before linking, so a failed link can never lead to a second task
-    }
-    if (!tasks[i].linked) {
-      tasks[i] = await linkToIncident({ client, task: tasks[i], incident });
       await save(tasks);
-    }
-  }
+    })
+  );
+  return tasks;
+}
+
+/**
+ * Links every saved task that isn't linked yet to the incident, all at the same time, and saves after each link.
+ * A failed link is recorded on the task (never thrown) and retried on the next run. Changes `tasks` in place.
+ */
+export async function linkTransferTasks({ client, tasks, incident, save = async () => {} }) {
+  await settleAll(
+    tasks.map(async (task, i) => {
+      if (task.linked) return;
+      tasks[i] = await linkToIncident({ client, task, incident });
+      await save(tasks);
+    })
+  );
   return tasks;
 }
 

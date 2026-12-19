@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { fakeSite, memoryKv } from './fake-site.mjs';
 import { runSeed } from '../../src/p4-records/seed/seed-network.js';
 import { ensureShortageIncident, incidentDescription, seededSupply } from '../../src/p4-records/jsm/shortage-incident.js';
-import { createTransferTasks, taskDescription } from '../../src/p4-records/jira/transfer-tasks.js';
+import { createTransferTasks, linkTransferTasks, taskDescription } from '../../src/p4-records/jira/transfer-tasks.js';
 import { makeRecordApprovedPlan } from '../../src/p4-records/record-approved-plan.js';
 import { getSeedState } from '../../src/p4-records/seed/seed-network.js';
 import { SEED_INVENTORY } from '../../src/p4-records/seed/seed-data.generated.js';
@@ -63,21 +63,27 @@ test('review #1: the task is saved before linking, so a crash right after create
   const incident = await ensureShortageIncident({ client, kv, shortage: { drugId: DRUG.id } });
   const base = 'https://demo.atlassian.net';
 
-  // Simulate the function dying on its second save (the one after linking the first task).
+  // Tasks are created first (issue #64: all at the same time), and each is saved before anything is linked.
   const snapshots = [];
-  let saves = 0;
-  const crashingSave = async (tasks) => {
-    saves += 1;
-    snapshots.push(structuredClone(tasks));
-    if (saves === 2) throw new Error('function timed out');
-  };
-  await assert.rejects(createTransferTasks({ client, approval: APPROVAL, incident, seed, base, save: crashingSave }), /timed out/);
-  assert.equal(snapshots[0][0].linked, false, 'first save happened right after create, before linking');
-  const issuesAfterCrash = site.issues.length;
+  const recordingSave = async (tasks) => snapshots.push(structuredClone(tasks));
+  await createTransferTasks({ client, approval: APPROVAL, incident, seed, base, save: recordingSave });
+  assert.equal(snapshots.length, APPROVAL.legs.length, 'one save per created task');
+  assert.ok(snapshots.every((tasks) => tasks.filter(Boolean).every((t) => !t.linked)), 'every save happened before linking');
+  const saved = snapshots.at(-1);
+  assert.equal(saved.filter(Boolean).length, APPROVAL.legs.length);
+  const issuesAfterCreate = site.issues.length;
 
-  const tasks = await createTransferTasks({ client, approval: APPROVAL, incident, seed, base, done: snapshots[0] });
-  assert.equal(tasks[0].key, snapshots[0][0].key, 'same task reused');
-  assert.equal(site.issues.length, issuesAfterCrash + APPROVAL.legs.length - 1, 'only the missing leg was created');
+  // Simulate the function dying on the first save after a link.
+  const crashingSave = async () => {
+    throw new Error('function timed out');
+  };
+  await assert.rejects(linkTransferTasks({ client, tasks: structuredClone(saved), incident, save: crashingSave }), /timed out/);
+
+  // The retry starts from what was saved: nothing is created again, and every task gets linked.
+  const tasks = await createTransferTasks({ client, approval: APPROVAL, incident, seed, base, done: saved });
+  await linkTransferTasks({ client, tasks, incident });
+  assert.deepEqual(tasks.map((t) => t.key), saved.map((t) => t.key), 'same tasks reused');
+  assert.equal(site.issues.length, issuesAfterCreate, 'no task created twice');
   assert.ok(tasks.every((t) => t.linked));
 });
 

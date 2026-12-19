@@ -47,9 +47,10 @@ export function incidentSummary(drug, belowSafety) {
  * @param shortage { drugId, source: 'live'|'cached'|'archive'|'demo'|'approval', fdaStatus?, recordDate?, fdaUrl?, supply? }
  *   'live' | 'cached' | 'archive' mean an FDA record was read; 'demo' and 'approval' mean it was not.
  * `site` (optional) is resolveSite()'s result, so callers that already looked it up don't repeat it.
+ * `base` (optional) is siteBaseUrl()'s result, for the same reason.
  * @returns { created, key, id, url, drugId, summary }
  */
-export async function ensureShortageIncident({ client, kv, shortage, site }) {
+export async function ensureShortageIncident({ client, kv, shortage, site, base: knownBase }) {
   const drug = SEED_INVENTORY.drugs.find((d) => d.id === shortage?.drugId);
   if (!drug) throw new Error(`"${shortage?.drugId}" is not on the seeded formulary.`);
   const seed = site ?? (await resolveSite({ client, kv, includeSpace: false }));
@@ -66,7 +67,7 @@ export async function ensureShortageIncident({ client, kv, shortage, site }) {
     labels: [LABELS.app, LABELS.incident, drugLabel(drug), `source-${source}`],
   };
 
-  const base = await siteBaseUrl(client);
+  const base = knownBase ?? (await siteBaseUrl(client));
   const project = seed.project;
   const propertyKey = `pharmaguard.incident.${drug.id}`;
   const property = (key) => client.route`/rest/api/3/project/${project.id}/properties/${key}`;
