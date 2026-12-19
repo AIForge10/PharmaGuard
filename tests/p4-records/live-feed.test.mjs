@@ -224,6 +224,52 @@ test('withAgentEvent survives a publish that throws', async () => {
   assert.equal(await wrapped(), 7);
 });
 
+// ---------- logs for forge logs (#39) ----------
+const recorder = () => {
+  const lines = { log: [], warn: [] };
+  return { lines, log: { log: (m) => lines.log.push(m), warn: (m) => lines.warn.push(m) } };
+};
+
+test('withAgentEvent logs action time, feed time and published count, without event contents', async () => {
+  const { lines, log } = recorder();
+  let t = 0;
+  const now = () => (t += 100); // started 100, handled 200, logged 300
+  async function approvePlanAction() {
+    return 'ok';
+  }
+  const wrapped = withAgentEvent(approvePlanAction, () => [{ actor: 'pharmacist', kind: 'plan.approved', subject: 'secret subject' }, { actor: 'coordinator', kind: 'records.written' }], {
+    publish: async () => ({ ok: true, errors: [] }),
+    now,
+    log,
+  });
+  assert.equal(await wrapped(), 'ok');
+  assert.deepEqual(lines.log, ['[pharmaguard-feed] approvePlanAction: action 100 ms, feed 100 ms, 2/2 event(s) published']);
+  assert.deepEqual(lines.warn, []);
+  assert.doesNotMatch(JSON.stringify(lines), /secret subject/);
+});
+
+test('withAgentEvent warns with Forge error text when Realtime or storage fails', async () => {
+  const { lines, log } = recorder();
+  const wrapped = withAgentEvent(async function checkPolicy() { return 1; }, () => [{ actor: 'verifier', kind: 'policy.checked' }, { actor: 'system', kind: 'info' }], {
+    publish: async (e) => (e.kind === 'info' ? { ok: false, errors: ['realtime: Unauthorized', 'event log: rate limited'] } : { ok: true, errors: [] }),
+    log,
+  });
+  await wrapped();
+  assert.match(lines.log[0], /checkPolicy: action \d+ ms, feed \d+ ms, 1\/2 event\(s\) published$/);
+  assert.deepEqual(lines.warn, ['[pharmaguard-feed] checkPolicy: realtime: Unauthorized', '[pharmaguard-feed] checkPolicy: event log: rate limited']);
+});
+
+test('withAgentEvent warns when the feed hits its time cap, and a broken logger never breaks the action', async () => {
+  const { lines, log } = recorder();
+  const hung = withAgentEvent(async function findTransfer() { return 'plan'; }, () => [{ actor: 'optimizer', kind: 'info' }], { publish: () => new Promise(() => {}), timeoutMs: 20, log });
+  assert.equal(await hung(), 'plan');
+  assert.match(lines.warn[0], /findTransfer: action \d+ ms, feed \d+ ms; feed gave up after 20 ms, 1 event\(s\) may be missing/);
+
+  const broken = { log: () => { throw new Error('no console'); }, warn: () => { throw new Error('no console'); } };
+  const ok = withAgentEvent(async () => 5, () => [{ actor: 'system', kind: 'info' }], { publish: async () => ({ ok: true }), log: broken });
+  assert.equal(await ok(), 5);
+});
+
 test('withAgentEvent re-throws handler errors and survives a broken event builder', async () => {
   const boom = withAgentEvent(async () => { throw new Error('boom'); }, () => [], { publish: async () => {} });
   await assert.rejects(boom(), /boom/);
