@@ -136,7 +136,7 @@ describe('bannerFacts', () => {
   it('names the first hospital to run out if nobody acts, in hours, and the plan waiting for approval', () => {
     const f = bannerFacts(state(0));
     expect(f.firstOut).toMatchObject({ name: 'Northside General', hours: 36 });
-    expect(f.plan).toEqual({ id: 'TP-4a34a76c', transfers: 3, approved: false });
+    expect(f.plan).toEqual({ id: 'TP-575a6d66', transfers: 3, approved: false });
     expect(bannerFacts({ ...state(0), plan: null }).plan).toBeNull();
   });
 });

@@ -48,7 +48,7 @@ test('approving the current plan saves who, when, channel, legs and the policy c
   assert.equal(saved.approvedBy, 'acc-123');
   assert.equal(saved.approvedAt, NOW());
   assert.equal(saved.channel, 'rovo');
-  assert.deepEqual(saved.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H3->H1:84', 'H5->H1:36', 'H5->H2:96']);
+  assert.deepEqual(saved.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H3->H1:132', 'H4->H1:228', 'H3->H2:276']);
   assert.deepEqual(saved.blockedMovesAvoided.map((b) => b.citation), ['PG-CC §3.2']);
   assert.equal(saved.records.status, 'waiting-for-p4');
 });
