@@ -1,7 +1,9 @@
 // Owner: P2 · Rovo agents
 // Rovo action `find-transfer`: proposes a transfer plan that keeps every hospital at safety stock, inside the policy
 // rules (the Verifier runs first; the planner never uses a blocked move). Read-only (actionVerb GET): it proposes,
-// it never records anything. Approval and records come from approve-plan. Planned as an MCP tool too.
+// it never records anything. Approval and records come from approve-plan. Also an MCP tool.
+// It reads the plan's saved approval (approval:<planId>), so the map and Rovo say "approved" as soon as the page opens
+// or the question is asked, not only after someone clicks Approve again. Who approved is never returned.
 import { networkInput, findHospital } from '../spike/supply-view.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
@@ -9,8 +11,52 @@ import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
+import { kvsStore } from '../approval/kvs-store.js';
+import { approvalKey } from '../../shared/storage-keys.js';
 
-export async function findTransfer(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork } = {}) {
+const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
+
+/** The saved approval of `planId`, or { unknown } when storage can't be read (the plan is then shown as proposed). */
+async function savedApproval(getApproval, planId) {
+  try {
+    return { record: (await getApproval(planId)) ?? null };
+  } catch (err) {
+    return { record: null, unknown: err.message };
+  }
+}
+
+/** What the map and Rovo may show about an approval: when, through which channel, and the records. No account ID. */
+function publicApproval(a) {
+  const r = a.records ?? {};
+  return {
+    planId: a.planId,
+    status: a.status,
+    approvedAt: a.approvedAt,
+    channel: a.channel,
+    supersededBy: a.supersededBy,
+    supersededAt: a.supersededAt,
+    records: {
+      status: r.status ?? 'unknown',
+      incident: r.incident ? { key: r.incident.key, url: r.incident.url } : null,
+      tasks: (r.tasks ?? []).map(({ key, url, from, to }) => ({ key, url, from, to })),
+      brief: r.brief ? { id: r.brief.id, url: r.brief.url } : null,
+      message: r.message,
+    },
+  };
+}
+
+function approvedSentence(a) {
+  const when = `${String(a.approvedAt).slice(0, 16).replace('T', ' ')} UTC via ${CHANNEL[a.channel] ?? a.channel}`;
+  const r = a.records;
+  if (r.status === 'written') {
+    const tasks = r.tasks.map((t) => t.key).join(', ');
+    return `already approved (${when}). The receiving pharmacists confirm on the Jira tasks ${tasks}${r.incident ? ` (incident ${r.incident.key})` : ''}; approval is not the same as stock moving.`;
+  }
+  if (r.status === 'writing') return `already approved (${when}); its Jira records are still being written.`;
+  return `already approved (${when}), but its Jira records are not written yet${r.message ? ` (${r.message})` : ''}. Approving it again finishes them.`;
+}
+
+export async function findTransfer(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork, getApproval = (planId) => kvsStore.get(approvalKey(planId)) } = {}) {
   const net = await loadNet();
   const input = networkInput(net);
   const policies = await load();
@@ -40,18 +86,31 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
     .map(({ from, to, ruleId, citation, reason, quote }) => ({ from, to, ruleId, citation, reason, quote }));
   const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const planId = plan.legs.length ? planIdFor(input.drug.id, plan.legs) : null;
+  const saved = planId ? await savedApproval(getApproval, planId) : { record: null };
+  const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
+  const status = shown?.status ?? 'proposed';
 
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
+  const scope = focus ? ' (whole-network plan; showing ' + focus.name + ')' : '';
+  const blockedText = blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : '';
+  let head;
+  if (status === 'approved') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It is ${approvedSentence(shown)}`;
+  else if (status === 'superseded') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It was approved earlier and then superseded by ${shown.supersededBy}, so it can't be approved again.`;
+  else {
+    const notYet = saved.unknown ? ' (PharmaGuard could not check whether it is already approved)' : ', not yet approved';
+    head = `Proposed plan ${planId}${scope}${notYet}: ${summary.join('; ')}.${blockedText} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.`;
+  }
   const answer = legs.length
-    ? `Proposed plan ${planId}${focus ? ' (whole-network plan; showing ' + focus.name + ')' : ''}, not yet approved: ${summary.join('; ')}.${blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : ''} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.`
+    ? head
     : focus
       ? `No transfer to or from ${focus.name} is needed or possible in the current plan.`
       : 'No hospital is below safety stock, so no transfer is needed.';
 
   return {
     answer,
-    status: 'proposed',
+    status, // 'proposed' | 'approved' | 'superseded'
     planId,
+    approval: shown, // when, channel and records of the saved approval; null while the plan is only proposed
     drug: input.drug.name,
     legs,
     outcome: plan.outcome,
