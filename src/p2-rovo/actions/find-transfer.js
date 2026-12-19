@@ -4,6 +4,8 @@
 // it never records anything. Approval and records come from approve-plan. Also an MCP tool.
 // It reads the plan's saved approval (approval:<planId>), so the map and Rovo say "approved" as soon as the page opens
 // or the question is asked, not only after someone clicks Approve again. Who approved is never returned.
+// With no saved approval here it asks Jira: a plan approved from the other installation (Jira or Confluence) has its
+// transfer tasks on the shortage incident, so both PharmaGuard agents on a site give the same answer (#82).
 import { networkInput, findHospital } from '../spike/supply-view.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
@@ -16,6 +18,7 @@ import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
 import { HORIZON_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
 import { formatLocalTime } from '../approval/local-time.js';
+import { approvalOnJira } from '../approval/approval-on-jira.js';
 
 const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
 
@@ -55,18 +58,35 @@ function publicApproval(a) {
   };
 }
 
+/** The approval from Jira when this installation saved none, or null (also when Jira can't be read). */
+async function jiraApproval(fromJira, args) {
+  try {
+    return (await fromJira(args)) ?? null;
+  } catch (err) {
+    console.warn(`find-transfer: could not read ${args.planId}'s tasks from Jira: ${err.message}`);
+    return null;
+  }
+}
+
 function approvedSentence(a) {
-  const when = `${formatLocalTime(a.approvedAt, a.timeZone)} via ${CHANNEL[a.channel] ?? a.channel}`;
+  // Approved from the other installation, the channel isn't known (Jira has the tasks, not how they were approved).
+  const via = a.channel ? ` via ${CHANNEL[a.channel] ?? a.channel}` : '';
+  const parts = [a.approvedAt ? formatLocalTime(a.approvedAt, a.timeZone) : '', via.trim()].filter(Boolean).join(' ');
+  const when = parts ? ` (${parts})` : '';
   const r = a.records;
   if (r.status === 'written') {
     const tasks = r.tasks.map((t) => t.key).join(', ');
-    return `already approved (${when}). The receiving pharmacists confirm on the Jira tasks ${tasks}${r.incident ? ` (incident ${r.incident.key})` : ''}; approval is not the same as stock moving.`;
+    return `already approved${when}. The receiving pharmacists confirm on the Jira tasks ${tasks}${r.incident ? ` (incident ${r.incident.key})` : ''}; approval is not the same as stock moving.`;
   }
-  if (r.status === 'writing') return `already approved (${when}); its Jira records are still being written.`;
-  return `already approved (${when}), but its Jira records are not written yet${r.message ? ` (${r.message})` : ''}. Approving it again finishes them.`;
+  if (r.status === 'writing') return `already approved${when}; its Jira records are still being written.`;
+  return `already approved${when}, but its Jira records are not written yet${r.message ? ` (${r.message})` : ''}. Approving it again finishes them.`;
 }
 
-export async function findTransfer(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork, getApproval = (planId) => kvsStore.get(approvalKey(planId)) } = {}) {
+export async function findTransfer(
+  payload = {},
+  context,
+  { load = loadPolicies, loadNet = loadNetwork, getApproval = (planId) => kvsStore.get(approvalKey(planId)), fromJira = approvalOnJira } = {}
+) {
   const net = await loadNet();
   const input = networkInput(net);
   const policies = await load();
@@ -103,6 +123,9 @@ export async function findTransfer(payload = {}, context, { load = loadPolicies,
   // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).
   const timeline = compareToDoNothing({ hospitals: input.hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   const saved = planId ? await savedApproval(getApproval, planId) : { record: null };
+  if (planId && !saved.record && !saved.unknown) {
+    saved.record = await jiraApproval(fromJira, { planId, drugId: input.drug.id, legs: plan.legs });
+  }
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
   const status = shown?.status ?? 'proposed';
 

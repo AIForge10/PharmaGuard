@@ -1,0 +1,48 @@
+// Owner: P2 · Rovo agents
+// A plan approved from the other PharmaGuard installation on the site (#82). The app is installed twice, in Jira and in
+// Confluence, and each installation has its own Rovo agent and its own Forge storage, so this installation may have no
+// saved approval of a plan the other one approved. Jira has the records either way: the plan's transfer tasks on the
+// drug's open shortage incident. find-transfer reads them when there is no saved approval here, so both agents (and the
+// map) say "approved" for the same plan. Read-only.
+import { findPlanTasks } from '../../p4-records/jira/earlier-plans.js';
+import { issueUrl, siteBaseUrl } from '../../p4-records/site.js';
+import { forgeClient, kvStore } from '../../p4-records/forge-client.js';
+
+// P4's task summary: "Transfer 444 bags (37 cases): Hillcrest Regional → Northside General" (transfer-tasks.js).
+const SUMMARY = /^Transfer \d+ bags \(\d+ cases\): (.+) → (.+)$/;
+
+/** Jira's "2026-12-19T09:30:12.345+0000" as ISO 8601, or null. */
+export function isoFromJira(created) {
+  if (!created) return null;
+  const d = new Date(String(created).replace(/([+-]\d\d)(\d\d)$/, '$1:$2'));
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+/**
+ * The approval record find-transfer shows, built from the plan's tasks in Jira. Approved at: when its first task was
+ * created (the Coordinator writes them right after the approval). The channel and the approver aren't known here.
+ */
+export function approvalFromJira({ planId, found, base, legs = [] }) {
+  const tasks = found.tasks.map((t) => {
+    const m = String(t.summary ?? '').match(SUMMARY);
+    const leg = m ? legs.find((l) => l.fromName === m[1] && l.toName === m[2]) : null;
+    return { key: t.key, url: issueUrl(base, t.key), from: leg?.from, to: leg?.to, fromName: m?.[1], toName: m?.[2] };
+  });
+  const times = found.tasks.map((t) => isoFromJira(t.created)).filter(Boolean).sort();
+  return {
+    planId,
+    status: 'approved',
+    approvedAt: times[0] ?? null,
+    timeZone: null,
+    channel: null,
+    legs,
+    records: { status: 'written', incident: { key: found.incidentKey, url: issueUrl(base, found.incidentKey) }, tasks, brief: null },
+  };
+}
+
+/** The plan's approval as Jira records it, or null. Throws when Jira can't answer. */
+export async function approvalOnJira({ planId, drugId, legs, client = forgeClient(), kv = kvStore }) {
+  const found = await findPlanTasks({ client, kv, drugId, planId });
+  if (!found) return null;
+  return approvalFromJira({ planId, found, base: await siteBaseUrl(client), legs });
+}

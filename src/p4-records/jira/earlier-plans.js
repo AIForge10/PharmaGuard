@@ -12,7 +12,7 @@
 import { P4_KEYS } from '../../shared/storage-keys.js';
 import { bullets, doc, mention, para, strong, text } from '../adf.js';
 import { LABELS } from '../config.js';
-import { resolveProject } from '../seed/seed-network.js';
+import { NOT_SEEDED, resolveProject } from '../seed/seed-network.js';
 import { errorMessage, expectOk } from '../http.js';
 import { formatLocalTime } from '../../p2-rovo/approval/local-time.js';
 
@@ -47,11 +47,18 @@ async function linkedTransferTasks(client, incidentKey) {
   const keys = [...new Set((incident.fields?.issuelinks ?? []).map((l) => (l.inwardIssue ?? l.outwardIssue)?.key).filter(Boolean))];
   const tasks = await Promise.all(
     keys.map(async (key) => {
-      const r = await client.jira(client.route`/rest/api/3/issue/${key}?fields=status,labels,summary,description`);
+      const r = await client.jira(client.route`/rest/api/3/issue/${key}?fields=status,labels,summary,description,created`);
       if (r.status === 404) return null; // deleted: it can't move stock
       const issue = expectOk(r, `Read ${key}`);
       if (!isTransferTask(issue.fields)) return null;
-      return { key, id: String(issue.id), planId: planOfTask(issue.fields), done: issue.fields?.status?.statusCategory?.key === 'done' };
+      return {
+        key,
+        id: String(issue.id),
+        planId: planOfTask(issue.fields),
+        done: issue.fields?.status?.statusCategory?.key === 'done',
+        summary: issue.fields?.summary ?? '',
+        created: issue.fields?.created ?? null,
+      };
     })
   );
   return { open: true, tasks: tasks.filter(Boolean) };
@@ -126,6 +133,30 @@ export async function findEarlierPlans({ client, kv, drugId, planId }) {
 }
 
 const keysOf = (tasks) => tasks.map((t) => t.key).join(', ');
+
+/**
+ * The transfer tasks of `planId` on the drug's open shortage incident, as Jira has them. This is how one installation
+ * sees an approval made from the other (Jira and Confluence each have their own Forge storage, but the same Jira), so
+ * both PharmaGuard agents on a site say the same thing about a plan (#82).
+ * @returns {{ incidentKey: string, tasks: {key,summary,created,done}[] } | null} null when the site isn't seeded,
+ *   no incident is open, or the plan has no tasks on it. Throws when Jira can't answer.
+ */
+export async function findPlanTasks({ client, kv, drugId, planId }) {
+  let project;
+  try {
+    project = await resolveProject({ client, kv });
+  } catch (err) {
+    if (err.message === NOT_SEEDED) return null;
+    throw err;
+  }
+  if (!project?.id) return null;
+  const incident = await savedIncident({ client, kv, project, drugId });
+  if (!incident) return null;
+  const { open, tasks } = await linkedTransferTasks(client, incident.key);
+  const same = open ? tasks.filter((t) => t.planId === planId) : [];
+  if (!same.length) return null;
+  return { incidentKey: incident.key, tasks: same.map(({ key, summary, created, done }) => ({ key, summary, created, done })) };
+}
 
 /** A transition into a "done" status, preferring one that reads as cancelled (Won't Do, Cancel, Declined). */
 async function closingTransition(client, key) {
