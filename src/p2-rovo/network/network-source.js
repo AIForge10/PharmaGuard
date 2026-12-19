@@ -61,7 +61,7 @@ const fallback = (why) => ({
   ...DEMO_NETWORK,
   seeded: false,
   note: why,
-  summary: `Stock and routes from PharmaGuard's built-in demo network, because ${why}. Run "Seed demo hospital network" from the PharmaGuard map in Jira to use this site's data.`,
+  summary: `Stock and routes from PharmaGuard's built-in demo network, because ${why}. Ask the PharmaGuard agent in Rovo to seed the demo network (or run "Seed demo hospital network" on the PharmaGuard map in Jira) to use this site's data.`,
 });
 
 // `get` is injectable for tests; production reads this installation's Forge storage.

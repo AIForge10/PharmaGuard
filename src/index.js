@@ -11,6 +11,7 @@ import { findTransfer as findTransferAction } from './p2-rovo/actions/find-trans
 import { checkPolicy as checkPolicyAction } from './p2-rovo/actions/check-policy.js';
 import { approvePlanAction as approveFromRovo, approvePlanForResolver as approveFromMap } from './p2-rovo/actions/approve-plan.js';
 import { fdaShortageStatus as fdaShortageStatusAction, openShortageIncident as openShortageIncidentAction } from './p2-rovo/actions/open-shortage-incident.js';
+import { seedDemoNetwork as seedDemoNetworkAction } from './p2-rovo/actions/seed-demo-network.js';
 import { AGENT_EVENTS, withAgentEvent } from './p4-records/realtime/agent-events.js';
 
 export const whoRunsOutNext = withAgentEvent(whoRunsOutNextAction, AGENT_EVENTS.whoRunsOutNext);
@@ -21,6 +22,7 @@ export const approvePlanAction = withAgentEvent(approveFromRovo, AGENT_EVENTS.ap
 export const approvePlanForResolver = withAgentEvent(approveFromMap, AGENT_EVENTS.approvePlan);
 export const fdaShortageStatus = withAgentEvent(fdaShortageStatusAction, AGENT_EVENTS.fdaShortageStatus);
 export const openShortageIncident = withAgentEvent(openShortageIncidentAction, AGENT_EVENTS.openShortageIncident);
+export const seedDemoNetwork = withAgentEvent(seedDemoNetworkAction, AGENT_EVENTS.seedDemo);
 
 // ---- P3 · data and solver ----
 export { default as fdaRefresh, refreshFdaSnapshot } from './p3-data-solver/scout/fda-refresh.js';

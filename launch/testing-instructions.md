@@ -32,8 +32,8 @@ Installing PharmaGuard changes nothing on your site by itself:
 
 - **Nothing is created until you ask.** No project, space, page or incident exists until you run the seed (section 3)
   or confirm an action in Rovo.
-- **Every write from Rovo asks first.** "Open shortage incident" and "Approve plan" run only after you confirm
-  Rovo's confirmation card. The other five Rovo actions only read.
+- **Every write from Rovo asks first.** "Seed demo network", "Open shortage incident" and "Approve plan" run only
+  after you confirm Rovo's confirmation card. The other five Rovo actions only read.
 - **External MCP is off.** Outside AI tools can't reach PharmaGuard until an organization admin turns its MCP tools on
   (section 7). Even then the tools only read; none of them can approve a plan.
 - **Confluence is optional.** Without the Confluence installation, the agent uses its bundled sample policies and says
@@ -41,17 +41,28 @@ Installing PharmaGuard changes nothing on your site by itself:
 - **One background job.** Every hour PharmaGuard reads the public openFDA drug-shortage feed into its own Forge
   storage. It sends nothing from your site.
 
-## 3. Seed demo hospital network → Trigger shortage → guided tour
+## 3. Seed the demo hospital network
 
-**[TEAM: pending #34 (the command map) or the seed fallback in #35.]** This section will cover: open **Apps →
-PharmaGuard** in Jira, click **Seed demo hospital network** (Jira admins only), then **Trigger shortage**, and follow
-the guided tour.
+You need to be a **Jira admin**, because the seed creates a project and a Confluence space.
 
-Until the site is seeded:
-- The read-only questions in section 4 already work. They answer from the built-in demo network, which has the same
-  numbers, and say so.
-- "Open shortage incident" and "Approve plan" stop with "Seed the demo hospital network first", because the shortage
-  project (PGS) doesn't exist yet. Nothing is written.
+1. Open Rovo chat from Jira and pick the **PharmaGuard** agent.
+2. Ask **"Seed the demo network."** Rovo shows a **confirmation card**: confirm it.
+3. Each run seeds for a few seconds and reports its progress, for example "Seeding: 3 of 5 steps done". The agent runs
+   it again, and you confirm each card, until it says **"The demo hospital network is
+   seeded (synthetic data)"**. It names what it created: the shortage project **PGS** (Jira Service Management, or a
+   regular Jira project on sites without it) and the policy space **PGPOL** with the sample policy pages.
+4. Running it again is safe: it reuses what already exists and creates nothing twice. A user who isn't a Jira admin
+   gets "Only a Jira admin can seed the demo network", and nothing is created.
+
+If PharmaGuard isn't installed in Confluence, the seed finishes without the policy pages and says so. Everything in
+Jira still works, with the bundled sample policies.
+
+Before the seed, the read-only questions in section 4 already work: they answer from the built-in demo network, which
+has the same numbers, and say so. "Open shortage incident" and "Approve plan" stop with "Seed the demo hospital network
+first", and nothing is written.
+
+**[TEAM: pending #34.]** With the command map: open **Apps → PharmaGuard** in Jira, click **Seed demo hospital
+network**, then **Trigger shortage**, and follow the guided tour.
 
 ## 4. Ask the PharmaGuard agent in Rovo
 
