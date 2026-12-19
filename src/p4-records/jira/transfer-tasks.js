@@ -122,10 +122,14 @@ async function linkToIncident({ client, task, incident }) {
 }
 
 /** Comment on the incident listing the approved plan and its tasks. */
-export async function commentOnIncident({ client, approval, incident, tasks }) {
+export async function commentOnIncident({ client, approval, incident, tasks, superseded = null }) {
+  const replaced = superseded?.planIds?.length
+    ? [para(text(`Supersedes ${superseded.planIds.join(', ')}` + (superseded.closed.length ? `: closed ${superseded.closed.join(', ')}, so stock moves only once.` : '.')))]
+    : [];
   const body = doc(
     para(strong(`Plan ${approval.planId} approved`), text(' by '), ...(approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')]), text(` at ${approval.approvedAt}.`)),
     bullets(tasks.map((t) => `${t.key}: ${t.units} bags ${t.from} → ${t.to}`)),
+    ...replaced,
     para(text('Receiving pharmacists confirm on each task. Approval is not the same as stock moving.'))
   );
   return expectOk(await client.jira(client.route`/rest/api/3/issue/${incident.key}/comment`, { method: 'POST', body: { body } }), 'Comment on the incident');

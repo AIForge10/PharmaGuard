@@ -44,6 +44,13 @@ export function fakeSite(opts = {}) {
     projectUsers: ['acc-lead', 'acc-pharmacist'], // accounts with every project permission in every project
     permissionCheckStatus: null, // e.g. 401 when the read:permission:jira scope is missing
     confluenceStatus: null, // e.g. 403: every Confluence call fails as when the app isn't installed in Confluence
+    // Workflow transitions every issue offers (GET/POST /issue/{key}/transitions). The category is the status it moves to.
+    transitions: [
+      { id: '11', name: 'In Progress', to: { name: 'In Progress', statusCategory: { key: 'indeterminate' } } },
+      { id: '31', name: 'Done', to: { name: 'Done', statusCategory: { key: 'done' } } },
+      { id: '41', name: "Won't Do", to: { name: "Won't Do", statusCategory: { key: 'done' } } },
+    ],
+    transitionStatus: null, // e.g. 400: POST /transitions fails (a required field on the transition screen)
     ...opts,
   };
 
@@ -70,6 +77,17 @@ export function fakeSite(opts = {}) {
       }
       if (method === 'GET' && p === '/wiki/api/v2/pages') {
         return resp(200, { results: site.pages.filter((x) => x.spaceId === q.get('space-id') && x.title === q.get('title')) });
+      }
+      if ((m = p.match(/^\/wiki\/api\/v2\/pages\/([^/]+)$/))) {
+        const pg = site.pages.find((x) => x.id === m[1]);
+        if (!pg) return resp(404, { message: 'Page not found' });
+        const version = pg.version ?? { number: 1 };
+        if (method === 'GET') return resp(200, { ...pg, version, body: { storage: { value: pg.body.value, representation: 'storage' } } });
+        if (method === 'PUT') {
+          if (body.version?.number !== version.number + 1) return resp(409, { message: 'Version conflict' });
+          Object.assign(pg, { title: body.title, body: body.body, version: body.version });
+          return resp(200, pg);
+        }
       }
       if (method === 'POST' && p === '/wiki/api/v2/pages') {
         if (body.body?.representation !== 'storage') return resp(400, { errors: [{ title: 'bad representation' }] });
@@ -143,6 +161,17 @@ export function fakeSite(opts = {}) {
         site.links.push(body);
         return resp(201, null);
       }
+      if ((m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)\/transitions$/))) {
+        const is = site.issues.find((x) => x.key === m[1]);
+        if (!is) return resp(404, { errorMessages: ['Issue does not exist'] });
+        if (method === 'GET') return resp(200, { transitions: site.transitions });
+        if (site.transitionStatus) return resp(site.transitionStatus, { errors: { resolution: 'Resolution is required.' } });
+        const t = site.transitions.find((x) => x.id === body.transition?.id);
+        if (!t) return resp(400, { errorMessages: ['Transition id is not valid'] });
+        is.status = t.to.statusCategory.key;
+        is.transitionedTo = t.name;
+        return resp(204, null);
+      }
       if (method === 'POST' && (m = p.match(/^\/rest\/api\/3\/issue\/([^/]+)\/comment$/))) {
         site.comments.push({ key: m[1], body: body.body });
         return resp(201, { id: String(site.comments.length) });
@@ -157,6 +186,13 @@ export function fakeSite(opts = {}) {
           fields: {
             status: { statusCategory: { key: is.status } },
             project: site.projects.find((project) => project.key === is.fields.project.key),
+            summary: is.fields.summary,
+            labels: is.fields.labels ?? [],
+            description: is.fields.description,
+            // Like Jira: each link names the other issue, as inwardIssue or outwardIssue.
+            issuelinks: site.links.flatMap((l) =>
+              l.outwardIssue.key === is.key ? [{ inwardIssue: { key: l.inwardIssue.key } }] : l.inwardIssue.key === is.key ? [{ outwardIssue: { key: l.outwardIssue.key } }] : []
+            ),
           },
         }) : resp(404, { errorMessages: ['Issue does not exist'] });
       }
