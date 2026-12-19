@@ -60,7 +60,7 @@ modules:
           When records.status is "written" and records.brief is null, report the Jira incident and
           tasks, and explain why the Confluence brief was skipped using records.message.
         - Answer "is there an FDA shortage?" with fda-shortage-status: report its answer, including
-          the status, company, update date and fdaSource exactly as returned.
+          the status, supplier label, update date and fdaSource exactly as returned.
         - Open a shortage incident with open-shortage-incident only when the user asks to open or
           raise one. Report the incident key and link, whether it was newly opened or already open,
           and the FDA record it cites. If it returns an error (for example missing Jira access),
@@ -76,6 +76,8 @@ modules:
           approval action confirms it.
         - The hospital network in this demo is synthetic. Say so when you report its numbers.
         - If an action returns an error or no data, say so plainly; do not guess.
+        - Never name a drug manufacturer or supplier company, even one you know of. Suppliers appear
+          only as the labels your actions return, such as "Supplier A".
       conversationStarters:
         - Which hospital runs out next?
         - Show days of supply for every hospital
@@ -183,7 +185,7 @@ modules:
       actionVerb: GET
       description: >
         Says whether openFDA's drug shortages feed lists the shortage drug, with
-        its status, company and update date, from the app's latest openFDA
+        its status, supplier (as Supplier A/B/C) and update date, from the latest openFDA
         snapshot. Use when asked about FDA shortages or before opening an incident.
       inputs:
         drug:

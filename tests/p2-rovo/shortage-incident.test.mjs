@@ -8,6 +8,7 @@ import {
   loadFdaSnapshot,
   openShortageIncident,
   pickFdaRecord,
+  supplierLabels,
 } from '../../src/p2-rovo/actions/open-shortage-incident.js';
 import { P3_KEYS } from '../../src/shared/storage-keys.js';
 import { SEED_INVENTORY } from '../../src/p4-records/seed/seed-data.generated.js';
@@ -20,9 +21,9 @@ const drug = { id: SALINE.id };
 const record = (over = {}) => ({
   status: 'Current',
   availability: 'Limited Availability',
-  company_name: 'Baxter Healthcare',
+  company_name: 'Zeta Pharma',
   generic_name: 'Sodium Chloride 0.9% Injection',
-  presentation: 'Sodium Chloride 0.9%, Injection, 1000 mL (NDC 0338-0049-04)',
+  presentation: 'ZetaFlex Sodium Chloride 0.9%, Injection, 1000 mL (NDC 0338-0049-04)',
   update_date: '12/10/2026',
   initial_posting_date: '01/05/2022',
   package_ndc: '0338-0049-04',
@@ -80,13 +81,14 @@ test('cites the most pressing, most recent record for the drug, never a resolved
   const matches = [
     { drug, record: record({ status: 'Resolved', update_date: '12/17/2026' }) },
     { drug, record: record({ status: 'To Be Discontinued', update_date: '12/16/2026' }) },
-    { drug, record: record({ update_date: '11/01/2026', company_name: 'Older Co' }) },
+    { drug, record: record({ update_date: '11/01/2026', company_name: 'Alpha Labs' }) },
     { drug, record: record({ update_date: '12/10/2026' }) },
     { drug: { id: 'iv-dextrose-monohydrate' }, record: record({ update_date: '12/18/2026', company_name: 'Dextrose Co' }) },
   ];
   const fda = pickFdaRecord(matches, SALINE.id);
   assert.equal(fda.status, 'Current');
-  assert.equal(fda.company, 'Baxter Healthcare');
+  assert.equal(fda.supplier, 'Supplier B', 'Alpha Labs is A, Zeta Pharma is B');
+  assert.doesNotMatch(JSON.stringify(fda), /Zeta|Alpha|Dextrose Co/, 'no manufacturer or brand name leaves the action');
   assert.equal(fda.updated, '2026-12-10');
   assert.equal(fda.otherRecords, 2);
   assert.equal(fda.url, 'https://api.fda.gov/drug/shortages.json?search=package_ndc%3A%220338-0049-04%22');
@@ -94,10 +96,18 @@ test('cites the most pressing, most recent record for the drug, never a resolved
   assert.equal(pickFdaRecord(undefined, SALINE.id), null);
 });
 
+test('suppliers get stable Supplier A/B/C labels in alphabetical order of company', () => {
+  const labels = supplierLabels([{ company_name: 'Zeta Pharma' }, { company_name: ' Alpha Labs ' }, { company_name: 'Zeta Pharma' }, {}]);
+  assert.deepEqual([...labels], [['Alpha Labs', 'Supplier A'], ['Zeta Pharma', 'Supplier B']]);
+  const many = supplierLabels(Array.from({ length: 28 }, (_, i) => ({ company_name: `Co ${String(i).padStart(2, '0')}` })));
+  assert.equal(many.get('Co 25'), 'Supplier Z');
+  assert.equal(many.get('Co 27'), 'Supplier 28');
+});
+
 test('fda-shortage-status reports the record and its source, or says plainly there is none', async () => {
   const yes = await fdaShortageStatus({}, ctx, { getSnapshot: async () => liveSnapshot([record()]) });
   assert.equal(yes.shortageListed, true);
-  assert.match(yes.answer, /openFDA lists Sodium Chloride 0\.9% Injection as "Current" \(Baxter Healthcare, updated 2026-12-10\), from the live openFDA/);
+  assert.match(yes.answer, /openFDA lists Sodium Chloride 0\.9% Injection as "Current" \(Supplier A, updated 2026-12-10\), from the live openFDA/);
   assert.ok(yes.notice);
 
   const no = await fdaShortageStatus({ drug: 'saline' }, ctx, { getSnapshot: async () => liveSnapshot([]) });
@@ -187,6 +197,7 @@ test("with P4's real trigger: the incident carries the FDA source and status, an
   assert.match(description, /Live openFDA record/);
   assert.match(description, /Current/);
   assert.match(description, /2026-12-10/);
+  assert.doesNotMatch(description + r.answer, /Zeta/, 'no manufacturer name in the incident or the reply');
 
   const again = await openShortageIncident({}, ctx, { getSnapshot, trigger });
   assert.equal(again.incident.created, false);
