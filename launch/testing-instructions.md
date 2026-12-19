@@ -61,8 +61,15 @@ Before the seed, the read-only questions in section 4 already work: they answer 
 has the same numbers, and say so. "Open shortage incident" and "Approve plan" stop with "Seed the demo hospital network
 first", and nothing is written.
 
-**[TEAM: pending #34.]** With the command map: open **Apps → PharmaGuard** in Jira, click **Seed demo hospital
-network**, then **Trigger shortage**, and follow the guided tour.
+**Or seed from the command map.** In Jira, open **Apps → PharmaGuard**.
+
+1. On your first visit a **guided tour** starts. Follow it or skip it; **Tour** in the page header starts it again.
+2. In the side panel, under **Live activity**, click **Seed demo hospital network**. A checklist ticks off five steps:
+   hospital network, policy space in Confluence, sample policy pages, shortage project, incident and task types.
+   Without the Confluence installation, the two Confluence steps show **Skipped** and a **Retry Confluence setup**
+   button appears for later.
+3. When the shortage project is ready, **Trigger shortage** appears. Click it: it opens the shortage incident in
+   **PGS** and links to it ("Opened PGS-…"). Clicking it again shows the same incident ("Already open: PGS-…").
 
 ## 4. Ask the PharmaGuard agent in Rovo
 
@@ -90,8 +97,27 @@ On an incident with no links, the panel says so. If Teamwork Graph is busy or ac
 
 ## 6. Without Rovo chat: the map's own buttons
 
-**[TEAM: pending #34.]** This section will cover the full loop on the map without Rovo chat: Seed, Trigger shortage,
-the proposed plan and the **Approve** button, with the live agent feed showing each step.
+The whole loop also works on the command map, without Rovo chat. In Jira, open **Apps → PharmaGuard** and seed the
+network first (section 3). The map shows the same numbers as the Rovo agent.
+
+1. **The shortage at a glance.** The banner at the top shows how many hospitals are below safety stock and which one
+   runs out first. On the map, each hospital's ring shows its days of supply: red below 3 days, amber under 6, green
+   6 or more. Northside General and Riverside Medical Center are red.
+2. **Timeline.** Drag the slider to look ahead and compare doing nothing with the plan.
+3. **Hospitals.** The list puts the lowest supply first. Click a hospital to fly the map to it.
+4. **Transfers.** The proposed plan `TP-…` lists the same three moves as in section 4 (7, 3 and 8 cases), drawn as
+   arcs on the map.
+5. **Policy checks.** Hillcrest Regional → Riverside Medical Center is shown as blocked, with **PG-CC §3.2** and its
+   quoted text, plus the rules every plan follows (whole cases, no donor below its own safety stock).
+6. **Click any ring or arc** to see its value and where it came from.
+7. **Approval.** The panel lists what approving writes: the shortage incident, one transfer task per move and the
+   Confluence brief. Click **Approve TP-…**. It runs the same checks as Rovo's "Approve plan". When it finishes, the
+   panel shows links to the incident, each task and the Confluence brief. Clicking again creates nothing twice. A
+   user without permission to create, link and comment on issues in PGS is refused, and nothing is saved.
+8. **Live activity.** The feed lists each agent step as it happens, newest first, whether it came from Rovo chat, an
+   MCP client or this page, with links to the records. When a step changes the data (for example an approval in
+   Rovo), the map reloads by itself.
+9. **Ask Rovo** opens Rovo chat with the PharmaGuard agent, ready to ask "Which hospital runs out next?".
 
 ## 7. MCP tools (optional)
 PharmaGuard exposes four **read-only** tools through `rovo:mcp` (Preview), so any MCP client can ask the same questions
