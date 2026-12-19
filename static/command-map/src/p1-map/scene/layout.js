@@ -102,6 +102,32 @@ export function cameraLimitsFor(bounds) {
   };
 }
 
+// Where the camera goes when a hospital is focused: the orbit centre moves to the hospital and the camera keeps its
+// current direction, at FOCUS_ZOOM of the overview's distance (close enough to read the ring, far enough to see the
+// neighbours), never nearer than FOCUS_DISTANCE. A camera looking from too low is lifted to FOCUS_MIN_ELEVATION so the
+// ring isn't seen edge-on.
+export const FOCUS_DISTANCE = 11;
+export const FOCUS_ZOOM = 0.45;
+export function focusDistanceFor(home) {
+  const d = Array.isArray(home?.position) && Array.isArray(home?.target)
+    ? Math.hypot(...home.position.map((p, i) => p - home.target[i]))
+    : 0;
+  return Math.max(FOCUS_DISTANCE, d * FOCUS_ZOOM);
+}
+export const FOCUS_MIN_ELEVATION = 0.55; // radians above the ground (~32°)
+export function focusViewFor(hospital, { position, controlsTarget } = {}, distance = FOCUS_DISTANCE) {
+  const target = [hospital[0], 0, hospital[2]];
+  let d = Array.isArray(position) && Array.isArray(controlsTarget) ? position.map((p, i) => p - controlsTarget[i]) : [0, 0, 0];
+  const flat = Math.hypot(d[0], d[2]);
+  const len = Math.hypot(d[0], d[1], d[2]);
+  let elevation = len > 1e-6 ? Math.atan2(d[1], flat) : 0.85;
+  const heading = flat > 1e-6 ? Math.atan2(d[0], d[2]) : 0; // 0 = looking north from the south
+  elevation = Math.min(CAMERA_MAX_POLAR_ELEVATION, Math.max(FOCUS_MIN_ELEVATION, elevation));
+  d = [Math.sin(heading) * Math.cos(elevation), Math.sin(elevation), Math.cos(heading) * Math.cos(elevation)];
+  return { target, position: d.map((v, i) => round(target[i] + v * distance)) };
+}
+const CAMERA_MAX_POLAR_ELEVATION = Math.PI / 2 - 0.1; // straight down is fine; OrbitControls' minPolarAngle is 0.1
+
 export const MIN_BUILDING_HEIGHT = 1;
 export const MAX_BUILDING_HEIGHT = 3.5;
 export const DEFAULT_BUILDING_HEIGHT = 1.6;

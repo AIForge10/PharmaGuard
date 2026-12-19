@@ -34,7 +34,7 @@ export const CITIES = Object.freeze({
   prescott: { name: 'Prescott', lon: -112.47, lat: 34.54 },
   flagstaff: { name: 'Flagstaff', lon: -111.65, lat: 35.2 },
   apacheJunction: { name: 'Apache Junction', lon: -111.55, lat: 33.41 },
-  chandler: { name: 'Chandler', lon: -111.84, lat: 33.3 },
+  buckeye: { name: 'Buckeye', lon: -112.58, lat: 33.37 },
 });
 
 // Where the active network sits. Suppliers are out of state, on the edges of the map: supply comes in from outside.
@@ -44,7 +44,7 @@ export const PLACEMENTS = Object.freeze({
   H3: CITIES.prescott,
   H4: CITIES.flagstaff,
   H5: CITIES.apacheJunction,
-  D1: CITIES.chandler,
+  D1: CITIES.buckeye, // west of Phoenix: in Chandler its label covered Eastbrook's ring in Apache Junction
   S1: { name: 'from California', lon: -115.7, lat: 34.1 },
   S2: { name: 'from New Mexico', lon: -108.2, lat: 33.6 },
   S3: { name: 'from Utah', lon: -112.1, lat: 37.7 },

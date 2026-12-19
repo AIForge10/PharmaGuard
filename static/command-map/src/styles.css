@@ -321,6 +321,64 @@ body {
   opacity: 0.7;
 }
 
+.pg-banner--collapsed {
+  width: auto;
+  max-width: calc(100% - 24px);
+  padding: 6px 8px 6px 10px;
+}
+
+.pg-banner-summary {
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.pg-banner-toggle {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 6px;
+  background: rgba(2, 6, 23, 0.55);
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pg-banner-toggle:hover,
+.pg-banner-toggle:focus-visible {
+  border-color: #e2e8f0;
+}
+
+/* Narrow screens: a smaller banner, so the map stays visible even when it is expanded. */
+@media (max-width: 800px) {
+  .pg-banner {
+    top: 8px;
+    left: 8px;
+    width: min(340px, calc(100% - 16px));
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .pg-banner--collapsed {
+    width: auto;
+  }
+  .pg-banner-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 6px 0 4px;
+  }
+  .pg-stat {
+    padding: 4px 6px;
+  }
+  .pg-stat dd b {
+    font-size: 15px;
+  }
+  .pg-stat-sub,
+  .pg-banner-drugname,
+  .pg-banner-source {
+    display: none;
+  }
+}
+
 .pg-legend {
   position: absolute;
   z-index: 60; /* above map labels (0..40, DeferredHtml) */

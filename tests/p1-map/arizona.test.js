@@ -43,8 +43,16 @@ describe('project', () => {
 describe('placeOnArizona', () => {
   it('places all five hospitals and the depot in their cities, inside Arizona', () => {
     const cities = Object.fromEntries([...net.hospitals, net.depot].map((n) => [n.id, n.city]));
-    expect(cities).toEqual({ H1: 'Phoenix', H2: 'Casa Grande', H3: 'Prescott', H4: 'Flagstaff', H5: 'Apache Junction', D1: 'Chandler' });
+    expect(cities).toEqual({ H1: 'Phoenix', H2: 'Casa Grande', H3: 'Prescott', H4: 'Flagstaff', H5: 'Apache Junction', D1: 'Buckeye' });
     for (const n of [...net.hospitals, net.depot]) expect(inside(at(n), poly), n.id).toBe(true);
+  });
+
+  it("keeps the depot and its label well clear of Eastbrook's ring (it covered it in Chandler)", () => {
+    const h5 = net.hospitals.find((h) => h.id === 'H5');
+    expect(Math.hypot(net.depot.pos.x - h5.pos.x, net.depot.pos.z - h5.pos.z)).toBeGreaterThan(8);
+    for (const h of net.hospitals) {
+      expect(Math.hypot(net.depot.pos.x - h.pos.x, net.depot.pos.z - h.pos.z), h.id).toBeGreaterThan(4);
+    }
   });
 
   it('puts the suppliers outside the state (supply comes from out of state)', () => {
