@@ -14,7 +14,7 @@
 //   Coordinator  the records P4 wrote for the approval                   records.written
 //   System       seed finished                                           info
 // P3's scheduled openFDA refresh can add `shortage.refreshed` with one publishAgentEvent call.
-import { publishAgentEvent } from './publish-event.js';
+import { publishAgentEvent, PUBLISH_TIMEOUT_MS } from './publish-event.js';
 
 const ACTIONS = 'p2-rovo/actions';
 const legSummary = (legs = []) => legs.map(({ from, to, units, cases }) => ({ from, to, units, cases }));
@@ -197,8 +197,12 @@ export const AGENT_EVENTS = {
 /**
  * Wraps a Forge handler: calls it with the same arguments, returns its result unchanged, then publishes the events
  * for that result. A thrown handler error is re-thrown untouched. Publishing never throws.
+ *
+ * All events of one call are published at the same time, under one shared cap of timeoutMs, so a slow Realtime or
+ * storage adds at most ~2 s to the action, however many events it emits (#38). The order survives through each
+ * event's `at` time: event i is stamped 1 ms after event i-1, and the feed and the event log both sort by `at`.
  */
-export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent } = {}) {
+export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent, timeoutMs = PUBLISH_TIMEOUT_MS, now = Date.now } = {}) {
   return async function instrumented(...args) {
     const result = await handler(...args);
     let events = [];
@@ -207,7 +211,17 @@ export function withAgentEvent(handler, toEvents, { publish = publishAgentEvent 
     } catch {
       events = [];
     }
-    for (const e of events) await publish(e); // in order, so the feed shows approval before records
+    if (events.length === 0) return result;
+
+    const base = now();
+    const stamped = events.map((e, i) => (e?.at ? e : { ...e, at: new Date(base + i).toISOString() }));
+    let timer;
+    const cap = new Promise((resolve) => {
+      timer = setTimeout(resolve, timeoutMs);
+    });
+    const all = Promise.allSettled(stamped.map((e) => Promise.resolve().then(() => publish(e))));
+    await Promise.race([all, cap]);
+    clearTimeout(timer);
     return result;
   };
 }
