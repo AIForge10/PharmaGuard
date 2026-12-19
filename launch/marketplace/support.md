@@ -1,17 +1,17 @@
 # PharmaGuard Support
 
-> Publish with the privacy policy (or as a section of the same public page). Replace every **[TEAM]** item.
+> Publish with the privacy policy (or as a section of the same public page). The setup section below still waits on release verification.
 
 ## Get help
 
-- **Email:** [TEAM: support email, monitored until at least Feb 3, 2027]
+- **Email:** satyabratadas996@gmail.com (monitored until at least Feb 3, 2027)
 - **Response time:** we aim to reply within 2 business days (U.S. Eastern time).
 - **Include:** your site URL (`yoursite.atlassian.net`), what you did, what you expected, and any error text shown by
   the seed panel or Rovo.
 
 ## Security issues
 
-Email [TEAM: security email] with "Security" in the subject. We acknowledge within 2 business days and follow
+Email satyabratadas996@gmail.com with "Security" in the subject. We acknowledge within 2 business days and follow
 Atlassian's Marketplace security bug fix policy. Please don't post security issues publicly.
 
 ## Common questions

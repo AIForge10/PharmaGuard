@@ -17,9 +17,9 @@ the app inside Jira or Confluence and has a caption; exactly three highlights; n
 | Categories **[TEAM: pick the exact option names in the form]** | IT & helpdesk · Workflow & automation · Project management |
 | Keywords | drug shortage, pharmacy, hospital, supply chain, incident management, Rovo agent, transfer planning |
 | Languages | English |
-| Partner / vendor | **[TEAM: partner profile name]** |
-| Privacy policy URL | **[TEAM: public URL of `privacy-policy.md`, see note at the end]** |
-| Support URL / email | **[TEAM: from `support.md`]** |
+| Partner / vendor | PharmaGuard team (partner account: P2, who owns the PharmaGuard Developer Space and the app) |
+| Privacy policy URL | **[TEAM: public URL of `privacy-policy.md` not decided yet (#42); see note at the end]** |
+| Support URL / email | satyabratadas996@gmail.com (see `support.md`) |
 | Documentation URL | **[TEAM: public link to the README / testing instructions]** |
 
 ## Tagline (max 130 characters)
@@ -120,6 +120,10 @@ the same site. **[TEAM: confirm how a Marketplace customer adds that, or keep th
 | 7 | Policy page with the "Sample policy" banner | Confluence, PGPOL space |
 
 ## Before submitting
+
+> **On hold: don't submit until the team decides (#42).** The developer console says an app submitted for a
+> Marketplace listing can no longer be shared through its installation link, and the judges install PharmaGuard from
+> that link. The partner account is P2's, which owns the PharmaGuard Developer Space and the app.
 
 - [ ] Partner verification complete on the partner account linked to the app's Developer Space (business entity question)
 - [ ] App deployed to production and **sharing/distribution enabled** for the production app
