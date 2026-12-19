@@ -272,6 +272,9 @@ modules:
       handler: index.seedDemoNetwork
     - key: fda-refresh-fn
       handler: index.fdaRefresh
+    # P1 · resolver for the command map page (registers P4's functions, approvePlan and the map's read calls)
+    - key: resolver
+      handler: index.resolver
 
   # ---- P3 · scheduled openFDA refresh (reads into Forge storage, never during a Rovo action) ----
   scheduledTrigger:
@@ -279,14 +282,13 @@ modules:
       function: fda-refresh-fn
       interval: hour
 
-  # ---- P1 · 3D command map (enable once static/command-map builds into build/) --
-  # jira:globalPage:
-  #   - key: pharmaguard-command-map
-  #     title: PharmaGuard
-  #     resource: command-map
-  #     resolver:
-  #       function: resolver
-  # (and under function: `- key: resolver` / `handler: index.resolver`, and the resource below)
+  # ---- P1 · 3D command map ------------------------------------------------------
+  jira:globalPage:
+    - key: pharmaguard-command-map
+      title: PharmaGuard
+      resource: command-map
+      resolver:
+        function: resolver
 
   # ---- P3 · scheduled openFDA refresh -----------------------------------------
   # scheduledTrigger:
@@ -294,11 +296,9 @@ modules:
   #     function: fda-refresh-fn
   #     interval: hour
 
-  # resources:
-  #   - key: command-map
-  #     path: static/command-map/build
-
 resources:
+  - key: command-map
+    path: static/command-map/build
   - key: incident-links-ui
     path: src/p2-rovo/teamwork-graph/panel.jsx
 

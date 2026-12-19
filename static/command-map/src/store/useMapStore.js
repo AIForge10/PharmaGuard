@@ -1,0 +1,64 @@
+// Owner: P1 · 3D map
+// The map's single store. Its state and actions are the integration contract for every panel on the page:
+// P1 scene/slider, P3 X-ray (reads `selected`), P4 seed/tour/live feed (call `refresh`, `focusHospital`, `setDay`…).
+// Document any change in static/command-map/README.md ("Store API").
+import { create } from 'zustand';
+import { MAX_DAY } from '../shared/supply.js';
+
+export const initialState = {
+  status: 'idle', // idle | loading | ready | error
+  error: null,
+  network: null, // p4.network → { network, inventory }
+  supply: null, // p2.daysOfSupply → { hospitals: [...] }
+  plan: null, // p2.findTransfer → { planId, legs, outcome, blockedMovesAvoided, ... }
+  policy: null, // p2.checkPolicy → { blockedMoves, donorLimits, ... }
+  day: 0, // do-nothing slider, 0..MAX_DAY
+  mode: 'doNothing', // doNothing | plan
+  selected: null, // { kind, id, value, source } for the X-ray
+  focusedHospitalId: null,
+  highlights: [], // ids the tour wants emphasised
+  paused: false, // stops every animation (screenshots, reduced motion)
+};
+
+const clampDay = (day) => Math.max(0, Math.min(MAX_DAY, Number(day) || 0));
+
+export const createMapStore = () =>
+  create((set, get) => ({
+    ...initialState,
+
+    // `api` is shared/bridge-api.js (mock in the browser, invoke() inside Jira). Never throws: errors land in `error`.
+    // { quiet: true } keeps the current map on screen while it reloads (live feed updates), instead of 'loading'.
+    async load(api, { quiet = false } = {}) {
+      if (!quiet || get().status !== 'ready') set({ status: 'loading', error: null });
+      try {
+        const [network, supply, plan, policy] = await Promise.all([
+          api.getNetwork(),
+          api.getSupply(),
+          api.getPlan(),
+          api.getPolicy(),
+        ]);
+        const failed = [network, supply, plan, policy].find((r) => r?.ok === false || r?.error);
+        if (failed) {
+          set({ status: 'error', error: failed.error ?? 'The backend returned an error.' });
+          return;
+        }
+        set({ status: 'ready', network, supply, plan, policy });
+      } catch (err) {
+        set({ status: 'error', error: err?.message ?? String(err) });
+      }
+    },
+    refresh(api, options) {
+      return get().load(api, options);
+    },
+
+    setDay: (day) => set({ day: clampDay(day) }),
+    setMode: (mode) => set({ mode: mode === 'plan' ? 'plan' : 'doNothing' }),
+    select: (evidence) => set({ selected: evidence ?? null }),
+    clearSelection: () => set({ selected: null }),
+    focusHospital: (hospitalId) => set({ focusedHospitalId: hospitalId ?? null }),
+    highlight: (ids) => set({ highlights: Array.isArray(ids) ? ids : [] }),
+    setPaused: (paused) => set({ paused: Boolean(paused) }),
+    reset: () => set({ ...initialState }),
+  }));
+
+export const useMapStore = createMapStore();

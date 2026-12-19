@@ -1,0 +1,23 @@
+/* Owner: P1 · 3D map. Labels and tooltips drawn over the transfer arcs (drei <Html>). */
+.pg-arc-label,
+.pg-arc-tooltip {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font: 600 11px/1.4 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pg-arc-label {
+  color: #ccfbf1;
+  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid #2dd4bf;
+}
+
+.pg-arc-tooltip {
+  color: #fee2e2;
+  background: rgba(11, 18, 32, 0.92);
+  border: 1px solid #ef4444;
+}

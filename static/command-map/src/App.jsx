@@ -1,3 +1,257 @@
 // Owner: P1 · 3D map
-// Purpose: Page shell: map canvas + panel slots for P3 (X-ray) and P4 (seed, tour, live feed, Teamwork Graph). Shows 'synthetic hospital network' and safety-line notice.
-// TODO(P1): not implemented yet. See the README.md in this area.
+// Page shell: map canvas + panel slots for P3 (X-ray) and P4 (seed, tour, live feed, Teamwork Graph).
+// App fetches through shared/bridge-api.js into the store and hands plain props to the 3D pieces; children never
+// fetch. Mock mode (browser dev, tests) shows the offline snapshot; inside Jira it calls the resolver.
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import bridgeApi from './shared/bridge-api.js';
+import { useMapStore } from './store/useMapStore.js';
+import { selectBlockedMoves, selectPlanLegs, selectProjection, selectSafetyStockDays } from './store/selectors.js';
+import NetworkScene, { CameraRig } from './p1-map/scene/NetworkScene.jsx';
+import { boundsFor, cameraLimitsFor, positionsFor } from './p1-map/scene/layout.js';
+import ArizonaTerrain from './p1-map/geo/ArizonaTerrain.jsx';
+import { outlinePoints, placeOnArizona } from './p1-map/geo/arizona.js';
+import StatusGlow from './p1-map/fx/StatusGlow.jsx';
+import FlyIn from './p1-map/fx/FlyIn.jsx';
+import Overlays from './p1-map/panel/Overlays.jsx';
+import { ringCaption } from './p1-map/display.js';
+import SupplyRing from './p1-map/rings/SupplyRing.jsx';
+import TransferArc from './p1-map/arcs/TransferArc.jsx';
+import BlockedArc from './p1-map/arcs/BlockedArc.jsx';
+import { blockedArcs, planArcs } from './p1-map/arcs/arc-geometry.js';
+import SidePanel from './p1-map/panel/SidePanel.jsx';
+import { displayDays } from './p1-map/display.js';
+
+// P4's seed panel and live feed import @forge/bridge at module load, which throws outside Jira, so load them only in
+// live mode. The guided tour has no bridge import; it starts on its own only inside Jira (first visit).
+import GuidedTour, { shouldStartTour } from './p4-panels/tour/GuidedTour.jsx';
+const SeedButton = lazy(() => import('./p4-panels/seed/SeedButton.jsx'));
+const LiveAgentFeed = lazy(() => import('./p4-panels/live-feed/LiveAgentFeed.jsx'));
+
+// Live-feed events that change what the map shows: reload the data quietly (the map never invents numbers).
+export const REFRESH_EVENT_KINDS = Object.freeze([
+  'shortage.detected',
+  'plan.proposed',
+  'plan.approved',
+  'records.written',
+  'stock.updated',
+]);
+
+// Tour step `focus` → map state: 'red' shows the do-nothing story on the red hospitals, 'arcs' shows the plan.
+export function tourFocus(store, focus) {
+  const s = store.getState();
+  if (focus === 'red') {
+    s.setMode('doNothing');
+    s.highlight(selectProjection(s).filter((h) => h.status === 'red').map((h) => h.hospitalId));
+  } else if (focus === 'arcs') {
+    s.setMode('plan');
+    const legs = selectPlanLegs(store.getState());
+    s.highlight([...new Set(legs.flatMap((l) => [l.from, l.to]))]);
+  } else {
+    s.highlight([]);
+  }
+}
+
+export const SAFETY_NOTICE =
+  'Synthetic hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change.';
+
+function MapContents({ state, positions }) {
+  const safety = selectSafetyStockDays(state);
+  const projection = selectProjection(state);
+  const legs = selectPlanLegs(state);
+  const maxUnits = Math.max(0, ...legs.map((l) => l.units));
+  const arcs = planArcs({ legs, positions });
+  const blocked = state.mode === 'plan' ? blockedArcs({ blockedMoves: selectBlockedMoves(state), positions, legs }) : [];
+  const blockedById = new Map(selectBlockedMoves(state).map((m) => [`${m.from}->${m.to}`, m]));
+  const approved = state.plan?.status === 'approved';
+
+  return (
+    <>
+      {projection.map((h) => {
+        const pos = positions.get(h.hospitalId);
+        if (!pos) return null;
+        return (
+          <React.Fragment key={h.hospitalId}>
+          <StatusGlow position={pos} status={h.status} />
+          <SupplyRing
+            hospitalId={h.hospitalId}
+            position={pos}
+            daysOfSupply={displayDays(h, safety)}
+            safetyStockDays={safety}
+            status={h.status}
+            source={state.supply?.hospitals?.find((s) => s.hospitalId === h.hospitalId)?.source}
+            onSelect={state.select}
+            caption={ringCaption(h)}
+          />
+          </React.Fragment>
+        );
+      })}
+      {arcs.map((a) => (
+        <TransferArc
+          key={a.key}
+          {...a}
+          maxUnits={maxUnits}
+          approved={approved}
+          source={state.plan?.source}
+          onSelect={state.select}
+        />
+      ))}
+      {blocked.map((b) => {
+        const move = blockedById.get(b.key) ?? b;
+        return (
+          <BlockedArc
+            key={b.key}
+            from={b.from}
+            to={b.to}
+            fromPos={b.fromPos}
+            toPos={b.toPos}
+            citation={move.citation}
+            reason={move.reason}
+            quote={move.quote}
+            source={move.source}
+            onSelect={state.select}
+          />
+        );
+      })}
+    </>
+  );
+}
+
+function XraySlot({ selected, onClose }) {
+  // P3's X-ray panel replaces this; it reads the same `selected` evidence from the store.
+  if (!selected) return <aside data-testid="pg-xray-slot" className="pg-xray pg-xray-empty" aria-hidden="true" />;
+  return (
+    <aside data-testid="pg-xray-slot" className="pg-xray" aria-label="Evidence">
+      <header>
+        <strong>{selected.kind}</strong> {selected.id}
+        <button type="button" className="pg-button pg-button-small" onClick={onClose} aria-label="Close evidence">
+          ×
+        </button>
+      </header>
+      <p className="pg-xray-value">{String(selected.value)}</p>
+      {selected.source && <p className="pg-xray-source">{selected.source}</p>}
+    </aside>
+  );
+}
+
+export default function App({ api = bridgeApi, store = useMapStore }) {
+  const state = store((s) => s);
+  const [touring, setTouring] = useState(() => api.mode === 'live' && shouldStartTour());
+  const [fullMap, setFullMap] = useState(false);
+  const onTourStep = useCallback((step) => tourFocus(store, step?.focus), [store]);
+  const onTourClose = useCallback(() => {
+    setTouring(false);
+    store.getState().highlight([]);
+  }, [store]);
+  const onFeedEvent = useCallback(
+    (event) => {
+      if (REFRESH_EVENT_KINDS.includes(event?.kind)) store.getState().refresh(api, { quiet: true });
+    },
+    [api, store],
+  );
+  const network = useMemo(() => placeOnArizona(state.network), [state.network]);
+  const positions = useMemo(() => positionsFor(network), [network]);
+  const hasNetwork = positions.size > 0;
+  // Frame the active hospitals (not the out-of-state suppliers); the fly-in starts over the whole state.
+  const framing = useMemo(() => {
+    const ids = (network?.network?.hospitals ?? []).map((h) => h.id).concat(network?.network?.depot?.id ?? []);
+    const active = new Map([...positions].filter(([id]) => ids.includes(id)));
+    const raw = boundsFor(active.size ? active : positions);
+    // Aim a little south of centre: the camera looks north, so the nearest (southern) hospitals need the room.
+    const bounds = { center: [raw.center[0], 0, raw.center[2] + raw.radius * 0.18], radius: raw.radius * 1.45 };
+    const near = cameraLimitsFor(bounds);
+    const state = outlinePoints();
+    const far = cameraLimitsFor(boundsFor(new Map(state.map(([x, z], i) => [i, [x, 0, z]]))));
+    return { bounds, near, far };
+  }, [network, positions]);
+
+  useEffect(() => {
+    if (api.mode === 'mock' && typeof window !== 'undefined') window.__PG_STORE__ = store;
+    state.load(api);
+  }, [api, store]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <div className="pg-app">
+      <header className="pg-header">
+        <h1>PharmaGuard command map</h1>
+        {api.mode === 'mock' && <span className="pg-badge">Demo data, offline snapshot</span>}
+        {state.plan?.drug && <span className="pg-drug">{state.plan.drug}</span>}
+        <button
+          type="button"
+          data-testid="pg-full-map"
+          className="pg-button pg-button-small pg-tour-button"
+          aria-pressed={fullMap}
+          onClick={() => setFullMap((v) => !v)}
+        >
+          {fullMap ? 'Show panel' : 'Full map'}
+        </button>
+        <button type="button" data-testid="pg-tour" className="pg-button pg-button-small" onClick={() => setTouring(true)}>
+          Tour
+        </button>
+      </header>
+      <main className={`pg-main${fullMap ? ' pg-main--full' : ''}`}>
+        <div className="pg-canvas" data-testid="pg-canvas" data-tour="map">
+          <Canvas camera={{ position: [0, 18, 22], fov: 45 }} dpr={[1, 2]} frameloop={state.paused ? 'demand' : 'always'}>
+            <color attach="background" args={['#0b1220']} />
+            <fog attach="fog" args={['#0b1220', 90, 220]} />
+            <ArizonaTerrain />
+            <NetworkScene
+              network={network}
+              onSelectHospital={state.focusHospital}
+              focusedHospitalId={state.focusedHospitalId}
+              highlights={state.highlights}
+            >
+              <MapContents state={state} positions={positions} />
+            </NetworkScene>
+            <CameraRig network={network} bounds={framing.bounds} />
+            <FlyIn
+              from={framing.far.position}
+              to={framing.near.position}
+              target={framing.near.target}
+              paused={state.paused}
+              enabled={hasNetwork}
+            />
+          </Canvas>
+          {state.status === 'loading' && (
+            <p data-testid="pg-loading" className="pg-overlay">
+              Loading the hospital network…
+            </p>
+          )}
+          {state.status === 'error' && (
+            <div data-testid="pg-error" className="pg-overlay pg-overlay-error" role="alert">
+              <p>{state.error}</p>
+              <button type="button" className="pg-button" onClick={() => state.refresh(api)}>
+                Try again
+              </button>
+            </div>
+          )}
+          {state.status === 'ready' && !hasNetwork && (
+            <div data-testid="pg-empty" className="pg-overlay">
+              <p>No hospital network yet. Seed the demo network to start.</p>
+            </div>
+          )}
+          <Overlays state={state} api={api} />
+          <XraySlot selected={state.selected} onClose={state.clearSelection} />
+        </div>
+        <aside className="pg-side" data-testid="pg-side" hidden={fullMap}>
+          <SidePanel
+            store={store}
+            api={api}
+            live={
+              api.mode === 'live' ? (
+                <Suspense fallback={null}>
+                  <SeedButton onSeeded={() => state.refresh(api)} onIncident={() => state.refresh(api, { quiet: true })} />
+                  <LiveAgentFeed onEvent={onFeedEvent} />
+                </Suspense>
+              ) : null
+            }
+          />
+        </aside>
+      </main>
+      {touring && <GuidedTour onClose={onTourClose} onStep={onTourStep} />}
+      <footer className="pg-notice" data-testid="pg-notice" role="note">
+        {SAFETY_NOTICE}
+      </footer>
+    </div>
+  );
+}

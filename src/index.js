@@ -34,4 +34,7 @@ export { p3DevWebtrigger } from './p3-data-solver/scout/dev-webtrigger.js';
 export { recordApprovedPlan, P4_WRITERS, P4_RESOLVER_FUNCTIONS, p4DevWebtrigger } from './p4-records/handlers.js';
 
 // ---- P1 · command map resolver ----
-// (resolver for jira:globalPage: added when the map is wired)
+// Resolver for jira:globalPage (manifest `resolver` function): P4's functions, approvePlan and P2's read actions.
+import { makeMapResolver } from './p1-map/resolver.js';
+
+export const resolver = makeMapResolver({ approvePlan: approvePlanForResolver });
