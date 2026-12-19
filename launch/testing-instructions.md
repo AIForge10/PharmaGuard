@@ -1,26 +1,88 @@
 # Testing instructions for judges (P2 + P4)
-TODO. Must cover:
-- Install from the sharing link onto a Forge demo site **as an org admin** (Teamwork Graph scopes need it), in **both Jira and Confluence** (P2 section below)
-- Seed demo hospital network → Trigger shortage → guided tour
-- Settings off by default
-- Trying the MCP tools: turning on external MCP for the app; using them in Rovo Studio (P2 section below)
-- The Teamwork Graph panel
-- The app works without Rovo chat via the map's own buttons
 
-## Install in both Jira and Confluence (P2, draft)
+PharmaGuard turns a drug shortage into a policy-checked transfer plan that a pharmacist approves, with the records
+written to Jira Service Management, Jira and Confluence. Everything it sets up is **synthetic sample data**: no real
+hospitals and no patient data.
+
+**You need:** an Atlassian Cloud site with Jira (Jira Service Management if you have it), Confluence and Rovo, and an
+account that is an **organization admin** for that site. About 15 minutes.
+
+**[TEAM: sharing link, filled in on Dec 21.]**
+
+## 1. Install in both Jira and Confluence (as an organization admin)
+
+Install as an **organization admin**. The linked work items panel (section 5) reads Atlassian's Teamwork Graph, and
+those permissions need an organization admin to install the app. Turning on the MCP tools (section 7) also needs one.
+
 PharmaGuard needs **two installations on the same site**: Jira (the map, incidents and transfer tasks) and Confluence
 (the hospital's policy pages the Rovo agent checks). With only the Jira installation, the agent cannot read Confluence
 and falls back to the bundled sample policies. Policy checks report which source they used.
 
 1. **Install it in Jira, then in Confluence**, from the sharing link (pick each app in turn), on the same site.
-2. **In Jira, run Seed demo hospital network** from the PharmaGuard map. Wait for it to finish publishing the policy
-   pages to Confluence and setting up the shortage project.
+2. **In Jira, run Seed demo hospital network** (section 3). Wait for it to finish publishing the policy pages to
+   Confluence and setting up the shortage project.
 3. **Open Rovo from Jira.** If two "PharmaGuard" agents appear, use the one from the Jira installation for the whole
    flow (ask → find a transfer → approve). Each installation has its own seed data and saved approvals.
 4. **Check it reads your Confluence pages.** Ask "What do our policies block?" The answer should say the policies were
    read from Confluence and list one blocked move: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).
 
-## MCP tools (P2)
+## 2. What is off until you turn it on
+
+Installing PharmaGuard changes nothing on your site by itself:
+
+- **Nothing is created until you ask.** No project, space, page or incident exists until you run the seed (section 3)
+  or confirm an action in Rovo.
+- **Every write from Rovo asks first.** "Open shortage incident" and "Approve plan" run only after you confirm
+  Rovo's confirmation card. The other five Rovo actions only read.
+- **External MCP is off.** Outside AI tools can't reach PharmaGuard until an organization admin turns its MCP tools on
+  (section 7). Even then the tools only read; none of them can approve a plan.
+- **Confluence is optional.** Without the Confluence installation, the agent uses its bundled sample policies and says
+  so in every policy answer.
+- **One background job.** Every hour PharmaGuard reads the public openFDA drug-shortage feed into its own Forge
+  storage. It sends nothing from your site.
+
+## 3. Seed demo hospital network → Trigger shortage → guided tour
+
+**[TEAM: pending #34 (the command map) or the seed fallback in #35.]** This section will cover: open **Apps →
+PharmaGuard** in Jira, click **Seed demo hospital network** (Jira admins only), then **Trigger shortage**, and follow
+the guided tour.
+
+Until the site is seeded:
+- The read-only questions in section 4 already work. They answer from the built-in demo network, which has the same
+  numbers, and say so.
+- "Open shortage incident" and "Approve plan" stop with "Seed the demo hospital network first", because the shortage
+  project (PGS) doesn't exist yet. Nothing is written.
+
+## 4. Ask the PharmaGuard agent in Rovo
+
+Open Rovo chat from Jira and pick the **PharmaGuard** agent. The numbers below are for the seeded network or the
+built-in demo network, which are the same.
+
+| Ask | Expected answer |
+| --- | --- |
+| "Which hospital runs out next?" | Northside General first, 1.5 days of supply, below the 3-day safety stock. Two hospitals are red (Northside General and Riverside Medical Center). |
+| "Can Hillcrest Regional send stock to Riverside Medical Center?" | Not allowed: room-temperature products may use the standard courier only up to 2 hours, and this trip is 4 hours (**PG-CC §3.2**, quoted). |
+| "Propose a transfer plan." | A plan `TP-…`, not yet approved: 84 units (7 cases) Lakeview → Northside, 36 units (3 cases) Eastbrook → Northside, 96 units (8 cases) Eastbrook → Riverside. It skips Hillcrest → Riverside because of PG-CC §3.2. |
+| "Is sodium chloride on the FDA shortage list?" | What openFDA lists for sodium chloride 0.9%: its status (for example "Current"), the supplier as a letter such as "Supplier E" (never a manufacturer name) and the update date, from the live openFDA feed and the date it was refreshed. If the hourly refresh hasn't run yet or the live feed can't be read, it says it is using PharmaGuard's **archived** copy of the FDA list from 2024-09-21, not today's list. |
+| "Open the shortage incident." | Rovo shows a **confirmation card**. After you confirm: "Opened shortage incident PGS-…", citing the FDA record. Ask again and it returns the same incident instead of opening a second one. Needs the seed (section 3). |
+| "Approve plan TP-…" (the plan ID from above) | Rovo shows a **confirmation card**. After you confirm, PharmaGuard creates one Jira transfer task per move, linked to the shortage incident, comments on the incident, and writes a Confluence incident brief. Approving the same plan again doesn't create anything twice. Needs the seed (section 3). |
+
+## 5. The linked work items panel (Teamwork Graph)
+
+1. After approving a plan (section 4), open the shortage incident in the **PGS** project.
+2. From the issue's **app actions**, choose **PharmaGuard linked work items**.
+3. The panel lists the linked Jira work items you can see, including the transfer tasks PharmaGuard created. **Show
+   more** loads up to 25 more.
+
+On an incident with no links, the panel says so. If Teamwork Graph is busy or access fails, the panel offers
+**Retry** and, where it can, falls back to the issue's Jira links.
+
+## 6. Without Rovo chat: the map's own buttons
+
+**[TEAM: pending #34.]** This section will cover the full loop on the map without Rovo chat: Seed, Trigger shortage,
+the proposed plan and the **Approve** button, with the live agent feed showing each step.
+
+## 7. MCP tools (optional)
 PharmaGuard exposes four **read-only** tools through `rovo:mcp` (Preview), so any MCP client can ask the same questions
 as the Rovo agent:
 
@@ -34,7 +96,7 @@ as the Rovo agent:
 `approve-plan` is **not** an MCP tool, on purpose: an outside client can propose a plan but never approve one.
 Approvals happen only in Rovo chat, behind Rovo's confirmation card.
 
-**Before you start:** PharmaGuard is installed in Jira and Confluence on your site (see above). Seeding is optional
+**Before you start:** PharmaGuard is installed in Jira and Confluence on your site (section 1). Seeding is optional
 here: before the seed, the tools answer from the built-in demo network (same numbers) and say so in `networkSource`.
 
 1. **Turn on external MCP (organization admin, one time per site).** External MCP is off by default.
