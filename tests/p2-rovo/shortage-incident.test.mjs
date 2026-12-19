@@ -62,12 +62,12 @@ test("reads P3's snapshot from storage, and falls back to the bundled snapshot w
     get: async () => ({ asOf: '2026-12-18T10:00:00.000Z', sourceKind: 'openfda-cached', cachedBundledAt: '2026-12-17T05:39:15Z', matches: [] }),
   });
   assert.equal(cached.source, 'cached');
-  assert.match(cached.summary, /cached openFDA snapshot from 2026-12-17 \(the live feed could not be read/);
+  assert.match(cached.summary, /offline copy of the FDA shortage list as archived on 2026-12-17 \(Backfill, from Internet Archive captures\), not today's list, because the live openFDA feed could not be read at the 2026-12-18 refresh/);
 
   const never = await loadFdaSnapshot({ get: async () => undefined });
   assert.equal(never.source, 'cached');
   assert.ok(Array.isArray(never.matches));
-  assert.match(never.summary, /bundled openFDA snapshot .* because the hourly openFDA refresh has not run on this site yet/);
+  assert.match(never.summary, /as archived on \d{4}-\d{2}-\d{2} \(Backfill, from Internet Archive captures\), not today's list, because the hourly openFDA refresh has not run on this site yet/);
 
   const down = await loadFdaSnapshot({ get: async () => { throw new Error('HTTP 500'); } });
   assert.match(down.summary, /because Forge storage could not be read \(HTTP 500\)/);
@@ -112,11 +112,19 @@ test('fda-shortage-status reports the record and its source, or says plainly the
 
   const no = await fdaShortageStatus({ drug: 'saline' }, ctx, { getSnapshot: async () => liveSnapshot([]) });
   assert.equal(no.shortageListed, false);
-  assert.match(no.answer, /openFDA lists no current shortage for Sodium chloride 0\.9% injection, 1000 mL bag in the live openFDA/);
+  assert.match(no.answer, /openFDA lists no current shortage for Sodium chloride 0\.9% injection, 1000 mL bag, from the live openFDA/);
 
   const unknown = await fdaShortageStatus({ drug: 'aspirin' }, ctx, { getSnapshot: async () => assert.fail('no lookup for an unknown drug') });
   assert.match(unknown.error, /"aspirin" is not on PharmaGuard's formulary/);
   assert.deepEqual(unknown.drugs, SEED_INVENTORY.drugs.map((d) => d.name));
+});
+
+test('the bundled offline copy cites a real saline record, as archived history in the past tense, never as today\'s list', async () => {
+  const r = await fdaShortageStatus({}, ctx, { getSnapshot: () => loadFdaSnapshot({ get: async () => undefined }) });
+  assert.equal(r.shortageListed, true, 'the bundled copy has a record for the demo drug');
+  assert.match(r.answer, /^The archived FDA list showed .* as "Current" \(Supplier [A-Z], updated \d{4}-\d{2}-\d{2}\), from PharmaGuard's offline copy of the FDA shortage list as archived on /);
+  assert.match(r.answer, /not today's list/);
+  assert.doesNotMatch(r.answer, /openFDA lists/);
 });
 
 test('open-shortage-incident passes the FDA record and the signed-in user to P4, and reports the new incident', async () => {
