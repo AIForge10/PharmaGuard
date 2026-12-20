@@ -12,9 +12,9 @@ All expected values come from the deployed build (production, app version 2.5.0)
 
 | What | Value |
 | --- | --- |
-| Site | `one-atlas-gkxd.atlassian.net` (production, installed in Jira and Confluence) |
+| Site | `one-atlas-gkxd.atlassian.net` (production, installed in Jira only, so Rovo lists one PharmaGuard agent) |
 | Open the app | Jira → **Apps** → **PharmaGuard** |
-| Rovo | Open Rovo chat and pick **PharmaGuard** in the agent picker. It is listed **twice** on a site where the app is installed in both Jira and Confluence (Forge registers one agent per installation); both give the same answers, so either is fine |
+| Rovo | Open Rovo chat and pick **PharmaGuard** in the agent picker. On a site where the app is also installed in Confluence it is listed **twice** (Forge registers one agent per installation); both give the same answers |
 | User 1 | A **Jira admin** (needed to seed) |
 | User 2 | A **non-admin** user, for the permission tests (section 9) |
 | Browser | Chrome, window at least 1280 px wide. A private window shows the first-visit tour again |
@@ -49,7 +49,7 @@ Arizona's plan TP-59b1babc:
 | --- | --- | --- | --- |
 | 1.1 | Jira → Apps | **PharmaGuard** is in the list | |
 | 1.2 | Open it | The **US inventory** page loads within a few seconds, with no error box | |
-| 1.3 | Rovo chat → agent picker | **PharmaGuard** is listed (twice if installed in Jira and Confluence); its starters include "Propose a transfer plan for Texas" | |
+| 1.3 | Rovo chat → agent picker | **PharmaGuard** is listed once on gkxd (twice on a site where it is also installed in Confluence); its starters include "Propose a transfer plan for Texas" | |
 | 1.4 | Open the app in a private window | The guided tour starts on its own | |
 | 1.5 | Reload the page | It loads again without errors | |
 
@@ -154,7 +154,7 @@ maths), say the network is synthetic, and say where the data and policies came f
 | 7.10 | Can Northside General send stock to Trinity General? | **Refused**: Arizona → Texas is not a transfer route; stock moves only within a region | |
 | 7.11 | Which hospital in Ohio runs out next? | An error naming the five regions; no made-up numbers | |
 | 7.12 | Is there an FDA shortage for sodium chloride 0.9%? | The openFDA status, supplier label, update date and FDA source | |
-| 7.13 | What do our policies say about courier transport? | Quotes PG-CC §3.2 and names where the policies were read from (the Confluence pages) | |
+| 7.13 | What do our policies say about courier transport? | Quotes PG-CC §3.2 and names where the policies were read from: the Confluence pages, or the bundled sample policies (same text) when the app can't read Confluence | |
 
 ## 8. Approval and records
 
@@ -162,10 +162,10 @@ maths), say the network is synthetic, and say where the data and policies came f
 | --- | --- | --- | --- |
 | 8.1 | Rovo: *Approve plan TP-00000000* | An error saying it isn't the current plan; it offers a fresh plan | |
 | 8.2 | Rovo: *Approve plan TP-59b1babc* | A confirmation card first; nothing is written before you confirm | |
-| 8.3 | Confirm | Approved; it lists the Jira incident, 4 tasks and the Confluence brief; it says stock moves only when the receiving pharmacists confirm | |
+| 8.3 | Confirm | Approved; it lists the Jira incident, 4 tasks and the Confluence brief (or says why the brief was skipped when the app can't write to Confluence); it says stock moves only when the receiving pharmacists confirm | |
 | 8.4 | Open the incident PGS-n | A comment with the plan and **4 linked tasks**, one per leg (from, to, units, vehicle) | |
 | 8.5 | On the incident, expand **PharmaGuard linked work items** in the details sidebar on the right (below the fields) | It lists the 4 linked tasks. Users who can edit the issue (JSM agents) can also add it as a panel from the issue's Apps button | |
-| 8.6 | Open Confluence | A new incident brief page for TP-59b1babc | |
+| 8.6 | Open Confluence | A new incident brief page for TP-59b1babc, unless 8.3 said the brief was skipped | |
 | 8.7 | Reload the map (Arizona) | **Plan approved**; the Approve button no longer offers to approve | |
 | 8.8 | Live agent feed | The approval and the written records, with links | |
 | 8.9 | Rovo: *Propose a transfer plan* | Says TP-59b1babc is **already approved** (when and how), lists its records, doesn't offer to approve again | |
@@ -203,7 +203,7 @@ maths), say the network is synthetic, and say where the data and policies came f
 | 11.2 | Reload in the middle of a region switch | The page loads cleanly on Arizona | |
 | 11.3 | Open the app in Jira and Rovo at the same time, approve in one | The other shows the approval after a refresh | |
 | 11.4 | Open the browser console (F12) while using the map | No red errors | |
-| 11.5 | Use the app from the Confluence installation's Rovo | Same answers as in Jira | |
+| 11.5 | On a site where the app is also installed in Confluence, use the Confluence installation's Rovo | Same answers as in Jira | |
 
 ---
 
