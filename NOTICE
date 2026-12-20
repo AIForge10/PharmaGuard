@@ -10,7 +10,8 @@ project licensed under the Apache License, Version 2.0:
   - Supplier availability rule, ported to JavaScript
     -> src/p3-data-solver/scout/supplier-check.js
 Backfill repository: https://github.com/AIForge10/Backfill
-Backfill's own NOTICE text is preserved alongside the exported data in
-data/backfill-archive/NOTICE.txt.
+Backfill's license is kept alongside the exported data in
+data/backfill-archive/LICENSE, with the export's attribution in
+data/backfill-archive/NOTICE.txt (Backfill ships no NOTICE file of its own).
 
 Everything else in PharmaGuard was built after Oct 27, 2026.
