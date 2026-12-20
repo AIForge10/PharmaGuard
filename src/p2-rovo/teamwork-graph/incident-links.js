@@ -18,6 +18,12 @@ const queryFor = (linkedOnly) => `query PharmaGuard_incidentLinks($id: ID!, $aft
 }`;
 const ALL = 'all|'; // cursor prefix: this page came from the unfiltered form, so later pages must use it too
 const notImplemented = (errors) => errors.some((e) => /not implemented/i.test(e?.message ?? ''));
+// Teamwork Graph (Preview) can fail to resolve one item, e.g. a deleted work item still in the graph: "The field at
+// path '/jiraWorkItemHierarchy/edges[2]/node' was declared as a non null type…". The rest of the page is still in
+// `data`, so the panel shows those and drops the broken ones.
+const itemError = (e) =>
+  (Array.isArray(e?.path) && e.path[0] === 'jiraWorkItemHierarchy' && e.path[1] === 'edges') ||
+  /\/jiraWorkItemHierarchy\/edges\[\d+\]/.test(e?.message ?? '');
 // Teamwork Graph (Preview) sometimes answers "Permission checks are temporarily unavailable. Please retry after a
 // short delay." (503). Those are retried here, twice, before the panel shows anything.
 const RETRY_DELAYS_MS = [500, 1500];
@@ -85,7 +91,10 @@ export async function incidentLinks(
       answer = await ask(false);
     }
     const { data, errors } = answer;
-    if (!answer.ok || errors?.length) {
+    const partial = answer.ok && errors?.length > 0 && errors.every(itemError) &&
+      Array.isArray(data?.jiraWorkItemHierarchy?.edges);
+    if (partial) logFailure(`Teamwork Graph could not resolve ${errors.length} linked item(s); showing the rest`);
+    if (!partial && (!answer.ok || errors?.length)) {
       const codes = answer.ok ? errors.map(e => Number(e?.extensions?.statusCode)) : [answer.status];
       const denied = codes.find(code => code === 401 || code === 403);
       if (denied) return failure(denied);
@@ -106,7 +115,10 @@ export async function incidentLinks(
     }
     const items = [];
     for (const edge of connection.edges) {
-      if (!edge?.node?.id) return failure();
+      if (!edge?.node?.id) {
+        if (partial) continue;
+        return failure();
+      }
       // JiraWorkItem has `key` and `summary` (no `title`, despite the curated-queries example).
       const { id, key, summary } = edge.node;
       items.push({ id, title: [key, summary ?? 'Untitled Jira work item'].filter(Boolean).join(' ') });
