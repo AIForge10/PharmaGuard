@@ -39,7 +39,9 @@ test('demo network: nothing is blocked; H4 → H2 (a 4 h courier trip) must use 
   const [c] = v.vehicleChanges;
   assert.equal(`${c.from}->${c.to}`, 'H4->H2');
   assert.equal(c.instead, 'standard-courier');
+  assert.equal(c.insteadLabel, 'standard courier');
   assert.equal(c.vehicle, 'tc-van');
+  assert.equal(c.vehicleLabel, 'temperature-controlled van');
   assert.equal(c.ruleId, 'CC-3.2');
   assert.equal(c.citation, 'PG-CC §3.2');
   assert.match(c.quote, /Longer transits must use a temperature-controlled van/);
@@ -54,6 +56,7 @@ test('a policy page whose CC-3.2 effect still says "Block the route" keeps block
     ({ ...parsePolicyMarkdown(file.startsWith('02') ? markdown.replace('Use a temperature-controlled van instead', 'Block the route') : markdown), source: file }));
   const v = verifyPolicies({ ...networkInput(), pages: old });
   assert.deepEqual(v.blockedMoves.map((m) => `${m.from}->${m.to}:${m.citation}`), ['H4->H2:PG-CC §3.2']);
+  assert.equal(v.blockedMoves[0].vehicleLabel, 'standard courier');
   assert.deepEqual(v.vehicleChanges, []);
 });
 
@@ -113,7 +116,10 @@ test('find-transfer avoids the blocked route and respects safety stock and whole
   assert.match(r.source, /LP solver/);
   assert.doesNotMatch(r.source, /src\//);
   assert.deepEqual(r.blockedMovesAvoided, []);
+  assert.deepEqual(r.legs.map((l) => l.vehicleLabel), ['temperature-controlled van', 'temperature-controlled van', 'temperature-controlled van', 'standard courier']);
   assert.deepEqual(r.vehicleRules.map((c) => `${c.from}->${c.to}:${c.vehicle}:${c.citation}`), ['H4->H2:tc-van:PG-CC §3.2']);
+  assert.equal(r.vehicleRules[0].vehicleLabel, 'temperature-controlled van');
+  assert.equal(r.vehicleRules[0].insteadLabel, 'standard courier');
   assert.match(r.answer, /Policy requires a temperature-controlled van on H4 → H2 \(PG-CC §3\.2\), not the courier\./);
   assert.equal(r.approvalRequired.citation, 'PG-TR §5.1');
   assert.deepEqual(r.shortfalls, []);
@@ -131,7 +137,10 @@ test('check-policy answers single moves with citations', async () => {
   assert.equal(van.allowed, true);
   assert.deepEqual(van.blockedBy, []);
   assert.equal(van.route.vehicle, 'tc-van');
+  assert.equal(van.route.vehicleLabel, 'temperature-controlled van');
   assert.equal(van.vehicleRequired.citation, 'PG-CC §3.2');
+  assert.equal(van.vehicleRequired.vehicleLabel, 'temperature-controlled van');
+  assert.equal(van.vehicleRequired.insteadLabel, 'standard courier');
   assert.equal(
     van.answer,
     "Hillcrest Regional → Riverside Medical Center is allowed only by temperature-controlled van: the route's standard courier takes 4 h, and room-temperature products may use the courier only up to 2 h (PG-CC §3.2). Up to 1092 units (PG-TR §2.2). A pharmacist must approve it.",
@@ -151,6 +160,8 @@ test('check-policy with no input summarises the network', async () => {
   const r = await checkPolicy({});
   assert.equal(r.answer, 'No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: H4 → H2 (PG-CC §3.2).');
   assert.deepEqual(r.vehicleChanges.map((c) => `${c.from}->${c.to}`), ['H4->H2']);
+  assert.equal(r.vehicleChanges[0].vehicleLabel, 'temperature-controlled van');
+  assert.equal(r.vehicleChanges[0].insteadLabel, 'standard courier');
   assert.equal(r.donorLimits.length, 5);
   assert.equal(r.policiesRead.length, 4);
 });

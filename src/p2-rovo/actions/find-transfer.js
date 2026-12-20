@@ -102,7 +102,7 @@ export async function findTransfer(
   const plan = proposeTransfers({ ...input, routes: plannableRoutes(input.routes, verification), verification });
   if (plan.error) return { error: plan.error, problems: verification.problems };
 
-  let { legs } = plan;
+  let legs = plan.legs.map((l) => ({ ...l, vehicleLabel: vehicleLabel(l.vehicle) }));
   let focus;
   if (payload.hospital) {
     focus = findHospital(payload.hospital, net);
@@ -113,11 +113,31 @@ export async function findTransfer(
   const recipients = new Set(plan.legs.map((l) => l.to));
   const blockedNearby = verification.blockedMoves
     .filter((m) => (focus ? m.to === focus.id : recipients.has(m.to)))
-    .map(({ from, to, ruleId, citation, reason, quote }) => ({ from, to, ruleId, citation, reason, quote }));
+    .map(({ from, to, vehicle, vehicleLabel: label, ruleId, citation, reason, quote }) => ({
+      from,
+      to,
+      vehicle,
+      vehicleLabel: label ?? vehicleLabel(vehicle),
+      ruleId,
+      citation,
+      reason,
+      quote,
+    }));
   // Routes policy lets through only with a different vehicle, for the same hospitals (said, so nobody books the courier).
   const vehicleRules = verification.vehicleChanges
     .filter((c) => (focus ? c.to === focus.id || c.from === focus.id : recipients.has(c.to)))
-    .map(({ from, to, instead, vehicle, ruleId, citation, reason, quote }) => ({ from, to, instead, vehicle, ruleId, citation, reason, quote }));
+    .map(({ from, to, instead, insteadLabel, vehicle, vehicleLabel: label, ruleId, citation, reason, quote }) => ({
+      from,
+      to,
+      instead,
+      insteadLabel: insteadLabel ?? vehicleLabel(instead),
+      vehicle,
+      vehicleLabel: label ?? vehicleLabel(vehicle),
+      ruleId,
+      citation,
+      reason,
+      quote,
+    }));
   const approval = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const planId = plan.legs.length ? planIdFor(input.drug.id, plan.legs) : null;
   // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).

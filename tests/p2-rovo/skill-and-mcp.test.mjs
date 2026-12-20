@@ -37,6 +37,15 @@ test('SKILL.md frontmatter follows the rovo:skill rules', () => {
   assert.ok(body.split('\n').length <= 500, 'body stays under 500 lines');
 });
 
+test('the prompt and skill ask for plain vehicle names, not raw vehicle IDs', () => {
+  for (const [name, text] of [['manifest.yml', manifest], ['SKILL.md', skill]]) {
+    assert.match(text, /temperature-controlled van/i, `${name} says temperature-controlled van`);
+    assert.match(text, /standard courier/i, `${name} says standard courier`);
+    assert.match(text, /vehicleLabel/, `${name} points the agent at vehicleLabel`);
+    assert.doesNotMatch(text, /tc-van|standard-courier|TC-Van/, `${name} never tells the agent to write a raw vehicle ID`);
+  }
+});
+
 test('skill tools, MCP tools and the agent all point at real actions', () => {
   const allowed = field('allowed-tools').split(/\s+/);
   const deps = listAfter('rovo:skill:', 'tools');
