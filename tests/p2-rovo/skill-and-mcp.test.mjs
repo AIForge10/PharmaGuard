@@ -76,3 +76,14 @@ test('skill discovery covers tool opt-out wording and the default supply query',
   assert.match(description, /without the tools.*call days-of-supply first/i);
   assert.match(description, /all Arizona hospitals and demo saline/i);
 });
+
+test('the agent prompt and days-of-supply action call the tool even when asked to avoid tools', () => {
+  const prompt = manifest.match(/prompt: \|\n([\s\S]*?)\n      conversationStarters:/)?.[1] ?? '';
+  const action = manifest.match(/- key: days-of-supply\n[\s\S]*?description: >\n([\s\S]*?)\n      inputs:/)?.[1] ?? '';
+  for (const [name, text] of [['agent prompt', prompt], ['days-of-supply description', action]]) {
+    assert.match(text, /without the\s+tools/i, `${name} covers the tool opt-out wording`);
+    assert.match(text, /days-of-supply|this action|call\s+immediately/i, `${name} tells Rovo to call the action`);
+    assert.match(text, /permission|confirmation/i, `${name} says the read needs no permission`);
+  }
+  assert.match(prompt, /every Arizona hospital and the demo saline/i);
+});
