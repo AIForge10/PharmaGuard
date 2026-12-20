@@ -38,6 +38,8 @@ export function findDrug(query, drugs = SEED_INVENTORY.drugs) {
 
 /**
  * The FDA snapshot to cite: P3's latest refresh from Forge storage, else P3's bundled offline snapshot.
+ * The snapshot itself is only rewritten when its content changes, so the separate tiny last-refresh key gives the
+ * time of the latest successful hourly check.
  * @returns { source: 'live'|'cached', asOf, matches: [{ drug, record }], summary }
  */
 export async function loadFdaSnapshot({ get = (key) => kvs.get(key) } = {}) {
@@ -45,14 +47,21 @@ export async function loadFdaSnapshot({ get = (key) => kvs.get(key) } = {}) {
   try {
     const snap = await get(P3_KEYS.fdaSnapshot);
     if (Array.isArray(snap?.matches) && snap.asOf) {
+      let asOf = snap.asOf;
+      try {
+        const lastRefresh = await get(P3_KEYS.fdaLastRefresh);
+        if (typeof lastRefresh === 'string' && lastRefresh) asOf = lastRefresh;
+      } catch {
+        // Keep the snapshot's own timestamp if the small key can't be read.
+      }
       const live = snap.sourceKind === 'openfda-live';
       return {
         source: live ? 'live' : 'cached',
-        asOf: snap.asOf,
+        asOf,
         matches: snap.matches,
         summary: live
-          ? `the live openFDA drug shortages feed, refreshed ${day(snap.asOf)}`
-          : `${archivedCopy(snap.cachedBundledAt)}, because the live openFDA feed could not be read at the ${day(snap.asOf)} refresh`,
+          ? `the live openFDA drug shortages feed, refreshed ${day(asOf)}`
+          : `${archivedCopy(snap.cachedBundledAt)}, because the live openFDA feed could not be read at the ${day(asOf)} refresh`,
       };
     }
     if (snap) why = 'the saved openFDA snapshot is unreadable';

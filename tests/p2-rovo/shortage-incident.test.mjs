@@ -48,14 +48,14 @@ test('finds the seeded drug by ID, name or a common name, and defaults to the sh
 });
 
 test("reads P3's snapshot from storage, and falls back to the bundled snapshot with the reason", async () => {
-  let asked;
+  const keys = [];
   const live = await loadFdaSnapshot({
     get: async (key) => {
-      asked = key;
+      keys.push(key);
       return { asOf: '2026-12-18T10:00:00.000Z', sourceKind: 'openfda-live', matches: [] };
     },
   });
-  assert.equal(asked, P3_KEYS.fdaSnapshot);
+  assert.ok(keys.includes(P3_KEYS.fdaSnapshot));
   assert.equal(live.source, 'live');
   assert.match(live.summary, /live openFDA drug shortages feed, refreshed 2026-12-18/);
 
@@ -75,6 +75,17 @@ test("reads P3's snapshot from storage, and falls back to the bundled snapshot w
 
   const broken = await loadFdaSnapshot({ get: async () => ({ matches: 'nope' }) });
   assert.match(broken.summary, /saved openFDA snapshot is unreadable/);
+});
+
+test("uses P3's tiny last-refresh key for the answer date when the stored snapshot was reused", async () => {
+  const snap = await loadFdaSnapshot({
+    get: async (key) =>
+      key === P3_KEYS.fdaSnapshot
+        ? { asOf: '2026-12-18T10:00:00.000Z', sourceKind: 'openfda-live', matches: [] }
+        : '2026-12-20T11:00:00.000Z',
+  });
+  assert.equal(snap.asOf, '2026-12-20T11:00:00.000Z');
+  assert.match(snap.summary, /live openFDA drug shortages feed, refreshed 2026-12-20/);
 });
 
 test('cites the most pressing, most recent record for the drug, never a resolved one or another drug', () => {
