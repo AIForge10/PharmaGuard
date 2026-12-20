@@ -56,7 +56,7 @@ export default function HospitalList({ store = useMapStore }) {
             className={`pg-hospital pg-hospital--${h.status}`}
             data-testid={`pg-hospital-${h.id}`}
             aria-pressed={state.focusedHospitalId === h.id}
-            onClick={() => state.focusHospital(state.focusedHospitalId === h.id ? null : h.id)}
+            onClick={() => state.toggleHospitalFocus(h.id)}
           >
             <span className="pg-hospital-head">
               <span className="pg-hospital-name">{h.name}</span>

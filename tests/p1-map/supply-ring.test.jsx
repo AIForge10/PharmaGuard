@@ -33,6 +33,11 @@ async function render(props) {
   return ReactThreeTestRenderer.create(<SupplyRing {...base} {...props} />);
 }
 const mesh = (r, name) => r.scene.findByProps({ name }).instance;
+// What the ring puts inside its label, unwrapped from DeferredHtml's LabelClicks.
+const labelKids = (html) => {
+  const c = html.userData.children;
+  return [].concat(c?.type?.name === 'LabelClicks' ? c.props.children : c).filter(Boolean);
+};
 
 describe('SupplyRing', () => {
   it('renders a track and a fill mesh with the contract names and userData', async () => {
@@ -139,7 +144,7 @@ describe('SupplyRing', () => {
     const html = mesh(r, 'ring-html');
     expect(html.position.y).toBeGreaterThan(0);
     // children: the RingLabel button, then the optional caption ("36 h left")
-    const label = [].concat(html.userData.children).find((c) => c?.props?.hospitalId);
+    const label = labelKids(html).find((c) => c?.props?.hospitalId);
     expect(label.props).toMatchObject({ hospitalId: 'H1', daysOfSupply: 1.5, status: 'red', source });
     label.props.onSelect({ kind: 'daysOfSupply', id: 'H1', value: 1.5, source });
     expect(onSelect).toHaveBeenCalledWith({ kind: 'daysOfSupply', id: 'H1', value: 1.5, source });
@@ -148,11 +153,11 @@ describe('SupplyRing', () => {
 
   it('shows a caption under the value only when one is given', async () => {
     const withCaption = await render({ daysOfSupply: 1.5, status: 'red', caption: '36 h left' });
-    const kids = [].concat(mesh(withCaption, 'ring-html').userData.children).filter(Boolean);
+    const kids = labelKids(mesh(withCaption, 'ring-html'));
     expect(kids.some((c) => c?.props?.children === '36 h left')).toBe(true);
     await withCaption.unmount();
     const without = await render({ daysOfSupply: 12.9, status: 'green' });
-    expect([].concat(mesh(without, 'ring-html').userData.children).filter(Boolean)).toHaveLength(1);
+    expect(labelKids(mesh(without, 'ring-html'))).toHaveLength(1);
     await without.unmount();
   });
 });
