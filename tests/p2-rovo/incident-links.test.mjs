@@ -158,3 +158,21 @@ test("Atlassian's real busy answer (a 503 plus a follow-on 500) switches the fir
   assert.deepEqual(await incidentLinks({ context }, async () => broken, { wait: async () => {}, readJira }), { status: 'unavailable' });
   assert.equal(jiraCalls, 0);
 });
+
+test('a missing graph record falls back to current Jira links only on the first page', async () => {
+  let reads = 0;
+  const options = { readJira: async path => {
+    reads++;
+    assert.equal(path.value, '/rest/api/3/issue/10100?fields=issuelinks');
+    return success({ fields: { issuelinks: [] } });
+  } };
+  const missing = { extensions: { statusCode: 404 } };
+  const graph = async query => success({ errors: query.includes('kinds:')
+    ? [{ message: 'In evaluation not implemented yet' }] : [{}, missing] });
+  assert.deepEqual(await incidentLinks({ context }, graph, options),
+    { status: 'ready', source: 'jira', items: [], nextCursor: null });
+  assert.equal((await incidentLinks({ context, payload: { after: 'all|next' } }, graph, options)).status, 'unavailable');
+  const denied = async () => success({ errors: [missing, { extensions: { statusCode: 403 } }] });
+  assert.equal((await incidentLinks({ context }, denied, options)).status, 'access-required');
+  assert.equal(reads, 1);
+});
