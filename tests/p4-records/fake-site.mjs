@@ -46,10 +46,41 @@ export function fakeSite(opts = {}) {
     confluenceStatus: null, // e.g. 403: every Confluence call fails as when the app isn't installed in Confluence
     appAccountId: 'app-pharmaguard', // author of the pages and versions the app writes
     // Workflow transitions every issue offers (GET/POST /issue/{key}/transitions). The category is the status it moves to.
+    // Done transitions carry Jira's resolution metadata (GET ?expand=transitions.fields), so closing must send one.
     transitions: [
       { id: '11', name: 'In Progress', to: { name: 'In Progress', statusCategory: { key: 'indeterminate' } } },
-      { id: '31', name: 'Done', to: { name: 'Done', statusCategory: { key: 'done' } } },
-      { id: '41', name: "Won't Do", to: { name: "Won't Do", statusCategory: { key: 'done' } } },
+      {
+        id: '31',
+        name: 'Done',
+        to: { name: 'Done', statusCategory: { key: 'done' } },
+        fields: {
+          resolution: {
+            required: true,
+            name: 'Resolution',
+            allowedValues: [
+              { id: '10000', name: 'Done' },
+              { id: '10001', name: "Won't Do" },
+              { id: '10002', name: 'Duplicate' },
+            ],
+          },
+        },
+      },
+      {
+        id: '41',
+        name: "Won't Do",
+        to: { name: "Won't Do", statusCategory: { key: 'done' } },
+        fields: {
+          resolution: {
+            required: true,
+            name: 'Resolution',
+            allowedValues: [
+              { id: '10000', name: 'Done' },
+              { id: '10001', name: "Won't Do" },
+              { id: '10002', name: 'Duplicate' },
+            ],
+          },
+        },
+      },
     ],
     transitionStatus: null, // e.g. 400: POST /transitions fails (a required field on the transition screen)
     // A project automation rule that reopens a done issue after it is commented: 'public' (only public comments, like
@@ -187,12 +218,30 @@ export function fakeSite(opts = {}) {
         if (site.transitionStatus) return resp(site.transitionStatus, { errors: { resolution: 'Resolution is required.' } });
         const t = site.transitions.find((x) => x.id === body.transition?.id);
         if (!t) return resp(400, { errorMessages: ['Transition id is not valid'] });
+        const meta = t.fields?.resolution;
+        const provided = body.fields?.resolution;
+        if (meta?.required && !provided) return resp(400, { errors: { resolution: 'Resolution is required.' } });
+        let resolutionName = null;
+        if (provided) {
+          if (meta) {
+            const allowed = meta.allowedValues ?? [];
+            const match = allowed.find(
+              (v) => (provided.name !== undefined && v.name === provided.name) || (provided.id !== undefined && String(v.id) === String(provided.id))
+            );
+            if (allowed.length && !match) return resp(400, { errors: { resolution: 'Resolution is not valid for this transition.' } });
+            resolutionName = match?.name ?? provided.name ?? null;
+          } else {
+            resolutionName = provided.name ?? null;
+          }
+        }
         is.status = t.to.statusCategory.key;
         is.transitionedTo = t.name;
+        if (provided) is.resolution = resolutionName ?? provided.id ?? null;
         if (is.status === 'done' && (is.reopenQueued || site.reopenEveryClose)) {
           is.reopenQueued = false;
           is.status = 'indeterminate';
           is.transitionedTo = 'Reopened';
+          delete is.resolution;
           is.reopenedTimes = (is.reopenedTimes ?? 0) + 1;
         }
         return resp(204, null);
