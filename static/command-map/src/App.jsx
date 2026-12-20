@@ -23,6 +23,7 @@ import TransferArc from './p1-map/arcs/TransferArc.jsx';
 import BlockedArc from './p1-map/arcs/BlockedArc.jsx';
 import { arcLabelTs, blockedArcs, planArcs } from './p1-map/arcs/arc-geometry.js';
 import SidePanel from './p1-map/panel/SidePanel.jsx';
+import XrayPanel from './p3-xray/XrayPanel.jsx';
 import { displayDays } from './p1-map/display.js';
 
 // P4's seed panel and live feed import @forge/bridge at module load, which throws outside Jira, so load them only in
@@ -108,23 +109,6 @@ function MapContents({ state, positions, labelAvoid }) {
         );
       })}
     </>
-  );
-}
-
-function XraySlot({ selected, onClose }) {
-  // P3's X-ray panel replaces this; it reads the same `selected` evidence from the store.
-  if (!selected) return <aside data-testid="pg-xray-slot" className="pg-xray pg-xray-empty" aria-hidden="true" />;
-  return (
-    <aside data-testid="pg-xray-slot" className="pg-xray" aria-label="Evidence">
-      <header>
-        <strong>{selected.kind}</strong> {selected.id}
-        <button type="button" className="pg-button pg-button-small" onClick={onClose} aria-label="Close evidence">
-          ×
-        </button>
-      </header>
-      <p className="pg-xray-value">{String(selected.value)}</p>
-      {selected.source && <p className="pg-xray-source">{selected.source}</p>}
-    </aside>
   );
 }
 
@@ -261,7 +245,7 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
             </div>
           )}
           <Overlays state={state} api={api} />
-          <XraySlot selected={state.selected} onClose={state.clearSelection} />
+          <XrayPanel state={state} onClose={state.clearSelection} />
         </div>
         <aside className="pg-side" data-testid="pg-side" hidden={sidePanelHidden({ fullMap, touring })}>
           <SidePanel
