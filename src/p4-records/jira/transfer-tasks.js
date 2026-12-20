@@ -136,7 +136,13 @@ export async function commentOnIncident({ client, approval, incident, tasks, sup
     : [];
   const body = doc(
     para(strong(`Plan ${approval.planId} approved`), text(' by '), ...(approval.approvedBy ? [mention(approval.approvedBy)] : [text('a pharmacist')]), text(` at ${formatLocalTime(approval.approvedAt, approval.timeZone)}.`)),
-    bullets(tasks.map((t) => `${t.key}: ${t.units} bags ${hospitalName(approval, t, 'from')} → ${hospitalName(approval, t, 'to')}`)),
+    bullets(
+      tasks.map((t) => {
+        const vehicle = approval.legs?.find((l) => l.from === t.from && l.to === t.to)?.vehicle;
+        const by = vehicle ? ` by ${VEHICLE[vehicle] ?? vehicle}` : '';
+        return `${t.key}: ${t.units} bags ${hospitalName(approval, t, 'from')} → ${hospitalName(approval, t, 'to')}${by}`;
+      }),
+    ),
     ...replaced,
     para(text('Receiving pharmacists confirm on each task. Approval is not the same as stock moving.'))
   );

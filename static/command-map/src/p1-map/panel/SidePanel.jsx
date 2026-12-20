@@ -34,6 +34,7 @@ export default function SidePanel({ store = useMapStore, api, setup = null, feed
   const plan = store((s) => s.plan);
   const ready = store((s) => s.status === 'ready');
   const hasPlan = Boolean(plan?.planId);
+  const planApproved = plan?.status === 'approved';
 
   return (
     <>
@@ -49,7 +50,7 @@ export default function SidePanel({ store = useMapStore, api, setup = null, feed
         <PanelSection
           n={3}
           title="Transfers"
-          aside={<span className="pg-chip pg-chip--plan">Proposal</span>}
+          aside={<span className={`pg-chip ${planApproved ? 'pg-chip--green' : 'pg-chip--plan'}`}>{planApproved ? 'Approved' : 'Proposal'}</span>}
           hint="Computed by the solver from your stock and policies."
           testId="pg-section-transfers"
         >

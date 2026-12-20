@@ -52,7 +52,7 @@ test("the incident comment names the hospitals and gives the approver's local ti
   await commentOnIncident({ client, approval, incident: { key: 'PGS-1' }, tasks: [{ key: 'PGS-5', from: 'H3', to: 'H1', units: 132 }] });
   const text = textOf(posted.body);
   assert.match(text, /at 19 Dec 2026, 13:22 GMT\+5:30\./);
-  assert.match(text, /PGS-5: 132 bags Lakeview Community Hospital → Northside General/);
+  assert.match(text, /PGS-5: 132 bags Lakeview Community Hospital → Northside General by temperature-controlled van/);
   assert.doesNotMatch(text, /H3 → H1|2026-12-19T/);
 });
 

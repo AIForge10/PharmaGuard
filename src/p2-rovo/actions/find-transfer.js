@@ -104,7 +104,7 @@ export async function findTransfer(
     earlierFromJira = earlierPlanOnJira,
   } = {}
 ) {
-  // A named hospital picks its region when no region is given ("Plan transfers for Trinity General").
+  // A named hospital or city picks its region when no region is given ("Plan transfers for Trinity General").
   const region = resolveRegion(payload.region || resolveRegion(payload.hospital ?? ''));
   if (!region) return unknownRegion(payload.region);
   const net = await loadNet({ region });

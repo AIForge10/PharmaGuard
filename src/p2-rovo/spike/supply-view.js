@@ -2,6 +2,7 @@
 // Days of supply for the agent's answers, over a network object: the seeded one from network/network-source.js,
 // or DEMO_NETWORK (the built-in demo copy) before the site is seeded. Every function defaults to DEMO_NETWORK.
 import { DEMO_DRUG, DEMO_HOSPITALS, DEMO_ROUTES, SAFETY_STOCK_DAYS, SPIKE_SOURCE } from './demo-network.js';
+import { cityOfHospital } from '../network/regions.js';
 
 export const DEMO_NETWORK = {
   drug: DEMO_DRUG,
@@ -37,14 +38,20 @@ export function daysOfSupplyFor(hospital, net = DEMO_NETWORK) {
   };
 }
 
+const rawDays = (h) => (h.dailyUseUnits > 0 ? h.stockUnits / h.dailyUseUnits : Infinity);
+
 export function networkSupply(net = DEMO_NETWORK) {
-  return net.hospitals.map((h) => daysOfSupplyFor(h, net)).sort((a, b) => a.daysOfSupply - b.daysOfSupply);
+  // Rank by unrounded days so two hospitals that both display 1.5 d still have a true first-to-run-out.
+  return net.hospitals.map((h) => daysOfSupplyFor(h, net)).sort((a, b) => rawDays(a) - rawDays(b) || a.daysOfSupply - b.daysOfSupply);
 }
 
 export function findHospital(query, net = DEMO_NETWORK) {
   if (!query) return undefined;
   const q = String(query).trim().toLowerCase();
-  return net.hospitals.find((h) => h.id.toLowerCase() === q || h.name.toLowerCase().includes(q));
+  return net.hospitals.find((h) => {
+    const city = String(h.city ?? cityOfHospital(h.id) ?? '').toLowerCase();
+    return h.id.toLowerCase() === q || h.name.toLowerCase().includes(q) || city === q;
+  });
 }
 
 // Everything the Policy Verifier and the transfer planner need about the network, in one object.

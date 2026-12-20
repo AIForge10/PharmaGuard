@@ -209,7 +209,7 @@ export function incidentDescription({ drug, shortage, supply }) {
   if (fda && shortage.recordDate) fda.push(text(` · record date ${shortage.recordDate}`));
   const fmt = (d) => (Number.isFinite(d) ? d.toFixed(1) : '∞');
   return doc(
-    para(em('Opened by PharmaGuard. The hospital network and stock levels are synthetic demo data.')),
+    para(em('Opened by PharmaGuard as a simulated shortage scenario. The hospital network and stock levels are synthetic demo data.')),
     heading(3, drug.name),
     ...(fda ? [para(...fda)] : []),
     para(...src),

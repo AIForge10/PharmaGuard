@@ -44,6 +44,9 @@ test('five transfer regions, Arizona first; names, IDs and hospitals resolve to 
   assert.equal(resolveRegion('Trinity General'), 'TX');
   assert.equal(resolveRegion('ca3'), 'CA');
   assert.equal(resolveRegion('H4'), 'AZ');
+  assert.equal(resolveRegion('Phoenix'), 'AZ');
+  assert.equal(resolveRegion('Dallas'), 'TX');
+  assert.equal(resolveRegion('Waco'), 'TX');
   assert.equal(resolveRegion('Atlantis'), null);
   const ids = REGIONS.flatMap((r) => r.hospitalIds);
   assert.equal(new Set(ids).size, ids.length, 'hospital IDs are unique across regions');
@@ -98,6 +101,21 @@ test('the read actions take a region, or find it from a hospital name, and rejec
   assert.equal(dos.region, 'FL');
   assert.equal(dos.hospitalName, 'Lakeshore General');
 
+  const phoenix = await daysOfSupply({ hospital: 'Phoenix' }, undefined, { loadNet });
+  assert.equal(phoenix.region, 'AZ');
+  assert.equal(phoenix.hospitalName, 'Northside General');
+
+  const dallas = await daysOfSupply({ hospital: 'Dallas' }, undefined, { loadNet });
+  assert.equal(dallas.region, 'TX');
+  assert.equal(dallas.hospitalName, 'Trinity General');
+
+  const fl = await whoRunsOutNext({ region: 'Florida' }, undefined, { loadNet });
+  assert.match(fl.answer, /^Bayside Medical Center runs out first/);
+  const ca = await whoRunsOutNext({ region: 'California' }, undefined, { loadNet });
+  assert.match(ca.answer, /^Delta Medical Center runs out first/);
+  const ny = await whoRunsOutNext({ region: 'New York' }, undefined, { loadNet });
+  assert.match(ny.answer, /^Hudson Medical Center runs out first/);
+
   const bad = await findTransfer({ region: 'Atlantis' }, undefined, { loadNet, ...noJira });
   assert.match(bad.error, /No transfer region matches "Atlantis"\. PharmaGuard's regions are Arizona \(AZ\), Texas \(TX\)/);
 });
@@ -112,6 +130,11 @@ test('check-policy answers moves inside a region and refuses moves between regio
   const across = await checkPolicy({ from: 'Hillcrest Regional', to: 'Trinity General' }, undefined, { loadNet });
   assert.equal(across.allowed, false);
   assert.match(across.answer, /\(Arizona\) → Trinity General \(Texas\) is not a transfer route: PharmaGuard moves stock only between hospitals in the same region/);
+  assert.doesNotMatch(across.answer, /PG-CC §3\.2/);
+
+  const cities = await checkPolicy({ from: 'Phoenix', to: 'Dallas' }, undefined, { loadNet });
+  assert.equal(cities.allowed, false);
+  assert.match(cities.answer, /Phoenix \(Arizona\) → Dallas \(Texas\) is not a transfer route/);
 });
 
 test('approve finds the region from the plan ID and saves it', async () => {

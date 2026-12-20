@@ -69,12 +69,19 @@ export function projectSupply({ hospitals, legs = [], day = 0, mode = 'doNothing
   });
 }
 
-// First day (within MAX_DAY) a hospital runs out under a scenario, or null.
+// First day (within MAX_DAY) a hospital runs out under a scenario, or null. Unrounded, so hours on the
+// banner, rings and cards all come from the same stock ÷ daily use (Brazos 100/70 is 34 h, not 36 h).
 export function stockOutDay(hospital, legs = [], mode = 'doNothing') {
-  const events = mode === 'plan' ? eventsFor(hospital.hospitalId, legs) : [];
+  if (!(hospital.dailyUseUnits > 0)) return null;
+  if (hospital.stockUnits <= 0) return 0;
+  if (mode !== 'plan') {
+    const day = hospital.stockUnits / hospital.dailyUseUnits;
+    return day <= MAX_DAY ? day : null;
+  }
+  const events = eventsFor(hospital.hospitalId, legs);
   for (let step = 0; step <= MAX_DAY * HOURS_PER_DAY; step += 1) {
     const day = step / HOURS_PER_DAY;
-    if (stockAt(hospital, day, events) <= 0 && hospital.dailyUseUnits > 0) return round1(day);
+    if (stockAt(hospital, day, events) <= 0) return day;
   }
   return null;
 }

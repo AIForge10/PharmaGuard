@@ -13,8 +13,10 @@ export function displayDays({ stockUnits, dailyUseUnits, daysOfSupply, status },
 }
 
 // Short countdown under a ring: hours left while it matters (under 3 days), or "Out of stock".
-export function ringCaption({ daysOfSupply, stockedOut }) {
+// Hours come from unrounded stock ÷ daily use so they match the banner and the hospital cards.
+export function ringCaption({ daysOfSupply, stockUnits, dailyUseUnits, stockedOut }) {
   if (stockedOut) return 'Out of stock';
-  if (!Number.isFinite(daysOfSupply) || daysOfSupply >= 3) return null;
-  return `${Math.max(1, Math.round(daysOfSupply * 24))} h left`;
+  const days = dailyUseUnits > 0 && Number.isFinite(stockUnits) ? stockUnits / dailyUseUnits : daysOfSupply;
+  if (!Number.isFinite(days) || days >= 3) return null;
+  return `${Math.max(1, Math.round(days * 24))} h left`;
 }
