@@ -168,7 +168,7 @@ export async function findTransfer(
   const savedStatus = saved.record?.status;
   const skipEarlier = savedStatus === 'approved' || savedStatus === 'superseded';
   const [fromJiraRecord, earlierFromJiraResult] = await Promise.all([
-    needApprovalFromJira ? jiraApproval(fromJira, { planId, drugId: input.drug.id, legs: plan.legs }) : null,
+    needApprovalFromJira ? jiraApproval(fromJira, { planId, drugId: input.drug.id, drugName: input.drug.name, legs: plan.legs }) : null,
     planId && !skipEarlier ? jiraEarlierPlan(earlierFromJira, { planId, drugId: input.drug.id, legs: plan.legs }) : null,
   ]);
   // Preserve the local approver metadata and brief unless Jira contradicts it.

@@ -261,4 +261,10 @@ test('brief repair requires the original approval and writes no Jira records', a
   assert.equal((await repair(jira)).records.brief.url, result.records.brief.url);
   assert.deepEqual(counts(), before);
   assert.equal((await jira.ask()).approval.records.brief.id, result.records.brief.id);
+  assert.deepEqual((await confluence.ask()).approval.records.brief, { id: result.records.brief.id, url: result.records.brief.url });
+  site.confluenceStatus = 503;
+  const unavailable = await confluence.ask();
+  assert.equal(unavailable.status, 'approved');
+  assert.equal(unavailable.approval.records.brief, null);
+  assert.deepEqual(counts(), before);
 });
