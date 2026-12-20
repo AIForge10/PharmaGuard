@@ -44,7 +44,17 @@ export function approvalFromJira({ planId, found, base, legs = [] }) {
 export async function approvalOnJira({ planId, drugId, legs, client = forgeClient(), kv = kvStore }) {
   const found = await findPlanTasks({ client, kv, drugId, planId });
   if (!found) return null;
-  return approvalFromJira({ planId, found, base: await siteBaseUrl(client), legs });
+  const record = approvalFromJira({ planId, found, base: await siteBaseUrl(client), legs });
+  // Closed tasks alone can mean completion. Only flag a conflicting plan when
+  // another identified plan actually has open work on this incident.
+  if (found.tasks.every((task) => task.done)) {
+    const live = await findEarlierPlan({ client, kv, drugId, planId: null });
+    if (live?.openTasks.length && live.planIds.length) {
+      record.status = 'superseded';
+      record.supersededBy = live.planIds.join(', ');
+    }
+  }
+  return record;
 }
 
 /**

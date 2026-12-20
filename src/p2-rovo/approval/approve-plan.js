@@ -188,6 +188,10 @@ export async function approvePlan({
   }
   if (earlier.blocked) return { approved: false, error: `Nothing was approved. ${earlier.blocked}` };
 
+  if (earlier.supersede?.tasks?.length && policies.warnings?.length) {
+    return { approved: false, error: `An approved plan is in progress. Resolve the policy warning before replacing it. ${policies.warnings.join(' ')}` };
+  }
+
   const rule = verification.requirements.find((r) => r.ruleId === 'TR-5.1');
   const approvedAt = now();
   const approval = {

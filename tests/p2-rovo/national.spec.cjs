@@ -1,0 +1,21 @@
+const { test, expect } = require('../../static/command-map/node_modules/@playwright/test');
+test('inspect stock, reset, enter the transfer simulation and return to the US', async ({ page }, info) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto('/');
+  await expect(page.getByText('54 hospitals')).toBeVisible();
+  await expect(page.locator('canvas')).toBeVisible();
+  await page.locator('#site').selectOption('NY');
+  await expect(page.getByRole('heading', { name: 'Syracuse Demo Hospital' })).toBeVisible();
+  await page.getByRole('button', { name: /Honolulu/ }).click();
+  await expect(page.getByRole('heading', { name: 'Honolulu Demo Hospital' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await page.screenshot({ path: info.outputPath('national.png') });
+  await page.getByRole('button', { name: /Open 3D transfer/ }).click();
+  await expect(page.getByTestId('pg-us-view')).toBeEnabled();
+  await expect(page.getByTestId('pg-reset-view')).toBeEnabled();
+  await expect(page.getByTestId('pg-empty')).toHaveCount(0);
+  await page.getByTestId('pg-us-view').click();
+  await expect(page.getByText('54 hospitals')).toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,21 @@
+.national,.regional {display:flex; flex-direction:column; height:100%; background:#091624}
+.regional .pg-app {flex:1; min-height:480px; height:auto}
+.us-nav,.us-insets {display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 16px}
+.us-nav {border-bottom:1px solid #284153; font-size:13px}
+.us-nav h1 {margin:0 auto 0 0; font-size:19px}
+.us-nav span,.national p {color:#b4c9da}
+.us-nav button,.national button,.national select {background:#11293b; color:white; border:1px solid #416378; border-radius:7px; padding:10px; font:inherit; cursor:pointer}
+.us-nav button:hover,.national button:hover,.national button[aria-pressed=true] {border-color:#57efcd}
+.us-nav .primary {background:#57efcd; color:#051c24; font-weight:700}
+.us-layout {display:grid; grid-template-columns:minmax(0,1fr) 314px; flex:1; min-height:0}
+.us-terrain {position:relative; min-height:0}
+.us-insets {position:absolute; bottom:0; font-size:12px}
+.national aside {padding:26px 20px; overflow:auto; font-size:14px; line-height:1.5}
+.national select {width:100%; margin:6px 0}
+.national aside section {margin:16px 0; padding:16px; border:1px solid #284153; background:#102537; border-radius:12px}
+.national h2,.national h3,.national p {margin:0 0 12px}
+.national small {letter-spacing:1px; color:#8ab3c9}
+.national strong,.national b {color:#57efcd}
+.national strong {font-size:28px}
+.national .low {color:#ff9775}
+@media(max-width:760px){.us-layout {display:block;overflow:auto}.us-terrain{height:54vh;min-height:320px}.national aside{padding:16px}.us-nav h1{width:100%}}
