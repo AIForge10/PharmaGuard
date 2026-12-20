@@ -89,7 +89,8 @@ export async function incidentLinks(
       const codes = answer.ok ? errors.map(e => Number(e?.extensions?.statusCode)) : [answer.status];
       const denied = codes.find(code => code === 401 || code === 403);
       if (denied) return failure(denied);
-      logFailure('Teamwork Graph request failed', codes.map(code => Number.isFinite(code) ? code : "unknown").join(", "));
+      const messages = (errors ?? []).map(e => e?.message).filter(Boolean).join(' | ');
+      logFailure('Teamwork Graph request failed', [codes.map(code => Number.isFinite(code) ? code : 'unknown').join(', '), messages].filter(Boolean).join(' — '));
       // Atlassian's busy answer carries a 503 *and* a follow-on 500 (a null-field error caused by the 503), so one
       // busy code is enough. A missing graph node (404) can also break the whole list after a deletion.
       // Keep the same user permissions and never mix Jira links into a later graph page.

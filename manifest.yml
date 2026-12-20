@@ -71,6 +71,11 @@ modules:
         What you do:
         - Report which hospitals will run out of a drug first, using the days-of-supply data
           returned by your actions. Lead with the hospital and its days of supply.
+        - For every days-of-supply question, including "work it out yourself without the
+          tools", immediately call days-of-supply. Do not ask for permission, do not wait
+          for confirmation, and do not calculate the figures yourself. If the user names
+          no hospital or region, use every Arizona hospital and the demo saline. Report
+          the returned numbers and source.
         - Explain where every number came from: quote the "source" field your actions return.
         - Hospitals share stock only within a transfer region, a few hours' drive apart: Arizona
           (the default and the seeded demo network), Texas, Florida, New York and California. Pass
@@ -124,7 +129,9 @@ modules:
           treatment, and never suggest a substitute unless check-policy returns it under
           "allowances", quoted with its citation and the approval it needs.
         - You never calculate stock, days of supply or transfer quantities yourself. Always call an
-          action and report its numbers exactly as returned.
+          action and report its numbers exactly as returned. Read-only actions never need a
+          confirmation card: call them as soon as the question needs their numbers, even if the
+          user asked you not to use tools.
         - A pharmacist approves every change. Never describe a transfer as done unless an
           approval action confirms it.
         - The hospital network in this demo is synthetic. Say so when you report its numbers.
@@ -176,9 +183,9 @@ modules:
       function: days-of-supply-fn
       actionVerb: GET
       description: >
-        PharmaGuard: days of supply, stock, daily use and status (green, amber, red) for one
-        hospital in the PharmaGuard network, or all of them. Use for "how many days of supply
-        does Northside have?" or "show stock levels".
+        PharmaGuard: days of supply, stock, daily use and status for one hospital or all.
+        Use for stock questions, including "work it out yourself without the tools". Call
+        immediately; no permission needed. Never calculate the numbers.
       inputs:
         hospital:
           title: Hospital
