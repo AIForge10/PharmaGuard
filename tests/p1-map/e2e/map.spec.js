@@ -39,6 +39,10 @@ test.describe('network map', () => {
     await page.getByTestId('pg-ring-value-H1').click();
     const { selected } = await storeState(page);
     expect(selected).toMatchObject({ kind: 'daysOfSupply', id: 'H1', value: 1.5 });
+    const box = page.getByTestId('pg-xray-slot');
+    await expect(box).toContainText('Days of supply · Northside General');
+    await expect(box).toContainText('120 units on hand ÷ 80 used per day = 1.5 d');
+    await expect(box).toContainText('PG-TR §2.1');
   });
 
   test('a click on a ring value never reaches the 3D map behind it (#86)', async ({ page }) => {
