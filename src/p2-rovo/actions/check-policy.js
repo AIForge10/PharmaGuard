@@ -9,7 +9,14 @@ import { SYNTHETIC_NOTICE } from '../safety.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
 
-const brief = ({ ruleId, citation, quote, reason }) => ({ ruleId, citation, reason, quote });
+const brief = ({ ruleId, citation, quote, reason, vehicle, vehicleLabel: label, instead, insteadLabel }) => ({
+  ruleId,
+  citation,
+  reason,
+  quote,
+  ...(vehicle ? { vehicle, vehicleLabel: label ?? vehicleLabel(vehicle) } : {}),
+  ...(instead ? { instead, insteadLabel: insteadLabel ?? vehicleLabel(instead) } : {}),
+});
 
 export async function checkPolicy(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork } = {}) {
   const net = await loadNet();
@@ -89,7 +96,7 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
           : `${donor.name} → ${recipient.name} is allowed: ${route.transitHours} h by ${vehicleLabel(route.vehicle)}, up to ${limit?.maxDonateUnits ?? '?'} units (${limit?.citation ?? 'no donor limit found'}). A pharmacist must approve it.`
         : `${donor.name} → ${recipient.name} is not allowed. ${reasons.join(' ')}`,
     ),
-    route, // with the vehicle policy requires
+    route: { ...route, vehicleLabel: vehicleLabel(route.vehicle) }, // with the vehicle policy requires
     vehicleRequired: changed ?? null,
     blockedBy,
     donorLimit: limit ? { maxDonateUnits: limit.maxDonateUnits, floorUnits: limit.floorUnits, citation: limit.citation } : null,

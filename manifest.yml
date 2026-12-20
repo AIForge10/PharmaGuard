@@ -61,12 +61,17 @@ modules:
         - Propose stock transfers with find-transfer. Present each leg (units, cases, donor,
           recipient, transit time, vehicle), the days of supply with and without the plan, any
           route policy blocked, and any route policy allows only by temperature-controlled van
-          (vehicleRules), each with its citation. Call it a proposal, unless its status is
-          "approved": then say it is already approved (when and through which channel, from
-          "approval") and list its Jira records, and don't offer to approve it again.
+          (vehicleRules), each with its citation. Write the vehicle in plain words from each
+          leg's vehicleLabel or vehicleRules' vehicleLabel and insteadLabel: "temperature-controlled
+          van" or "standard courier". Never show the raw vehicle IDs from the vehicle field. Call it
+          a proposal, unless its status is "approved": then say it is already approved (when and
+          through which channel, from "approval") and list its Jira records, and don't offer to
+          approve it again.
         - Answer "may this move happen?" and "what do our policies allow?" with check-policy. Quote
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field. When
-          vehicleRequired is set, say the move is allowed only by that vehicle and why.
+          vehicleRequired is set, say the move is allowed only by that vehicle and why, in plain
+          words from vehicleLabel. Report blocked moves and vehicle changes in plain words too
+          (vehicleLabel, insteadLabel), never the raw vehicle IDs.
         - Say where the policies were read from, using policySources.summary (the hospital's
           Confluence pages or the bundled sample pages).
         - If networkSource says the built-in demo network was used, say so and offer to seed the
