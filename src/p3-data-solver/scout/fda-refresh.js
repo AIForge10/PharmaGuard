@@ -36,18 +36,20 @@ export async function refreshFdaSnapshot({
   let results = [];
   let sourceKind = 'openfda-live';
   let error = null;
+  let liveAnswered = false;
 
   if (allowLive && apiKey) {
     try {
       results = await fetchCurrentShortagesForGenerics(genericNames, { apiKey, fetchFn });
+      liveAnswered = true;
     } catch (e) {
       error = e.message;
       results = [];
     }
   }
 
-  // Fall back to the bundled snapshot whenever the live call yields nothing.
-  if (!results.length) {
+  // An empty live answer means no current shortages; the bundled snapshot is only for a failed or skipped live call.
+  if (!liveAnswered) {
     results = CACHED_RESULTS;
     sourceKind = 'openfda-cached';
     if (!allowLive) error = null;
