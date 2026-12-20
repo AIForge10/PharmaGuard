@@ -288,6 +288,7 @@
     "status": "proposed",
     "planId": "TP-59b1babc",
     "approval": null,
+    "earlierPlan": null,
     "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
     "legs": [
       {

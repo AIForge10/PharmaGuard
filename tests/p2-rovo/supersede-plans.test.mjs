@@ -410,3 +410,66 @@ test('findEarlierPlan reports replaces for open earlier tasks, blocked for parti
   site.issueGetStatus = 500;
   await assert.rejects(findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId }), /Read shortage incident PGS-1 failed/);
 });
+
+test('find-transfer warns about the earlier plan in its answer and earlierPlan field, and drops it once approved', async () => {
+  const { client, kv, planId, issue } = await siteWithOldPlan();
+  const deps = {
+    getApproval: async () => null,
+    fromJira: async () => null,
+    earlierFromJira: (args) => findEarlierPlan({ ...args, client, kv }),
+  };
+  const replacing = await findTransfer({}, undefined, deps);
+  assert.equal(replacing.status, 'proposed');
+  assert.equal(replacing.planId, planId);
+  assert.deepEqual(replacing.earlierPlan, {
+    action: 'replaces',
+    planIds: [OLD],
+    openTasks: ['PGS-2', 'PGS-3'],
+    doneTasks: [],
+    message: `Approving this plan replaces earlier plan ${OLD} on PGS-1: its open transfer tasks PGS-2, PGS-3 will be closed first so stock moves only once.`,
+  });
+  assert.ok(replacing.answer.endsWith(replacing.earlierPlan.message), replacing.answer);
+
+  issue('PGS-2').status = 'done';
+  const blocked = await findTransfer({}, undefined, deps);
+  assert.equal(blocked.earlierPlan.action, 'blocked');
+  assert.match(blocked.answer, /partly carried out: PGS-2 is done but PGS-3 is still open/);
+
+  const approved = await findTransfer({}, undefined, {
+    ...deps,
+    getApproval: async () => ({
+      planId,
+      status: 'approved',
+      approvedAt: '2026-12-19T09:30:00.000Z',
+      channel: 'map',
+      records: {
+        status: 'written',
+        incident: { key: 'PGS-1', url: 'https://demo.atlassian.net/browse/PGS-1' },
+        tasks: [{ key: 'PGS-9', url: 'https://demo.atlassian.net/browse/PGS-9', from: 'H4', to: 'H1', fromName: 'Hillcrest Regional', toName: 'Northside General' }],
+      },
+    }),
+  });
+  assert.equal(approved.status, 'approved');
+  assert.equal(approved.earlierPlan, null);
+  assert.doesNotMatch(approved.answer, /replaces earlier plan|partly carried out/);
+});
+
+test("find-transfer still proposes a plan when the earlier-plan check can't reach Jira", async () => {
+  const warnings = [];
+  const orig = console.warn;
+  console.warn = (...a) => warnings.push(a.join(' '));
+  try {
+    const r = await findTransfer({}, undefined, {
+      getApproval: async () => null,
+      fromJira: async () => null,
+      earlierFromJira: async () => {
+        throw new Error('Jira down');
+      },
+    });
+    assert.equal(r.status, 'proposed');
+    assert.equal(r.earlierPlan, null);
+  } finally {
+    console.warn = orig;
+  }
+  assert.match(warnings[0], /could not check earlier plans on the shortage incident: Jira down/);
+});

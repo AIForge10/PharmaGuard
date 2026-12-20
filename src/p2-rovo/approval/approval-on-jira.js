@@ -4,7 +4,7 @@
 // saved approval of a plan the other one approved. Jira has the records either way: the plan's transfer tasks on the
 // drug's open shortage incident. find-transfer reads them when there is no saved approval here, so both agents (and the
 // map) say "approved" for the same plan. Read-only.
-import { findPlanTasks } from '../../p4-records/jira/earlier-plans.js';
+import { findEarlierPlan, findPlanTasks } from '../../p4-records/jira/earlier-plans.js';
 import { issueUrl, siteBaseUrl } from '../../p4-records/site.js';
 import { forgeClient, kvStore } from '../../p4-records/forge-client.js';
 
@@ -45,4 +45,12 @@ export async function approvalOnJira({ planId, drugId, legs, client = forgeClien
   const found = await findPlanTasks({ client, kv, drugId, planId });
   if (!found) return null;
   return approvalFromJira({ planId, found, base: await siteBaseUrl(client), legs });
+}
+
+/**
+ * What approving `planId` does to a plan already on the drug's open shortage incident: a warning for the map and
+ * Rovo, or null. Read-only. Throws when Jira can't answer.
+ */
+export async function earlierPlanOnJira({ planId, drugId, client = forgeClient(), kv = kvStore }) {
+  return findEarlierPlan({ client, kv, drugId, planId });
 }

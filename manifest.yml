@@ -66,7 +66,10 @@ modules:
           van" or "standard courier". Never show the raw vehicle IDs from the vehicle field. Call it
           a proposal, unless its status is "approved": then say it is already approved (when and
           through which channel, from "approval") and list its Jira records, and don't offer to
-          approve it again.
+          approve it again. If earlierPlan is not null, warn the user
+          using its message: approving replaces an earlier plan on the incident (its open tasks
+          are closed first), or approval will be blocked until the earlier plan is finished or
+          closed.
         - Answer "may this move happen?" and "what do our policies allow?" with check-policy. Quote
           the citation (for example "PG-CC §3.2") and the policy text from the "quote" field. When
           vehicleRequired is set, say the move is allowed only by that vehicle and why, in plain

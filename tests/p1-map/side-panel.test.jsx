@@ -228,4 +228,38 @@ describe('ApprovalSection', () => {
     render(<ApprovalSection store={loadedStore({ plan: { ...snapshot.plan, status: 'approved' } })} api={api} />);
     expect(screen.getByTestId('pg-approval').textContent).toContain('Approved');
   });
+
+  it('warns before Approve when the plan replaces an earlier plan with open tasks', () => {
+    const message =
+      'Approving this plan replaces earlier plan TP-1c89ff82 on PGS-1: its open transfer tasks PGS-8, PGS-9, PGS-10 will be closed first so stock moves only once.';
+    const earlierPlan = { action: 'replaces', planIds: ['TP-1c89ff82'], openTasks: ['PGS-8', 'PGS-9', 'PGS-10'], doneTasks: [], message };
+    render(<ApprovalSection store={loadedStore({ plan: { ...snapshot.plan, earlierPlan } })} api={api} />);
+    const note = screen.getByTestId('pg-earlier-plan');
+    expect(note.className).toContain('pg-earlier-plan--replaces');
+    expect(note.textContent).toContain('This replaces an earlier plan');
+    expect(note.textContent).toContain(message);
+  });
+
+  it('says approval will be blocked when the earlier plan is partly carried out', () => {
+    const earlierPlan = {
+      action: 'blocked',
+      planIds: ['TP-1c89ff82'],
+      openTasks: ['PGS-9'],
+      doneTasks: ['PGS-8'],
+      message: 'TP-1c89ff82 on PGS-1 is partly carried out: PGS-8 is done but PGS-9 is still open.',
+    };
+    render(<ApprovalSection store={loadedStore({ plan: { ...snapshot.plan, earlierPlan } })} api={api} />);
+    const note = screen.getByTestId('pg-earlier-plan');
+    expect(note.className).toContain('pg-earlier-plan--blocked');
+    expect(note.textContent).toContain('Approval will be blocked');
+  });
+
+  it('shows no earlier-plan warning without one, or once the plan is approved', () => {
+    render(<ApprovalSection store={loadedStore()} api={api} />);
+    expect(screen.queryByTestId('pg-earlier-plan')).toBeNull();
+    cleanup();
+    const earlierPlan = { action: 'replaces', planIds: ['TP-1c89ff82'], openTasks: ['PGS-8'], doneTasks: [], message: 'replaces' };
+    render(<ApprovalSection store={loadedStore({ plan: { ...snapshot.plan, status: 'approved', earlierPlan } })} api={api} />);
+    expect(screen.queryByTestId('pg-earlier-plan')).toBeNull();
+  });
 });

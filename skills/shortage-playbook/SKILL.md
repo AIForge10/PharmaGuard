@@ -64,6 +64,9 @@ Optional input `hospital` to show only the legs to or from one hospital (the pla
   the `vehicle` field.
 - Show `outcome`: days of supply without the plan (`daysOfSupplyDoNothing`) and with it (`daysOfSupplyWithPlan`).
 - Show `blockedMovesAvoided` with citations: this is why the plan looks the way it does.
+- If `earlierPlan` is not null, pass on its `message`: `action: "replaces"` means approving this plan closes an earlier
+  plan's open tasks first; `action: "blocked"` means approval will be refused until the earlier plan is finished or
+  closed.
 - If `shortfalls` is not empty, say which hospitals still fall short and by how many units.
 - Always end with: this is a proposal; a pharmacist must approve it (`approvalRequired.citation`).
 

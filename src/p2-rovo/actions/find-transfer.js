@@ -18,7 +18,7 @@ import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
 import { HORIZON_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
 import { formatLocalTime } from '../approval/local-time.js';
-import { approvalOnJira } from '../approval/approval-on-jira.js';
+import { approvalOnJira, earlierPlanOnJira } from '../approval/approval-on-jira.js';
 
 const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
 
@@ -68,6 +68,16 @@ async function jiraApproval(fromJira, args) {
   }
 }
 
+/** What approving this plan does to an earlier plan on the incident, or null (also when Jira can't be read). */
+async function jiraEarlierPlan(earlierFromJira, args) {
+  try {
+    return (await earlierFromJira(args)) ?? null;
+  } catch (err) {
+    console.warn(`find-transfer: could not check earlier plans on the shortage incident: ${err.message}`);
+    return null;
+  }
+}
+
 function approvedSentence(a) {
   // Approved from the other installation, the channel isn't known (Jira has the tasks, not how they were approved).
   const via = a.channel ? ` via ${CHANNEL[a.channel] ?? a.channel}` : '';
@@ -85,7 +95,13 @@ function approvedSentence(a) {
 export async function findTransfer(
   payload = {},
   context,
-  { load = loadPolicies, loadNet = loadNetwork, getApproval = (planId) => kvsStore.get(approvalKey(planId)), fromJira = approvalOnJira } = {}
+  {
+    load = loadPolicies,
+    loadNet = loadNetwork,
+    getApproval = (planId) => kvsStore.get(approvalKey(planId)),
+    fromJira = approvalOnJira,
+    earlierFromJira = earlierPlanOnJira,
+  } = {}
 ) {
   const net = await loadNet();
   const input = networkInput(net);
@@ -143,11 +159,18 @@ export async function findTransfer(
   // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).
   const timeline = compareToDoNothing({ hospitals: input.hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   const saved = planId ? await savedApproval(getApproval, planId) : { record: null };
-  if (planId && !saved.record && !saved.unknown) {
-    saved.record = await jiraApproval(fromJira, { planId, drugId: input.drug.id, legs: plan.legs });
-  }
+  const needApprovalFromJira = Boolean(planId && !saved.record && !saved.unknown);
+  const savedStatus = saved.record?.status;
+  const skipEarlier = savedStatus === 'approved' || savedStatus === 'superseded';
+  const [fromJiraRecord, earlierFromJiraResult] = await Promise.all([
+    needApprovalFromJira ? jiraApproval(fromJira, { planId, drugId: input.drug.id, legs: plan.legs }) : null,
+    planId && !skipEarlier ? jiraEarlierPlan(earlierFromJira, { planId, drugId: input.drug.id }) : null,
+  ]);
+  if (needApprovalFromJira) saved.record = fromJiraRecord;
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
   const status = shown?.status ?? 'proposed';
+  // An approved or superseded plan is not waiting for approval, so no earlier-plan warning applies.
+  const earlierPlan = status === 'proposed' ? earlierFromJiraResult : null;
 
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
   const scope = focus ? ' (whole-network plan; showing ' + focus.name + ')' : '';
@@ -159,7 +182,8 @@ export async function findTransfer(
   else if (status === 'superseded') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It was approved earlier and then superseded by ${shown.supersededBy}, so it can't be approved again.`;
   else {
     const notYet = saved.unknown ? ' (PharmaGuard could not check whether it is already approved)' : ', not yet approved';
-    head = `Proposed plan ${planId}${scope}${notYet}: ${summary.join('; ')}.${blockedText} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.${worseDaySentence(timeline)}`;
+    const earlierText = earlierPlan ? ` ${earlierPlan.message}` : '';
+    head = `Proposed plan ${planId}${scope}${notYet}: ${summary.join('; ')}.${blockedText} A pharmacist must approve before anything moves${approval ? ` (${approval.citation})` : ''}.${worseDaySentence(timeline)}${earlierText}`;
   }
   const answer = legs.length
     ? head
@@ -172,6 +196,7 @@ export async function findTransfer(
     status, // 'proposed' | 'approved' | 'superseded'
     planId,
     approval: shown, // when, channel and records of the saved approval; null while the plan is only proposed
+    earlierPlan, // what approving does to a plan already on the incident; null when none or already approved
     drug: input.drug.name,
     legs,
     outcome: plan.outcome,

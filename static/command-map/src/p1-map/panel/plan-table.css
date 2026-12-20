@@ -315,6 +315,33 @@
   color: #94a3b8;
 }
 
+.pg-earlier-plan {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid #fbbf24;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pg-earlier-plan--blocked {
+  border-left-color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+
+.pg-earlier-plan strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pg-earlier-plan p {
+  margin: 0;
+  color: #e2e8f0;
+}
+
 .pg-records li {
   display: flex;
   flex-direction: column;
