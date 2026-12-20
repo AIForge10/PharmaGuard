@@ -100,6 +100,12 @@ test('the read actions take a region, or find it from a hospital name, and rejec
   const dos = await daysOfSupply({ hospital: 'Lakeshore General' }, undefined, { loadNet });
   assert.equal(dos.region, 'FL');
   assert.equal(dos.hospitalName, 'Lakeshore General');
+  assert.equal(dos.source, "PharmaGuard's sample Florida network");
+
+  const azSource = await daysOfSupply({ hospital: 'Northside General' }, undefined, { loadNet });
+  assert.equal(azSource.source, "PharmaGuard's sample Arizona network");
+  const caSource = await daysOfSupply({ hospital: 'Capitol General' }, undefined, { loadNet });
+  assert.equal(caSource.source, "PharmaGuard's sample California network");
 
   const phoenix = await daysOfSupply({ hospital: 'Phoenix' }, undefined, { loadNet });
   assert.equal(phoenix.region, 'AZ');

@@ -86,7 +86,7 @@ test('every action answers from the seeded numbers, not the built-in copy', asyn
 
   const one = await daysOfSupply({ hospital: 'Riverside' }, undefined, { loadNet });
   assert.equal(one.daysOfSupply, 10);
-  assert.match(one.source, /seeded network in Forge storage/);
+  assert.equal(one.source, "PharmaGuard's sample Arizona network");
 
   const policy = await checkPolicy({ from: 'Riverside', to: 'Northside' }, undefined, { loadNet });
   assert.equal(policy.allowed, true, policy.answer);
@@ -96,7 +96,7 @@ test('every action answers from the seeded numbers, not the built-in copy', asyn
   assert.equal(plan.status, 'proposed', plan.error);
   assert.ok(plan.legs.length > 0 && plan.legs.every((l) => l.to !== 'H2'), 'nothing is sent to the restocked hospital');
   assert.ok(plan.outcome.every((h) => h.daysOfSupplyWithPlan >= 3));
-  assert.match(plan.source, /seeded network in Forge storage/);
+  assert.match(plan.source, /PharmaGuard's sample Arizona network/);
 
   const demoPlan = await findTransfer({}, undefined, { loadNet: async () => DEMO_NETWORK });
   assert.notEqual(plan.planId, demoPlan.planId, 'different stock gives a different plan ID');

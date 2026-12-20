@@ -41,7 +41,7 @@ describe('xrayView', () => {
     expect(row('Safety stock').quote).toMatch(/Safety stock\. Each hospital holds a safety stock of 3 days/);
     expect(row('Plan outcome').text).toBe('1.5 d without the plan, 7.1 d with it');
     expect(row('Donor limit')).toMatchObject({ citation: 'PG-TR §2.2' });
-    expect(v.source).toBe('seeded network in Forge storage');
+    expect(v.source).toBe("PharmaGuard's sample Arizona network");
   });
 
   it('says which day a projected ring value is for', () => {
