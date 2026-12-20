@@ -16,6 +16,7 @@ export const initialState = {
   mode: 'doNothing', // doNothing | plan
   selected: null, // { kind, id, value, source } for the X-ray
   focusedHospitalId: null,
+  usView: false, // the camera shows the whole US instead of the demo region
   viewResets: 0, // bumped by resetView(): the camera flies back to the overview even if nothing was focused
   highlights: [], // ids the tour wants emphasised
   paused: false, // stops every animation (screenshots, reduced motion)
@@ -56,11 +57,19 @@ export const createMapStore = () =>
     setMode: (mode) => set({ mode: mode === 'plan' ? 'plan' : 'doNothing' }),
     select: (evidence) => set({ selected: evidence ?? null }),
     clearSelection: () => set({ selected: null }),
-    focusHospital: (hospitalId) => set({ focusedHospitalId: hospitalId ?? null }),
+    focusHospital: (hospitalId) =>
+      set((s) => ({ focusedHospitalId: hospitalId ?? null, usView: hospitalId == null ? s.usView : false })),
     // A click on the focused hospital (building or card) clears the focus, which flies back to the overview.
     toggleHospitalFocus: (hospitalId) =>
-      set((s) => ({ focusedHospitalId: hospitalId == null || s.focusedHospitalId === hospitalId ? null : hospitalId })),
-    resetView: () => set((s) => ({ focusedHospitalId: null, viewResets: s.viewResets + 1 })),
+      set((s) => ({
+        focusedHospitalId: hospitalId == null || s.focusedHospitalId === hospitalId ? null : hospitalId,
+        usView: false,
+      })),
+    resetView: () => set((s) => ({ focusedHospitalId: null, usView: false, viewResets: s.viewResets + 1 })),
+    // The whole US, with the demo region highlighted; again (or Reset view, or a hospital) flies back down.
+    toggleUsView: () => set((s) => ({ usView: !s.usView, focusedHospitalId: null })),
+    // The user zoomed in from the US view: it is over, and the camera stays where they took it.
+    leaveUsView: () => set({ usView: false }),
     highlight: (ids) => set({ highlights: Array.isArray(ids) ? ids : [] }),
     setPaused: (paused) => set({ paused: Boolean(paused) }),
     reset: () => set({ ...initialState }),

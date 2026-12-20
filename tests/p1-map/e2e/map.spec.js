@@ -63,6 +63,40 @@ test.describe('network map', () => {
     expect(focusedHospitalId).toBe(null);
     expect(viewResets).toBe(1);
   });
+
+  test('scrolling zooms in on the spot under the cursor and stays there', async ({ page }) => {
+    const canvas = page.getByTestId('pg-canvas');
+    const usView = page.getByTestId('pg-us-view');
+    await expect(canvas).not.toHaveClass(/pg-canvas--us/, { timeout: 15_000 });
+    await usView.click();
+    await page.waitForTimeout(4000);
+    const box = await canvas.boundingBox();
+    await page.mouse.move(box.x + box.width * 0.76, box.y + box.height * 0.7); // Florida
+    for (let i = 0; i < 25; i += 1) {
+      await page.mouse.wheel(0, -240);
+      await page.waitForTimeout(40);
+    }
+    await expect(usView).toHaveAttribute('aria-pressed', 'false');
+    await page.waitForTimeout(3000); // long enough for a flight back to the region, which must not happen
+    await expect(canvas).toHaveClass(/pg-canvas--us/);
+    await page.getByTestId('pg-reset-view').click();
+    await expect(canvas).not.toHaveClass(/pg-canvas--us/, { timeout: 15_000 });
+  });
+
+  test('opens on the US, lands on the region, and the US view goes out and back', async ({ page }) => {
+    const canvas = page.getByTestId('pg-canvas');
+    const ring = page.getByTestId('pg-ring-value-H1');
+    await expect(canvas).not.toHaveClass(/pg-canvas--us/, { timeout: 15_000 });
+    await expect(ring).toBeVisible();
+    await page.getByTestId('pg-us-view').click();
+    await expect(canvas).toHaveClass(/pg-canvas--us/, { timeout: 15_000 });
+    await expect(ring).toBeHidden(); // five numbers on a region a few pixels wide would pile up
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: 'test-results/us-view.png' });
+    await page.getByTestId('pg-reset-view').click();
+    await expect(canvas).not.toHaveClass(/pg-canvas--us/, { timeout: 15_000 });
+    await expect(ring).toBeVisible();
+  });
 });
 
 test('empty state is shown when there is no network', async ({ page }) => {

@@ -93,6 +93,7 @@ export function cameraLimitsFor(bounds) {
   const maxDistance = Math.max(CAMERA_MAX_DISTANCE, radius * 3.5);
   const elevation = 0.85; // ~49° above the horizon
   return {
+    fit, // distance from the target
     target: [center[0], 0, center[2]],
     position: [center[0], round(fit * Math.sin(elevation)), round(center[2] + fit * Math.cos(elevation))],
     minDistance,

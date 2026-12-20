@@ -104,12 +104,12 @@ describe('SidePanel', () => {
     expect(titles).toEqual(['Timeline', 'Hospitals', 'Approval']);
   });
 
-  it('adds Demo setup and Live agent feed as two numbered sections when passed', () => {
+  it('adds Setup and Live agent feed as two numbered sections when passed', () => {
     const { container } = render(<SidePanel store={loadedStore()} api={api} setup={<p>checklist</p>} feed={<p>feed</p>} />);
     expect(within(screen.getByTestId('pg-section-setup')).getByText('checklist')).toBeTruthy();
     expect(within(screen.getByTestId('pg-section-live')).getByText('feed')).toBeTruthy();
     const titles = [...container.querySelectorAll('.pg-section-title')].map((h) => h.textContent);
-    expect(titles.slice(-2)).toEqual(['Demo setup', 'Live agent feed']);
+    expect(titles.slice(-2)).toEqual(['Setup', 'Live agent feed']);
     const numbers = [...container.querySelectorAll('.pg-section-n')].map((n) => n.textContent);
     expect(numbers).toEqual(['1', '2', '3', '4', '5', '6', '7']);
     expect(titles).not.toContain('Live activity');

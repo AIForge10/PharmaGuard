@@ -78,7 +78,7 @@ function createMockApi(fixtures) {
     }),
     async triggerShortage(payload) {
       const drug = snapshot.network?.inventory?.drugs?.find((d) => d.id === payload?.drugId) ?? snapshot.network?.inventory?.drugs?.[0];
-      const name = drug?.shortName ?? drug?.name ?? payload?.drugId ?? 'demo drug';
+      const name = drug?.shortName ?? drug?.name ?? payload?.drugId ?? 'the shortage drug';
       return { ok: true, incident: { key: 'PGS-1', url: '#', created: true, summary: `Shortage: ${name} (mock mode)` } };
     },
   };

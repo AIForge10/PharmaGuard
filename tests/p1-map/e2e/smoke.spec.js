@@ -24,9 +24,11 @@ test('canvas exists with a non-zero size', async ({ page }) => {
 test('canvas is not blank: background plus clearly different scene content', async ({ page }) => {
   await page.goto('/');
   await waitForCanvas(page);
+  await page.getByTestId('pg-us-view').click(); // up close the land fills the canvas; the US view shows both
+  await expect(page.getByTestId('pg-canvas')).toHaveClass(/pg-canvas--us/);
   const stats = await canvasPixels(page);
   test.info().annotations.push({ type: 'pixels', description: JSON.stringify(stats) });
-  // Some pixels are the #0b1220 background and some pixels are clearly something else (the scene).
+  // Some pixels are the water and some pixels are clearly something else (the scene).
   expect(stats.foreground, `Pixel stats ${JSON.stringify(stats)}`).toBeGreaterThan(stats.total * 0.001);
   expect(stats.total - stats.foreground, `Pixel stats ${JSON.stringify(stats)}`).toBeGreaterThan(stats.total * 0.1);
   expect(stats.distinctColours).toBeGreaterThanOrEqual(2);

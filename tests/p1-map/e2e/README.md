@@ -26,7 +26,7 @@ Selectors accept the shared data-testids (`pg-canvas`, `pg-notice`, ...) and fal
 
 | Spec | Proves |
 | --- | --- |
-| `smoke.spec.js` | Page loads with zero console errors and zero page errors; the canvas has a real size; the canvas is not blank (canvas screenshot decoded in Node: background `#0b1220` plus clearly different scene pixels); the safety notice says "Synthetic hospital network" and "pharmacist approves every change". |
+| `smoke.spec.js` | Page loads with zero console errors and zero page errors; the canvas has a real size; the canvas is not blank (canvas screenshot decoded in Node: in the US view, water `#1d4d61` plus clearly different scene pixels); the safety notice says "Synthetic hospital network" and "pharmacist approves every change". |
 | `origin.spec.js` | Every request is same-origin, `data:` or `blob:` (Forge's CSP blocks CDNs). Lists offending URLs. |
 | `csp.spec.js` | Under a Forge-like Content-Security-Policy header (injected on the document response) no `securitypolicyviolation` event fires and the canvas still draws. |
 | `a11y.spec.js` | axe-core reports no `serious` or `critical` violations (rule ids in the failure message). |
