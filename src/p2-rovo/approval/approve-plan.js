@@ -210,7 +210,13 @@ export async function approvePlan({
   if (earlier.error) {
     return { approved: false, error: `Nothing was approved: PharmaGuard could not check whether an earlier plan is still open on the shortage incident (${earlier.error}). Try again.` };
   }
-  if (earlier.blocked) return { approved: false, error: `Nothing was approved. ${earlier.blocked}` };
+  if (earlier.blocked) {
+    const replay = earlier.blocked.startsWith(`${planId} is already approved`);
+    const note = replay
+      ? ' Jira confirms the prior approval. This check only reads Jira tasks, so it cannot verify a Confluence brief. Receiving pharmacists confirm transfers on the tasks.'
+      : '';
+    return { approved: false, error: `Nothing was approved. ${earlier.blocked}${note}`, notice: SYNTHETIC_NOTICE };
+  }
 
   if (earlier.supersede?.tasks?.length && policies.warnings?.length) {
     return { approved: false, error: `An approved plan is in progress. Resolve the policy warning before replacing it. ${policies.warnings.join(' ')}` };

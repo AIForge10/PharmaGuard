@@ -66,6 +66,9 @@ export async function approvalOnJira({ planId, drugId, drugName, legs, client = 
       // Optional Confluence access must never hide a confirmed Jira approval.
     }
   }
+  if (!record.records.brief) {
+    record.records.message = 'Jira tasks confirmed. No matching Confluence brief was found or accessible for this plan.';
+  }
   // Closed tasks alone can mean completion. Only flag a conflicting plan when
   // another identified plan actually has open work on this incident.
   if (found.tasks.every((task) => task.done)) {

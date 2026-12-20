@@ -3,6 +3,7 @@
 // (PG-CC §3.2) can be met. Arizona is the seeded demo network (data/seed/network.json, stored by P4's seed); the other
 // regions are synthetic sample networks bundled with the app (data/seed/regions.json). Every action defaults to Arizona.
 import { SEED_INVENTORY, SEED_NETWORK, SEED_REGIONS } from '../../p4-records/seed/seed-data.generated.js';
+import { SYNTHETIC_NOTICE } from '../safety.js';
 
 export const DEFAULT_REGION = 'AZ';
 
@@ -102,6 +103,8 @@ export function regionSeed(id) {
 
 /** The error an action returns when its `region` input names no region. */
 export const unknownRegion = (query) => ({
-  error: `No transfer region matches "${query}". PharmaGuard's regions are ${regionList()}.`,
+  error: `No transfer region matches "${query}". PharmaGuard's regions are ${regionList()}. Source: PharmaGuard synthetic hospital network.`,
+  networkSource: 'PharmaGuard synthetic hospital network',
+  notice: SYNTHETIC_NOTICE,
   regions: REGIONS.map(({ id, state }) => ({ id, state })),
 });

@@ -58,3 +58,9 @@ export function findHospital(query, net = DEMO_NETWORK) {
 export function networkInput(net = DEMO_NETWORK) {
   return { drug: net.drug, hospitals: networkSupply(net), routes: net.routes };
 }
+
+// Keep stable IDs in structured data, but name both hospitals in policy explanations.
+export function routeDescription(hospitals) {
+  const names = new Map(hospitals.map((h) => [h.hospitalId, h.hospitalName]));
+  return ({ from, to, citation }) => `${names.get(from) ?? from} → ${names.get(to) ?? to} (${citation})`;
+}

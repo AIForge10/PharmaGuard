@@ -53,6 +53,11 @@ test('once approved, find-transfer says so with when, channel and the Jira recor
   assert.equal(r.status, 'approved');
   assert.equal(r.planId, planId);
   assert.equal(r.approval.approvedAt, NOW());
+  const local = await findTransfer({}, { accountId: 'reader' }, {
+    ...lookIn(store), timeZoneOf: async (id) => id === 'reader' ? 'America/New_York' : null,
+  });
+  assert.match(local.answer, /19 Dec 2026, 04:30 GMT-5/);
+  assert.equal(local.approval.approvedAt, NOW());
   assert.equal(r.approval.channel, 'map');
   assert.equal(r.approval.records.status, 'written');
   assert.deepEqual(r.approval.records.tasks.map((t) => t.key), ['PGS-5', 'PGS-6', 'PGS-7', 'PGS-8']);
