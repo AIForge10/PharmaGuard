@@ -19,6 +19,9 @@ import { DEFAULT_REGION, regionInfo, regionSeed } from './regions.js';
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
 
+/** Evidence-box and plan source: the same wording for every transfer region. */
+export const sampleNetworkSource = (region = DEFAULT_REGION) => `PharmaGuard's sample ${regionInfo(region).state} network`;
+
 // Turns P4's saved seed into the network the actions use, or { error } naming the first thing that is wrong.
 export function networkFromSeed(record) {
   const network = record?.network;
@@ -62,7 +65,7 @@ export function networkFromSeed(record) {
     safetyStockDays: network.safetyStockDays,
     seeded: true,
     seededAt: record.seededAt,
-    source: `seeded network in Forge storage${when}`,
+    source: sampleNetworkSource(DEFAULT_REGION),
     summary: `Stock and routes from this site's seeded network${when}.`,
   };
 }
@@ -83,7 +86,7 @@ export async function siteHasSeed(client = forgeClient()) {
 /** The site's seeded network when the seed ran in the other installation: the same bundled data the seed stored. */
 export function networkSeededElsewhere() {
   const net = networkFromSeed({ network: SEED_NETWORK, inventory: SEED_INVENTORY });
-  return { ...net, source: 'seeded network (PharmaGuard seed data)', summary: "Stock and routes from this site's seeded network." };
+  return { ...net, source: sampleNetworkSource(DEFAULT_REGION), summary: "Stock and routes from this site's seeded network." };
 }
 
 /** A bundled sample region other than Arizona: the same synthetic data on every site, seeded or not. */
@@ -94,7 +97,7 @@ export function regionalNetwork(region) {
     ...net,
     region,
     seeded: false,
-    source: `PharmaGuard's sample ${info.state} network`,
+    source: sampleNetworkSource(region),
     summary: `Stock and routes from PharmaGuard's sample ${info.state} network (${info.networkName}).`,
   };
 }

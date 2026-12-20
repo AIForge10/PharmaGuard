@@ -234,7 +234,7 @@
         "daysOfSupply": 1.5,
         "safetyStockDays": 3,
         "status": "red",
-        "source": "seeded network in Forge storage"
+        "source": "PharmaGuard's sample Arizona network"
       },
       {
         "hospitalId": "H2",
@@ -245,7 +245,7 @@
         "daysOfSupply": 1.5,
         "safetyStockDays": 3,
         "status": "red",
-        "source": "seeded network in Forge storage"
+        "source": "PharmaGuard's sample Arizona network"
       },
       {
         "hospitalId": "H5",
@@ -256,7 +256,7 @@
         "daysOfSupply": 6.5,
         "safetyStockDays": 3,
         "status": "green",
-        "source": "seeded network in Forge storage"
+        "source": "PharmaGuard's sample Arizona network"
       },
       {
         "hospitalId": "H3",
@@ -267,7 +267,7 @@
         "daysOfSupply": 12.9,
         "safetyStockDays": 3,
         "status": "green",
-        "source": "seeded network in Forge storage"
+        "source": "PharmaGuard's sample Arizona network"
       },
       {
         "hospitalId": "H4",
@@ -278,7 +278,7 @@
         "daysOfSupply": 14,
         "safetyStockDays": 3,
         "status": "green",
-        "source": "seeded network in Forge storage"
+        "source": "PharmaGuard's sample Arizona network"
       }
     ],
     "networkSource": "Stock and routes from this site's seeded network.",
@@ -454,7 +454,7 @@
       "policies": []
     },
     "networkSource": "Stock and routes from this site's seeded network.",
-    "source": "PharmaGuard LP solver; days of supply from seeded network in Forge storage",
+    "source": "PharmaGuard LP solver; days of supply from PharmaGuard's sample Arizona network",
     "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
   },
   "policy": {
