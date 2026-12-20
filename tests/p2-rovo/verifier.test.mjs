@@ -107,7 +107,7 @@ test('only substitutions written on the page are allowed, for the drug they name
 });
 
 test('find-transfer avoids the blocked route and respects safety stock and whole cases', async () => {
-  const r = await findTransfer({});
+  const r = await findTransfer({}, { accountId: 'reader' });
   assert.equal(r.status, 'proposed');
   assert.deepEqual(r.legs.map((l) => `${l.from}->${l.to}:${l.units}`), ['H4->H1:444', 'H3->H2:276', 'H4->H2:60', 'H3->H5:24']);
   assert.ok(r.legs.every((l) => l.units % 12 === 0));
@@ -157,7 +157,7 @@ test('check-policy answers single moves with citations', async () => {
 });
 
 test('check-policy with no input summarises the network', async () => {
-  const r = await checkPolicy({});
+  const r = await checkPolicy({}, { principal: { accountId: 'reader' } });
   assert.equal(r.answer, 'No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).');
   assert.deepEqual(r.vehicleChanges.map((c) => `${c.from}->${c.to}`), ['H4->H2']);
   assert.equal(r.vehicleChanges[0].vehicleLabel, 'temperature-controlled van');

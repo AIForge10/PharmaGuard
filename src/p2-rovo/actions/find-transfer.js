@@ -193,8 +193,8 @@ export async function findTransfer(
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
   const scope = focus ? ' (whole-network plan; showing ' + focus.name + ')' : '';
   const blockedText =
-    (blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map(routeDescription(input.hospitals)).join('; ')}.` : '') +
-    (vehicleRules.length ? ` Policy requires a ${vehicleLabel('tc-van')} on ${vehicleRules.map(routeDescription(input.hospitals)).join('; ')}, not the courier.` : '');
+    (blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map(routeDescription(input.hospitals, context)).join('; ')}.` : '') +
+    (vehicleRules.length ? ` Policy requires a ${vehicleLabel('tc-van')} on ${vehicleRules.map(routeDescription(input.hospitals, context)).join('; ')}, not the courier.` : '');
   let head;
   if (status === 'approved') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It is ${approvedSentence(shown)}`;
   else if (status === 'superseded') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It was approved earlier and then superseded by ${shown.supersededBy}, so it can't be approved again.`;

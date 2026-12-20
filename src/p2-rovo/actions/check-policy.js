@@ -35,8 +35,8 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
   const { from, to } = payload;
 
   if (!from && !to) {
-    const routes = v.blockedMoves.map(routeDescription(input.hospitals));
-    const vans = v.vehicleChanges.map(routeDescription(input.hospitals));
+    const routes = v.blockedMoves.map(routeDescription(input.hospitals, context));
+    const vans = v.vehicleChanges.map(routeDescription(input.hospitals, context));
     return {
       region,
       answer: warn(
