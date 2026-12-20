@@ -174,6 +174,8 @@ test("P2's approval flow with P4's writers writes the incident, linked tasks, a 
   assert.equal(r.records.tasks.length, r.legs.length);
   for (const [i, t] of r.records.tasks.entries()) {
     assert.deepEqual([t.from, t.to], [r.legs[i].from, r.legs[i].to]);
+    assert.equal(t.fromName, r.legs[i].fromName);
+    assert.equal(t.toName, r.legs[i].toName);
     assert.match(t.url, /\/browse\/PGS-/);
   }
   assert.match(r.records.brief.url, /\/wiki\/spaces\/PGPOL\/pages\//);
@@ -209,6 +211,34 @@ test('a retry after a partial failure finishes without duplicating records', asy
   assert.equal(site.issues.length, 1 + first.legs.length, 'no duplicate incident or tasks');
   assert.equal(again.tasks[0].key, progress.tasks[0].key);
   assert.equal(site.comments.length, 1);
+});
+
+test('returned tasks keep hospital names immediately after approval, and legacy saved tasks get them from the approved legs', async () => {
+  const { client, kv } = await seeded();
+  const quiet = { log() {} };
+  const first = await approveWith({ recordApprovedPlan: makeRecordApprovedPlan({ client, kv, log: quiet }) });
+  assert.equal(first.records.status, 'written');
+  for (const [i, t] of first.records.tasks.entries()) {
+    assert.equal(t.fromName, first.legs[i].fromName, 'the map shows names, not H4 → H1, before reloading');
+    assert.equal(t.toName, first.legs[i].toName);
+  }
+
+  // Tasks written by an older build have no names in saved progress; match them to the approval's legs instead.
+  const key = P4_KEYS.records(first.planId);
+  const progress = await kv.get(key);
+  for (const t of progress.tasks) {
+    delete t.fromName;
+    delete t.toName;
+  }
+  await kv.set(key, progress);
+  const issues = (await kv.get(P4_KEYS.records(first.planId))).tasks.length;
+  const again = await makeRecordApprovedPlan({ client, kv, log: quiet })(approvalFrom(first));
+  assert.equal(again.status, 'written');
+  for (const [i, t] of again.tasks.entries()) {
+    assert.equal(t.fromName, first.legs[i].fromName);
+    assert.equal(t.toName, first.legs[i].toName);
+  }
+  assert.equal((await kv.get(P4_KEYS.records(first.planId))).tasks.length, issues, 'nothing rewritten');
 });
 
 test('unlinked tasks are reported, not hidden', async () => {
