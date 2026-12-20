@@ -78,6 +78,8 @@ Done (Dec 16):
 How the policy pages get in: `data/policies/*.md` is the source. `npm run build:policies` bundles it as the fallback
 (a test fails if you forget); `npm run publish:policies` or P4's seed puts it in Confluence, where hospitals edit it.
 The app must also be installed in Confluence on the site (`forge install -p Confluence -s <site> -e development`).
+Rovo then lists the agent twice under the same name, once per installation; that is platform behaviour, kept on
+purpose (#82, note in `manifest.yml` above `rovo:agent`).
 
 Next, in order:
 1. Try the MCP server from an outside client once external MCP is switched on for the site (`mcp/README.md`)
