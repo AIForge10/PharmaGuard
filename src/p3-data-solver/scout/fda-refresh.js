@@ -3,10 +3,22 @@
 // Also used as a manual admin trigger during the demo (the map's Trigger shortage button can invoke it).
 // Stays well under the Rovo 10s action timeout; the Rovo action reads the snapshot from storage, never openFDA.
 
+import { createHash } from 'node:crypto';
 import { FORMULARY, matchRecords } from './formulary-match.js';
 import { fetchCurrentShortagesForGenerics } from './openfda-client.js';
 import { CACHED_RESULTS, CACHED_SNAPSHOT } from './cached-snapshot.js';
 import { P3_KEYS } from '../../shared/storage-keys.js';
+
+const hashContent = (content) => createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 32);
+
+// Stored snapshots omit rawResults (large, and loadFdaSnapshot only reads matches). The hash lets hourly refreshes
+// skip rewriting the snapshot when openFDA's answer has not changed, so only the tiny last-refresh key is written.
+export function compactStoredSnapshot(snapshot) {
+  const { asOf, sourceKind, error, genericNames, matchedDrugIds, matches, cachedBundledAt } = snapshot;
+  const rawResultCount = snapshot.rawResults?.length ?? 0;
+  const content = { sourceKind, error, genericNames, matchedDrugIds, matches, cachedBundledAt, rawResultCount };
+  return { asOf, ...content, contentHash: hashContent(content) };
+}
 
 export async function refreshFdaSnapshot({
   storage,
@@ -56,7 +68,18 @@ export async function refreshFdaSnapshot({
   };
 
   if (storage?.set) {
-    await storage.set(P3_KEYS.fdaSnapshot, snapshot);
+    const stored = compactStoredSnapshot(snapshot);
+    let existing = null;
+    if (typeof storage.get === 'function') {
+      try {
+        existing = await storage.get(P3_KEYS.fdaSnapshot);
+      } catch {
+        existing = null; // if the read fails, try the write
+      }
+    }
+    if (existing?.contentHash !== stored.contentHash) {
+      await storage.set(P3_KEYS.fdaSnapshot, stored);
+    }
     await storage.set(P3_KEYS.fdaLastRefresh, asOf);
   }
 

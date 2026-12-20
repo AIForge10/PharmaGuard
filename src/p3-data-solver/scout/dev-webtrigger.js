@@ -51,7 +51,7 @@ export async function p3DevWebtrigger(request) {
           asOf: snapshot.asOf,
           sourceKind: snapshot.sourceKind,
           matchedDrugIds: snapshot.matchedDrugIds,
-          rawResultCount: snapshot.rawResults?.length ?? 0,
+          rawResultCount: snapshot.rawResults?.length ?? snapshot.rawResultCount ?? 0,
           error: snapshot.error,
         });
       }
@@ -64,7 +64,7 @@ export async function p3DevWebtrigger(request) {
           asOf: snapshot.asOf,
           sourceKind: snapshot.sourceKind,
           matchedDrugIds: snapshot.matchedDrugIds,
-          rawResultCount: snapshot.rawResults?.length ?? 0,
+          rawResultCount: snapshot.rawResults?.length ?? snapshot.rawResultCount ?? 0,
         });
       }
 
