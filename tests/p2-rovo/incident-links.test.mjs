@@ -159,6 +159,32 @@ test("Atlassian's real busy answer (a 503 plus a follow-on 500) switches the fir
   assert.equal(jiraCalls, 0);
 });
 
+test('one unresolvable item keeps the rest of the Teamwork Graph page instead of switching to Jira', async () => {
+  // Error text from forge logs on one-atlas-gkxd, Dec 20.
+  const broken = {
+    message: "The field at path '/jiraWorkItemHierarchy/edges[2]/node' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null value.",
+    path: ['jiraWorkItemHierarchy', 'edges', 2, 'node'],
+  };
+  const graph = async (query) => query.includes('kinds:')
+    ? success({ errors: [{ message: 'In evaluation not implemented yet' }] })
+    : success({ data: { jiraWorkItemHierarchy: {
+      edges: [{ node: { id: 'a', key: 'PGS-2', summary: 'Transfer A' } }, { node: { id: 'b', key: 'PGS-3', summary: 'Transfer B' } }, null],
+      pageInfo: { hasNextPage: false },
+    } }, errors: [broken] });
+  let reads = 0;
+  const result = await incidentLinks({ context }, graph, { readJira: async () => { reads++; } });
+  assert.deepEqual(result, { status: 'ready', nextCursor: null,
+    items: [{ id: 'a', title: 'PGS-2 Transfer A' }, { id: 'b', title: 'PGS-3 Transfer B' }] });
+  assert.equal(reads, 0);
+
+  // Without the rest of the page there is nothing to keep: first page falls back to Jira as before.
+  const empty = async (query) => query.includes('kinds:')
+    ? success({ errors: [{ message: 'In evaluation not implemented yet' }] })
+    : success({ data: { jiraWorkItemHierarchy: null }, errors: [{ ...broken, extensions: { statusCode: 404 } }] });
+  const fallback = await incidentLinks({ context }, empty, { readJira: async () => success({ fields: { issuelinks: [] } }) });
+  assert.equal(fallback.source, 'jira');
+});
+
 test('a missing graph record falls back to current Jira links only on the first page', async () => {
   let reads = 0;
   const options = { readJira: async path => {
