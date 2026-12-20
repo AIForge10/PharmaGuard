@@ -5,7 +5,7 @@
 //   3 Transfers       what the plan moves (PlanTable)
 //   4 Policy checks   why the plan looks like this: blocked routes, rules, sources (PolicyChecks)
 //   5 Approval        what approving does, and the Approve button (ApprovalSection)
-//   (live mode)       Demo setup: P4's seed checklist and Trigger shortage, passed in as `setup`
+//   (live mode)       Setup: P4's seed checklist and Trigger shortage, passed in as `setup`
 //   (live mode)       Live agent feed: P4's feed, passed in as `feed`
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
@@ -65,7 +65,7 @@ export default function SidePanel({ store = useMapStore, api, setup = null, feed
         <ApprovalSection store={store} api={api} />
       </PanelSection>
       {setup && (
-        <PanelSection n={(hasPlan ? 6 : 4)} title="Demo setup" testId="pg-section-setup">
+        <PanelSection n={(hasPlan ? 6 : 4)} title="Setup" testId="pg-section-setup">
           {setup}
         </PanelSection>
       )}

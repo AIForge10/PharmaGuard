@@ -160,6 +160,7 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
       drugId: drug.id,
       transitHours: route.transitHours,
       vehicle: route.vehicle,
+      vehicleLabel: vehicleLabel(route.vehicle),
       reason,
       ...evidence(entry),
     });
@@ -190,7 +191,9 @@ export function verifyPolicies({ drug, hospitals, routes, forecastByRoute, pages
           drugId: drug.id,
           transitHours: r.transitHours,
           instead: r.vehicle,
+          insteadLabel: vehicleLabel(r.vehicle),
           vehicle: 'tc-van',
+          vehicleLabel: vehicleLabel('tc-van'),
           reason: `${why}, so this route uses a temperature-controlled van.`,
           ...evidence(cc32),
         });

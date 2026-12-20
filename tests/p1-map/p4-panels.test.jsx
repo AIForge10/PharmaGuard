@@ -119,6 +119,59 @@ describe('SeedButton (Demo setup)', () => {
     render(<SeedButton />);
     expect((await screen.findByText('Update sample policy pages')).className).toContain('pg-button');
   });
+
+  it('shows an explicit error when "Update sample policy pages" finds Confluence unavailable (#98)', async () => {
+    const reason = 'HTTP 403: The app is not installed on this instance';
+    const completed = ['network', 'space', 'policyPages', 'project', 'issueTypes'];
+    invoke.mockImplementation(async (name) => {
+      if (name === 'p4.seedStatus') {
+        return { ok: true, state: { completed: ['network', 'space', 'project', 'issueTypes'], confluence: { available: true } } };
+      }
+      if (name === 'p4.seedDemo') {
+        return { ok: true, done: true, failed: false, state: { completed, confluence: { available: false, reason }, project: { kind: 'jsm' } } };
+      }
+      return { ok: false, error: 'x' };
+    });
+    render(<SeedButton />);
+    fireEvent.click(await screen.findByText('Update sample policy pages'));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toMatch(/Sample policy pages were not updated/);
+    expect(alert.textContent).toContain(reason);
+    expect(screen.getByText('Skipped: Policy space in Confluence')).toBeTruthy();
+    expect(screen.getByText('Skipped: Sample policy pages')).toBeTruthy();
+    expect(screen.getByText('Retry Confluence setup')).toBeTruthy();
+  });
+
+  it('shows an explicit error when retrying Confluence setup and it is still unavailable (#98)', async () => {
+    const reason = 'HTTP 403: The app is not installed on this instance';
+    const completed = ['network', 'space', 'policyPages', 'project', 'issueTypes'];
+    const state = { completed, confluence: { available: false, reason }, project: { kind: 'jsm' } };
+    invoke.mockImplementation(async (name) => {
+      if (name === 'p4.seedStatus') return { ok: true, state };
+      if (name === 'p4.seedDemo') return { ok: true, done: true, failed: false, state };
+      return { ok: false, error: 'x' };
+    });
+    render(<SeedButton />);
+    fireEvent.click(await screen.findByText('Retry Confluence setup'));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toMatch(/Confluence setup could not be completed/);
+    expect(alert.textContent).toContain(reason);
+  });
+
+  it('a fresh Jira-only seed finishes without an error alert (#98)', async () => {
+    const completed = ['network', 'space', 'policyPages', 'project', 'issueTypes'];
+    const state = { completed, confluence: { available: false, reason: 'HTTP 404: not installed' }, project: { kind: 'jsm' } };
+    invoke.mockImplementation(async (name) => {
+      if (name === 'p4.seedStatus') return { ok: true, state: { completed: [], errors: [] } };
+      if (name === 'p4.seedDemo') return { ok: true, done: true, failed: false, state };
+      return { ok: false, error: 'x' };
+    });
+    render(<SeedButton />);
+    fireEvent.click(await screen.findByText('Seed demo hospital network'));
+    await screen.findByText('Retry Confluence setup');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByText(/Confluence is unavailable\./)).toBeTruthy();
+  });
 });
 
 describe('Tour and the map (#84)', async () => {

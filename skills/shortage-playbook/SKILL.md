@@ -49,6 +49,9 @@ Input `hospital` (name or ID such as "Northside General" or "H1"); leave it empt
   the donor limit (`donorLimit.maxDonateUnits`, `citation`).
 - **Whole network** (no inputs): report `blockedMoves`, `vehicleChanges` (routes that must use a temperature-controlled
   van), `donorLimits`, `allowances` (substitutions) and `guardrails`.
+- Say each vehicle in plain words using `vehicleLabel` (or `insteadLabel` for the vehicle a `vehicleChanges` route
+  replaces): "temperature-controlled van" or "standard courier". Never show the raw vehicle IDs from the `vehicle` or
+  `instead` fields.
 - Anything in `notChecked` (for example a weather rule with no forecast data) must be shown to the pharmacist as
   "not checked automatically".
 - Say where the rules came from: `policySources.summary` (the hospital's Confluence pages or the bundled samples).
@@ -56,9 +59,14 @@ Input `hospital` (name or ID such as "Northside General" or "H1"); leave it empt
 
 ### 4. Propose a plan → `find-transfer`
 Optional input `hospital` to show only the legs to or from one hospital (the plan itself always covers the network).
-- Present `planId`, then each leg: units and cases, donor → recipient, transit hours, vehicle.
+- Present `planId`, then each leg: units and cases, donor → recipient, transit hours, vehicle. Say the vehicle in plain
+  words from `vehicleLabel` ("temperature-controlled van" or "standard courier"); never show the raw vehicle ID from
+  the `vehicle` field.
 - Show `outcome`: days of supply without the plan (`daysOfSupplyDoNothing`) and with it (`daysOfSupplyWithPlan`).
 - Show `blockedMovesAvoided` with citations: this is why the plan looks the way it does.
+- If `earlierPlan` is not null, pass on its `message`: `action: "replaces"` means approving this plan closes an earlier
+  plan's open tasks first; `action: "blocked"` means approval will be refused until the earlier plan is finished or
+  closed.
 - If `shortfalls` is not empty, say which hospitals still fall short and by how many units.
 - Always end with: this is a proposal; a pharmacist must approve it (`approvalRequired.citation`).
 

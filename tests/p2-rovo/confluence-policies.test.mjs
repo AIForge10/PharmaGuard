@@ -68,6 +68,7 @@ test('editing the Confluence page changes which routes need a van', async () => 
   const load = () => loadPolicies({ fetchPage: stricter });
   const r = await checkPolicy({}, undefined, { load });
   assert.deepEqual(r.vehicleChanges.map((m) => `${m.from}->${m.to}`).sort(), ['H3->H5', 'H4->H2', 'H5->H2', 'H5->H3']);
+  assert.ok(r.vehicleChanges.every((m) => m.vehicle === 'tc-van' && m.vehicleLabel === 'temperature-controlled van' && m.insteadLabel === 'standard courier'));
   assert.match(r.vehicleChanges[0].source, /^Confluence page "Cold-Chain/);
   const plan = await findTransfer({}, undefined, { load });
   const vans = new Set(r.vehicleChanges.map((m) => `${m.from}->${m.to}`));

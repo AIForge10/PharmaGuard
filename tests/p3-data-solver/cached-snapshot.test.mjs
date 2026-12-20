@@ -40,6 +40,20 @@ test('live fetch success keeps sourceKind=openfda-live', async () => {
   assert.equal(snap.cachedBundledAt, undefined);
 });
 
+test('a successful empty live result stays openfda-live with no matches (#75)', async () => {
+  const emptyPage = async () => ({ ok: true, status: 200, json: async () => ({ meta: { total: 0 }, results: [] }) });
+  const noRows = async () => ({ ok: false, status: 404, text: async () => '{"error":{"code":"NOT_FOUND"}}' });
+  for (const fetchFn of [emptyPage, noRows]) {
+    const snap = await refreshFdaSnapshot({ env: { OPENFDA_API_KEY: 'test-key' }, fetchFn });
+    assert.equal(snap.sourceKind, 'openfda-live');
+    assert.equal(snap.error, null);
+    assert.deepEqual(snap.rawResults, []);
+    assert.deepEqual(snap.matches, []);
+    assert.deepEqual(snap.matchedDrugIds, []);
+    assert.equal(snap.cachedBundledAt, undefined);
+  }
+});
+
 test('no api key and no live call → cached fallback silently', async () => {
   const snap = await refreshFdaSnapshot({ env: {} });
   assert.equal(snap.sourceKind, 'openfda-cached');

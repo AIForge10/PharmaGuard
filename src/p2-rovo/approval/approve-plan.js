@@ -204,10 +204,19 @@ export async function approvePlan({
     approvalRule: rule ? { citation: rule.citation, quote: rule.quote } : null,
     blockedMovesAvoided: verification.blockedMoves
       .filter((m) => plan.legs.some((l) => l.to === m.to))
-      .map(({ from, to, citation, reason }) => ({ from, to, citation, reason })),
+      .map(({ from, to, vehicle, vehicleLabel, citation, reason }) => ({ from, to, vehicle, vehicleLabel, citation, reason })),
     vehicleRules: verification.vehicleChanges
       .filter((c) => plan.legs.some((l) => l.to === c.to))
-      .map(({ from, to, instead, vehicle, citation, reason }) => ({ from, to, instead, vehicle, citation, reason })),
+      .map(({ from, to, instead, insteadLabel, vehicle, vehicleLabel, citation, reason }) => ({
+        from,
+        to,
+        instead,
+        insteadLabel,
+        vehicle,
+        vehicleLabel,
+        citation,
+        reason,
+      })),
     planner: plan.planner,
     networkSource: network.summary,
     policySources: policies.sources.map(({ policyId, from, source }) => ({ policyId, from, source })),

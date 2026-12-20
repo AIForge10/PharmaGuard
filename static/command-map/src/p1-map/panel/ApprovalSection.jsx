@@ -24,6 +24,7 @@ export default function ApprovalSection({ store = useMapStore, api }) {
   const plan = state.plan;
   const rule = plan?.approvalRequired;
   const approved = plan?.status === 'approved';
+  const earlierPlan = plan?.status === 'proposed' ? plan?.earlierPlan : null;
 
   return (
     <div className="pg-approval" data-testid="pg-approval">
@@ -39,6 +40,12 @@ export default function ApprovalSection({ store = useMapStore, api }) {
         <p className="pg-approval-rule">
           {rule.text} {rule.citation && <cite className="pg-cite">{rule.citation}</cite>}
         </p>
+      )}
+      {earlierPlan && (
+        <div className={`pg-earlier-plan pg-earlier-plan--${earlierPlan.action}`} data-testid="pg-earlier-plan" role="note">
+          <strong>{earlierPlan.action === 'blocked' ? 'Approval will be blocked' : 'This replaces an earlier plan'}</strong>
+          <p>{earlierPlan.message}</p>
+        </div>
       )}
       {plan?.planId && (
         <>

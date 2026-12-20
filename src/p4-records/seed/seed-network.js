@@ -63,6 +63,7 @@ export async function runSeed({ client, kv, accountId, now = Date.now, budgetMs 
   state.errors = [];
   const log = [];
   let adminChecked = false;
+  let spaceLookedUp = false;
   // A Jira-only seed can finish without Confluence. On a later explicit seed
   // request, retry those two steps after checking admin access.
   const retryConfluence = state.confluence?.available === false;
@@ -76,7 +77,21 @@ export async function runSeed({ client, kv, accountId, now = Date.now, budgetMs 
         await requireSiteAdmin({ client, accountId });
         adminChecked = true;
       }
+      if (step === 'space') spaceLookedUp = true;
       if (retrySpace) state.completed = state.completed.filter((s) => s !== 'space' && s !== 'policyPages');
+      // A site seeded before a policy change has `space` done and only `policyPages` pending. If Confluence became
+      // unavailable since (#98), detect that before touching the old pages/pointers, and finish with Jira only.
+      if (step === 'policyPages' && !spaceLookedUp && state.completed.includes('space') && state.confluence?.available !== false) {
+        const lookup = await lookupSpace(client, CONFLUENCE_SPACE.key);
+        spaceLookedUp = true;
+        if (!lookup.available) {
+          markConfluenceUnavailable(state, lookup.reason);
+          state.completed = SEED_STEPS.filter((s) => s === 'space' || s === 'policyPages' || state.completed.includes(s));
+          log.push({ step: 'space', ok: true, info: { skipped: true, reason: lookup.reason } });
+          log.push({ step: 'policyPages', ok: true, info: { skipped: true, reason: lookup.reason } });
+          continue;
+        }
+      }
       const info = await STEPS[step]({ client, kv, state, accountId });
       state.completed.push(step);
       log.push({ step, ok: true, info });
@@ -87,6 +102,7 @@ export async function runSeed({ client, kv, accountId, now = Date.now, budgetMs 
     }
   }
 
+  state.completed = SEED_STEPS.filter((s) => state.completed.includes(s));
   state.updatedAt = new Date(now()).toISOString();
   const done = SEED_STEPS.every((s) => state.completed.includes(s));
   if (done && !state.seededAt) state.seededAt = state.updatedAt;
@@ -109,14 +125,18 @@ async function network({ kv }) {
   return { hospitals: SEED_NETWORK.hospitals.length, routes: SEED_NETWORK.routes.length };
 }
 
+function markConfluenceUnavailable(state, reason) {
+  state.confluence = { available: false, reason };
+  delete state.space;
+  delete state.pages;
+}
+
 async function space({ client, state }) {
   const lookup = await lookupSpace(client, CONFLUENCE_SPACE.key);
   if (!lookup.available) {
     // PharmaGuard isn't installed in Confluence on this site (e.g. a free Marketplace install is Jira-only).
     // Skip the policy pages; the agent falls back to its bundled sample policies.
-    state.confluence = { available: false, reason: lookup.reason };
-    delete state.space;
-    delete state.pages;
+    markConfluenceUnavailable(state, lookup.reason);
     return { skipped: true, reason: lookup.reason };
   }
   state.confluence = { available: true };

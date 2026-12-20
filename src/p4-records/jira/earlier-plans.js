@@ -66,16 +66,15 @@ async function linkedTransferTasks(client, incidentKey) {
 
 /**
  * What already sits on the drug's open shortage incident, before `planId` is approved.
- * @returns {{ incidentKey: string|null, blocked: string|null, supersede: { planIds: string[], tasks: {key,id,planId}[] } | null }}
- * Throws when Jira can't answer: the caller refuses the approval (never approve without knowing).
+ * Shared by findEarlierPlans (the approval gate) and findEarlierPlan (the map's warning).
  */
-export async function findEarlierPlans({ client, kv, drugId, planId }) {
+async function analyzeEarlierPlans({ client, kv, drugId, planId }) {
   const project = await resolveProject({ client, kv });
-  if (!project?.id) return { incidentKey: null, blocked: null, supersede: null };
+  if (!project?.id) return null;
   const incident = await savedIncident({ client, kv, project, drugId });
-  if (!incident) return { incidentKey: null, blocked: null, supersede: null };
+  if (!incident) return null;
   const { open, tasks } = await linkedTransferTasks(client, incident.key);
-  if (!open) return { incidentKey: null, blocked: null, supersede: null };
+  if (!open) return null;
 
   const byPlan = new Map();
   for (const t of tasks) {
@@ -87,19 +86,31 @@ export async function findEarlierPlans({ client, kv, drugId, planId }) {
   const same = byPlan.get(planId) ?? [];
   const sameOpen = same.filter((t) => !t.done);
   if (sameOpen.length) {
+    const message = `${planId} is already approved on ${incident.key}: its transfer tasks ${keysOf(sameOpen)} are open. Nothing new was approved.`;
     return {
-      incidentKey: incident.key,
-      blocked: `${planId} is already approved on ${incident.key}: its transfer tasks ${keysOf(sameOpen)} are open. Nothing new was approved.`,
-      supersede: null,
+      legacy: { incidentKey: incident.key, blocked: message, supersede: null },
+      warning: {
+        action: 'blocked',
+        planIds: PLAN_ID.test(planId) ? [planId] : [],
+        openTasks: sameOpen.map((t) => t.key),
+        doneTasks: same.filter((t) => t.done).map((t) => t.key),
+        message,
+      },
     };
   }
   if (same.length) {
+    const message =
+      `${planId} is already approved and carried out on ${incident.key}: its transfer tasks ${keysOf(same)} are all done. ` +
+      `Approving it again would move the same stock twice. If more stock is needed, ask for a new plan with find-transfer.`;
     return {
-      incidentKey: incident.key,
-      blocked:
-        `${planId} is already approved and carried out on ${incident.key}: its transfer tasks ${keysOf(same)} are all done. ` +
-        `Approving it again would move the same stock twice. If more stock is needed, ask for a new plan with find-transfer.`,
-      supersede: null,
+      legacy: { incidentKey: incident.key, blocked: message, supersede: null },
+      warning: {
+        action: 'blocked',
+        planIds: PLAN_ID.test(planId) ? [planId] : [],
+        openTasks: [],
+        doneTasks: same.map((t) => t.key),
+        message,
+      },
     };
   }
 
@@ -110,26 +121,70 @@ export async function findEarlierPlans({ client, kv, drugId, planId }) {
     const left = list.filter((t) => !t.done);
     if (!left.length) continue; // finished plan
     if (done.length) {
+      const message =
+        `${id} on ${incident.key} is partly carried out: ${keysOf(done)} ${done.length === 1 ? 'is' : 'are'} done but ${keysOf(left)} ${left.length === 1 ? 'is' : 'are'} still open. ` +
+        `Stock has already moved under that plan, so approving a new one now could move it twice. ` +
+        `Finish or close ${keysOf(left)} in Jira, then ask for a new plan.`;
       return {
-        incidentKey: incident.key,
-        blocked:
-          `${id} on ${incident.key} is partly carried out: ${keysOf(done)} ${done.length === 1 ? 'is' : 'are'} done but ${keysOf(left)} ${left.length === 1 ? 'is' : 'are'} still open. ` +
-          `Stock has already moved under that plan, so approving a new one now could move it twice. ` +
-          `Finish or close ${keysOf(left)} in Jira, then ask for a new plan.`,
-        supersede: null,
+        legacy: { incidentKey: incident.key, blocked: message, supersede: null },
+        warning: {
+          action: 'blocked',
+          planIds: PLAN_ID.test(id) ? [id] : [],
+          openTasks: left.map((t) => t.key),
+          doneTasks: done.map((t) => t.key),
+          message,
+        },
       };
     }
     superseded.push({ id, tasks: left });
   }
-  if (!superseded.length) return { incidentKey: incident.key, blocked: null, supersede: null };
+  if (!superseded.length) return { legacy: { incidentKey: incident.key, blocked: null, supersede: null }, warning: null };
+
+  const planIds = superseded.map((s) => s.id).filter((id) => PLAN_ID.test(id));
+  const openTasks = superseded.flatMap((s) => s.tasks.map((t) => t.key));
+  const named = planIds.length ? planIds.join(', ') : 'an earlier plan';
+  const replaced = planIds.length > 1 ? `earlier plans ${named}` : `earlier plan ${named}`;
+  const whose = planIds.length > 1 ? 'their' : 'its';
+  const message = `Approving this plan replaces ${replaced} on ${incident.key}: ${whose} open transfer tasks ${openTasks.join(', ')} will be closed first so stock moves only once.`;
   return {
-    incidentKey: incident.key,
-    blocked: null,
-    supersede: {
-      planIds: superseded.map((s) => s.id).filter((id) => PLAN_ID.test(id)),
-      tasks: superseded.flatMap((s) => s.tasks.map(({ key, id, planId: p }) => ({ key, id, planId: p }))),
+    legacy: {
+      incidentKey: incident.key,
+      blocked: null,
+      supersede: {
+        planIds,
+        tasks: superseded.flatMap((s) => s.tasks.map(({ key, id, planId: p }) => ({ key, id, planId: p }))),
+      },
     },
+    warning: { action: 'replaces', planIds, openTasks, doneTasks: [], message },
   };
+}
+
+/**
+ * What already sits on the drug's open shortage incident, before `planId` is approved.
+ * @returns {{ incidentKey: string|null, blocked: string|null, supersede: { planIds: string[], tasks: {key,id,planId}[] } | null }}
+ * Throws when Jira can't answer: the caller refuses the approval (never approve without knowing).
+ */
+export async function findEarlierPlans(args) {
+  const analysis = await analyzeEarlierPlans(args);
+  return analysis ? analysis.legacy : { incidentKey: null, blocked: null, supersede: null };
+}
+
+/**
+ * A display/staff warning about what approving `planId` does to a plan already on the drug's open shortage incident:
+ *   action 'replaces' -> approving supersedes `planIds` (all their tasks are open; they will be closed first)
+ *   action 'blocked'  -> approving will be refused: a plan is partly carried out or already has tasks open/done
+ * @returns {{ action: 'replaces'|'blocked', planIds: string[], openTasks: string[], doneTasks: string[], message: string } | null}
+ *   null when there is no earlier plan to report. Throws when Jira can't answer (an unseeded site has none).
+ */
+export async function findEarlierPlan(args) {
+  let analysis;
+  try {
+    analysis = await analyzeEarlierPlans(args);
+  } catch (err) {
+    if (err.message === NOT_SEEDED) return null;
+    throw err;
+  }
+  return analysis?.warning ?? null;
 }
 
 const keysOf = (tasks) => tasks.map((t) => t.key).join(', ');
@@ -158,12 +213,59 @@ export async function findPlanTasks({ client, kv, drugId, planId }) {
   return { incidentKey: incident.key, tasks: same.map(({ key, summary, created, done }) => ({ key, summary, created, done })) };
 }
 
-/** A transition into a "done" status, preferring one that reads as cancelled (Won't Do, Cancel, Declined). */
+const resolutionName = (value) => (typeof value === 'string' ? value : value?.name ?? null);
+const normResolution = (s) => String(s ?? '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * The resolution to send with a move to done, so a closed task never lands in Done without one. Uses Jira's
+ * transition.fields.resolution metadata (from GET transitions?expand=transitions.fields): its default value, a value
+ * matching the transition or status name, a cancelled-style value, the first allowed value, or the status name.
+ */
+export function pickResolution(transition) {
+  const field = transition?.fields?.resolution;
+  const allowed = Array.isArray(field?.allowedValues) ? field.allowedValues.filter((v) => resolutionName(v)) : [];
+  const asResolution = (value) => {
+    if (!value) return null;
+    const name = resolutionName(value);
+    if (name) return { name };
+    return value.id !== undefined ? { id: String(value.id) } : null;
+  };
+  if (field?.defaultValue) {
+    const byDefault = allowed.find(
+      (v) => (field.defaultValue.id !== undefined && String(v.id) === String(field.defaultValue.id)) || v.name === field.defaultValue.name
+    );
+    const picked = asResolution(byDefault ?? field.defaultValue);
+    if (picked) return picked;
+  }
+  const names = [transition?.name, transition?.to?.name].filter(Boolean);
+  for (const candidate of names) {
+    const exact =
+      allowed.find((v) => resolutionName(v) === candidate) ??
+      allowed.find((v) => normResolution(resolutionName(v)) === normResolution(candidate));
+    if (exact) return { name: resolutionName(exact) };
+  }
+  for (const candidate of names) {
+    const norm = normResolution(candidate);
+    const loose = allowed.find((v) => {
+      const a = normResolution(resolutionName(v));
+      return a && norm && ` ${norm} `.includes(` ${a} `);
+    });
+    if (loose) return { name: resolutionName(loose) };
+  }
+  const cancel = allowed.find((v) => CANCEL_NAMES.test(resolutionName(v)));
+  if (cancel) return { name: resolutionName(cancel) };
+  if (allowed.length) return { name: resolutionName(allowed[0]) };
+  const fallback = transition?.to?.name || transition?.name;
+  return fallback ? { name: fallback } : null;
+}
+
+/** A transition into a "done" status, preferring one that reads as cancelled (Won't Do, Cancel, Declined), and its resolution. */
 async function closingTransition(client, key) {
-  const res = await client.jira(client.route`/rest/api/3/issue/${key}/transitions`);
+  const res = await client.jira(client.route`/rest/api/3/issue/${key}/transitions?expand=transitions.fields`);
   const list = expectOk(res, `Read transitions of ${key}`).transitions ?? [];
   const done = list.filter((t) => t.to?.statusCategory?.key === 'done');
-  return done.find((t) => CANCEL_NAMES.test(`${t.name} ${t.to?.name ?? ''}`)) ?? done[0] ?? null;
+  const transition = done.find((t) => CANCEL_NAMES.test(`${t.name} ${t.to?.name ?? ''}`)) ?? done[0] ?? null;
+  return transition ? { transition, resolution: pickResolution(transition) } : null;
 }
 
 // JSM shows a comment to customers unless it carries this property, and service projects often have an automation rule
@@ -177,9 +279,11 @@ const isDone = async (client, key) =>
   expectOk(await client.jira(client.route`/rest/api/3/issue/${key}?fields=status`), `Read ${key}`).fields?.status?.statusCategory?.key === 'done';
 
 async function transitionToDone(client, key) {
-  const transition = await closingTransition(client, key);
-  if (!transition) return 'its workflow has no transition to a done status';
-  const res = await client.jira(client.route`/rest/api/3/issue/${key}/transitions`, { method: 'POST', body: { transition: { id: transition.id } } });
+  const next = await closingTransition(client, key);
+  if (!next) return 'its workflow has no transition to a done status';
+  const body = { transition: { id: next.transition.id } };
+  if (next.resolution) body.fields = { resolution: next.resolution };
+  const res = await client.jira(client.route`/rest/api/3/issue/${key}/transitions`, { method: 'POST', body });
   return res.ok ? null : errorMessage(res);
 }
 

@@ -136,7 +136,7 @@ describe('easeOutCubic', () => {
 describe('bannerFacts', () => {
   const state = (day) => ({ status: 'ready', day, mode: 'doNothing', network: snapshot.network, supply: snapshot.supply, plan: snapshot.plan, policy: snapshot.policy });
   it('names the drug and counts hospitals at risk today', () => {
-    expect(bannerFacts(state(0))).toMatchObject({ drug: 'IV saline 0.9% 1 L', atRisk: 2, out: 0, total: 5, source: 'Demo scenario' });
+    expect(bannerFacts(state(0))).toMatchObject({ drug: 'IV saline 0.9% 1 L', atRisk: 2, out: 0, total: 5, source: null });
   });
   it('counts stock-outs as the slider moves (day 2: two out of stock)', () => {
     expect(bannerFacts(state(2))).toMatchObject({ out: 2, atRisk: 2 });
