@@ -1,6 +1,7 @@
 // Owner: P2 · Rovo agents. The FDA → JSM step from Rovo (fda-shortage-status, open-shortage-incident). Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   findDrug,
   fdaShortageStatus,
@@ -125,6 +126,19 @@ test('the bundled offline copy cites a real saline record, as archived history i
   assert.match(r.answer, /^The archived FDA list showed .* as "Current" \(Supplier [A-Z], updated \d{4}-\d{2}-\d{2}\), from PharmaGuard's offline copy of the FDA shortage list as archived on /);
   assert.match(r.answer, /not today's list/);
   assert.doesNotMatch(r.answer, /openFDA lists/);
+});
+
+test('the testing instructions quote both FDA answers a judge can see, word for word (#76)', async () => {
+  const doc = readFileSync(new URL('../../launch/testing-instructions.md', import.meta.url), 'utf8');
+  const archived = await fdaShortageStatus({}, ctx, { getSnapshot: () => loadFdaSnapshot({ get: async () => undefined }) });
+  const archivedQuote = archived.answer.split(', because')[0].replace(' (Backfill, from Internet Archive captures)', ' …');
+  assert.ok(doc.includes(archivedQuote), `testing instructions should quote: ${archivedQuote}`);
+  assert.match(archivedQuote, /"Current" \(Supplier E, updated 2024-09-16\)/);
+
+  // Today's openFDA feed lists no plain 0.9% saline record (only combination products), so the live answer is "none".
+  const live = await fdaShortageStatus({}, ctx, { getSnapshot: async () => liveSnapshot([]) });
+  const liveQuote = live.answer.replace(/refreshed \S+\.$/, 'refreshed …');
+  assert.ok(doc.includes(liveQuote), `testing instructions should quote: ${liveQuote}`);
 });
 
 test('open-shortage-incident passes the FDA record and the signed-in user to P4, and reports the new incident', async () => {
