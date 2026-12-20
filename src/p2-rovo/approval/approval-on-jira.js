@@ -5,7 +5,10 @@
 // drug's open shortage incident. find-transfer reads them when there is no saved approval here, so both agents (and the
 // map) say "approved" for the same plan. Read-only.
 import { findEarlierPlan, findPlanTasks } from '../../p4-records/jira/earlier-plans.js';
-import { issueUrl, siteBaseUrl } from '../../p4-records/site.js';
+import { CONFLUENCE_SPACE } from '../../p4-records/config.js';
+import { briefTitle } from '../../p4-records/confluence/incident-brief.js';
+import { findPage, lookupSpace } from '../../p4-records/seed/seed-network.js';
+import { issueUrl, pageUrl, siteBaseUrl } from '../../p4-records/site.js';
 import { regionHospitalIds } from '../network/regions.js';
 import { forgeClient, kvStore } from '../../p4-records/forge-client.js';
 
@@ -42,10 +45,27 @@ export function approvalFromJira({ planId, found, base, legs = [] }) {
 }
 
 /** The plan's approval as Jira records it, or null. Throws when Jira can't answer. */
-export async function approvalOnJira({ planId, drugId, legs, client = forgeClient(), kv = kvStore }) {
+export async function approvalOnJira({ planId, drugId, drugName, legs, client = forgeClient(), kv = kvStore }) {
   const found = await findPlanTasks({ client, kv, drugId, planId });
   if (!found) return null;
-  const record = approvalFromJira({ planId, found, base: await siteBaseUrl(client), legs });
+  const base = await siteBaseUrl(client);
+  const record = approvalFromJira({ planId, found, base, legs });
+  // The approval may outlive the installation that wrote it. Use the writer's
+  // exact title so a previous plan on the same incident cannot supply its brief.
+  if (drugName) {
+    try {
+      const { space } = await lookupSpace(client, CONFLUENCE_SPACE.key);
+      if (space?.id) {
+        const title = briefTitle({ drugName, planId }, record.records.incident);
+        const page = await findPage(client, { spaceId: space.id, title });
+        if (page?.id && page.title === title) {
+          record.records.brief = { id: String(page.id), url: pageUrl(base, page) };
+        }
+      }
+    } catch {
+      // Optional Confluence access must never hide a confirmed Jira approval.
+    }
+  }
   // Closed tasks alone can mean completion. Only flag a conflicting plan when
   // another identified plan actually has open work on this incident.
   if (found.tasks.every((task) => task.done)) {
