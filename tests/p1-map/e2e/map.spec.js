@@ -45,6 +45,15 @@ test.describe('network map', () => {
     await expect(box).toContainText('PG-TR §2.1');
   });
 
+  test('clicking an arc\'s units label opens that transfer\'s evidence', async ({ page }) => {
+    await page.evaluate(() => window.__PG_STORE__.getState().setMode('plan'));
+    await page.getByTestId('pg-arc-label-H3-H2').click();
+    const { selected, focusedHospitalId } = await storeState(page);
+    expect(selected).toMatchObject({ kind: 'transferLeg', value: 276 });
+    expect(focusedHospitalId).toBe(null);
+    await expect(page.getByTestId('pg-xray-slot')).toContainText('276');
+  });
+
   test('a click on a ring value never reaches the 3D map behind it (#86)', async ({ page }) => {
     // The labels sit inside the element the 3D map listens on: the first ancestor that also holds the canvas.
     await page.evaluate(() => {

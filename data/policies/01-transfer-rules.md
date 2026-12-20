@@ -6,7 +6,7 @@
 | Field | Value |
 | --- | --- |
 | Policy ID | PG-TR |
-| Network | Sample Valley Health Network (synthetic): H1 Northside General, H2 Riverside Medical Center, H3 Lakeview Community Hospital, H4 Hillcrest Regional, H5 Eastbrook Children's Hospital |
+| Network | Sample Valley Health Network (synthetic, Arizona): Northside General (H1), Riverside Medical Center (H2), Lakeview Community Hospital (H3), Hillcrest Regional (H4), Eastbrook Children's Hospital (H5). The sample regions in Texas, Florida, New York and California follow this policy too |
 | Owner | Network Director of Pharmacy (sample role) |
 | Applies to | Transfers of non-patient-specific drug stock between network hospitals during a declared shortage |
 | Related policies | PG-CC Cold-Chain and Temperature Limits · PG-CS Controlled Substances · PG-SUB Substitution Guidelines |
