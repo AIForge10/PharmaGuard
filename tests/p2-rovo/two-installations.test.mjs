@@ -148,6 +148,7 @@ for (const [approver, other] of [['jira', 'confluence'], ['confluence', 'jira']]
     assert.doesNotMatch(JSON.stringify(r), /acc-pharmacist/, 'who approved is never returned');
 
     const again = await seen.approve(planId);
+    assert.match(again.error, /cannot verify a Confluence brief/);
     assert.equal(again.approved, false, 'approving it again from the other installation writes nothing');
     assert.match(again.error, /already approved on PGS-\d+/);
   });
@@ -266,5 +267,6 @@ test('brief repair requires the original approval and writes no Jira records', a
   const unavailable = await confluence.ask();
   assert.equal(unavailable.status, 'approved');
   assert.equal(unavailable.approval.records.brief, null);
+  assert.match(unavailable.answer, /No matching Confluence brief/);
   assert.deepEqual(counts(), before);
 });

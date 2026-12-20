@@ -148,7 +148,7 @@ test('the testing instructions quote both FDA answers a judge can see, word for 
 
   // Today's openFDA feed lists no plain 0.9% saline record (only combination products), so the live answer is "none".
   const live = await fdaShortageStatus({}, ctx, { getSnapshot: async () => liveSnapshot([]) });
-  const liveQuote = live.answer.replace(/refreshed \S+\.$/, 'refreshed …');
+  const liveQuote = live.answer.replace(/refreshed \d{4}-\d{2}-\d{2}/, 'refreshed …');
   assert.ok(doc.includes(liveQuote), `testing instructions should quote: ${liveQuote}`);
 });
 
@@ -184,7 +184,9 @@ test('open-shortage-incident says when the incident was already open, and labels
   const none = await openShortageIncident({}, ctx, { getSnapshot: async () => liveSnapshot([]), trigger });
   assert.deepEqual(call.payload, { drugId: SALINE.id }, 'no FDA fields without an FDA record');
   assert.equal(none.fda, null);
-  assert.match(none.answer, /openFDA lists no current shortage .* The incident is labelled a demo trigger, with no FDA status\./);
+  assert.match(none.answer, /openFDA lists no current shortage .* No supplier label is available .* simulated shortage/);
+  assert.match(none.answer, /existing incident was left unchanged/);
+  assert.doesNotMatch(again.answer, /It cites this FDA record/);
 });
 
 test('open-shortage-incident reports a refusal plainly and claims no incident', async () => {

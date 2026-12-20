@@ -120,7 +120,7 @@ test('find-transfer avoids the blocked route and respects safety stock and whole
   assert.deepEqual(r.vehicleRules.map((c) => `${c.from}->${c.to}:${c.vehicle}:${c.citation}`), ['H4->H2:tc-van:PG-CC §3.2']);
   assert.equal(r.vehicleRules[0].vehicleLabel, 'temperature-controlled van');
   assert.equal(r.vehicleRules[0].insteadLabel, 'standard courier');
-  assert.match(r.answer, /Policy requires a temperature-controlled van on H4 → H2 \(PG-CC §3\.2\), not the courier\./);
+  assert.match(r.answer, /Policy requires a temperature-controlled van on Hillcrest Regional → Riverside Medical Center \(PG-CC §3\.2\), not the courier\./);
   assert.equal(r.approvalRequired.citation, 'PG-TR §5.1');
   assert.deepEqual(r.shortfalls, []);
   assert.match(r.notice, /Synthetic/);
@@ -158,7 +158,7 @@ test('check-policy answers single moves with citations', async () => {
 
 test('check-policy with no input summarises the network', async () => {
   const r = await checkPolicy({});
-  assert.equal(r.answer, 'No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: H4 → H2 (PG-CC §3.2).');
+  assert.equal(r.answer, 'No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: Hillcrest Regional → Riverside Medical Center (PG-CC §3.2).');
   assert.deepEqual(r.vehicleChanges.map((c) => `${c.from}->${c.to}`), ['H4->H2']);
   assert.equal(r.vehicleChanges[0].vehicleLabel, 'temperature-controlled van');
   assert.equal(r.vehicleChanges[0].insteadLabel, 'standard courier');

@@ -188,3 +188,11 @@ test("approving one region's plan never supersedes or blocks another region's op
   const scoped = await findEarlierPlans({ client, kv, drugId, planId: 'TP-00000000', hospitalIds: regionHospitalIds(azPlan.legs) });
   assert.deepEqual(scoped.supersede.planIds, [azPlan.planId]);
 });
+
+test('Ohio has an explicit synthetic source and all available regions', async () => {
+  const { unknownRegion } = await import('../../src/p2-rovo/network/regions.js');
+  const r = unknownRegion('Ohio');
+  assert.match(r.error, /Ohio.*Source: PharmaGuard synthetic hospital network/);
+  assert.match(r.notice, /Synthetic/);
+  assert.equal(r.regions.length, 5);
+});

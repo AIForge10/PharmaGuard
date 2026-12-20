@@ -3,7 +3,7 @@
 // happen?" with citations (and which vehicle it must use); with no input it lists every blocked move, vehicle rule,
 // donor limit and allowed option in the network.
 // Read-only (actionVerb GET).
-import { networkInput, findHospital } from '../spike/supply-view.js';
+import { networkInput, findHospital, routeDescription } from '../spike/supply-view.js';
 import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { loadPolicies } from '../verifier/policy-source.js';
@@ -35,8 +35,8 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
   const { from, to } = payload;
 
   if (!from && !to) {
-    const routes = v.blockedMoves.map((m) => `${m.from} → ${m.to} (${m.citation})`);
-    const vans = v.vehicleChanges.map((c) => `${c.from} → ${c.to} (${c.citation})`);
+    const routes = v.blockedMoves.map(routeDescription(input.hospitals));
+    const vans = v.vehicleChanges.map(routeDescription(input.hospitals));
     return {
       region,
       answer: warn(
@@ -73,7 +73,9 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
     const [a, b] = [regionInfo(fromRegion), regionInfo(toRegion)];
     return {
       allowed: false,
-      answer: `${from} (${a.state}) → ${to} (${b.state}) is not a transfer route: PharmaGuard moves stock only between hospitals in the same region, a few hours' drive apart.`,
+      answer: `${from} (${a.state}) → ${to} (${b.state}) is not a transfer route: PharmaGuard moves stock only between hospitals in the same region, a few hours' drive apart. The synthetic network defines these regions in PG-CC Appendix A.`,
+      policySources,
+      networkSource,
       notice: SYNTHETIC_NOTICE,
     };
   }

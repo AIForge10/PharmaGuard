@@ -116,7 +116,7 @@ export function pickFdaRecord(matches, drugId) {
 function fdaSentence(drug, fda, snap) {
   // The archived copy is history, so it gets the past tense.
   const lists = snap.source === 'live' ? 'openFDA lists' : 'The archived FDA list showed';
-  if (!fda) return `${lists} no current shortage for ${drug.name}, from ${snap.summary}.`;
+  if (!fda) return `${lists} no current shortage for ${drug.name}, from ${snap.summary}. No supplier label is available because no matching shortage record was found. The map shows a simulated shortage.`;
   const detail = [fda.supplier, fda.updated && `updated ${fda.updated}`].filter(Boolean).join(', ');
   const others = fda.otherRecords ? ` ${fda.otherRecords} other record(s) also match this drug.` : '';
   return `${lists} ${fda.genericName} as "${fda.status}"${detail ? ` (${detail})` : ''}, from ${snap.summary}.${others}`;
@@ -162,7 +162,10 @@ export async function openShortageIncident(payload = {}, context, { getSnapshot 
   const opened = created
     ? `Opened shortage incident ${key}: ${summary}.`
     : `Shortage incident ${key} is already open for this drug (${summary}), so no new incident was opened.`;
-  const cites = fda
+  // A fresh lookup cannot establish which record was cited when an older incident was opened.
+  const cites = !created
+    ? `Latest lookup for this simulation: ${fdaSentence(drug, fda, snap)} The existing incident was left unchanged.`
+    : fda
     ? `It cites this FDA record: ${fdaSentence(drug, fda, snap)}`
     : `${fdaSentence(drug, fda, snap)} The incident is labelled a demo trigger, with no FDA status.`;
   return {

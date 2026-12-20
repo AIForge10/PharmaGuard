@@ -83,7 +83,7 @@ function BriefRepair({ plan }) {
   const [busy, setBusy] = useState(false);
   const records = plan?.approval?.records;
   if (api.mode !== 'live' || plan?.status !== 'approved' || records?.status !== 'written' || records.brief) return null;
-  if (!plan.approval.channel) return <span>Check the brief in the installation that approved this plan.</span>;
+  if (!plan.approval.channel) return <span>{records.message || "Jira tasks confirmed. No Confluence brief link is available."}</span>;
   async function repair() {
     setBusy(true);
     try {
@@ -102,12 +102,15 @@ function BriefRepair({ plan }) {
 function National() {
   const [selected, choose] = useState(rows.find((r) => r.id === 'H1'));
   const [reset, setReset] = useState(0);
+  // Reset on initial entry frames the country. After US view, return to the last active region.
+  const [enteredDemo, setEnteredDemo] = useState(false);
   const national = store((s) => s.usView);
   const preview = store((s) => s.network?.preview);
   const plan = store((s) => s.plan);
   // A transfer hospital opens its own region; a monitoring site opens the region the map last showed.
   const demoRegion = selected.region ?? store.getState().region;
   function openDemo() {
+    setEnteredDemo(true);
     store.getState().chooseRegion(demoRegion);
     store.getState().resetView();
   }
@@ -124,7 +127,9 @@ function National() {
   return <main className="national">
     <header className="us-nav">
       <h1>PharmaGuard <span>/ US inventory</span></h1>
-      <button onClick={() => setReset(reset + 1)}>Reset view</button>
+      <button onClick={() => enteredDemo ? store.getState().resetView() : setReset((n) => n + 1)}>
+        Reset view
+      </button>
       <button className="primary" onClick={openDemo}>Open 3D transfer demo · {regionName(demoRegion)} →</button>
     </header>
     <div className="us-layout">

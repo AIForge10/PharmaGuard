@@ -6,7 +6,7 @@
 // or the question is asked, not only after someone clicks Approve again. Who approved is never returned.
 // With no saved approval here it asks Jira: a plan approved from the other installation (Jira or Confluence) has its
 // transfer tasks on the shortage incident, so both PharmaGuard agents on a site give the same answer (#82).
-import { networkInput, findHospital } from '../spike/supply-view.js';
+import { networkInput, findHospital, routeDescription } from '../spike/supply-view.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
@@ -18,7 +18,8 @@ import { kvsStore } from '../approval/kvs-store.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
 import { HORIZON_DAYS } from '../../p3-data-solver/solver/transfer-solver.js';
-import { formatLocalTime } from '../approval/local-time.js';
+import { forgeClient } from '../../p4-records/forge-client.js';
+import { formatLocalTime, userTimeZone } from '../approval/local-time.js';
 import { approvalOnJira, earlierPlanOnJira } from '../approval/approval-on-jira.js';
 
 const CHANNEL = { map: 'the PharmaGuard map', rovo: 'Rovo' };
@@ -87,7 +88,8 @@ function approvedSentence(a) {
   const r = a.records;
   if (r.status === 'written') {
     const tasks = r.tasks.map((t) => t.key).join(', ');
-    return `already approved${when}. The receiving pharmacists confirm on the Jira tasks ${tasks}${r.incident ? ` (incident ${r.incident.key})` : ''}; approval is not the same as stock moving.`;
+    const briefNote = r.brief ? '' : ' ' + (r.message || 'No Confluence brief link is available for this plan.');
+    return `already approved${when}. The receiving pharmacists confirm on the Jira tasks ${tasks}${r.incident ? ` (incident ${r.incident.key})` : ''}; approval is not the same as stock moving.${briefNote}`;
   }
   if (r.status === 'writing') return `already approved${when}; its Jira records are still being written.`;
   return `already approved${when}, but its Jira records are not written yet${r.message ? ` (${r.message})` : ''}. Approving it again finishes them.`;
@@ -100,6 +102,7 @@ export async function findTransfer(
     load = loadPolicies,
     loadNet = loadNetwork,
     getApproval = (planId) => kvsStore.get(approvalKey(planId)),
+    timeZoneOf = (accountId) => userTimeZone(forgeClient(), accountId),
     fromJira = approvalOnJira,
     earlierFromJira = earlierPlanOnJira,
   } = {}
@@ -174,6 +177,8 @@ export async function findTransfer(
   // Preserve the local approver metadata and brief unless Jira contradicts it.
   if (!saved.record || fromJiraRecord?.status === 'superseded') saved.record = fromJiraRecord;
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
+  const reader = context?.accountId ?? context?.principal?.accountId;
+  if (shown?.approvedAt && reader) shown.timeZone = (await timeZoneOf(reader)) ?? shown.timeZone;
   const status = shown?.status ?? 'proposed';
   // An approved or superseded plan is not waiting for approval, so no earlier-plan warning applies.
   let earlierPlan = status === 'proposed' ? earlierFromJiraResult : null;
@@ -188,8 +193,8 @@ export async function findTransfer(
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
   const scope = focus ? ' (whole-network plan; showing ' + focus.name + ')' : '';
   const blockedText =
-    (blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map((b) => `${b.from} → ${b.to} (${b.citation})`).join('; ')}.` : '') +
-    (vehicleRules.length ? ` Policy requires a ${vehicleLabel('tc-van')} on ${vehicleRules.map((c) => `${c.from} → ${c.to} (${c.citation})`).join('; ')}, not the courier.` : '');
+    (blockedNearby.length ? ` Not used because policy blocks it: ${blockedNearby.map(routeDescription(input.hospitals)).join('; ')}.` : '') +
+    (vehicleRules.length ? ` Policy requires a ${vehicleLabel('tc-van')} on ${vehicleRules.map(routeDescription(input.hospitals)).join('; ')}, not the courier.` : '');
   let head;
   if (status === 'approved') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It is ${approvedSentence(shown)}`;
   else if (status === 'superseded') head = `Plan ${planId}${scope}: ${summary.join('; ')}.${blockedText} It was approved earlier and then superseded by ${shown.supersededBy}, so it can't be approved again.`;

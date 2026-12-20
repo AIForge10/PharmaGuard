@@ -20,6 +20,8 @@ test('inspect stock, reset, enter the transfer simulation and return to the US',
   await expect(page.getByTestId('pg-region')).toHaveValue('AZ');
   await page.getByTestId('pg-us-view').click();
   await expect(page.getByText('70 hospitals')).toBeVisible();
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await expect(page.getByTestId('pg-region')).toHaveValue('AZ');
   expect(errors).toEqual([]);
 });
 
@@ -37,4 +39,16 @@ test('a hospital in another transfer region opens that region', async ({ page })
   await page.getByTestId('pg-us-view').click();
   await expect(page.getByText('70 hospitals')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('at 800px the inventory picker and regional reset stay usable', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 800 });
+  await page.goto('/');
+  await page.locator('#site').selectOption('TX1');
+  await page.getByRole('button', { name: /Open 3D transfer demo · Texas/ }).click();
+  await expect(page.getByTestId('pg-region')).toHaveValue('TX');
+  await page.getByTestId('pg-us-view').click();
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await expect(page.getByTestId('pg-region')).toHaveValue('TX');
+  await expect(page.getByTestId('pg-reset-view')).toBeInViewport();
 });
