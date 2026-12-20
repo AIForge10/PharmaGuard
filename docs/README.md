@@ -11,3 +11,4 @@
 | [platform-rules.md](platform-rules.md) | Forge / Rovo / openFDA facts we build around | P2 |
 | [risks-and-cut-order.md](risks-and-cut-order.md) | Risks, early warnings, what gets cut first | All |
 | [data-sources.md](data-sources.md) | Real vs synthetic data, Backfill reuse | P3 |
+| [test-plan.md](test-plan.md) | Full manual test of the deployed app, with expected results | All |
