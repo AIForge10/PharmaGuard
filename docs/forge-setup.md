@@ -49,6 +49,10 @@ forge install -e p1-dev                   # first time only: choose Jira, enter 
 forge install -e p1-dev --upgrade         # only when Forge says scopes changed
 ```
 
+Confluence policy pages and incident briefs also need `forge install -e p1-dev -p Confluence` on the same site. Rovo
+then lists **two "PharmaGuard Dev" agents**, one per installation. That is expected (#82): either one works and both
+give the same answers. See the note above `rovo:agent` in `manifest.yml` for why we don't merge the installations.
+
 For fast iteration, run `forge tunnel -e p1-dev`: backend changes go live without redeploying.
 
 ## P1: turning on the Jira global page (the 3D map)

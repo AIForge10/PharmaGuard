@@ -40,6 +40,10 @@ modules:
         projectKey: PGS
 
   # ---- P2 · Rovo agent -------------------------------------------------------
+  # Forge registers this agent once per installation. A site with PharmaGuard installed in Jira and in Confluence
+  # lists two agents with this name (#82); both answer the same (src/p2-rovo/README.md, "Seeded network").
+  # One shared installation would need app.compatibility (Jira required, Confluence optional), which Marketplace
+  # allows only for paid listings, and our listing is free. Keep it this way unless the listing becomes paid.
   rovo:agent:
     - key: pharmaguard-agent
       name: ${VITE_PHARMAGUARD_AGENT_NAME}
