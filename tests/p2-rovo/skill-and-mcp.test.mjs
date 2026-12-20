@@ -46,6 +46,12 @@ test('the prompt and skill ask for plain vehicle names, not raw vehicle IDs', ()
   }
 });
 
+test('the prompt and skill tell the agent to pass on the earlierPlan warning', () => {
+  for (const [name, text] of [['manifest.yml', manifest], ['SKILL.md', skill]]) {
+    assert.match(text, /earlierPlan/, `${name} explains the earlierPlan warning`);
+  }
+});
+
 test('skill tools, MCP tools and the agent all point at real actions', () => {
   const allowed = field('allowed-tools').split(/\s+/);
   const deps = listAfter('rovo:skill:', 'tools');
