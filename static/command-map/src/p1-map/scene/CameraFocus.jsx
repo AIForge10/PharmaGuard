@@ -1,16 +1,17 @@
 // Owner: P1 · 3D map
 // Clicking a hospital (on the map or its card in the panel) flies the camera to it in ~1.2 s, keeping the current
-// viewing angle; clearing the focus (click it again) flies back to the overview. Jumps straight there when
-// animations are paused. Runs only when the focus changes, so the opening FlyIn and the user's orbiting are left alone.
+// viewing angle; clearing the focus (click it again, Reset view, or zooming well out) flies back to the overview.
+// Jumps straight there when animations are paused. Runs only when the focus or `resetKey` changes, so the opening
+// FlyIn and the user's orbiting are left alone.
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Vector3 } from 'three';
 import { easeOutCubic } from '../fx/FlyIn.jsx';
-import { focusDistanceFor, focusViewFor } from './layout.js';
+import { focusDistanceFor, focusViewFor, zoomOutDistanceFor } from './layout.js';
 
 export const FOCUS_SECONDS = 1.2;
 
-export default function CameraFocus({ focus = null, home, paused = false }) {
+export default function CameraFocus({ focus = null, home, paused = false, resetKey = 0, onZoomOut }) {
   const camera = useThree((s) => s.camera);
   const controls = useThree((s) => s.controls);
   const invalidate = useThree((s) => s.invalidate);
@@ -49,7 +50,19 @@ export default function CameraFocus({ focus = null, home, paused = false }) {
       step(1);
       invalidate?.();
     }
-  }, [focus?.[0], focus?.[1], focus?.[2]]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [focus?.[0], focus?.[1], focus?.[2], resetKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // While a hospital is focused, the user zooming out well past it means "back to the network".
+  useEffect(() => {
+    if (!controls || !focus || !onZoomOut) return undefined;
+    const limit = zoomOutDistanceFor(home);
+    const onChange = () => {
+      if (anim.current && anim.current.t < 1) return; // our own flight, not the user
+      if (camera.position.distanceTo(controls.target) > limit) onZoomOut();
+    };
+    controls.addEventListener('change', onChange);
+    return () => controls.removeEventListener('change', onChange);
+  }, [controls, camera, home, onZoomOut, focus?.[0], focus?.[1], focus?.[2]]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useFrame((_, delta) => {
     const a = anim.current;

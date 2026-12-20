@@ -162,7 +162,8 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
     const ids = (network?.network?.hospitals ?? []).map((h) => h.id).concat(network?.network?.depot?.id ?? []);
     return ids.map((id) => positions.get(id)).filter(Boolean);
   }, [network, positions]);
-  // The camera flies to the focused hospital (map click or its card) and back to the overview when cleared.
+  // The camera flies to the focused hospital (map click or its card) and back to the overview when cleared: clicking
+  // it again, Reset view, or zooming well out.
   const focusPosition = state.focusedHospitalId ? positions.get(state.focusedHospitalId) ?? null : null;
 
   useEffect(() => {
@@ -176,6 +177,16 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
         <h1>PharmaGuard command map</h1>
         {api.mode === 'mock' && <span className="pg-badge">Demo data, offline snapshot</span>}
         {state.plan?.drug && <span className="pg-drug">{state.plan.drug}</span>}
+        <button
+          type="button"
+          data-testid="pg-reset-view"
+          className="pg-button pg-button-small pg-tour-button"
+          title="Back to the whole network"
+          disabled={!hasNetwork}
+          onClick={state.resetView}
+        >
+          Reset view
+        </button>
         <button
           type="button"
           data-testid="pg-full-map"
@@ -197,14 +208,20 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
             <ArizonaTerrain />
             <NetworkScene
               network={network}
-              onSelectHospital={state.focusHospital}
+              onSelectHospital={state.toggleHospitalFocus}
               focusedHospitalId={state.focusedHospitalId}
               highlights={state.highlights}
             >
               <MapContents state={state} positions={positions} labelAvoid={labelAvoid} />
             </NetworkScene>
             <CameraRig network={network} bounds={framing.bounds} />
-            <CameraFocus focus={focusPosition} home={framing.near} paused={state.paused} />
+            <CameraFocus
+              focus={focusPosition}
+              home={framing.near}
+              paused={state.paused}
+              resetKey={state.viewResets}
+              onZoomOut={state.resetView}
+            />
             <FlyIn
               from={framing.far.position}
               to={framing.near.position}

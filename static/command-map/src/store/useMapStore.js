@@ -16,6 +16,7 @@ export const initialState = {
   mode: 'doNothing', // doNothing | plan
   selected: null, // { kind, id, value, source } for the X-ray
   focusedHospitalId: null,
+  viewResets: 0, // bumped by resetView(): the camera flies back to the overview even if nothing was focused
   highlights: [], // ids the tour wants emphasised
   paused: false, // stops every animation (screenshots, reduced motion)
 };
@@ -56,6 +57,10 @@ export const createMapStore = () =>
     select: (evidence) => set({ selected: evidence ?? null }),
     clearSelection: () => set({ selected: null }),
     focusHospital: (hospitalId) => set({ focusedHospitalId: hospitalId ?? null }),
+    // A click on the focused hospital (building or card) clears the focus, which flies back to the overview.
+    toggleHospitalFocus: (hospitalId) =>
+      set((s) => ({ focusedHospitalId: hospitalId == null || s.focusedHospitalId === hospitalId ? null : hospitalId })),
+    resetView: () => set((s) => ({ focusedHospitalId: null, viewResets: s.viewResets + 1 })),
     highlight: (ids) => set({ highlights: Array.isArray(ids) ? ids : [] }),
     setPaused: (paused) => set({ paused: Boolean(paused) }),
     reset: () => set({ ...initialState }),

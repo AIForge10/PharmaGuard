@@ -40,6 +40,29 @@ test.describe('network map', () => {
     const { selected } = await storeState(page);
     expect(selected).toMatchObject({ kind: 'daysOfSupply', id: 'H1', value: 1.5 });
   });
+
+  test('a click on a ring value never reaches the 3D map behind it (#86)', async ({ page }) => {
+    // The labels sit inside the element the 3D map listens on: the first ancestor that also holds the canvas.
+    await page.evaluate(() => {
+      let el = document.querySelector('[data-testid="pg-ring-value-H5"]');
+      while (el && !el.querySelector('canvas')) el = el.parentElement;
+      window.__mapClicks = 0;
+      el.addEventListener('click', () => (window.__mapClicks += 1));
+    });
+    await page.getByTestId('pg-ring-value-H5').click();
+    const { selected, focusedHospitalId } = await storeState(page);
+    expect(selected).toMatchObject({ kind: 'daysOfSupply', id: 'H5' });
+    expect(focusedHospitalId).toBe(null);
+    expect(await page.evaluate(() => window.__mapClicks)).toBe(0);
+  });
+
+  test('Reset view clears a focused hospital (#86)', async ({ page }) => {
+    await page.evaluate(() => window.__PG_STORE__.getState().focusHospital('H4'));
+    await page.getByTestId('pg-reset-view').click();
+    const { focusedHospitalId, viewResets } = await storeState(page);
+    expect(focusedHospitalId).toBe(null);
+    expect(viewResets).toBe(1);
+  });
 });
 
 test('empty state is shown when there is no network', async ({ page }) => {

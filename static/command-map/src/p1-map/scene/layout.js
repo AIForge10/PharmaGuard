@@ -114,6 +114,15 @@ export function focusDistanceFor(home) {
     : 0;
   return Math.max(FOCUS_DISTANCE, d * FOCUS_ZOOM);
 }
+// Zooming out from a focused hospital past this distance (halfway to the overview's) returns to the overview: the
+// orbit centre stays on the hospital otherwise, so zooming out alone never brings the network back into frame.
+export function zoomOutDistanceFor(home) {
+  const near = focusDistanceFor(home);
+  const far = Array.isArray(home?.position) && Array.isArray(home?.target)
+    ? Math.hypot(...home.position.map((p, i) => p - home.target[i]))
+    : 0;
+  return Math.max(near * 1.3, (near + far) / 2);
+}
 export const FOCUS_MIN_ELEVATION = 0.55; // radians above the ground (~32°)
 export function focusViewFor(hospital, { position, controlsTarget } = {}, distance = FOCUS_DISTANCE) {
   const target = [hospital[0], 0, hospital[2]];
