@@ -7,7 +7,7 @@ import { approvePlan } from '../../src/p2-rovo/approval/approve-plan.js';
 import { makeApproverCheck } from '../../src/p2-rovo/approval/approver-check.js';
 import { findTransfer } from '../../src/index.js';
 import { makeRecordApprovedPlan } from '../../src/p4-records/record-approved-plan.js';
-import { findEarlierPlans, planOfTask } from '../../src/p4-records/jira/earlier-plans.js';
+import { findEarlierPlan, findEarlierPlans, pickResolution, planOfTask } from '../../src/p4-records/jira/earlier-plans.js';
 import { runSeed } from '../../src/p4-records/seed/seed-network.js';
 import { DEMO_DRUG } from '../../src/p2-rovo/spike/demo-network.js';
 import { fakeSite, memoryKv } from '../p4-records/fake-site.mjs';
@@ -67,10 +67,11 @@ test('approving a new plan supersedes the earlier one: its tasks are closed firs
   assert.deepEqual(r.records.superseded, { planIds: [OLD], closed: ['PGS-2', 'PGS-3'], notClosed: [] });
   assert.match(r.answer, new RegExp(`Superseded ${OLD}: closed its transfer tasks PGS-2, PGS-3\\.`));
 
-  // Old tasks: a comment saying why, then closed as Won't Do (preferred over a plain Done).
+  // Old tasks: a comment saying why, then closed as Won't Do (preferred over a plain Done) with its resolution.
   for (const key of ['PGS-2', 'PGS-3']) {
     assert.equal(issue(key).status, 'done');
     assert.equal(issue(key).transitionedTo, "Won't Do");
+    assert.equal(issue(key).resolution, "Won't Do");
     const comment = site.comments.find((c) => c.key === key);
     assert.match(JSON.stringify(comment.body), new RegExp(`Superseded by plan ${planId}`));
     assert.match(JSON.stringify(comment.body), /Do not move stock for this task/);
@@ -173,6 +174,7 @@ test('a task an automation rule reopens right after closing is closed again, and
   for (const key of ['PGS-2', 'PGS-3']) {
     assert.equal(issue(key).reopenedTimes, 1, 'the rule reopened it once');
     assert.equal(issue(key).status, 'done', 'closed again, and it stayed closed');
+    assert.equal(issue(key).resolution, "Won't Do", 'closing again sets the resolution too');
     assert.equal(site.comments.filter((c) => c.key === key).length, 1, 'closed again without a second comment');
   }
   const incidentComment = site.comments.filter((c) => c.key === 'PGS-1').at(-1);
@@ -188,6 +190,7 @@ test("a task that keeps being reopened is never reported closed, and the message
   assert.match(r.records.superseded.notClosed[0].error, /reopened right after closing/);
   assert.match(r.answer, /Could not close PGS-2, PGS-3 .*close them by hand so no stock moves under the old plan/);
   assert.equal(issue('PGS-2').status, 'indeterminate');
+  assert.equal(issue('PGS-2').resolution, undefined, 'a reopened task has no resolution');
   const incidentComment = site.comments.filter((c) => c.key === 'PGS-1').at(-1);
   assert.doesNotMatch(JSON.stringify(incidentComment.body), /closed PGS-2/, 'the incident comment never claims a reopened task is closed');
 });
@@ -254,4 +257,156 @@ test('superseding also works when the project hides labels', async () => {
   assert.equal(r.approved, true, r.error);
   assert.deepEqual(r.records.superseded.planIds, [OLD]);
   assert.equal(issue('PGS-2').status, 'done');
+});
+
+// ---- Closing sets a resolution (the PGS automation rule left done tasks without one) ----
+
+test('closing asks for the transition resolution metadata and records the resolution', async () => {
+  const { site, approve, issue } = await siteWithOldPlan();
+  const r = await approve();
+  assert.equal(r.approved, true, r.error);
+  for (const key of ['PGS-2', 'PGS-3']) {
+    assert.equal(issue(key).status, 'done');
+    assert.equal(issue(key).transitionedTo, "Won't Do");
+    assert.equal(issue(key).resolution, "Won't Do");
+  }
+  assert.ok(site.calls.includes('jira GET /rest/api/3/issue/PGS-2/transitions?expand=transitions.fields'));
+});
+
+test('pickResolution chooses the default, matching, cancelled, first allowed, or fallback resolution', () => {
+  const allowed = (...names) => names.map((name, i) => ({ id: String(10000 + i), name }));
+  // Jira's default value wins, matched to the allowed list by id.
+  assert.deepEqual(
+    pickResolution({
+      name: "Won't Do",
+      to: { name: "Won't Do" },
+      fields: { resolution: { defaultValue: { id: '10000' }, allowedValues: allowed('Done', "Won't Do") } },
+    }),
+    { name: 'Done' }
+  );
+  // Exact match: the transition name is preferred over the destination status.
+  assert.deepEqual(
+    pickResolution({ name: "Won't Do", to: { name: 'Done' }, fields: { resolution: { allowedValues: allowed('Done', "Won't Do") } } }),
+    { name: "Won't Do" }
+  );
+  // Exact match ignores case, spaces, punctuation and curly apostrophes.
+  assert.deepEqual(
+    pickResolution({ name: 'Won’t  do.', to: { name: 'Done' }, fields: { resolution: { allowedValues: allowed("Won't Do", 'Done') } } }),
+    { name: "Won't Do" }
+  );
+  // Loose match: an allowed value named inside the transition name.
+  assert.deepEqual(
+    pickResolution({ name: "Resolved as Won't Do", to: { name: 'Closed' }, fields: { resolution: { allowedValues: allowed('Done', "Won't Do") } } }),
+    { name: "Won't Do" }
+  );
+  // No name match: a cancelled-style resolution is still preferred over a plain Done.
+  assert.deepEqual(
+    pickResolution({ name: 'Finish', to: { name: 'Closed' }, fields: { resolution: { allowedValues: allowed('Done', 'Declined') } } }),
+    { name: 'Declined' }
+  );
+  // Otherwise the first allowed value.
+  assert.deepEqual(
+    pickResolution({ name: 'Finish', to: { name: 'Closed' }, fields: { resolution: { allowedValues: allowed('Resolved', 'Duplicate') } } }),
+    { name: 'Resolved' }
+  );
+  // No metadata: fall back to the destination status, then the transition name.
+  assert.deepEqual(pickResolution({ name: 'Won’t Do', to: { name: 'Done' } }), { name: 'Done' });
+  assert.deepEqual(pickResolution({ name: "Won't Do" }), { name: "Won't Do" });
+  assert.equal(pickResolution({}), null);
+});
+
+test('closing works with a Done-only workflow, a default resolution, and no resolution metadata', async () => {
+  const allowed = (...names) => names.map((name, i) => ({ id: String(10000 + i), name }));
+  const doneOnly = (extra = {}) => [{ id: '31', name: 'Done', to: { name: 'Done', statusCategory: { key: 'done' } }, ...extra }];
+
+  // Default resolution on the transition is sent and recorded.
+  const withDefault = await siteWithOldPlan({
+    transitions: doneOnly({ fields: { resolution: { required: true, allowedValues: allowed('Done', 'Duplicate'), defaultValue: { name: 'Duplicate' } } } }),
+  });
+  assert.equal((await withDefault.approve()).approved, true);
+  assert.equal(withDefault.issue('PGS-2').transitionedTo, 'Done');
+  assert.equal(withDefault.issue('PGS-2').resolution, 'Duplicate');
+
+  // Metadata with only allowed values picks the name matching the done status.
+  const namedDone = await siteWithOldPlan({
+    transitions: doneOnly({ fields: { resolution: { required: true, allowedValues: allowed('Done', 'Duplicate') } } }),
+  });
+  assert.equal((await namedDone.approve()).approved, true);
+  assert.equal(namedDone.issue('PGS-2').resolution, 'Done');
+
+  // No metadata at all (older Jira response) still sends the done status name as resolution.
+  const noMeta = await siteWithOldPlan({ transitions: doneOnly() });
+  assert.equal((await noMeta.approve()).approved, true);
+  assert.equal(noMeta.issue('PGS-2').resolution, 'Done');
+});
+
+test('the fake Jira enforces resolution metadata and clears the resolution on reopen', async () => {
+  const { site, client } = fakeSite();
+  site.issues.push({ id: '9', key: 'PGS-9', fields: {}, status: 'new' });
+  const post = (body) => client.jira('/rest/api/3/issue/PGS-9/transitions', { method: 'POST', body });
+  const missing = await post({ transition: { id: '41' } });
+  assert.equal(missing.status, 400);
+  assert.match(missing.data.errors.resolution, /required/i);
+  const invalid = await post({ transition: { id: '41' }, fields: { resolution: { name: 'Not real' } } });
+  assert.equal(invalid.status, 400);
+  assert.match(invalid.data.errors.resolution, /not valid/i);
+  assert.equal((await post({ transition: { id: '41' }, fields: { resolution: { name: "Won't Do" } } })).status, 204);
+  const issue = site.issues.find((i) => i.key === 'PGS-9');
+  assert.equal(issue.resolution, "Won't Do");
+  site.reopenEveryClose = true;
+  assert.equal((await post({ transition: { id: '41' }, fields: { resolution: { name: "Won't Do" } } })).status, 204);
+  assert.equal(issue.resolution, undefined, 'a reopen clears the resolution');
+  assert.equal(issue.status, 'indeterminate');
+});
+
+// ---- Earlier-plan warning shown before approval (the map's Approval section and Rovo) ----
+
+test('findEarlierPlan reports replaces for open earlier tasks, blocked for partial or same-plan tasks, and null otherwise', async () => {
+  const empty = fakeSite();
+  assert.equal(await findEarlierPlan({ client: empty.client, kv: memoryKv(), drugId: DEMO_DRUG.id, planId: 'TP-00000000' }), null, 'unseeded');
+
+  const noIncident = fakeSite();
+  const noIncidentKv = memoryKv();
+  await runSeed({ client: noIncident.client, kv: noIncidentKv, accountId: 'acc-lead' });
+  assert.equal(
+    await findEarlierPlan({ client: noIncident.client, kv: noIncidentKv, drugId: DEMO_DRUG.id, planId: 'TP-00000000' }),
+    null,
+    'no shortage incident yet'
+  );
+
+  const { site, client, kv, planId, issue } = await siteWithOldPlan();
+  const replacing = await findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId });
+  assert.deepEqual(replacing, {
+    action: 'replaces',
+    planIds: [OLD],
+    openTasks: ['PGS-2', 'PGS-3'],
+    doneTasks: [],
+    message: `Approving this plan replaces earlier plan ${OLD} on PGS-1: its open transfer tasks PGS-2, PGS-3 will be closed first so stock moves only once.`,
+  });
+
+  issue('PGS-2').status = 'done';
+  const partial = await findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId });
+  assert.equal(partial.action, 'blocked');
+  assert.deepEqual(partial.planIds, [OLD]);
+  assert.deepEqual(partial.openTasks, ['PGS-3']);
+  assert.deepEqual(partial.doneTasks, ['PGS-2']);
+  assert.match(partial.message, /^TP-6a6acb7d on PGS-1 is partly carried out: PGS-2 is done but PGS-3 is still open\./);
+
+  const sameOpen = await findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId: OLD });
+  assert.equal(sameOpen.action, 'blocked');
+  assert.deepEqual(sameOpen.planIds, [OLD]);
+  assert.deepEqual(sameOpen.openTasks, ['PGS-3']);
+  assert.deepEqual(sameOpen.doneTasks, ['PGS-2']);
+  assert.match(sameOpen.message, /TP-6a6acb7d is already approved on PGS-1: its transfer tasks PGS-3 are open\. Nothing new was approved\./);
+
+  issue('PGS-3').status = 'done';
+  const sameDone = await findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId: OLD });
+  assert.equal(sameDone.action, 'blocked');
+  assert.deepEqual(sameDone.openTasks, []);
+  assert.deepEqual(sameDone.doneTasks, ['PGS-2', 'PGS-3']);
+  assert.match(sameDone.message, /already approved and carried out on PGS-1: its transfer tasks PGS-2, PGS-3 are all done/);
+  assert.equal(await findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId }), null, 'a finished earlier plan is not reported');
+
+  site.issueGetStatus = 500;
+  await assert.rejects(findEarlierPlan({ client, kv, drugId: DEMO_DRUG.id, planId }), /Read shortage incident PGS-1 failed/);
 });

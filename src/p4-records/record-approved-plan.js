@@ -11,8 +11,8 @@
 //      Confluence incident brief, and a "superseded" banner on the earlier plan's brief
 // Rovo actions should finish in about 10 s, so steps that don't depend on each other run together (issue #64). Each
 // step's time goes to the log as one "[pharmaguard-records]" line.
-// Returns { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null,
-//           superseded: { planIds, closed, notClosed } | null, message }.
+// Returns { status: 'written', incident: { key, url }, tasks: [{ key, url, from, to, fromName, toName }],
+//           brief: { id, url } | null, superseded: { planIds, closed, notClosed } | null, message }.
 // brief is null when PharmaGuard can't reach Confluence on the site.
 import { P4_KEYS } from '../shared/storage-keys.js';
 import { ensureShortageIncident } from './jsm/shortage-incident.js';
@@ -140,11 +140,22 @@ export function makeRecordApprovedPlan({ client, kv, now = Date.now, log = conso
 
     const unlinked = progress.tasks.filter((t) => !t.linked).map((t) => t.key);
     const taskKeys = progress.tasks.map((t) => t.key).join(', ');
+    // Tasks saved before names were recorded fall back to the matching approved leg, so the map shows names
+    // straight after Approve instead of hospital IDs until its next reload.
+    const legName = (task, side) => task[`${side}Name`] ?? approval.legs?.find((l) => l[side] === task[side])?.[`${side}Name`];
+    const tasks = progress.tasks.map((task) => ({
+      key: task.key,
+      url: task.url,
+      from: task.from,
+      to: task.to,
+      fromName: legName(task, 'from'),
+      toName: legName(task, 'to'),
+    }));
     const sup = progress.superseded ?? null;
     return {
       status: 'written',
       incident: { key: incident.key, url: incident.url },
-      tasks: progress.tasks.map(({ key: k, url, from, to }) => ({ key: k, url, from, to })),
+      tasks,
       brief: progress.brief ? { id: progress.brief.id, url: progress.brief.url } : null,
       superseded: sup,
       message:
