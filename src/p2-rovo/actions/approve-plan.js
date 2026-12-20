@@ -1,6 +1,7 @@
 // Owner: P2 · Rovo agents
 // Rovo action `approve-plan` (actionVerb CREATE: Rovo asks the user to confirm before it runs) and the same approval
 // for the map's Approve button. The approving user always comes from Forge's context, never from the inputs.
+import { repairBrief } from '../approval/repair-brief.js';
 import { approvePlan } from '../approval/approve-plan.js';
 import { makeApproverCheck } from '../approval/approver-check.js';
 import { userTimeZone } from '../approval/local-time.js';
@@ -24,5 +25,10 @@ export async function approvePlanAction(payload = {}, context) {
 
 // P1: in the map's resolver, `resolver.define('approvePlan', approvePlanForResolver)`; call it with { planId }.
 export async function approvePlanForResolver({ payload, context }) {
+  if (payload?.repairBrief === true) {
+    return repairBrief({
+      client: forgeClient({ allowUser: true }), kv: kvsStore, accountId: accountIdOf(context), planId: payload.planId,
+    });
+  }
   return approve({ planId: payload?.planId, context, channel: 'map' });
 }

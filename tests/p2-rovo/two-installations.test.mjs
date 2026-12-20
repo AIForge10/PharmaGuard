@@ -243,3 +243,22 @@ test('a written local approval cannot hide a replacement in the other installati
     assert.equal(result.approval.supersededBy, OLD);
   }
 });
+
+test('brief repair requires the original approval and writes no Jira records', async () => {
+  const { repairBrief } = await import('../../src/p2-rovo/approval/repair-brief.js');
+  const { site, client, jira, confluence } = await siteWithTwoInstallations();
+  const { planId } = await jira.ask();
+  site.confluenceStatus = 403;
+  const first = await jira.approve(planId);
+  assert.equal(first.records.brief, null);
+  site.confluenceStatus = null;
+  const counts = () => [site.issues.length, site.links.length, site.comments.length];
+  const before = counts();
+  const repair = (install) => repairBrief({ client, kv: install.store, accountId: 'acc-pharmacist', planId });
+  assert.equal((await repair(confluence)).approved, false);
+  const result = await repair(jira);
+  assert.ok(result.records?.brief?.url, result.error);
+  assert.equal((await repair(jira)).records.brief.url, result.records.brief.url);
+  assert.deepEqual(counts(), before);
+  assert.equal((await jira.ask()).approval.records.brief.id, result.records.brief.id);
+});
