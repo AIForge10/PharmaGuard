@@ -57,6 +57,7 @@ test('once approved, find-transfer says so with when, channel and the Jira recor
     ...lookIn(store), timeZoneOf: async (id) => id === 'reader' ? 'America/New_York' : null,
   });
   assert.match(local.answer, /19 Dec 2026, 04:30 GMT-5/);
+  assert.equal(local.approval.approvedAtLocal, '19 Dec 2026, 04:30 GMT-5');
   assert.equal(local.approval.approvedAt, NOW());
   assert.equal(r.approval.channel, 'map');
   assert.equal(r.approval.records.status, 'written');

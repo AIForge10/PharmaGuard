@@ -83,7 +83,7 @@ async function jiraEarlierPlan(earlierFromJira, args) {
 function approvedSentence(a) {
   // Approved from the other installation, the channel isn't known (Jira has the tasks, not how they were approved).
   const via = a.channel ? ` via ${CHANNEL[a.channel] ?? a.channel}` : '';
-  const parts = [a.approvedAt ? formatLocalTime(a.approvedAt, a.timeZone) : '', via.trim()].filter(Boolean).join(' ');
+  const parts = [a.approvedAtLocal, via.trim()].filter(Boolean).join(' ');
   const when = parts ? ` (${parts})` : '';
   const r = a.records;
   if (r.status === 'written') {
@@ -179,6 +179,7 @@ export async function findTransfer(
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
   const reader = context?.accountId ?? context?.principal?.accountId;
   if (shown?.approvedAt && reader) shown.timeZone = (await timeZoneOf(reader)) ?? shown.timeZone;
+  if (shown?.approvedAt) shown.approvedAtLocal = formatLocalTime(shown.approvedAt, shown.timeZone);
   const status = shown?.status ?? 'proposed';
   // An approved or superseded plan is not waiting for approval, so no earlier-plan warning applies.
   let earlierPlan = status === 'proposed' ? earlierFromJiraResult : null;
