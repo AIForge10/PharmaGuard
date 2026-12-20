@@ -116,6 +116,7 @@ describe('context and outline', () => {
 describe('ringCaption', () => {
   it('shows hours left only under 3 days, and "Out of stock" at zero', () => {
     expect(ringCaption({ daysOfSupply: 1.5 })).toBe('36 h left');
+    expect(ringCaption({ daysOfSupply: 1.4, stockUnits: 100, dailyUseUnits: 70 })).toBe('34 h left');
     expect(ringCaption({ daysOfSupply: 0.02 })).toBe('1 h left');
     expect(ringCaption({ daysOfSupply: 0, stockedOut: true })).toBe('Out of stock');
     expect(ringCaption({ daysOfSupply: 3 })).toBe(null);

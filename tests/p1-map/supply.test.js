@@ -256,4 +256,8 @@ describe('stockOutDay', () => {
     expect(stockOutDay({ hospitalId: 'Z', stockUnits: 7, dailyUseUnits: 1 })).toBe(7);
     expect(stockOutDay({ hospitalId: 'Z', stockUnits: 7.5, dailyUseUnits: 1 })).toBeNull();
   });
+  it('keeps the unrounded stock-out day so hours match stock ÷ daily use', () => {
+    expect(stockOutDay({ hospitalId: 'TX2', stockUnits: 100, dailyUseUnits: 70 })).toBeCloseTo(100 / 70);
+    expect(Math.round(stockOutDay({ hospitalId: 'TX2', stockUnits: 100, dailyUseUnits: 70 }) * 24)).toBe(34);
+  });
 });

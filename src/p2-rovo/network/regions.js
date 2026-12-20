@@ -8,6 +8,16 @@ export const DEFAULT_REGION = 'AZ';
 
 const hospitalsOf = (network) => (network.hospitals ?? []).filter((h) => (h.type ?? 'hospital') === 'hospital');
 
+// Arizona's seed has no city field; the map places each hospital in a real city (P1 arizona.js). Other regions
+// already store `city` on the hospital. Judges ask by city ("Phoenix to Dallas"), so those names must resolve.
+const AZ_CITY = Object.freeze({
+  H1: 'Phoenix',
+  H2: 'Casa Grande',
+  H3: 'Prescott',
+  H4: 'Flagstaff',
+  H5: 'Apache Junction',
+});
+
 export const REGIONS = Object.freeze([
   { id: 'AZ', state: 'Arizona', networkName: SEED_NETWORK.networkName, hospitalIds: hospitalsOf(SEED_NETWORK).map((h) => h.id) },
   ...SEED_REGIONS.regions.map((r) => ({
@@ -20,7 +30,7 @@ export const REGIONS = Object.freeze([
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
-/** Region ID for "TX", "texas" or a hospital ID/name in it; DEFAULT_REGION when empty; null when nothing matches. */
+/** Region ID for "TX", "texas", a hospital ID/name, or a city; DEFAULT_REGION when empty; null when nothing matches. */
 export function resolveRegion(query) {
   const q = norm(query);
   if (!q) return DEFAULT_REGION;
@@ -29,9 +39,13 @@ export function resolveRegion(query) {
   return regionOfHospitalRef(query);
 }
 
-/** The region of a hospital given by ID ("TX1") or full name ("Trinity General"), or null. */
+/** The region of a hospital given by ID ("TX1"), full name ("Trinity General") or city ("Dallas"), or null. */
 export function regionOfHospitalRef(query) {
-  return regionOfHospital(String(query ?? '').trim().toUpperCase()) ?? regionOfHospitalName(norm(query));
+  return (
+    regionOfHospital(String(query ?? '').trim().toUpperCase()) ??
+    regionOfHospitalName(norm(query)) ??
+    regionOfHospitalCity(norm(query))
+  );
 }
 
 export function regionOfHospital(hospitalId) {
@@ -41,6 +55,27 @@ export function regionOfHospital(hospitalId) {
 function regionOfHospitalName(q) {
   const all = [{ id: 'AZ', network: SEED_NETWORK }, ...SEED_REGIONS.regions];
   return all.find((r) => hospitalsOf(r.network).some((h) => norm(h.name) === q))?.id ?? null;
+}
+
+function cityOf(hospital) {
+  return hospital.city ?? AZ_CITY[hospital.id] ?? null;
+}
+
+function regionOfHospitalCity(q) {
+  if (!q) return null;
+  const all = [{ id: 'AZ', network: SEED_NETWORK }, ...SEED_REGIONS.regions];
+  return all.find((r) => hospitalsOf(r.network).some((h) => norm(cityOf(h)) === q))?.id ?? null;
+}
+
+/** City of a hospital ID ("H1" → "Phoenix"), or null. */
+export function cityOfHospital(hospitalId) {
+  const id = String(hospitalId ?? '').trim().toUpperCase();
+  if (AZ_CITY[id]) return AZ_CITY[id];
+  for (const r of SEED_REGIONS.regions) {
+    const h = hospitalsOf(r.network).find((x) => x.id === id);
+    if (h?.city) return h.city;
+  }
+  return null;
 }
 
 /** Every hospital ID in the region of a plan's legs, or null when the legs name no known region (no scoping). */

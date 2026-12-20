@@ -8,7 +8,7 @@ import { SYNTHETIC_NOTICE } from '../safety.js';
 
 export async function daysOfSupply(payload = {}, context, { loadNet = loadNetwork } = {}) {
   const query = payload.hospital;
-  // A hospital name or ID also picks its region, so "Trinity General" works without saying Texas.
+  // A hospital name, ID or city also picks its region, so "Trinity General" or "Dallas" works without saying Texas.
   const region = resolveRegion(payload.region || (query ? resolveRegion(query) : null));
   if (!region) return unknownRegion(payload.region);
   const net = await loadNet({ region });

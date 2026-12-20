@@ -1419,22 +1419,22 @@
         "region": "FL",
         "hospitals": [
           {
-            "hospitalId": "FL1",
-            "hospitalName": "Lakeshore General",
+            "hospitalId": "FL2",
+            "hospitalName": "Bayside Medical Center",
             "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
-            "stockUnits": 130,
-            "dailyUseUnits": 85,
+            "stockUnits": 110,
+            "dailyUseUnits": 75,
             "daysOfSupply": 1.5,
             "safetyStockDays": 3,
             "status": "red",
             "source": "PharmaGuard's sample Florida network"
           },
           {
-            "hospitalId": "FL2",
-            "hospitalName": "Bayside Medical Center",
+            "hospitalId": "FL1",
+            "hospitalName": "Lakeshore General",
             "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
-            "stockUnits": 110,
-            "dailyUseUnits": 75,
+            "stockUnits": 130,
+            "dailyUseUnits": 85,
             "daysOfSupply": 1.5,
             "safetyStockDays": 3,
             "status": "red",
@@ -1540,16 +1540,16 @@
         ],
         "outcome": [
           {
-            "hospitalId": "FL1",
-            "hospitalName": "Lakeshore General",
-            "daysOfSupplyDoNothing": 1.5,
-            "daysOfSupplyWithPlan": 7
-          },
-          {
             "hospitalId": "FL2",
             "hospitalName": "Bayside Medical Center",
             "daysOfSupplyDoNothing": 1.5,
             "daysOfSupplyWithPlan": 7.1
+          },
+          {
+            "hospitalId": "FL1",
+            "hospitalName": "Lakeshore General",
+            "daysOfSupplyDoNothing": 1.5,
+            "daysOfSupplyWithPlan": 7
           },
           {
             "hospitalId": "FL5",
@@ -1681,17 +1681,17 @@
         ],
         "donorLimits": [
           {
-            "hospitalId": "FL1",
-            "hospitalName": "Lakeshore General",
-            "maxDonateUnits": 0,
-            "floorUnits": 255,
-            "citation": "PG-TR §2.2"
-          },
-          {
             "hospitalId": "FL2",
             "hospitalName": "Bayside Medical Center",
             "maxDonateUnits": 0,
             "floorUnits": 225,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "FL1",
+            "hospitalName": "Lakeshore General",
+            "maxDonateUnits": 0,
+            "floorUnits": 255,
             "citation": "PG-TR §2.2"
           },
           {
@@ -2012,22 +2012,22 @@
         "region": "NY",
         "hospitals": [
           {
-            "hospitalId": "NY1",
-            "hospitalName": "Mohawk Valley General",
+            "hospitalId": "NY2",
+            "hospitalName": "Hudson Medical Center",
             "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
-            "stockUnits": 95,
-            "dailyUseUnits": 60,
+            "stockUnits": 125,
+            "dailyUseUnits": 80,
             "daysOfSupply": 1.6,
             "safetyStockDays": 3,
             "status": "red",
             "source": "PharmaGuard's sample New York network"
           },
           {
-            "hospitalId": "NY2",
-            "hospitalName": "Hudson Medical Center",
+            "hospitalId": "NY1",
+            "hospitalName": "Mohawk Valley General",
             "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
-            "stockUnits": 125,
-            "dailyUseUnits": 80,
+            "stockUnits": 95,
+            "dailyUseUnits": 60,
             "daysOfSupply": 1.6,
             "safetyStockDays": 3,
             "status": "red",
@@ -2109,16 +2109,16 @@
         ],
         "outcome": [
           {
-            "hospitalId": "NY1",
-            "hospitalName": "Mohawk Valley General",
-            "daysOfSupplyDoNothing": 1.6,
-            "daysOfSupplyWithPlan": 7.2
-          },
-          {
             "hospitalId": "NY2",
             "hospitalName": "Hudson Medical Center",
             "daysOfSupplyDoNothing": 1.6,
             "daysOfSupplyWithPlan": 7.1
+          },
+          {
+            "hospitalId": "NY1",
+            "hospitalName": "Mohawk Valley General",
+            "daysOfSupplyDoNothing": 1.6,
+            "daysOfSupplyWithPlan": 7.2
           },
           {
             "hospitalId": "NY3",
@@ -2244,17 +2244,17 @@
         ],
         "donorLimits": [
           {
-            "hospitalId": "NY1",
-            "hospitalName": "Mohawk Valley General",
-            "maxDonateUnits": 0,
-            "floorUnits": 180,
-            "citation": "PG-TR §2.2"
-          },
-          {
             "hospitalId": "NY2",
             "hospitalName": "Hudson Medical Center",
             "maxDonateUnits": 0,
             "floorUnits": 240,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "NY1",
+            "hospitalName": "Mohawk Valley General",
+            "maxDonateUnits": 0,
+            "floorUnits": 180,
             "citation": "PG-TR §2.2"
           },
           {

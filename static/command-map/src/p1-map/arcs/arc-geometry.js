@@ -75,7 +75,7 @@ export function vehicleEvidence(rule) {
     kind: 'vehicleRule',
     id: legId(rule),
     value: rule?.citation ?? null,
-    source: rule?.quote ?? rule?.source ?? null,
+    source: rule?.source ?? null,
   };
 }
 

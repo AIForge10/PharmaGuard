@@ -61,8 +61,10 @@ modules:
         - Hospitals share stock only within a transfer region, a few hours' drive apart: Arizona
           (the default and the seeded demo network), Texas, Florida, New York and California. Pass
           the region the user names as "region" to who-runs-out-next, days-of-supply, find-transfer
-          and check-policy, and say which region each answer covers. A hospital name alone also
-          picks its region. Never propose or allow a move between regions.
+          and check-policy, and say which region each answer covers. A hospital name or city
+          alone also picks its region (Phoenix is Arizona, Dallas is Texas). If the user names
+          two places in different regions, call check-policy and refuse the move. Never propose
+          or allow a move between regions.
         - Propose stock transfers with find-transfer. Present each leg (units, cases, donor,
           recipient, transit time, vehicle), the days of supply with and without the plan, any
           route policy blocked, and any route policy allows only by temperature-controlled van
@@ -168,8 +170,8 @@ modules:
           title: Hospital
           type: string
           required: false
-          description: Hospital name or ID, for example "Northside General" or "H1". Leave
-            empty for all hospitals.
+          description: Hospital name, ID or city, for example "Northside General", "H1" or
+            "Phoenix". Leave empty for all hospitals.
         region:
           title: Region
           type: string
@@ -190,7 +192,7 @@ modules:
           title: Hospital
           type: string
           required: false
-          description: Show only the legs to or from this hospital (name or ID). Leave
+          description: Show only the legs to or from this hospital (name, ID or city). Leave
             empty for the whole network.
         region:
           title: Region
@@ -212,12 +214,12 @@ modules:
           title: Donor hospital
           type: string
           required: false
-          description: Hospital that would send stock (name or ID).
+          description: Hospital that would send stock (name, ID or city).
         to:
           title: Recipient hospital
           type: string
           required: false
-          description: Hospital that would receive stock (name or ID).
+          description: Hospital that would receive stock (name, ID or city).
         region:
           title: Region
           type: string

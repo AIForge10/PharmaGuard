@@ -20,7 +20,7 @@ const brief = ({ ruleId, citation, quote, reason, vehicle, vehicleLabel: label, 
 });
 
 export async function checkPolicy(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork } = {}) {
-  // A named hospital picks its region when no region is given ("Can Pecan Creek send to Trinity General?").
+  // A named hospital or city picks its region when no region is given ("Can Pecan Creek send to Trinity General?").
   const region = resolveRegion(payload.region || resolveRegion(payload.from || payload.to || ''));
   if (!region) return unknownRegion(payload.region);
   const net = await loadNet({ region });
@@ -73,7 +73,7 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
     const [a, b] = [regionInfo(fromRegion), regionInfo(toRegion)];
     return {
       allowed: false,
-      answer: `${from} (${a.state}) → ${to} (${b.state}) is not a transfer route: PharmaGuard moves stock only between hospitals in the same region, a few hours' drive apart, so the cold-chain limits (PG-CC §3.2) can be met.`,
+      answer: `${from} (${a.state}) → ${to} (${b.state}) is not a transfer route: PharmaGuard moves stock only between hospitals in the same region, a few hours' drive apart.`,
       notice: SYNTHETIC_NOTICE,
     };
   }

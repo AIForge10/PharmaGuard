@@ -37,8 +37,9 @@ export function hospitalRows(state) {
       fill: ringFill(h.daysOfSupply, safety),
       runsOut: outs.get(h.hospitalId)?.doNothing ?? null,
       runsOutWithPlan: outs.get(h.hospitalId)?.withPlan ?? null,
+      rawDays: daily.get(h.hospitalId) > 0 ? h.stockUnits / daily.get(h.hospitalId) : h.daysOfSupply,
     }))
-    .sort((a, b) => a.days - b.days);
+    .sort((a, b) => a.rawDays - b.rawDays || a.days - b.days);
 }
 
 export default function HospitalList({ store = useMapStore }) {

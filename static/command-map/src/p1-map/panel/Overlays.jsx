@@ -57,7 +57,7 @@ export default function Overlays({ state }) {
         <header className="pg-banner-head">
           <span className="pg-banner-tag">
             <i className="pg-banner-pulse" aria-hidden="true" />
-            Shortage
+            Simulated shortage
           </span>
           <strong className="pg-banner-drug">{f.drug}</strong>
           {!collapsed && f.drugName && f.drugName !== f.drug && <span className="pg-banner-drugname">{f.drugName}</span>}
@@ -111,7 +111,7 @@ export default function Overlays({ state }) {
             {f.resupply.text}.
           </p>
         )}
-        <p className="pg-banner-source">{f.source ? `${f.source}, synthetic` : 'Synthetic'} network, {regionName(state.region)} region</p>
+        <p className="pg-banner-source">Simulated scenario, {f.source ? `${f.source}, synthetic` : 'synthetic'} network, {regionName(state.region)} region</p>
         </>
         )}
       </section>
