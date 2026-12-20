@@ -159,18 +159,27 @@ export async function findTransfer(
   // The whole plan against doing nothing, over the do-nothing timeline (the Verifier's re-check of the solver).
   const timeline = compareToDoNothing({ hospitals: input.hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   const saved = planId ? await savedApproval(getApproval, planId) : { record: null };
-  const needApprovalFromJira = Boolean(planId && !saved.record && !saved.unknown);
+  const verifyWritten = saved.record?.status === 'approved' && saved.record.records?.status === 'written';
+  const needApprovalFromJira = Boolean(planId && (!saved.record || verifyWritten) && !saved.unknown);
   const savedStatus = saved.record?.status;
   const skipEarlier = savedStatus === 'approved' || savedStatus === 'superseded';
   const [fromJiraRecord, earlierFromJiraResult] = await Promise.all([
     needApprovalFromJira ? jiraApproval(fromJira, { planId, drugId: input.drug.id, legs: plan.legs }) : null,
     planId && !skipEarlier ? jiraEarlierPlan(earlierFromJira, { planId, drugId: input.drug.id }) : null,
   ]);
-  if (needApprovalFromJira) saved.record = fromJiraRecord;
+  // Preserve the local approver metadata and brief unless Jira contradicts it.
+  if (!saved.record || fromJiraRecord?.status === 'superseded') saved.record = fromJiraRecord;
   const shown = saved.record?.status === 'approved' || saved.record?.status === 'superseded' ? publicApproval(saved.record) : null;
   const status = shown?.status ?? 'proposed';
   // An approved or superseded plan is not waiting for approval, so no earlier-plan warning applies.
-  const earlierPlan = status === 'proposed' ? earlierFromJiraResult : null;
+  let earlierPlan = status === 'proposed' ? earlierFromJiraResult : null;
+  if (earlierPlan?.action === 'replaces' && policies.warnings?.length) {
+    earlierPlan = {
+      ...earlierPlan,
+      action: 'blocked',
+      message: `An approved plan is in progress (${earlierPlan.planIds.join(', ') || earlierPlan.openTasks.join(', ')}). Resolve the policy warning before replacing it. ${policies.warnings.join(' ')}`,
+    };
+  }
 
   const summary = legs.map((l) => `${l.units} units (${l.cases} cases) ${l.fromName} → ${l.toName}, ${l.transitHours} h by ${vehicleLabel(l.vehicle)}`);
   const scope = focus ? ' (whole-network plan; showing ' + focus.name + ')' : '';
@@ -192,7 +201,7 @@ export async function findTransfer(
       : 'No hospital is below safety stock, so no transfer is needed.';
 
   return {
-    answer,
+    answer: [answer, ...(policies.warnings ?? []).filter((warning) => !answer.includes(warning))].join(' '),
     status, // 'proposed' | 'approved' | 'superseded'
     planId,
     approval: shown, // when, channel and records of the saved approval; null while the plan is only proposed

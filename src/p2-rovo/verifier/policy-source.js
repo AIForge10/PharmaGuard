@@ -91,11 +91,19 @@ export async function loadPolicies({ fetchPage = confluencePageFetcher(), timeou
           const why = `Confluence page "${found.title}" ${issues.join('; ')}, so PharmaGuard used the bundled sample ${fallback.policyId} instead. Fix the page to use it.`;
           return use(why, why);
         }
+        // The Dec 17 sample still passes schema validation. Respect its restriction,
+        // but make the difference visible even when every page was readable.
+        const legacyCourier = parsed.policyId === 'PG-CC' && parsed.rules.some(
+          (rule) => rule.ruleId === 'CC-3.2' && /^block the route/i.test(rule.effect)
+        );
         const where = found.url ? ` ${found.url}` : '';
         const space = found.spaceKey ? ` in space ${found.spaceKey}` : '';
         return {
           page: { ...parsed, source: `Confluence page "${found.title}"${space} (version ${found.version ?? '?'})${where}` },
           from: 'confluence',
+          warning: legacyCourier
+            ? 'PG-CC §3.2 blocks the route, unlike the current van-only sample. Review the site policy. For an outdated demo, run Update sample policy pages.'
+            : undefined,
         };
       } catch (err) {
         return use(`Confluence not reachable (${err.message}); using the bundled sample page.`);

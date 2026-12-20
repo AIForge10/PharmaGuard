@@ -77,6 +77,7 @@ test('editing the Confluence page changes which routes need a van', async () => 
   // A Confluence page that still says "Block the route" blocks those routes instead.
   const blocking = fakeConfluence((md) => md.replace('transit > 2 h', 'transit > 1 h').replace('Use a temperature-controlled van instead', 'Block the route'));
   const old = await checkPolicy({}, undefined, { load: () => loadPolicies({ fetchPage: blocking }) });
+  assert.match(old.policySources.summary, /PG-CC §3.2 blocks the route.*Update sample policy pages/);
   assert.deepEqual(old.blockedMoves.map((m) => `${m.from}->${m.to}`).sort(), ['H3->H5', 'H4->H2', 'H5->H2', 'H5->H3']);
   assert.equal(plan.policySources.summary, 'All policies read from Confluence.');
 });
@@ -193,5 +194,26 @@ test("P4's seed converter produces pages the Verifier reads exactly like the ori
     const viaP4 = parsePolicyMarkdown(storageToMarkdown(p4ToStorage(markdown), titleOf(markdown)));
     assert.deepEqual(comparable(viaP4), comparable(parsePolicyMarkdown(markdown)), file);
     assert.deepEqual(policyPageIssues(viaP4, loadBundledPolicyPages().find((p) => p.policyId === viaP4.policyId)), [], file);
+  }
+});
+
+test('legacy courier policy cannot silently replace an active approval through the map or Rovo', async () => {
+  const fetchPage = fakeConfluence((md) => md.replace('Use a temperature-controlled van instead', 'Block the route'));
+  const load = () => loadPolicies({ fetchPage });
+  const planIds = ['TP-59b1babc'];
+  const plan = await findTransfer({}, undefined, {
+    load, getApproval: async () => null, fromJira: async () => null,
+    earlierFromJira: async () => ({ action: 'replaces', planIds, openTasks: ['PGS-11'] }),
+  });
+  assert.equal(plan.earlierPlan.action, 'blocked');
+  assert.match(plan.answer, /approved plan is in progress.*TP-59b1babc.*PG-CC/);
+  for (const channel of ['map', 'rovo']) {
+    const result = await approvePlan({
+      channel, load, planId: plan.planId, approverAccountId: 'acc-pharmacist',
+      store: { get: async () => null },
+      writers: { checkEarlierPlans: async () => ({ supersede: { planIds, tasks: [{ key: 'PGS-11' }] } }) },
+    });
+    assert.equal(result.approved, false);
+    assert.match(result.error, /Resolve the policy warning/);
   }
 });

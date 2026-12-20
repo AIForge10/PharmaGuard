@@ -228,3 +228,18 @@ test('approvalFromJira and isoFromJira', () => {
   assert.equal(a.records.tasks[1].fromName, undefined, 'a renamed task still links, without hospital names');
   assert.equal(a.records.incident.url, 'https://x.atlassian.net/browse/PGS-1');
 });
+
+test('a written local approval cannot hide a replacement in the other installation', async () => {
+  const { jira, confluence, client } = await siteWithTwoInstallations();
+  const { planId } = await jira.ask();
+  const current = await jira.approve(planId);
+  const record = makeRecordApprovedPlan({ client, kv: jira.kv, log: quiet, sleep: async () => {} });
+  const supersedes = (await findEarlierPlans({ client, kv: jira.kv, drugId: DEMO_DRUG.id, planId: OLD })).supersede;
+  assert.equal(supersedes.tasks.length, current.records.tasks.length);
+  await record({ ...OLD_APPROVAL, supersedes });
+  for (const install of [jira, confluence]) {
+    const result = await install.ask();
+    assert.equal(result.status, 'superseded');
+    assert.equal(result.approval.supersededBy, OLD);
+  }
+});
