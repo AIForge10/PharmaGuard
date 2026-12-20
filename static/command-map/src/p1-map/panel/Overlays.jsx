@@ -1,6 +1,6 @@
 // Owner: P1 · 3D map
 // HTML over the canvas: what is happening (shortage banner) and how to read the map (legend).
-// The shortage source is labelled "Demo scenario" until P3's FDA Scout supplies a real record.
+// The shortage source is named only when there is a real record; "synthetic" always stays on screen (safety rule).
 // The banner can be collapsed to one line (tag, drug, "2 of 5 below safety stock"); on a narrow screen it starts that way
 // so it doesn't cover the map.
 import React, { useState } from 'react';
@@ -29,7 +29,7 @@ export function bannerFacts(state) {
     plan: state.plan?.planId
       ? { id: state.plan.planId, transfers: legs.length, approved: state.plan.status === 'approved' }
       : null,
-    source: state.shortage?.source ?? 'Demo scenario',
+    source: state.shortage?.source ?? null,
     resupply: selectResupply(state),
   };
 }
@@ -110,7 +110,7 @@ export default function Overlays({ state }) {
             {f.resupply.text}.
           </p>
         )}
-        <p className="pg-banner-source">{f.source}, synthetic Arizona network</p>
+        <p className="pg-banner-source">{f.source ? `${f.source}, synthetic` : 'Synthetic'} network, Arizona region</p>
         </>
         )}
       </section>
@@ -120,7 +120,7 @@ export default function Overlays({ state }) {
         <li><i className="pg-dot pg-dot--green" /> 6+ days</li>
         <li><i className="pg-line pg-line--plan" /> proposed transfer</li>
         <li><i className="pg-line pg-line--blocked" /> blocked by policy</li>
-        <li><i className="pg-dot pg-dot--context" /> other Arizona hospitals (not in demo)</li>
+        <li><i className="pg-dot pg-dot--context" /> other hospitals in the region (no data)</li>
       </ul>
     </>
   );

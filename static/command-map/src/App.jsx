@@ -7,13 +7,15 @@ import { Canvas } from '@react-three/fiber';
 import bridgeApi from './shared/bridge-api.js';
 import { useMapStore } from './store/useMapStore.js';
 import { selectBlockedMoves, selectPlanLegs, selectProjection, selectSafetyStockDays } from './store/selectors.js';
-import NetworkScene, { CameraRig } from './p1-map/scene/NetworkScene.jsx';
-import CameraFocus from './p1-map/scene/CameraFocus.jsx';
-import { boundsFor, cameraLimitsFor, positionsFor } from './p1-map/scene/layout.js';
+import NetworkScene from './p1-map/scene/NetworkScene.jsx';
+import { boundsFor, positionsFor } from './p1-map/scene/layout.js';
 import ArizonaTerrain from './p1-map/geo/ArizonaTerrain.jsx';
-import { outlinePoints, placeOnArizona } from './p1-map/geo/arizona.js';
+import { placeOnArizona } from './p1-map/geo/arizona.js';
+import { WATER } from './p1-map/geo/relief.js';
+import USTerrain from './p1-map/geo/USTerrain.jsx';
+import MapCamera from './p1-map/scene/MapCamera.jsx';
+import ViewScale from './p1-map/scene/ViewScale.jsx';
 import StatusGlow from './p1-map/fx/StatusGlow.jsx';
-import FlyIn from './p1-map/fx/FlyIn.jsx';
 import Overlays from './p1-map/panel/Overlays.jsx';
 import { ringCaption } from './p1-map/display.js';
 import SupplyRing from './p1-map/rings/SupplyRing.jsx';
@@ -130,6 +132,12 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
   const state = store((s) => s);
   const [touring, setTouring] = useState(() => api.mode === 'live' && shouldStartTour());
   const [fullMap, setFullMap] = useState(false);
+  const [wide, setWide] = useState(false); // the camera is far enough out that the map reads as the US
+  // The tour talks about the hospitals, so it starts from the region.
+  const openTour = useCallback(() => {
+    if (store.getState().usView) store.getState().resetView();
+    setTouring(true);
+  }, [store]);
   const onTourStep = useCallback((step) => tourFocus(store, step?.focus), [store]);
   const onTourClose = useCallback(() => {
     setTouring(false);
@@ -144,17 +152,13 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
   const network = useMemo(() => placeOnArizona(state.network), [state.network]);
   const positions = useMemo(() => positionsFor(network), [network]);
   const hasNetwork = positions.size > 0;
-  // Frame the active hospitals (not the out-of-state suppliers); the fly-in starts over the whole state.
+  // Frame the active hospitals (not the out-of-state suppliers); MapCamera adds the US view around it.
   const framing = useMemo(() => {
     const ids = (network?.network?.hospitals ?? []).map((h) => h.id).concat(network?.network?.depot?.id ?? []);
     const active = new Map([...positions].filter(([id]) => ids.includes(id)));
     const raw = boundsFor(active.size ? active : positions);
     // Aim a little south of centre: the camera looks north, so the nearest (southern) hospitals need the room.
-    const bounds = { center: [raw.center[0], 0, raw.center[2] + raw.radius * 0.18], radius: raw.radius * 1.45 };
-    const near = cameraLimitsFor(bounds);
-    const state = outlinePoints();
-    const far = cameraLimitsFor(boundsFor(new Map(state.map(([x, z], i) => [i, [x, 0, z]]))));
-    return { bounds, near, far };
+    return { center: [raw.center[0], 0, raw.center[2] + raw.radius * 0.18], radius: raw.radius * 1.45 };
   }, [network, positions]);
 
   // Arc labels keep clear of every hospital and the depot (their rings and names).
@@ -175,17 +179,27 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
     <div className="pg-app">
       <header className="pg-header">
         <h1>PharmaGuard command map</h1>
-        {api.mode === 'mock' && <span className="pg-badge">Demo data, offline snapshot</span>}
-        {state.plan?.drug && <span className="pg-drug">{state.plan.drug}</span>}
+        {api.mode === 'mock' && <span className="pg-badge">Offline snapshot</span>}
         <button
           type="button"
           data-testid="pg-reset-view"
           className="pg-button pg-button-small pg-tour-button"
-          title="Back to the whole network"
+          title="Back to the hospital network"
           disabled={!hasNetwork}
           onClick={state.resetView}
         >
           Reset view
+        </button>
+        <button
+          type="button"
+          data-testid="pg-us-view"
+          className="pg-button pg-button-small"
+          title="The whole US, with the network's region highlighted"
+          aria-pressed={state.usView}
+          disabled={!hasNetwork}
+          onClick={state.toggleUsView}
+        >
+          US view
         </button>
         <button
           type="button"
@@ -196,16 +210,18 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
         >
           {fullMap ? 'Show panel' : 'Full map'}
         </button>
-        <button type="button" data-testid="pg-tour" className="pg-button pg-button-small" onClick={() => setTouring(true)}>
+        <button type="button" data-testid="pg-tour" className="pg-button pg-button-small" onClick={openTour}>
           Tour
         </button>
       </header>
       <main className={`pg-main${sidePanelHidden({ fullMap, touring }) ? ' pg-main--full' : ''}`}>
-        <div className="pg-canvas" data-testid="pg-canvas" data-tour="map">
-          <Canvas camera={{ position: [0, 18, 22], fov: 45 }} dpr={[1, 2]} frameloop={state.paused ? 'demand' : 'always'}>
-            <color attach="background" args={['#0b1220']} />
-            <fog attach="fog" args={['#0b1220', 90, 220]} />
-            <ArizonaTerrain />
+        <div className={`pg-canvas${wide ? ' pg-canvas--us' : ''}`} data-testid="pg-canvas" data-tour="map">
+          <Canvas camera={{ position: [0, 18, 22], fov: 45, near: 0.5, far: 3000 }} dpr={[1, 2]} frameloop={state.paused ? 'demand' : 'always'}>
+            <color attach="background" args={[WATER]} />
+            <fog attach="fog" args={[WATER, 90, 220]} />
+            <ViewScale onWide={setWide} />
+            <USTerrain wide={wide} />
+            <ArizonaTerrain wide={wide} />
             <NetworkScene
               network={network}
               onSelectHospital={state.toggleHospitalFocus}
@@ -214,20 +230,16 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
             >
               <MapContents state={state} positions={positions} labelAvoid={labelAvoid} />
             </NetworkScene>
-            <CameraRig network={network} bounds={framing.bounds} />
-            <CameraFocus
+            <MapCamera
+              network={network}
+              bounds={framing}
               focus={focusPosition}
-              home={framing.near}
-              paused={state.paused}
-              resetKey={state.viewResets}
-              onZoomOut={state.resetView}
-            />
-            <FlyIn
-              from={framing.far.position}
-              to={framing.near.position}
-              target={framing.near.target}
+              usView={state.usView}
+              resets={state.viewResets}
               paused={state.paused}
               enabled={hasNetwork}
+              onBackToRegion={state.resetView}
+              onLeaveUsView={state.leaveUsView}
             />
           </Canvas>
           {state.status === 'loading' && (
@@ -245,7 +257,7 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
           )}
           {state.status === 'ready' && !hasNetwork && (
             <div data-testid="pg-empty" className="pg-overlay">
-              <p>No hospital network yet. Seed the demo network to start.</p>
+              <p>No hospital network yet. Seed the network to start.</p>
             </div>
           )}
           <Overlays state={state} api={api} />

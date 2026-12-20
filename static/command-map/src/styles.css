@@ -53,12 +53,6 @@ body {
   color: #fbbf24;
 }
 
-.pg-drug {
-  margin-left: auto;
-  font-size: 12px;
-  opacity: 0.8;
-}
-
 .pg-main {
   flex: 1;
   min-height: 0;
@@ -510,4 +504,41 @@ body {
 
 .pg-record-links a {
   color: #7dd3fc;
+}
+
+/* US view: the whole region is a few pixels wide, so its numbers would pile up. */
+.pg-canvas--us .pg-ring-label,
+.pg-canvas--us .pg-arc-label-anchor,
+.pg-canvas--us .pg-arc-tooltip-anchor {
+  visibility: hidden;
+}
+
+/* Four header buttons: keep them on one line and let the drug name give way. */
+.pg-header h1,
+.pg-header .pg-button,
+.pg-header .pg-badge {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The first button pushes the group to the right edge. */
+.pg-header [data-testid='pg-reset-view'] {
+  margin-left: auto;
+}
+
+.pg-header .pg-button[aria-pressed='true'] {
+  border-color: #2dd4bf;
+  color: #2dd4bf;
+}
+
+@media (max-width: 800px) {
+  .pg-header {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .pg-header .pg-tour-button,
+  .pg-header [data-testid='pg-reset-view'] {
+    margin-left: 0;
+  }
 }

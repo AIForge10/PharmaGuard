@@ -6,7 +6,7 @@ import { inflateSync } from 'node:zlib';
 export const CANVAS = '[data-testid=pg-canvas] canvas, canvas[data-testid=pg-canvas], canvas';
 export const NOTICE = '[data-testid=pg-notice], footer[role=note]';
 
-export const BACKGROUND = [0x0b, 0x12, 0x20];
+export const BACKGROUND = [0x1d, 0x4d, 0x61]; // the water around the land (WATER in geo/relief.js)
 
 // Collects console errors and uncaught page errors from the moment it is called.
 export function collectErrors(page) {
