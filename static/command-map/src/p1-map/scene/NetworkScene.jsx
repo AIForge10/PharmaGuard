@@ -13,7 +13,8 @@ export { default as CameraRig } from './CameraRig.jsx';
 const listOf = (v) => (Array.isArray(v) ? v.filter((n) => n && n.id != null) : []);
 
 // `network` may be the store's p4.network response ({ ok, network, inventory }) or the inner network object.
-export default function NetworkScene({ network, onSelectHospital, focusedHospitalId = null, highlights = [], children }) {
+// `ground` is the dark grid under Arizona; the other regions stand on the US relief.
+export default function NetworkScene({ network, onSelectHospital, focusedHospitalId = null, highlights = [], ground = true, children }) {
   const net = unwrapNetwork(network);
   const positions = useMemo(() => positionsFor(net), [net]);
   const bounds = useMemo(() => boundsFor(positions), [positions]);
@@ -23,7 +24,7 @@ export default function NetworkScene({ network, onSelectHospital, focusedHospita
     <group name="network-scene">
       <ambientLight intensity={0.55} />
       <directionalLight position={[12, 20, 10]} intensity={1.1} />
-      <Ground radius={bounds.radius} center={bounds.center} />
+      {ground && <Ground radius={bounds.radius} center={bounds.center} />}
       {net && (
         <>
           {listOf(net.hospitals).map((h) => (

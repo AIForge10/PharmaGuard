@@ -15,6 +15,7 @@ import { DEMO_NETWORK } from '../spike/supply-view.js';
 import { SEED_INVENTORY, SEED_NETWORK } from '../../p4-records/seed/seed-data.generated.js';
 import { JIRA_PROJECT } from '../../p4-records/config.js';
 import { forgeClient } from '../../p4-records/forge-client.js';
+import { DEFAULT_REGION, regionInfo, regionSeed } from './regions.js';
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
 
@@ -85,8 +86,27 @@ export function networkSeededElsewhere() {
   return { ...net, source: 'seeded network (PharmaGuard seed data)', summary: "Stock and routes from this site's seeded network." };
 }
 
+/** A bundled sample region other than Arizona: the same synthetic data on every site, seeded or not. */
+export function regionalNetwork(region) {
+  const info = regionInfo(region);
+  const net = networkFromSeed(regionSeed(region));
+  return {
+    ...net,
+    region,
+    seeded: false,
+    source: `PharmaGuard's sample ${info.state} network`,
+    summary: `Stock and routes from PharmaGuard's sample ${info.state} network (${info.networkName}).`,
+  };
+}
+
 // `get` and `siteSeeded` are injectable for tests; production reads this installation's Forge storage and Jira.
-export async function loadNetwork({ get = (key) => kvs.get(key), siteSeeded = siteHasSeed } = {}) {
+// `region` picks a transfer region (regions.js); Arizona, the default, is the network the site's seed stored.
+export async function loadNetwork({ get = (key) => kvs.get(key), siteSeeded = siteHasSeed, region = DEFAULT_REGION } = {}) {
+  if (region && region !== DEFAULT_REGION) return regionalNetwork(region);
+  return { ...(await loadSeededNetwork({ get, siteSeeded })), region: DEFAULT_REGION };
+}
+
+async function loadSeededNetwork({ get, siteSeeded }) {
   let record;
   try {
     record = await get(P4_KEYS.network);

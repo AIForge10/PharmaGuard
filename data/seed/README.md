@@ -8,8 +8,31 @@ and vehicles as P2's policies (`data/policies/02-cold-chain-limits.md`, Appendix
 | --- | --- |
 | `network.json` | 5 hospitals (with map positions `pos.x/z` for P1), central depot, Suppliers A–C, 10 routes |
 | `inventory.json` | Formulary (sodium chloride 0.9% 1000 mL, case size 12 per PG-TR §2.4) and stock + daily use per hospital |
+| `regions.json` | Four more transfer regions (Texas, Florida, New York, California): 5 hospitals each with city and lon/lat, routes inside the region, and stock + daily use of the same drug |
 
-After editing either file: `npm run build:seed` (bundles them into `src/p4-records/seed/seed-data.generated.js`).
+After editing any of them: `npm run build:seed` (bundles them into `src/p4-records/seed/seed-data.generated.js`).
+
+## Transfer regions
+
+Arizona (the network above, `H1`–`H5`) is the default region and the only one written to a site's storage by the
+seed button. The other regions are bundled sample data, read by `src/p2-rovo/network/regions.js`; Rovo and the map
+pick one with `region` (`TX`, `FL`, `NY`, `CA`). Stock moves only between hospitals in the same region: there are no
+routes between regions, and `check-policy` refuses a move across them.
+
+Each region repeats the Arizona story: two hospitals below safety stock, donors a few hours' drive away, and one
+courier route over PG-CC §3.2's 2-hour limit that must go by temperature-controlled van (`TX4→TX1`, `FL4→FL2`,
+`NY4→NY2`, `CA4→CA2`). The policy rules apply to every region's routes; PG-CC Appendix A lists only Arizona's.
+Transit times are realistic drives between the real cities the hospitals sit in. The hospitals are fictional.
+
+| Region | Network | Plan | Hospitals |
+| --- | --- | --- | --- |
+| TX | Sample Prairie Health Network | TP-ca857c36 | Dallas, Waco, Fort Worth, Austin, Denton |
+| FL | Sample Gulf Coast Health Network | TP-d0fa1be0 | Orlando, Tampa, Lakeland, Gainesville, Daytona Beach |
+| NY | Sample Empire Valley Health Network | TP-2c0752bd | Utica, Albany, Syracuse, Binghamton, Saratoga Springs |
+| CA | Sample Golden Valley Health Network | TP-c888a615 | Sacramento, Stockton, Oakland, Fresno, Modesto |
+
+`tests/p2-rovo/regions.test.mjs` checks each region's plan, the cross-region refusal and that approving one region
+never supersedes another's tasks.
 
 ## Demo numbers (safety stock = 3 days, PG-TR §2.1)
 

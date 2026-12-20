@@ -19,7 +19,8 @@ const fail = (err) => ({ ok: false, error: err?.message ?? String(err) });
 export const recordApprovedPlan = (approval) => makeRecordApprovedPlan({ client: forgeClient({ allowUser: true }), kv: kvStore })(approval);
 
 /** Before a new approval is saved: is an earlier plan still live on the drug's incident? (jira/earlier-plans.js) */
-export const checkEarlierPlans = ({ drugId, planId }) => findEarlierPlans({ client: forgeClient({ allowUser: true }), kv: kvStore, drugId, planId });
+export const checkEarlierPlans = ({ drugId, planId, hospitalIds }) =>
+  findEarlierPlans({ client: forgeClient({ allowUser: true }), kv: kvStore, drugId, planId, hospitalIds });
 
 /** For src/p2-rovo/approval/record-writers.js: `export { P4_WRITERS as PENDING_WRITERS }` or pass as `writers`. */
 export const P4_WRITERS = { recordApprovedPlan, checkEarlierPlans };

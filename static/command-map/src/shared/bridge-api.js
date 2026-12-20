@@ -3,6 +3,7 @@
 // serves the committed backend snapshot (src/fixtures/demo-snapshot.json). Every method resolves and never throws:
 // a failed call comes back as { ok: false, error }, which the store shows in its error state.
 import demoSnapshot from '../fixtures/demo-snapshot.json';
+import { DEFAULT_REGION } from './regions.js';
 
 // Resolver function keys. approvePlan and p4.* are the names P2/P4 documented; the p2.* read keys are P1's proposal.
 export const RESOLVER_KEYS = Object.freeze({
@@ -13,8 +14,12 @@ export const RESOLVER_KEYS = Object.freeze({
   supply: 'p2.daysOfSupply',
   plan: 'p2.findTransfer',
   policy: 'p2.checkPolicy',
+  regionNetwork: 'p2.regionNetwork',
   approvePlan: 'approvePlan',
 });
+
+// Arizona is the site's seeded network (p4.network); the other regions are bundled samples (p2.regionNetwork).
+const isDefaultRegion = (region) => !region || region === DEFAULT_REGION;
 
 // Mirrors SEED_STEPS in src/p4-records/seed/seed-network.js.
 export const SEED_STEPS = Object.freeze(['network', 'space', 'policyPages', 'project', 'issueTypes']);
@@ -48,21 +53,25 @@ function mockSeedState() {
 
 function createMockApi(fixtures) {
   const snapshot = fixtures ?? {};
-  const planId = snapshot.plan?.planId;
+  // Arizona is the snapshot itself; the other regions sit under snapshot.regions[id].
+  const of = (opts) => (isDefaultRegion(opts?.region) ? snapshot : snapshot.regions?.[opts.region] ?? {});
+  const plans = [snapshot.plan, ...Object.values(snapshot.regions ?? {}).map((r) => r.plan)].filter((p) => p?.planId);
   return {
-    getNetwork: async () => clone(snapshot.network),
-    getSupply: async () => clone(snapshot.supply),
-    getPlan: async () => clone(snapshot.plan),
-    getPolicy: async () => clone(snapshot.policy),
+    getNetwork: async (opts) => clone(of(opts).network),
+    getSupply: async (opts) => clone(of(opts).supply),
+    getPlan: async (opts) => clone(of(opts).plan),
+    getPolicy: async (opts) => clone(of(opts).policy),
     async approvePlan(id) {
-      if (!planId || id !== planId) {
-        return { approved: false, error: `${id ?? 'That plan'} is not the current plan (mock mode knows only ${planId ?? 'no plan'}).` };
+      const plan = plans.find((p) => p.planId === id);
+      if (!plan) {
+        const known = plans.map((p) => p.planId).join(', ') || 'no plan';
+        return { approved: false, error: `${id ?? 'That plan'} is not the current plan (mock mode knows only ${known}).` };
       }
       return {
         approved: true,
-        planId,
-        answer: `Approved ${planId} (mock mode).`,
-        legs: clone(snapshot.plan.legs ?? []),
+        planId: id,
+        answer: `Approved ${id} (mock mode).`,
+        legs: clone(plan.legs ?? []),
         records: { status: 'mock', message: MOCK_RECORDS_MESSAGE },
       };
     },
@@ -84,6 +93,8 @@ function createMockApi(fixtures) {
   };
 }
 
+const regionPayload = (opts) => (isDefaultRegion(opts?.region) ? {} : { region: opts.region });
+
 function createLiveApi(invoke) {
   const call = async (key, payload) => {
     try {
@@ -94,10 +105,11 @@ function createLiveApi(invoke) {
     }
   };
   return {
-    getNetwork: () => call(RESOLVER_KEYS.network, {}),
-    getSupply: () => call(RESOLVER_KEYS.supply, {}),
-    getPlan: () => call(RESOLVER_KEYS.plan, {}),
-    getPolicy: () => call(RESOLVER_KEYS.policy, {}),
+    getNetwork: (opts) =>
+      isDefaultRegion(opts?.region) ? call(RESOLVER_KEYS.network, {}) : call(RESOLVER_KEYS.regionNetwork, { region: opts.region }),
+    getSupply: (opts) => call(RESOLVER_KEYS.supply, regionPayload(opts)),
+    getPlan: (opts) => call(RESOLVER_KEYS.plan, regionPayload(opts)),
+    getPolicy: (opts) => call(RESOLVER_KEYS.policy, regionPayload(opts)),
     approvePlan: (planId) => call(RESOLVER_KEYS.approvePlan, { planId }),
     seedStatus: () => call(RESOLVER_KEYS.seedStatus, {}),
     seedDemo: () => call(RESOLVER_KEYS.seedDemo, {}),

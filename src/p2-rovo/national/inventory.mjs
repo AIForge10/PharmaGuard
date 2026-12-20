@@ -1,4 +1,4 @@
-// Synthetic monitoring sites. Only the five seeded hospitals have policy-approved routes.
+// Synthetic monitoring sites. Only the transfer regions' hospitals have policy-approved routes.
 // State, city, longitude, latitude, stock (bags), daily use (bags).
 const sites = [
   ['AK','Anchorage',-149.9,61.2,330,55], ['AL','Birmingham',-86.8,33.5,180,60],
@@ -28,15 +28,24 @@ const sites = [
   ['WY','Casper',-106.3,42.8,120,50],
 ];
 
-export function nationalInventory(network, inventory, placements) {
+// `regions` are the other transfer regions (SEED_REGIONS.regions): their hospitals replace that state's monitoring
+// site. `region` on a row names the transfer region it belongs to; monitoring sites have none.
+export function nationalInventory(network, inventory, placements, regions = []) {
   const drug = inventory.drugs.find((d) => d.demoShortage);
-  const rows = sites.map(([state, city, lon, lat, stockUnits, dailyUseUnits]) => ({
-    id: state, state, city, lon, lat, name: city + ' Demo Hospital', stockUnits, dailyUseUnits,
+  const transfer = new Set(['AZ', ...regions.map((r) => r.id)]);
+  const rows = sites.filter(([state]) => !transfer.has(state)).map(([state, city, lon, lat, stockUnits, dailyUseUnits]) => ({
+    id: state, state, city, lon, lat, name: city + ' Demo Hospital', stockUnits, dailyUseUnits, region: null,
   }));
   for (const { id, name } of network.hospitals) {
     const { lon, lat, name: city } = placements[id];
     const { stockUnits, dailyUseUnits } = inventory.stock.find((s) => s.hospitalId === id && s.drugId === drug.id);
-    rows.push({ id, state: 'AZ', city, lon, lat, name, stockUnits, dailyUseUnits });
+    rows.push({ id, state: 'AZ', city, lon, lat, name, stockUnits, dailyUseUnits, region: 'AZ' });
+  }
+  for (const region of regions) {
+    for (const { id, name, city, lon, lat } of region.network.hospitals) {
+      const { stockUnits, dailyUseUnits } = region.stock.find((s) => s.hospitalId === id);
+      rows.push({ id, state: region.id, city, lon, lat, name, stockUnits, dailyUseUnits, region: region.id });
+    }
   }
   return rows.map((row) => ({ ...row, days: row.stockUnits / row.dailyUseUnits }));
 }
@@ -45,8 +54,8 @@ export function nationalInventory(network, inventory, placements) {
 export function previewApi(api, network, inventory) {
   return {
     ...api,
-    async getNetwork() {
-      const response = await api.getNetwork();
+    async getNetwork(opts) {
+      const response = await api.getNetwork(opts);
       return response?.ok === true && !response.network
         ? { ...response, preview: true, network, inventory }
         : response;

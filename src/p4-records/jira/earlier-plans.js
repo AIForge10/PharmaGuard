@@ -36,6 +36,17 @@ export function planOfTask(fields) {
   return JSON.stringify(fields?.description ?? '').match(PLAN_ID)?.[0] ?? null;
 }
 
+/** Hospital IDs a transfer task moves stock between, from its "Move: … from Name (H4) to Name (H1)" line. */
+export function hospitalsOfTask(fields) {
+  const move = JSON.stringify(fields?.description ?? '').match(/ from [^"]*?\(([A-Z]{1,3}\d+)\) to [^"]*?\(([A-Z]{1,3}\d+)\)/);
+  return move ? [move[1], move[2]] : [];
+}
+
+// A task belongs to the plan's region when both its hospitals do. Tasks whose hospitals can't be read stay in scope,
+// so a plan is never approved over open work PharmaGuard can't place.
+const inRegion = (hospitalIds) => (task) =>
+  !hospitalIds?.length || !task.hospitals.length || task.hospitals.every((id) => hospitalIds.includes(id));
+
 const isTransferTask = (fields) => (fields?.labels ?? []).includes(LABELS.transfer) || String(fields?.summary ?? '').startsWith('Transfer ');
 
 /** Every transfer task linked to an issue, with its plan and whether it is done. */
@@ -55,6 +66,7 @@ async function linkedTransferTasks(client, incidentKey) {
         key,
         id: String(issue.id),
         planId: planOfTask(issue.fields),
+        hospitals: hospitalsOfTask(issue.fields),
         done: issue.fields?.status?.statusCategory?.key === 'done',
         summary: issue.fields?.summary ?? '',
         created: issue.fields?.created ?? null,
@@ -68,13 +80,15 @@ async function linkedTransferTasks(client, incidentKey) {
  * What already sits on the drug's open shortage incident, before `planId` is approved.
  * Shared by findEarlierPlans (the approval gate) and findEarlierPlan (the map's warning).
  */
-async function analyzeEarlierPlans({ client, kv, drugId, planId }) {
+async function analyzeEarlierPlans({ client, kv, drugId, planId, hospitalIds = null }) {
   const project = await resolveProject({ client, kv });
   if (!project?.id) return null;
   const incident = await savedIncident({ client, kv, project, drugId });
   if (!incident) return null;
-  const { open, tasks } = await linkedTransferTasks(client, incident.key);
-  if (!open) return null;
+  const linked = await linkedTransferTasks(client, incident.key);
+  if (!linked.open) return null;
+  // One incident per drug carries every region's plans; only the same region's plans can supersede or block.
+  const tasks = linked.tasks.filter(inRegion(hospitalIds));
 
   const byPlan = new Map();
   for (const t of tasks) {

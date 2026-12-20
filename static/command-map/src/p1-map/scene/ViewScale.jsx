@@ -18,12 +18,14 @@ export const scaleFor = (distance) => Math.min(1, Math.max(0.02, distance / FULL
 export const viewScale = { value: 1 }; // shared with the border shader as its uniform
 
 export const nearFor = (distance) => Math.max(0.5, distance * 0.05);
+const ORIGIN = [0, 0, 0];
 
-export default function ViewScale({ onWide }) {
+// `center` is the middle of the region on screen: the projection's origin for Arizona, elsewhere for the other regions.
+export default function ViewScale({ onWide, center = ORIGIN }) {
   const last = useRef(null);
   useFrame(({ camera, scene, controls }) => {
     // Fog, depth, borders and city names follow how close the camera is to what it looks at, anywhere on the map;
-    // the hospitals' numbers follow how far it is from the region (the projection's origin is in its middle).
+    // the hospitals' numbers follow how far it is from the region.
     const d = controls?.target ? camera.position.distanceTo(controls.target) : camera.position.length();
     viewScale.value = scaleFor(d);
     if (scene.fog) Object.assign(scene.fog, fogFor(d));
@@ -32,7 +34,7 @@ export default function ViewScale({ onWide }) {
       camera.near = near;
       camera.updateProjectionMatrix();
     }
-    const wide = isWide(camera.position.length());
+    const wide = isWide(Math.hypot(camera.position.x - center[0], camera.position.y - center[1], camera.position.z - center[2]));
     if (wide !== last.current) {
       last.current = wide;
       const ground = scene.getObjectByName('ground'); // its grid is a small stray square at US scale

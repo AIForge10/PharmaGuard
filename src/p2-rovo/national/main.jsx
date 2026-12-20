@@ -10,12 +10,15 @@ import USTerrain from '../../../static/command-map/src/p1-map/geo/USTerrain.jsx'
 import { heightAt, WATER } from '../../../static/command-map/src/p1-map/geo/relief.js';
 import ViewScale, { viewScale } from '../../../static/command-map/src/p1-map/scene/ViewScale.jsx';
 import { usViewFor } from '../../../static/command-map/src/p1-map/scene/MapCamera.jsx';
-import { SEED_NETWORK, SEED_INVENTORY } from '../../p4-records/seed/seed-data.generated.js';
+import { SEED_NETWORK, SEED_INVENTORY, SEED_REGIONS } from '../../p4-records/seed/seed-data.generated.js';
 import { nationalInventory, previewApi } from './inventory.mjs';
+import { regionName } from '../../../static/command-map/src/shared/regions.js';
 import '../../../static/command-map/src/styles.css';
 import './national.css';
 
-const rows = nationalInventory(SEED_NETWORK, SEED_INVENTORY, PLACEMENTS);
+const rows = nationalInventory(SEED_NETWORK, SEED_INVENTORY, PLACEMENTS, SEED_REGIONS.regions);
+const transferRows = rows.filter((r) => r.region);
+const transferStates = [...new Set(transferRows.map((r) => regionName(r.region)))];
 const low = (row) => row.days < SEED_NETWORK.safetyStockDays;
 const api = previewApi(bridge, SEED_NETWORK, SEED_INVENTORY);
 const store = createMapStore();
@@ -95,6 +98,12 @@ function National() {
   const national = store((s) => s.usView);
   const preview = store((s) => s.network?.preview);
   const plan = store((s) => s.plan);
+  // A transfer hospital opens its own region; a monitoring site opens the region the map last showed.
+  const demoRegion = selected.region ?? store.getState().region;
+  function openDemo() {
+    store.getState().chooseRegion(demoRegion);
+    store.getState().resetView();
+  }
   if (!national) return <div className="regional">
     <nav className="us-nav">
       <button onClick={store.getState().toggleUsView}>← US hospitals</button>
@@ -109,7 +118,7 @@ function National() {
     <header className="us-nav">
       <h1>PharmaGuard <span>/ US inventory</span></h1>
       <button onClick={() => setReset(reset + 1)}>Reset view</button>
-      <button className="primary" onClick={store.getState().resetView}>Open 3D transfer demo →</button>
+      <button className="primary" onClick={openDemo}>Open 3D transfer demo · {regionName(demoRegion)} →</button>
     </header>
     <div className="us-layout">
       <section className="us-terrain" aria-label="US hospital stock map">
@@ -137,8 +146,9 @@ function National() {
           <p>{selected.city}, {selected.state}</p>
           <strong className={low(selected) ? 'low' : ''}>{selected.days.toFixed(1)} days</strong>
           <p>{selected.stockUnits} bags ÷ {selected.dailyUseUnits} per day</p>
+          <p>{selected.region ? `Transfer region: ${regionName(selected.region)}` : 'Monitoring only'}</p>
         </section>
-        <p>Sample opening stock. The five Arizona hospitals participate in the transfer simulation. The other 49 sites are monitoring only.</p>
+        <p>Sample opening stock. {transferRows.length} hospitals in {transferStates.length} transfer regions ({transferStates.join(', ')}) take part in the transfer simulation; stock moves only between hospitals in the same region. The other {rows.length - transferRows.length} sites are monitoring only.</p>
         <p>Drag to rotate. Scroll to zoom. Use the hospital list to select overlapping sites.</p>
       </aside>
     </div>

@@ -6,6 +6,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { Canvas } from '@react-three/fiber';
 import bridgeApi from './shared/bridge-api.js';
 import { useMapStore } from './store/useMapStore.js';
+import { DEFAULT_REGION, MAP_REGIONS } from './shared/regions.js';
 import { selectBlockedMoves, selectPlanLegs, selectProjection, selectSafetyStockDays } from './store/selectors.js';
 import NetworkScene from './p1-map/scene/NetworkScene.jsx';
 import { boundsFor, positionsFor } from './p1-map/scene/layout.js';
@@ -153,7 +154,6 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
   // The camera flies to the focused hospital (map click or its card) and back to the overview when cleared: clicking
   // it again, Reset view, or zooming well out.
   const focusPosition = state.focusedHospitalId ? positions.get(state.focusedHospitalId) ?? null : null;
-
   useEffect(() => {
     if (api.mode === 'mock' && typeof window !== 'undefined') window.__PG_STORE__ = store;
     state.load(api);
@@ -164,6 +164,16 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
       <header className="pg-header">
         <h1>PharmaGuard command map</h1>
         {api.mode === 'mock' && <span className="pg-badge">Offline snapshot</span>}
+        <label className="pg-region" title="Hospitals share stock only within a region, a few hours' drive apart">
+          Region
+          <select data-testid="pg-region" value={state.region} onChange={(e) => state.setRegion(api, e.target.value)}>
+            {MAP_REGIONS.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.state}
+              </option>
+            ))}
+          </select>
+        </label>
         <button
           type="button"
           data-testid="pg-reset-view"
@@ -203,11 +213,12 @@ export default function App({ api = bridgeApi, store = useMapStore }) {
           <Canvas camera={{ position: [0, 18, 22], fov: 45, near: 0.5, far: 3000 }} dpr={[1, 2]} frameloop={state.paused ? 'demand' : 'always'}>
             <color attach="background" args={[WATER]} />
             <fog attach="fog" args={[WATER, 90, 220]} />
-            <ViewScale onWide={setWide} />
+            <ViewScale onWide={setWide} center={state.region === DEFAULT_REGION ? undefined : framing.center} />
             <USTerrain wide={wide} />
-            <ArizonaTerrain wide={wide} />
+            {state.region === DEFAULT_REGION && <ArizonaTerrain wide={wide} />}
             <NetworkScene
               network={network}
+              ground={state.region === DEFAULT_REGION}
               onSelectHospital={state.toggleHospitalFocus}
               focusedHospitalId={state.focusedHospitalId}
               highlights={state.highlights}

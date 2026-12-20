@@ -219,3 +219,577 @@ export const SEED_INVENTORY = {
     }
   ]
 };
+export const SEED_REGIONS = {
+  "version": 1,
+  "synthetic": true,
+  "source": "Synthetic regional networks (data/seed/regions.json). Not real hospitals; each sits in a real city whose drive times match its routes.",
+  "regions": [
+    {
+      "id": "TX",
+      "state": "Texas",
+      "network": {
+        "networkName": "Sample Prairie Health Network (synthetic)",
+        "safetyStockDays": 3,
+        "hospitals": [
+          {
+            "id": "TX1",
+            "name": "Trinity General",
+            "type": "hospital",
+            "beds": 450,
+            "city": "Dallas",
+            "lon": -96.8,
+            "lat": 32.78
+          },
+          {
+            "id": "TX2",
+            "name": "Brazos Valley Medical Center",
+            "type": "hospital",
+            "beds": 260,
+            "city": "Waco",
+            "lon": -97.15,
+            "lat": 31.55
+          },
+          {
+            "id": "TX3",
+            "name": "Pecan Creek Community Hospital",
+            "type": "hospital",
+            "beds": 300,
+            "city": "Fort Worth",
+            "lon": -97.33,
+            "lat": 32.75
+          },
+          {
+            "id": "TX4",
+            "name": "Hill Country Regional",
+            "type": "hospital",
+            "beds": 380,
+            "city": "Austin",
+            "lon": -97.74,
+            "lat": 30.27
+          },
+          {
+            "id": "TX5",
+            "name": "Bluebonnet Children's Hospital",
+            "type": "hospital",
+            "beds": 160,
+            "city": "Denton",
+            "lon": -97.13,
+            "lat": 33.21
+          }
+        ],
+        "routes": [
+          {
+            "from": "TX3",
+            "to": "TX1",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "TX3",
+            "to": "TX2",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "TX4",
+            "to": "TX1",
+            "transitHours": 3,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "TX4",
+            "to": "TX2",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "TX5",
+            "to": "TX1",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "TX5",
+            "to": "TX2",
+            "transitHours": 2.5,
+            "vehicle": "tc-van",
+            "bothWays": false
+          },
+          {
+            "from": "TX1",
+            "to": "TX2",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          },
+          {
+            "from": "TX3",
+            "to": "TX4",
+            "transitHours": 3,
+            "vehicle": "tc-van",
+            "bothWays": true
+          },
+          {
+            "from": "TX3",
+            "to": "TX5",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          }
+        ]
+      },
+      "stock": [
+        {
+          "hospitalId": "TX1",
+          "stockUnits": 150,
+          "dailyUseUnits": 90
+        },
+        {
+          "hospitalId": "TX2",
+          "stockUnits": 100,
+          "dailyUseUnits": 70
+        },
+        {
+          "hospitalId": "TX3",
+          "stockUnits": 950,
+          "dailyUseUnits": 75
+        },
+        {
+          "hospitalId": "TX4",
+          "stockUnits": 1500,
+          "dailyUseUnits": 110
+        },
+        {
+          "hospitalId": "TX5",
+          "stockUnits": 280,
+          "dailyUseUnits": 45
+        }
+      ]
+    },
+    {
+      "id": "FL",
+      "state": "Florida",
+      "network": {
+        "networkName": "Sample Gulf Coast Health Network (synthetic)",
+        "safetyStockDays": 3,
+        "hospitals": [
+          {
+            "id": "FL1",
+            "name": "Lakeshore General",
+            "type": "hospital",
+            "beds": 420,
+            "city": "Orlando",
+            "lon": -81.38,
+            "lat": 28.54
+          },
+          {
+            "id": "FL2",
+            "name": "Bayside Medical Center",
+            "type": "hospital",
+            "beds": 340,
+            "city": "Tampa",
+            "lon": -82.46,
+            "lat": 27.95
+          },
+          {
+            "id": "FL3",
+            "name": "Citrus Ridge Community Hospital",
+            "type": "hospital",
+            "beds": 240,
+            "city": "Lakeland",
+            "lon": -81.95,
+            "lat": 28.04
+          },
+          {
+            "id": "FL4",
+            "name": "Gator Regional",
+            "type": "hospital",
+            "beds": 400,
+            "city": "Gainesville",
+            "lon": -82.32,
+            "lat": 29.65
+          },
+          {
+            "id": "FL5",
+            "name": "Seabreeze Children's Hospital",
+            "type": "hospital",
+            "beds": 150,
+            "city": "Daytona Beach",
+            "lon": -81.02,
+            "lat": 29.21
+          }
+        ],
+        "routes": [
+          {
+            "from": "FL3",
+            "to": "FL1",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "FL3",
+            "to": "FL2",
+            "transitHours": 0.75,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "FL4",
+            "to": "FL1",
+            "transitHours": 2,
+            "vehicle": "tc-van",
+            "bothWays": false
+          },
+          {
+            "from": "FL4",
+            "to": "FL2",
+            "transitHours": 2.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "FL5",
+            "to": "FL1",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "FL1",
+            "to": "FL2",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          },
+          {
+            "from": "FL3",
+            "to": "FL4",
+            "transitHours": 2,
+            "vehicle": "tc-van",
+            "bothWays": true
+          },
+          {
+            "from": "FL4",
+            "to": "FL5",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          }
+        ]
+      },
+      "stock": [
+        {
+          "hospitalId": "FL1",
+          "stockUnits": 130,
+          "dailyUseUnits": 85
+        },
+        {
+          "hospitalId": "FL2",
+          "stockUnits": 110,
+          "dailyUseUnits": 75
+        },
+        {
+          "hospitalId": "FL3",
+          "stockUnits": 880,
+          "dailyUseUnits": 65
+        },
+        {
+          "hospitalId": "FL4",
+          "stockUnits": 1300,
+          "dailyUseUnits": 95
+        },
+        {
+          "hospitalId": "FL5",
+          "stockUnits": 240,
+          "dailyUseUnits": 40
+        }
+      ]
+    },
+    {
+      "id": "NY",
+      "state": "New York",
+      "network": {
+        "networkName": "Sample Empire Valley Health Network (synthetic)",
+        "safetyStockDays": 3,
+        "hospitals": [
+          {
+            "id": "NY1",
+            "name": "Mohawk Valley General",
+            "type": "hospital",
+            "beds": 360,
+            "city": "Utica",
+            "lon": -75.23,
+            "lat": 43.1
+          },
+          {
+            "id": "NY2",
+            "name": "Hudson Medical Center",
+            "type": "hospital",
+            "beds": 410,
+            "city": "Albany",
+            "lon": -73.76,
+            "lat": 42.65
+          },
+          {
+            "id": "NY3",
+            "name": "Finger Lakes Community Hospital",
+            "type": "hospital",
+            "beds": 280,
+            "city": "Syracuse",
+            "lon": -76.15,
+            "lat": 43.05
+          },
+          {
+            "id": "NY4",
+            "name": "Southern Tier Regional",
+            "type": "hospital",
+            "beds": 390,
+            "city": "Binghamton",
+            "lon": -75.92,
+            "lat": 42.1
+          },
+          {
+            "id": "NY5",
+            "name": "Adirondack Children's Hospital",
+            "type": "hospital",
+            "beds": 140,
+            "city": "Saratoga Springs",
+            "lon": -73.78,
+            "lat": 43.08
+          }
+        ],
+        "routes": [
+          {
+            "from": "NY3",
+            "to": "NY1",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "NY3",
+            "to": "NY2",
+            "transitHours": 2.5,
+            "vehicle": "tc-van",
+            "bothWays": false
+          },
+          {
+            "from": "NY4",
+            "to": "NY1",
+            "transitHours": 2,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "NY4",
+            "to": "NY2",
+            "transitHours": 2.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "NY5",
+            "to": "NY1",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "NY5",
+            "to": "NY2",
+            "transitHours": 0.75,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "NY1",
+            "to": "NY2",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          },
+          {
+            "from": "NY3",
+            "to": "NY4",
+            "transitHours": 1.25,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          }
+        ]
+      },
+      "stock": [
+        {
+          "hospitalId": "NY1",
+          "stockUnits": 95,
+          "dailyUseUnits": 60
+        },
+        {
+          "hospitalId": "NY2",
+          "stockUnits": 125,
+          "dailyUseUnits": 80
+        },
+        {
+          "hospitalId": "NY3",
+          "stockUnits": 1000,
+          "dailyUseUnits": 80
+        },
+        {
+          "hospitalId": "NY4",
+          "stockUnits": 1250,
+          "dailyUseUnits": 90
+        },
+        {
+          "hospitalId": "NY5",
+          "stockUnits": 300,
+          "dailyUseUnits": 50
+        }
+      ]
+    },
+    {
+      "id": "CA",
+      "state": "California",
+      "network": {
+        "networkName": "Sample Golden Valley Health Network (synthetic)",
+        "safetyStockDays": 3,
+        "hospitals": [
+          {
+            "id": "CA1",
+            "name": "Capitol General",
+            "type": "hospital",
+            "beds": 440,
+            "city": "Sacramento",
+            "lon": -121.49,
+            "lat": 38.58
+          },
+          {
+            "id": "CA2",
+            "name": "Delta Medical Center",
+            "type": "hospital",
+            "beds": 290,
+            "city": "Stockton",
+            "lon": -121.29,
+            "lat": 37.96
+          },
+          {
+            "id": "CA3",
+            "name": "Bayview Community Hospital",
+            "type": "hospital",
+            "beds": 320,
+            "city": "Oakland",
+            "lon": -122.27,
+            "lat": 37.8
+          },
+          {
+            "id": "CA4",
+            "name": "Sierra Regional",
+            "type": "hospital",
+            "beds": 410,
+            "city": "Fresno",
+            "lon": -119.79,
+            "lat": 36.74
+          },
+          {
+            "id": "CA5",
+            "name": "Orchard Children's Hospital",
+            "type": "hospital",
+            "beds": 150,
+            "city": "Modesto",
+            "lon": -120.99,
+            "lat": 37.64
+          }
+        ],
+        "routes": [
+          {
+            "from": "CA3",
+            "to": "CA1",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "CA3",
+            "to": "CA2",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "CA4",
+            "to": "CA1",
+            "transitHours": 3,
+            "vehicle": "tc-van",
+            "bothWays": false
+          },
+          {
+            "from": "CA4",
+            "to": "CA2",
+            "transitHours": 2.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "CA5",
+            "to": "CA1",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "CA5",
+            "to": "CA2",
+            "transitHours": 0.75,
+            "vehicle": "standard-courier",
+            "bothWays": false
+          },
+          {
+            "from": "CA1",
+            "to": "CA2",
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          },
+          {
+            "from": "CA4",
+            "to": "CA5",
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "bothWays": true
+          }
+        ]
+      },
+      "stock": [
+        {
+          "hospitalId": "CA1",
+          "stockUnits": 160,
+          "dailyUseUnits": 100
+        },
+        {
+          "hospitalId": "CA2",
+          "stockUnits": 85,
+          "dailyUseUnits": 55
+        },
+        {
+          "hospitalId": "CA3",
+          "stockUnits": 1100,
+          "dailyUseUnits": 85
+        },
+        {
+          "hospitalId": "CA4",
+          "stockUnits": 1350,
+          "dailyUseUnits": 100
+        },
+        {
+          "hospitalId": "CA5",
+          "stockUnits": 270,
+          "dailyUseUnits": 45
+        }
+      ]
+    }
+  ]
+};

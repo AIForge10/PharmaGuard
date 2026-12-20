@@ -17,6 +17,7 @@
 // `store` is injected ({ get, set }) so tests run without Forge; production uses approval/kvs-store.js.
 import { networkInput } from '../spike/supply-view.js';
 import { loadNetwork } from '../network/network-source.js';
+import { DEFAULT_REGION, REGIONS } from '../network/regions.js';
 import { proposeTransfers } from '../../p3-data-solver/solver/transfer-solver.js';
 import { plannableRoutes, routeKey, verifyPolicies } from '../verifier/policy-verifier.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
@@ -60,11 +61,26 @@ async function markSuperseded({ store, approval }) {
   );
 }
 
-/** What is already on the drug's shortage incident (P4). Writers without the check (tests, PENDING_WRITERS) find nothing. */
-async function earlierPlans(writers, drugId, planId) {
+/** A region's network and its current plan, or { error } when the policy rules can't be used. */
+function currentPlan(network, policies) {
+  const input = networkInput(network);
+  const verification = verifyPolicies({ ...input, pages: policies.pages });
+  if (verification.problems.length) {
+    return { error: `Refusing to approve: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}` };
+  }
+  const plan = proposeTransfers({ ...input, routes: plannableRoutes(input.routes, verification), verification });
+  if (plan.error) return { error: plan.error };
+  return { network, input, verification, plan, id: planIdFor(input.drug.id, plan.legs), region: network.region ?? DEFAULT_REGION };
+}
+
+/**
+ * What is already on the drug's shortage incident (P4), for this region's hospitals only: a plan in another region moves
+ * other stock, so it is never superseded or blocking. Writers without the check (tests, PENDING_WRITERS) find nothing.
+ */
+async function earlierPlans(writers, drugId, planId, hospitalIds) {
   if (typeof writers.checkEarlierPlans !== 'function') return { blocked: null, supersede: null };
   try {
-    return await writers.checkEarlierPlans({ drugId, planId });
+    return await writers.checkEarlierPlans({ drugId, planId, hospitalIds });
   } catch (err) {
     return { error: err.message };
   }
@@ -151,6 +167,7 @@ export async function approvePlan({
   timeZoneOf = async () => null, // the user's time zone for the times in answers and records (local-time.js)
   load = loadPolicies,
   loadNet = loadNetwork,
+  region = null, // a transfer region (regions.js); when not given, the region whose current plan has this ID
   now = () => new Date().toISOString(),
 }) {
   if (!planId) return { approved: false, error: 'Which plan? Give the plan ID that find-transfer returned (for example TP-1a2b3c4d).' };
@@ -161,17 +178,23 @@ export async function approvePlan({
   const key = approvalKey(planId);
   const approverCheck = approverProblem(checkApprover, approverAccountId);
   const zone = timeZoneOf(approverAccountId).catch(() => null);
-  const [network, policies, existing, timeZone] = await Promise.all([loadNet(), load(), store.get(key), zone]);
-  const input = networkInput(network);
-  const verification = verifyPolicies({ ...input, pages: policies.pages });
-  if (verification.problems.length) {
-    return { approved: false, error: `Refusing to approve: the policy rules have problems that must be fixed first. ${verification.problems.join(' ')}` };
-  }
-  const plan = proposeTransfers({ ...input, routes: plannableRoutes(input.routes, verification), verification });
-  if (plan.error) return { approved: false, error: plan.error };
-  const currentId = planIdFor(input.drug.id, plan.legs);
+  const [network, policies, existing, timeZone] = await Promise.all([loadNet({ region: region ?? DEFAULT_REGION }), load(), store.get(key), zone]);
+  let current = currentPlan(network, policies);
+  if (current.error) return { approved: false, error: current.error };
 
   if (existing) return alreadyApproved({ key, approval: existing, store, writers, approverCheck, now, timeZone });
+
+  // Each region has its own hospitals, so its plan has its own ID: approving TP-… finds the region it was proposed for.
+  if (!region && planId !== current.id) {
+    for (const other of REGIONS.filter((r) => r.id !== DEFAULT_REGION)) {
+      const candidate = currentPlan(await loadNet({ region: other.id }), policies);
+      if (candidate.id === planId) {
+        current = candidate;
+        break;
+      }
+    }
+  }
+  const { input, verification, plan, id: currentId } = current;
 
   if (planId !== currentId) {
     return { approved: false, error: `${planId} is not the current plan: stock or policy changed since it was proposed. Ask for a new plan with find-transfer and review it before approving.` };
@@ -181,7 +204,8 @@ export async function approvePlan({
   if (violations.length) return { approved: false, error: `Refusing to approve: ${violations.join(' ')}` };
 
   // The earlier-plan check reads Jira only; it runs while the approver check finishes.
-  const [problem, earlier] = await Promise.all([approverCheck, earlierPlans(writers, input.drug.id, planId)]);
+  const hospitalIds = input.hospitals.map((h) => h.hospitalId ?? h.id);
+  const [problem, earlier] = await Promise.all([approverCheck, earlierPlans(writers, input.drug.id, planId, hospitalIds)]);
   if (problem) return { approved: false, error: `Nothing was approved. ${problem}` };
   if (earlier.error) {
     return { approved: false, error: `Nothing was approved: PharmaGuard could not check whether an earlier plan is still open on the shortage incident (${earlier.error}). Try again.` };
@@ -199,6 +223,7 @@ export async function approvePlan({
     status: 'approved',
     drugId: input.drug.id,
     drugName: input.drug.name,
+    region: current.region,
     legs: plan.legs,
     outcome: plan.outcome,
     approvedBy: approverAccountId,
@@ -222,7 +247,7 @@ export async function approvePlan({
         reason,
       })),
     planner: plan.planner,
-    networkSource: network.summary,
+    networkSource: current.network.summary,
     policySources: policies.sources.map(({ policyId, from, source }) => ({ policyId, from, source })),
     supersedes: earlier.supersede ?? null,
     records: { status: 'writing', startedAt: approvedAt },
@@ -241,7 +266,7 @@ export async function approvePlan({
   const legs = plan.legs.map((l) => `${l.units} units ${l.fromName} → ${l.toName}`).join('; ');
   return {
     approved: true,
-    answer: `Approved ${planId} on ${formatLocalTime(approvedAt, timeZone)}: ${legs}. Approval recorded under ${rule?.citation ?? 'PG-TR §5.1'}; the receiving pharmacists confirm on the Jira tasks. ${network.summary} ${approval.records.message ?? ''}`.trim(),
+    answer: `Approved ${planId} on ${formatLocalTime(approvedAt, timeZone)}: ${legs}. Approval recorded under ${rule?.citation ?? 'PG-TR §5.1'}; the receiving pharmacists confirm on the Jira tasks. ${current.network.summary} ${approval.records.message ?? ''}`.trim(),
     planId,
     approvedAt: approval.approvedAt,
     networkSource: approval.networkSource,

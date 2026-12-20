@@ -5,6 +5,7 @@
 // so it doesn't cover the map.
 import React, { useState } from 'react';
 import { selectProjection, selectResupply, selectStockOutComparison } from '../../store/selectors.js';
+import { regionName } from '../../shared/regions.js';
 
 // Hours shown on the banner: whole hours, as the rings do ("36 h left").
 const hoursOf = (days) => Math.round(days * 24);
@@ -110,7 +111,7 @@ export default function Overlays({ state }) {
             {f.resupply.text}.
           </p>
         )}
-        <p className="pg-banner-source">{f.source ? `${f.source}, synthetic` : 'Synthetic'} network, Arizona region</p>
+        <p className="pg-banner-source">{f.source ? `${f.source}, synthetic` : 'Synthetic'} network, {regionName(state.region)} region</p>
         </>
         )}
       </section>
@@ -120,7 +121,7 @@ export default function Overlays({ state }) {
         <li><i className="pg-dot pg-dot--green" /> 6+ days</li>
         <li><i className="pg-line pg-line--plan" /> proposed transfer</li>
         <li><i className="pg-line pg-line--blocked" /> blocked by policy</li>
-        <li><i className="pg-dot pg-dot--context" /> other hospitals in the region (no data)</li>
+        {(state.region ?? 'AZ') === 'AZ' && <li><i className="pg-dot pg-dot--context" /> other hospitals in the region (no data)</li>}
       </ul>
     </>
   );

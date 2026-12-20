@@ -91,13 +91,15 @@ export const outlinePoints = () => projectAll(ARIZONA_OUTLINE);
 export const highwayPaths = () => HIGHWAYS.map((h) => ({ name: h.name, points: projectAll(h.points) }));
 export const contextDots = () => CONTEXT_CITIES.map((c) => ({ ...c, pos: project(c.lon, c.lat) }));
 
-// The network with every placed node moved onto Arizona (pos in scene units) and its city attached.
-// Nodes with no placement keep P4's position; the input is never mutated.
+// The network with every placed node moved onto the map (pos in scene units) and its city attached: Arizona's
+// hospitals by PLACEMENTS, the other regions' hospitals by the city they carry (lon, lat). Nodes with neither keep
+// P4's position; the input is never mutated.
 export function placeOnArizona(response) {
   const inner = response?.network;
   if (!inner) return response;
+  const own = (node) => (Number.isFinite(node?.lon) && Number.isFinite(node?.lat) ? { name: node.city ?? node.name, lon: node.lon, lat: node.lat } : null);
   const place = (node) => {
-    const p = node && PLACEMENTS[node.id];
+    const p = node && (PLACEMENTS[node.id] ?? own(node));
     if (!p) return node;
     const [x, z] = project(p.lon, p.lat);
     return { ...node, city: p.name, pos: { x, z } };
