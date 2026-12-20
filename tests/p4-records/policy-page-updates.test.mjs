@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeSite, memoryKv } from './fake-site.mjs';
-import { getSeedState, runSeed } from '../../src/p4-records/seed/seed-network.js';
+import { getSeedState, runSeed, SEED_STEPS } from '../../src/p4-records/seed/seed-network.js';
 import { markdownToStorage } from '../../src/p4-records/confluence/markdown-to-storage.js';
 import { POLICY_PAGES } from '../../src/p2-rovo/verifier/policy-pages.generated.js';
 import { loadPolicies } from '../../src/p2-rovo/verifier/policy-source.js';
@@ -135,4 +135,72 @@ test('a page deleted on the site is created again', async () => {
   const r = await runSeed({ client, kv, accountId: LEAD });
   assert.deepEqual(r.log.find((l) => l.step === 'policyPages').info.created, ['PG-CC']);
   assert.ok(site.pages.some((p) => p.title === COLD_TITLE));
+});
+
+test('#98: when Confluence is unavailable on re-seed, finish Jira-only, clear stale pointers and say both steps were skipped', async () => {
+  const { site, client, kv } = await seededBefore85();
+  site.confluenceStatus = 403;
+  const before = await kv.get(P4_KEYS.seedState);
+  assert.ok(before.space && before.pages, 'the old seed still has Confluence pointers');
+  const cold = site.pages.find((p) => p.title === COLD_TITLE);
+
+  const r = await runSeed({ client, kv, accountId: LEAD });
+  assert.equal(r.done, true);
+  assert.equal(r.failed, false);
+  assert.deepEqual(r.state.errors, []);
+  assert.deepEqual(r.state.completed, SEED_STEPS);
+  assert.equal(r.state.confluence.available, false);
+  assert.match(r.state.confluence.reason, /HTTP 403/);
+  assert.equal(r.state.space, undefined, 'stale space pointer is cleared');
+  assert.equal(r.state.pages, undefined, 'stale page records are cleared');
+
+  const saved = await kv.get(P4_KEYS.seedState);
+  assert.equal(saved.confluence.available, false);
+  assert.equal(saved.space, undefined);
+  assert.equal(saved.pages, undefined);
+  assert.deepEqual(saved.completed, SEED_STEPS);
+
+  for (const step of ['space', 'policyPages']) {
+    const entry = r.log.find((l) => l.step === step);
+    assert.equal(entry?.ok, true, `${step} was logged as skipped, not failed`);
+    assert.equal(entry.info?.skipped, true);
+    assert.equal(entry.info.reason, r.state.confluence.reason);
+  }
+  assert.equal(cold.version.number, 1, 'the old page was left as it was');
+  assert.equal((await getSeedState(kv)).completed.includes('policyPages'), true, 'a Jira-only seed stays complete');
+
+  // Confluence is installed again: the explicit seed retries the space and updates the old policy page.
+  site.confluenceStatus = null;
+  const restored = await runSeed({ client, kv, accountId: LEAD });
+  assert.equal(restored.done, true, JSON.stringify(restored.state.errors));
+  assert.equal(restored.failed, false);
+  assert.equal(restored.state.confluence.available, true);
+  assert.equal(cold.version.number, 2);
+  assert.match(cold.body.value, /Use a temperature-controlled van instead/);
+  assert.deepEqual(restored.log.find((l) => l.step === 'policyPages').info.updated, ['PG-CC']);
+});
+
+test('#98: a real Confluence server error stops the seed instead of hiding it as unavailable', async () => {
+  const { site, client, kv } = await seededBefore85();
+  site.confluenceStatus = 500;
+  const r = await runSeed({ client, kv, accountId: LEAD });
+  assert.equal(r.done, false);
+  assert.equal(r.failed, true);
+  assert.equal(r.state.errors[0].step, 'policyPages');
+  assert.match(r.state.errors[0].message, /Look up Confluence space PGPOL failed \(HTTP 500/);
+  assert.equal(r.state.confluence.available, true, 'a 5xx is not treated as "not installed"');
+  assert.ok(r.state.space && r.state.pages, 'pointers remain for the next retry');
+});
+
+test('#98: a non-admin fails the admin check before Confluence is probed', async () => {
+  const { site, client, kv } = await seededBefore85();
+  site.confluenceStatus = 403;
+  const calls = site.calls.length;
+  const r = await runSeed({ client, kv, accountId: 'acc-pharmacist' });
+  assert.equal(r.done, false);
+  assert.equal(r.failed, true);
+  assert.equal(r.next, 'policyPages');
+  assert.match(r.state.errors[0].message, /admin/i);
+  assert.equal(r.state.confluence.available, true);
+  assert.equal(site.calls.slice(calls).some((c) => c.startsWith('confluence ')), false, 'no Confluence probe as a non-admin');
 });

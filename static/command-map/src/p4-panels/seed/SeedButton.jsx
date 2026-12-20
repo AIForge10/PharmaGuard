@@ -52,7 +52,7 @@ export default function SeedButton({ onSeeded, onIncident }) {
     });
   }, []);
 
-  async function seed() {
+  async function seed(intent = 'seed') {
     setBusy('seeding');
     setError(null);
     try {
@@ -64,6 +64,14 @@ export default function SeedButton({ onSeeded, onIncident }) {
         if (r.failed) return setError(r.state.errors.map((e) => `${STEPS[e.step] ?? e.step}: ${e.message}`).join('\n'));
         if (r.done) {
           setProjectKind(r.state.project?.kind ?? null);
+          if (r.state.confluence?.available === false && intent !== 'seed') {
+            const reason = r.state.confluence.reason ? `: ${r.state.confluence.reason}` : '';
+            setError(
+              intent === 'policy-update'
+                ? `Sample policy pages were not updated. Confluence is unavailable${reason}. PharmaGuard is using the bundled sample policies.`
+                : `Confluence setup could not be completed. Confluence is unavailable${reason}. PharmaGuard is using the bundled sample policies.`
+            );
+          }
           onSeeded?.(r.state);
           return;
         }
@@ -92,7 +100,13 @@ export default function SeedButton({ onSeeded, onIncident }) {
   return (
     <div className="pg-setup" style={{ maxWidth: 440 }}>
       {(!seeded || confluenceSkipped) && (
-        <button type="button" className="pg-button pg-button-primary" data-tour="seed" onClick={seed} disabled={busy !== null}>
+        <button
+          type="button"
+          className="pg-button pg-button-primary"
+          data-tour="seed"
+          onClick={() => seed(seeded ? 'retry' : policiesOutdated ? 'policy-update' : 'seed')}
+          disabled={busy !== null}
+        >
           {busy === 'seeding' ? 'Seeding…' : seeded ? 'Retry Confluence setup' : policiesOutdated ? 'Update sample policy pages' : 'Seed demo hospital network'}
         </button>
       )}
