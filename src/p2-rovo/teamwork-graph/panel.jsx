@@ -38,7 +38,7 @@ function IncidentLinks() {
 
   return (
     <Stack space="space.100">
-      {source === 'jira' && <Text>Showing links from Jira while Teamwork Graph is busy.</Text>}
+      {source === 'jira' && <Text>Showing linked work items from Jira. Teamwork Graph is unavailable.</Text>}
       {items.map(item => <Text key={item.id}>{item.title}</Text>)}
       {status === 'loading' && <Text>Loading linked work items…</Text>}
       {status === 'ready' && items.length === 0 && <Text>No linked work items visible to you.</Text>}
