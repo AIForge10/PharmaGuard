@@ -8,11 +8,13 @@
 //   approvePlan                                   P2 approvePlanForResolver (approver comes from Forge's context)
 //   p2.daysOfSupply, p2.findTransfer,             P2's read-only Rovo actions, called with the resolver's payload.
 //   p2.checkPolicy                                The map's page loads don't post to the live feed (only Rovo does).
+//   p2.regionNetwork                              A sample transfer region's network (Texas, Florida, …).
 import { makeResolver } from '@forge/resolver';
 import { P4_RESOLVER_FUNCTIONS } from '../p4-records/handlers.js';
 import { daysOfSupply } from '../p2-rovo/actions/days-of-supply.js';
 import { findTransfer } from '../p2-rovo/actions/find-transfer.js';
 import { checkPolicy } from '../p2-rovo/actions/check-policy.js';
+import { regionNetworkForMap } from '../p2-rovo/network/region-network.js';
 
 // Rovo actions take (payload, context); resolver functions get ({ payload, context }).
 const action = (fn) => ({ payload, context }) => fn(payload ?? {}, context);
@@ -25,6 +27,7 @@ export function mapResolverFunctions({ approvePlan }) {
     'p2.daysOfSupply': action(daysOfSupply),
     'p2.findTransfer': action(findTransfer),
     'p2.checkPolicy': action(checkPolicy),
+    'p2.regionNetwork': ({ payload }) => regionNetworkForMap(payload ?? {}),
   };
 }
 

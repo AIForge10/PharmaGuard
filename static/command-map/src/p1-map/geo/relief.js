@@ -5,6 +5,7 @@
 // Pure maths, no three.js, so the rules are unit-tested (tests/p1-map/us-map.test.jsx).
 import { project, PROJECTION } from './arizona.js';
 import { US_OUTLINE } from './usa.js';
+import { MAP_REGIONS } from '../../shared/regions.js';
 
 const from = (start, end) => {
   const i = US_OUTLINE.findIndex((p) => String(p) === String(start));
@@ -90,6 +91,25 @@ function segmentDistance(px, py, [ax, ay], [bx, by]) {
 // Flat within REGION_FLAT units of the network, so no mountain ever stands between the camera and a hospital.
 export const REGION_FLAT = 60;
 export const REGION_FULL = 130;
+// The other transfer regions are smaller (their hospitals sit within ~27 units of the centre), so their flat is too.
+export const OTHER_REGION_FLAT = 40;
+export const OTHER_REGION_FULL = 80;
+export const FLAT_SPOTS = Object.freeze(
+  MAP_REGIONS.filter((r) => r.center).map((r) => {
+    const [x, z] = project(...r.center);
+    return Object.freeze({ id: r.id, x, z });
+  }),
+);
+
+// 0 on a region's flat ground, rising to 1 where the relief is at full height.
+function relief(x, z) {
+  let near = smoothstep(REGION_FLAT, REGION_FULL, Math.hypot(x, z));
+  for (const s of FLAT_SPOTS) {
+    if (near === 0) break;
+    near = Math.min(near, smoothstep(OTHER_REGION_FLAT, OTHER_REGION_FULL, Math.hypot(x - s.x, z - s.z)));
+  }
+  return near;
+}
 
 export const EXAGGERATION = 1.35;
 
@@ -102,7 +122,7 @@ export function beyond(lon, lat) {
 }
 
 export function heightAt(x, z) {
-  const near = smoothstep(REGION_FLAT, REGION_FULL, Math.hypot(x, z));
+  const near = relief(x, z);
   if (near === 0) return 0;
   const [lon, lat] = unproject(x, z);
   let mountains = 0;

@@ -2,7 +2,7 @@
 // The map's own buttons, so a site without Rovo chat still runs the loop: approve the current plan (P2's
 // approvePlanForResolver, the same path as Rovo's confirmation card) and open Rovo chat with a prompt. After an
 // approval it links the records P4 wrote (JSM incident, Jira tasks, Confluence brief) exactly as returned.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { selectPlanId } from '../../store/selectors.js';
 
 // The agent's name comes from the same deploy-time variable as the manifest's (npm run deploy: "PharmaGuard Dev").
@@ -68,6 +68,12 @@ export default function ActionPanel({ store, api, open = openRovo }) {
   const [phase, setPhase] = useState('idle'); // idle | approving | approved | error
   const [message, setMessage] = useState(null);
   const [links, setLinks] = useState([]);
+  // Another region's plan: this one's approval says nothing about it.
+  useEffect(() => {
+    setPhase('idle');
+    setMessage(null);
+    setLinks([]);
+  }, [planId]);
   const saved = phase === 'idle' ? savedApproval(state.plan) : null;
   const done = phase === 'approved' || Boolean(saved?.finished);
 

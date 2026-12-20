@@ -13,6 +13,7 @@ import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
+import { regionInfo, resolveRegion, unknownRegion } from '../network/regions.js';
 import { kvsStore } from '../approval/kvs-store.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
@@ -103,7 +104,10 @@ export async function findTransfer(
     earlierFromJira = earlierPlanOnJira,
   } = {}
 ) {
-  const net = await loadNet();
+  // A named hospital picks its region when no region is given ("Plan transfers for Trinity General").
+  const region = resolveRegion(payload.region || resolveRegion(payload.hospital ?? ''));
+  if (!region) return unknownRegion(payload.region);
+  const net = await loadNet({ region });
   const input = networkInput(net);
   const policies = await load();
   const verification = verifyPolicies({ ...input, pages: policies.pages });
@@ -165,7 +169,7 @@ export async function findTransfer(
   const skipEarlier = savedStatus === 'approved' || savedStatus === 'superseded';
   const [fromJiraRecord, earlierFromJiraResult] = await Promise.all([
     needApprovalFromJira ? jiraApproval(fromJira, { planId, drugId: input.drug.id, legs: plan.legs }) : null,
-    planId && !skipEarlier ? jiraEarlierPlan(earlierFromJira, { planId, drugId: input.drug.id }) : null,
+    planId && !skipEarlier ? jiraEarlierPlan(earlierFromJira, { planId, drugId: input.drug.id, legs: plan.legs }) : null,
   ]);
   // Preserve the local approver metadata and brief unless Jira contradicts it.
   if (!saved.record || fromJiraRecord?.status === 'superseded') saved.record = fromJiraRecord;
@@ -204,6 +208,7 @@ export async function findTransfer(
     answer: [answer, ...(policies.warnings ?? []).filter((warning) => !answer.includes(warning))].join(' '),
     status, // 'proposed' | 'approved' | 'superseded'
     planId,
+    region: { id: region, state: regionInfo(region)?.state }, // the transfer region (regions.js); stock moves only within it
     approval: shown, // when, channel and records of the saved approval; null while the plan is only proposed
     earlierPlan, // what approving does to a plan already on the incident; null when none or already approved
     drug: input.drug.name,

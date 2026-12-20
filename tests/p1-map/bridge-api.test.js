@@ -29,6 +29,7 @@ describe('RESOLVER_KEYS', () => {
       supply: 'p2.daysOfSupply',
       plan: 'p2.findTransfer',
       policy: 'p2.checkPolicy',
+      regionNetwork: 'p2.regionNetwork',
       approvePlan: 'approvePlan',
     });
   });
@@ -42,6 +43,12 @@ describe('createBridgeApi (live)', () => {
     ['getSupply', [], 'p2.daysOfSupply', {}],
     ['getPlan', [], 'p2.findTransfer', {}],
     ['getPolicy', [], 'p2.checkPolicy', {}],
+    ['getNetwork', [{ region: 'AZ' }], 'p4.network', {}],
+    ['getNetwork', [{ region: 'TX' }], 'p2.regionNetwork', { region: 'TX' }],
+    ['getSupply', [{ region: 'FL' }], 'p2.daysOfSupply', { region: 'FL' }],
+    ['getPlan', [{ region: 'NY' }], 'p2.findTransfer', { region: 'NY' }],
+    ['getPolicy', [{ region: 'CA' }], 'p2.checkPolicy', { region: 'CA' }],
+    ['getPlan', [{ region: 'AZ' }], 'p2.findTransfer', {}],
     ['approvePlan', ['TP-59b1babc'], 'approvePlan', { planId: 'TP-59b1babc' }],
     ['seedStatus', [], 'p4.seedStatus', {}],
     ['seedDemo', [], 'p4.seedDemo', {}],
@@ -147,6 +154,18 @@ describe('createBridgeApi (mock)', () => {
     result.legs[0].units = 0;
     expect(snapshot.plan.legs[0].units).toBe(444);
   });
+
+  it.each(['TX', 'FL', 'NY', 'CA'])('serves the %s region from snapshot.regions and approves its plan', async (region) => {
+    const r = snapshot.regions[region];
+    expect(await api.getNetwork({ region })).toEqual(r.network);
+    expect(await api.getSupply({ region })).toEqual(r.supply);
+    expect(await api.getPlan({ region })).toEqual(r.plan);
+    expect(await api.getPolicy({ region })).toEqual(r.policy);
+    expect(r.network.network.hospitals.every((h) => h.id.startsWith(region))).toBe(true);
+    expect(r.plan.planId).not.toBe(snapshot.plan.planId);
+    expect(await api.approvePlan(r.plan.planId)).toMatchObject({ approved: true, planId: r.plan.planId, legs: r.plan.legs });
+  });
+  it('serves Arizona for region AZ', async () => expect(await api.getPlan({ region: 'AZ' })).toEqual(snapshot.plan));
 
   it.each(['TP-00000000', '', undefined, 'tp-575a6d66'])('approvePlan(%s) is refused with an error', async (id) => {
     const result = await api.approvePlan(id);

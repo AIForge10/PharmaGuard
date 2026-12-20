@@ -6,6 +6,7 @@
 // map) say "approved" for the same plan. Read-only.
 import { findEarlierPlan, findPlanTasks } from '../../p4-records/jira/earlier-plans.js';
 import { issueUrl, siteBaseUrl } from '../../p4-records/site.js';
+import { regionHospitalIds } from '../network/regions.js';
 import { forgeClient, kvStore } from '../../p4-records/forge-client.js';
 
 // P4's task summary: "Transfer 444 bags (37 cases): Hillcrest Regional → Northside General" (transfer-tasks.js).
@@ -48,7 +49,7 @@ export async function approvalOnJira({ planId, drugId, legs, client = forgeClien
   // Closed tasks alone can mean completion. Only flag a conflicting plan when
   // another identified plan actually has open work on this incident.
   if (found.tasks.every((task) => task.done)) {
-    const live = await findEarlierPlan({ client, kv, drugId, planId: null });
+    const live = await findEarlierPlan({ client, kv, drugId, planId: null, hospitalIds: regionHospitalIds(legs) });
     if (live?.openTasks.length && live.planIds.length) {
       record.status = 'superseded';
       record.supersededBy = live.planIds.join(', ');
@@ -61,6 +62,6 @@ export async function approvalOnJira({ planId, drugId, legs, client = forgeClien
  * What approving `planId` does to a plan already on the drug's open shortage incident: a warning for the map and
  * Rovo, or null. Read-only. Throws when Jira can't answer.
  */
-export async function earlierPlanOnJira({ planId, drugId, client = forgeClient(), kv = kvStore }) {
-  return findEarlierPlan({ client, kv, drugId, planId });
+export async function earlierPlanOnJira({ planId, drugId, legs, client = forgeClient(), kv = kvStore }) {
+  return findEarlierPlan({ client, kv, drugId, planId, hospitalIds: regionHospitalIds(legs) });
 }

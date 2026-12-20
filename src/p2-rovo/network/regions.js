@@ -1,0 +1,72 @@
+// Owner: P2 · Rovo agents
+// The transfer regions. Hospitals share stock only within a region: a few hours' drive, so the cold-chain rules
+// (PG-CC §3.2) can be met. Arizona is the seeded demo network (data/seed/network.json, stored by P4's seed); the other
+// regions are synthetic sample networks bundled with the app (data/seed/regions.json). Every action defaults to Arizona.
+import { SEED_INVENTORY, SEED_NETWORK, SEED_REGIONS } from '../../p4-records/seed/seed-data.generated.js';
+
+export const DEFAULT_REGION = 'AZ';
+
+const hospitalsOf = (network) => (network.hospitals ?? []).filter((h) => (h.type ?? 'hospital') === 'hospital');
+
+export const REGIONS = Object.freeze([
+  { id: 'AZ', state: 'Arizona', networkName: SEED_NETWORK.networkName, hospitalIds: hospitalsOf(SEED_NETWORK).map((h) => h.id) },
+  ...SEED_REGIONS.regions.map((r) => ({
+    id: r.id,
+    state: r.state,
+    networkName: r.network.networkName,
+    hospitalIds: hospitalsOf(r.network).map((h) => h.id),
+  })),
+]);
+
+const norm = (s) => String(s ?? '').trim().toLowerCase();
+
+/** Region ID for "TX", "texas" or a hospital ID/name in it; DEFAULT_REGION when empty; null when nothing matches. */
+export function resolveRegion(query) {
+  const q = norm(query);
+  if (!q) return DEFAULT_REGION;
+  const byName = REGIONS.find((r) => norm(r.id) === q || norm(r.state) === q || norm(r.networkName).startsWith(q));
+  if (byName) return byName.id;
+  return regionOfHospitalRef(query);
+}
+
+/** The region of a hospital given by ID ("TX1") or full name ("Trinity General"), or null. */
+export function regionOfHospitalRef(query) {
+  return regionOfHospital(String(query ?? '').trim().toUpperCase()) ?? regionOfHospitalName(norm(query));
+}
+
+export function regionOfHospital(hospitalId) {
+  return REGIONS.find((r) => r.hospitalIds.includes(hospitalId))?.id ?? null;
+}
+
+function regionOfHospitalName(q) {
+  const all = [{ id: 'AZ', network: SEED_NETWORK }, ...SEED_REGIONS.regions];
+  return all.find((r) => hospitalsOf(r.network).some((h) => norm(h.name) === q))?.id ?? null;
+}
+
+/** Every hospital ID in the region of a plan's legs, or null when the legs name no known region (no scoping). */
+export function regionHospitalIds(legs) {
+  const first = (legs ?? []).map((l) => regionOfHospital(l.from) ?? regionOfHospital(l.to)).find(Boolean);
+  return first ? regionInfo(first).hospitalIds : null;
+}
+
+export const regionInfo = (id) => REGIONS.find((r) => r.id === id) ?? null;
+
+export const regionList = () => REGIONS.map((r) => `${r.state} (${r.id})`).join(', ');
+
+/** The seed record ({ network, inventory }, the shape P4's seed stores) of a bundled region. */
+export function regionSeed(id) {
+  if (id === DEFAULT_REGION) return { network: SEED_NETWORK, inventory: SEED_INVENTORY };
+  const region = SEED_REGIONS.regions.find((r) => r.id === id);
+  if (!region) return null;
+  const drug = SEED_INVENTORY.drugs.find((d) => d.demoShortage) ?? SEED_INVENTORY.drugs[0];
+  return {
+    network: { version: 1, synthetic: true, source: SEED_REGIONS.source, ...region.network },
+    inventory: { ...SEED_INVENTORY, stock: region.stock.map((s) => ({ ...s, drugId: drug.id })) },
+  };
+}
+
+/** The error an action returns when its `region` input names no region. */
+export const unknownRegion = (query) => ({
+  error: `No transfer region matches "${query}". PharmaGuard's regions are ${regionList()}.`,
+  regions: REGIONS.map(({ id, state }) => ({ id, state })),
+});

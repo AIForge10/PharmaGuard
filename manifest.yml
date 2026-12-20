@@ -58,6 +58,11 @@ modules:
         - Report which hospitals will run out of a drug first, using the days-of-supply data
           returned by your actions. Lead with the hospital and its days of supply.
         - Explain where every number came from: quote the "source" field your actions return.
+        - Hospitals share stock only within a transfer region, a few hours' drive apart: Arizona
+          (the default and the seeded demo network), Texas, Florida, New York and California. Pass
+          the region the user names as "region" to who-runs-out-next, days-of-supply, find-transfer
+          and check-policy, and say which region each answer covers. A hospital name alone also
+          picks its region. Never propose or allow a move between regions.
         - Propose stock transfers with find-transfer. Present each leg (units, cases, donor,
           recipient, transit time, vehicle), the days of supply with and without the plan, any
           route policy blocked, and any route policy allows only by temperature-controlled van
@@ -114,6 +119,7 @@ modules:
         - Which hospital runs out next?
         - Show days of supply for every hospital
         - Propose a transfer plan
+        - Propose a transfer plan for Texas
         - Can Hillcrest Regional send stock to Riverside Medical Center?
       actions:
         - who-runs-out-next
@@ -143,6 +149,11 @@ modules:
           type: string
           required: false
           description: Drug name to check. Leave empty for the current shortage drug.
+        region:
+          title: Region
+          type: string
+          required: false
+          description: Transfer region, for example "Texas" or "TX". Leave empty for Arizona.
 
     - key: days-of-supply
       name: Days of supply
@@ -159,6 +170,12 @@ modules:
           required: false
           description: Hospital name or ID, for example "Northside General" or "H1". Leave
             empty for all hospitals.
+        region:
+          title: Region
+          type: string
+          required: false
+          description: Transfer region, for example "Texas" or "TX". Leave empty for Arizona,
+            or for the region of the hospital given.
 
     - key: find-transfer
       name: Find transfer
@@ -175,6 +192,12 @@ modules:
           required: false
           description: Show only the legs to or from this hospital (name or ID). Leave
             empty for the whole network.
+        region:
+          title: Region
+          type: string
+          required: false
+          description: Transfer region to plan, for example "Texas" or "TX". Leave empty for
+            Arizona, or for the region of the hospital given.
 
     - key: check-policy
       name: Check policy
@@ -195,6 +218,12 @@ modules:
           type: string
           required: false
           description: Hospital that would receive stock (name or ID).
+        region:
+          title: Region
+          type: string
+          required: false
+          description: Transfer region for a network-wide check, for example "Texas" or "TX".
+            Leave empty for Arizona, or for the region of the hospitals given.
 
     - key: approve-plan
       name: Approve plan

@@ -223,6 +223,7 @@
     }
   },
   "supply": {
+    "region": "AZ",
     "hospitals": [
       {
         "hospitalId": "H1",
@@ -287,6 +288,10 @@
     "answer": "Proposed plan TP-59b1babc, not yet approved: 444 units (37 cases) Hillcrest Regional → Northside General, 3 h by temperature-controlled van; 276 units (23 cases) Lakeview Community Hospital → Riverside Medical Center, 2.5 h by temperature-controlled van; 60 units (5 cases) Hillcrest Regional → Riverside Medical Center, 4 h by temperature-controlled van; 24 units (2 cases) Lakeview Community Hospital → Eastbrook Children's Hospital, 2 h by standard courier. Policy requires a temperature-controlled van on H4 → H2 (PG-CC §3.2), not the courier. A pharmacist must approve before anything moves (PG-TR §5.1).",
     "status": "proposed",
     "planId": "TP-59b1babc",
+    "region": {
+      "id": "AZ",
+      "state": "Arizona"
+    },
     "approval": null,
     "earlierPlan": null,
     "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
@@ -453,6 +458,7 @@
     "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
   },
   "policy": {
+    "region": "AZ",
     "answer": "No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: H4 → H2 (PG-CC §3.2).",
     "policySources": {
       "summary": "Policies read from the bundled sample pages (mock data).",
@@ -639,5 +645,2356 @@
       }
     ],
     "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+  },
+  "regions": {
+    "TX": {
+      "network": {
+        "ok": true,
+        "region": "TX",
+        "state": "Texas",
+        "network": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic regional networks (data/seed/regions.json). Not real hospitals; each sits in a real city whose drive times match its routes.",
+          "networkName": "Sample Prairie Health Network (synthetic)",
+          "safetyStockDays": 3,
+          "hospitals": [
+            {
+              "id": "TX1",
+              "name": "Trinity General",
+              "type": "hospital",
+              "beds": 450,
+              "city": "Dallas",
+              "lon": -96.8,
+              "lat": 32.78
+            },
+            {
+              "id": "TX2",
+              "name": "Brazos Valley Medical Center",
+              "type": "hospital",
+              "beds": 260,
+              "city": "Waco",
+              "lon": -97.15,
+              "lat": 31.55
+            },
+            {
+              "id": "TX3",
+              "name": "Pecan Creek Community Hospital",
+              "type": "hospital",
+              "beds": 300,
+              "city": "Fort Worth",
+              "lon": -97.33,
+              "lat": 32.75
+            },
+            {
+              "id": "TX4",
+              "name": "Hill Country Regional",
+              "type": "hospital",
+              "beds": 380,
+              "city": "Austin",
+              "lon": -97.74,
+              "lat": 30.27
+            },
+            {
+              "id": "TX5",
+              "name": "Bluebonnet Children's Hospital",
+              "type": "hospital",
+              "beds": 160,
+              "city": "Denton",
+              "lon": -97.13,
+              "lat": 33.21
+            }
+          ],
+          "routes": [
+            {
+              "from": "TX3",
+              "to": "TX1",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "TX3",
+              "to": "TX2",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "TX4",
+              "to": "TX1",
+              "transitHours": 3,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "TX4",
+              "to": "TX2",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "TX5",
+              "to": "TX1",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "TX5",
+              "to": "TX2",
+              "transitHours": 2.5,
+              "vehicle": "tc-van",
+              "bothWays": false
+            },
+            {
+              "from": "TX1",
+              "to": "TX2",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            },
+            {
+              "from": "TX3",
+              "to": "TX4",
+              "transitHours": 3,
+              "vehicle": "tc-van",
+              "bothWays": true
+            },
+            {
+              "from": "TX3",
+              "to": "TX5",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            }
+          ]
+        },
+        "inventory": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic seed inventory (data/seed/inventory.json). Not real stock levels.",
+          "drugs": [
+            {
+              "id": "iv-sodium-chloride-0-9-1000ml",
+              "name": "Sodium chloride 0.9% injection, 1000 mL bag",
+              "shortName": "IV saline 0.9% 1 L",
+              "fdaGenericName": "Sodium Chloride",
+              "unit": "bag",
+              "caseSize": 12,
+              "temperatureClass": "CRT",
+              "controlled": false,
+              "demoShortage": true
+            }
+          ],
+          "stock": [
+            {
+              "hospitalId": "TX1",
+              "stockUnits": 150,
+              "dailyUseUnits": 90,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "TX2",
+              "stockUnits": 100,
+              "dailyUseUnits": 70,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "TX3",
+              "stockUnits": 950,
+              "dailyUseUnits": 75,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "TX4",
+              "stockUnits": 1500,
+              "dailyUseUnits": 110,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "TX5",
+              "stockUnits": 280,
+              "dailyUseUnits": 45,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            }
+          ]
+        }
+      },
+      "supply": {
+        "region": "TX",
+        "hospitals": [
+          {
+            "hospitalId": "TX2",
+            "hospitalName": "Brazos Valley Medical Center",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 100,
+            "dailyUseUnits": 70,
+            "daysOfSupply": 1.4,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample Texas network"
+          },
+          {
+            "hospitalId": "TX1",
+            "hospitalName": "Trinity General",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 150,
+            "dailyUseUnits": 90,
+            "daysOfSupply": 1.7,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample Texas network"
+          },
+          {
+            "hospitalId": "TX5",
+            "hospitalName": "Bluebonnet Children's Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 280,
+            "dailyUseUnits": 45,
+            "daysOfSupply": 6.2,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample Texas network"
+          },
+          {
+            "hospitalId": "TX3",
+            "hospitalName": "Pecan Creek Community Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 950,
+            "dailyUseUnits": 75,
+            "daysOfSupply": 12.7,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample Texas network"
+          },
+          {
+            "hospitalId": "TX4",
+            "hospitalName": "Hill Country Regional",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 1500,
+            "dailyUseUnits": 110,
+            "daysOfSupply": 13.6,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample Texas network"
+          }
+        ],
+        "networkSource": "Stock and routes from PharmaGuard's sample Texas network (Sample Prairie Health Network (synthetic)).",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "plan": {
+        "answer": "Proposed plan TP-ca857c36, not yet approved: 312 units (26 cases) Pecan Creek Community Hospital → Trinity General, 1 h by standard courier; 168 units (14 cases) Hill Country Regional → Trinity General, 3 h by temperature-controlled van; 396 units (33 cases) Hill Country Regional → Brazos Valley Medical Center, 1.5 h by standard courier; 36 units (3 cases) Pecan Creek Community Hospital → Bluebonnet Children's Hospital, 1 h by standard courier. Policy requires a temperature-controlled van on TX4 → TX1 (PG-CC §3.2), not the courier. A pharmacist must approve before anything moves (PG-TR §5.1).",
+        "status": "proposed",
+        "planId": "TP-ca857c36",
+        "region": {
+          "id": "TX",
+          "state": "Texas"
+        },
+        "approval": null,
+        "earlierPlan": null,
+        "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+        "legs": [
+          {
+            "from": "TX3",
+            "fromName": "Pecan Creek Community Hospital",
+            "to": "TX1",
+            "toName": "Trinity General",
+            "units": 312,
+            "cases": 26,
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "cost": 343.2,
+            "vehicleLabel": "standard courier"
+          },
+          {
+            "from": "TX4",
+            "fromName": "Hill Country Regional",
+            "to": "TX1",
+            "toName": "Trinity General",
+            "units": 168,
+            "cases": 14,
+            "transitHours": 3,
+            "vehicle": "tc-van",
+            "cost": 218.4,
+            "vehicleLabel": "temperature-controlled van"
+          },
+          {
+            "from": "TX4",
+            "fromName": "Hill Country Regional",
+            "to": "TX2",
+            "toName": "Brazos Valley Medical Center",
+            "units": 396,
+            "cases": 33,
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "cost": 455.4,
+            "vehicleLabel": "standard courier"
+          },
+          {
+            "from": "TX3",
+            "fromName": "Pecan Creek Community Hospital",
+            "to": "TX5",
+            "toName": "Bluebonnet Children's Hospital",
+            "units": 36,
+            "cases": 3,
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "cost": 39.6,
+            "vehicleLabel": "standard courier"
+          }
+        ],
+        "outcome": [
+          {
+            "hospitalId": "TX2",
+            "hospitalName": "Brazos Valley Medical Center",
+            "daysOfSupplyDoNothing": 1.4,
+            "daysOfSupplyWithPlan": 7.1
+          },
+          {
+            "hospitalId": "TX1",
+            "hospitalName": "Trinity General",
+            "daysOfSupplyDoNothing": 1.7,
+            "daysOfSupplyWithPlan": 7
+          },
+          {
+            "hospitalId": "TX5",
+            "hospitalName": "Bluebonnet Children's Hospital",
+            "daysOfSupplyDoNothing": 6.2,
+            "daysOfSupplyWithPlan": 7
+          },
+          {
+            "hospitalId": "TX3",
+            "hospitalName": "Pecan Creek Community Hospital",
+            "daysOfSupplyDoNothing": 12.7,
+            "daysOfSupplyWithPlan": 8
+          },
+          {
+            "hospitalId": "TX4",
+            "hospitalName": "Hill Country Regional",
+            "daysOfSupplyDoNothing": 13.6,
+            "daysOfSupplyWithPlan": 8.5
+          }
+        ],
+        "timeline": {
+          "horizonDays": 7,
+          "days": [
+            {
+              "day": 0,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 1,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 2,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 3,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 4,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 5,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 6,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 7,
+              "outWithPlan": 1,
+              "outDoingNothing": 3
+            }
+          ],
+          "worseOn": [],
+          "soonerWithPlan": []
+        },
+        "shortfalls": [],
+        "blockedMovesAvoided": [],
+        "vehicleRules": [
+          {
+            "from": "TX4",
+            "to": "TX1",
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "ruleId": "CC-3.2",
+            "citation": "PG-CC §3.2",
+            "reason": "Standard courier for 3 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van."
+          }
+        ],
+        "rules": {
+          "safetyStockDays": "PG-TR §2.1",
+          "caseSize": "PG-TR §2.4",
+          "donorFloor": "PG-TR §2.2"
+        },
+        "approvalRequired": {
+          "text": "A pharmacist approves the plan before any Jira, JSM or Confluence record is written.",
+          "citation": "PG-TR §5.1"
+        },
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample Texas network (Sample Prairie Health Network (synthetic)).",
+        "source": "PharmaGuard LP solver; days of supply from PharmaGuard's sample Texas network",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "policy": {
+        "region": "TX",
+        "answer": "No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: TX4 → TX1 (PG-CC §3.2).",
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample Texas network (Sample Prairie Health Network (synthetic)).",
+        "blockedMoves": [],
+        "vehicleChanges": [
+          {
+            "from": "TX4",
+            "to": "TX1",
+            "drugId": "iv-sodium-chloride-0-9-1000ml",
+            "transitHours": 3,
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "reason": "Standard courier for 3 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        ],
+        "donorLimits": [
+          {
+            "hospitalId": "TX2",
+            "hospitalName": "Brazos Valley Medical Center",
+            "maxDonateUnits": 0,
+            "floorUnits": 210,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "TX1",
+            "hospitalName": "Trinity General",
+            "maxDonateUnits": 0,
+            "floorUnits": 270,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "TX5",
+            "hospitalName": "Bluebonnet Children's Hospital",
+            "maxDonateUnits": 144,
+            "floorUnits": 135,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "TX3",
+            "hospitalName": "Pecan Creek Community Hospital",
+            "maxDonateUnits": 720,
+            "floorUnits": 225,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "TX4",
+            "hospitalName": "Hill Country Regional",
+            "maxDonateUnits": 1164,
+            "floorUnits": 330,
+            "citation": "PG-TR §2.2"
+          }
+        ],
+        "parameters": {
+          "safetyStockDays": {
+            "value": 3,
+            "ruleId": "TR-2.1",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.1",
+            "citation": "PG-TR §2.1",
+            "quote": "Safety stock. Each hospital holds a safety stock of 3 days of supply for every drug on the shortage formulary, where days of supply = units on hand ÷ average daily use over the last 14 days.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "handlingHours": {
+            "value": 2,
+            "ruleId": "TR-3.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "3.2",
+            "citation": "PG-TR §3.2",
+            "quote": "A transfer is not permitted when its transit time plus 2 hours of handling is longer than the recipient's remaining time to stock-out, because it would arrive too late to help.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "minExpiryDays": {
+            "value": 30,
+            "ruleId": "TR-4.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "caseSize": {
+            "value": 12,
+            "ruleId": "TR-2.4",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.4",
+            "citation": "PG-TR §2.4",
+            "quote": "Minimum quantity. Transfers move whole cases only. For the sample formulary, one case of sodium chloride 0.9% 1000 mL bags is 12 bags.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "courierMaxTransitHours": {
+            "value": 2,
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        },
+        "allowances": [
+          {
+            "kind": "substitution",
+            "option": "Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered",
+            "approvalNeeded": "Pharmacist",
+            "ruleId": "SUB-2.1",
+            "policyId": "PG-SUB",
+            "policyTitle": "Shortage Substitution and Conservation Guidelines",
+            "section": "2.1",
+            "citation": "PG-SUB §2.1",
+            "quote": "Shortage item: Sodium chloride 0.9% 1000 mL bag; Approved option: Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered; Approval needed: Pharmacist",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "guardrails": [
+          {
+            "ruleId": "SUB-1.2",
+            "citation": "PG-SUB §1.2",
+            "quote": "PharmaGuard may quote an option from this page, with its section number. It may not suggest any option that is not on this page, and it never decides that an option is right for a patient."
+          },
+          {
+            "ruleId": "SUB-4.1",
+            "citation": "PG-SUB §4.1",
+            "quote": "A different drug or solution is a therapeutic alternative, not a substitution. PharmaGuard never proposes one. Any therapeutic alternative needs a prescriber's order under the hospital's normal process."
+          }
+        ],
+        "requirements": [
+          {
+            "ruleId": "TR-5.1",
+            "citation": "PG-TR §5.1",
+            "quote": "Every transfer needs approval from a pharmacist at the donating hospital and a pharmacist at the receiving hospital. Approval in PharmaGuard (the map's Approve button or Rovo's confirmation card) counts as the donating pharmacist's approval; the receiving pharmacist confirms on the linked Jira task."
+          },
+          {
+            "ruleId": "TR-4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred."
+          }
+        ],
+        "notChecked": [
+          {
+            "ruleId": "CC-3.4",
+            "citation": "PG-CC §3.4",
+            "reason": "No weather forecast data yet; the courier checks the forecast before departure.",
+            "quote": "Weather. When the forecast outside temperature along a route is below 10 °C or above 30 °C, every transfer on that route uses a temperature-controlled van."
+          }
+        ],
+        "problems": [],
+        "policiesRead": [
+          {
+            "policyId": "PG-TR",
+            "title": "Inter-Hospital Drug Transfer Policy",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          {
+            "policyId": "PG-CC",
+            "title": "Cold-Chain and Temperature Limits for Drug Transport",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          },
+          {
+            "policyId": "PG-CS",
+            "title": "Controlled-Substance Transfer Restrictions",
+            "source": "Sample policy page \"Controlled-Substance Transfer Restrictions\" (PG-CS)"
+          },
+          {
+            "policyId": "PG-SUB",
+            "title": "Shortage Substitution and Conservation Guidelines",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      }
+    },
+    "FL": {
+      "network": {
+        "ok": true,
+        "region": "FL",
+        "state": "Florida",
+        "network": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic regional networks (data/seed/regions.json). Not real hospitals; each sits in a real city whose drive times match its routes.",
+          "networkName": "Sample Gulf Coast Health Network (synthetic)",
+          "safetyStockDays": 3,
+          "hospitals": [
+            {
+              "id": "FL1",
+              "name": "Lakeshore General",
+              "type": "hospital",
+              "beds": 420,
+              "city": "Orlando",
+              "lon": -81.38,
+              "lat": 28.54
+            },
+            {
+              "id": "FL2",
+              "name": "Bayside Medical Center",
+              "type": "hospital",
+              "beds": 340,
+              "city": "Tampa",
+              "lon": -82.46,
+              "lat": 27.95
+            },
+            {
+              "id": "FL3",
+              "name": "Citrus Ridge Community Hospital",
+              "type": "hospital",
+              "beds": 240,
+              "city": "Lakeland",
+              "lon": -81.95,
+              "lat": 28.04
+            },
+            {
+              "id": "FL4",
+              "name": "Gator Regional",
+              "type": "hospital",
+              "beds": 400,
+              "city": "Gainesville",
+              "lon": -82.32,
+              "lat": 29.65
+            },
+            {
+              "id": "FL5",
+              "name": "Seabreeze Children's Hospital",
+              "type": "hospital",
+              "beds": 150,
+              "city": "Daytona Beach",
+              "lon": -81.02,
+              "lat": 29.21
+            }
+          ],
+          "routes": [
+            {
+              "from": "FL3",
+              "to": "FL1",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "FL3",
+              "to": "FL2",
+              "transitHours": 0.75,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "FL4",
+              "to": "FL1",
+              "transitHours": 2,
+              "vehicle": "tc-van",
+              "bothWays": false
+            },
+            {
+              "from": "FL4",
+              "to": "FL2",
+              "transitHours": 2.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "FL5",
+              "to": "FL1",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "FL1",
+              "to": "FL2",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            },
+            {
+              "from": "FL3",
+              "to": "FL4",
+              "transitHours": 2,
+              "vehicle": "tc-van",
+              "bothWays": true
+            },
+            {
+              "from": "FL4",
+              "to": "FL5",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            }
+          ]
+        },
+        "inventory": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic seed inventory (data/seed/inventory.json). Not real stock levels.",
+          "drugs": [
+            {
+              "id": "iv-sodium-chloride-0-9-1000ml",
+              "name": "Sodium chloride 0.9% injection, 1000 mL bag",
+              "shortName": "IV saline 0.9% 1 L",
+              "fdaGenericName": "Sodium Chloride",
+              "unit": "bag",
+              "caseSize": 12,
+              "temperatureClass": "CRT",
+              "controlled": false,
+              "demoShortage": true
+            }
+          ],
+          "stock": [
+            {
+              "hospitalId": "FL1",
+              "stockUnits": 130,
+              "dailyUseUnits": 85,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "FL2",
+              "stockUnits": 110,
+              "dailyUseUnits": 75,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "FL3",
+              "stockUnits": 880,
+              "dailyUseUnits": 65,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "FL4",
+              "stockUnits": 1300,
+              "dailyUseUnits": 95,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "FL5",
+              "stockUnits": 240,
+              "dailyUseUnits": 40,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            }
+          ]
+        }
+      },
+      "supply": {
+        "region": "FL",
+        "hospitals": [
+          {
+            "hospitalId": "FL1",
+            "hospitalName": "Lakeshore General",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 130,
+            "dailyUseUnits": 85,
+            "daysOfSupply": 1.5,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample Florida network"
+          },
+          {
+            "hospitalId": "FL2",
+            "hospitalName": "Bayside Medical Center",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 110,
+            "dailyUseUnits": 75,
+            "daysOfSupply": 1.5,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample Florida network"
+          },
+          {
+            "hospitalId": "FL5",
+            "hospitalName": "Seabreeze Children's Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 240,
+            "dailyUseUnits": 40,
+            "daysOfSupply": 6,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample Florida network"
+          },
+          {
+            "hospitalId": "FL3",
+            "hospitalName": "Citrus Ridge Community Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 880,
+            "dailyUseUnits": 65,
+            "daysOfSupply": 13.5,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample Florida network"
+          },
+          {
+            "hospitalId": "FL4",
+            "hospitalName": "Gator Regional",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 1300,
+            "dailyUseUnits": 95,
+            "daysOfSupply": 13.7,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample Florida network"
+          }
+        ],
+        "networkSource": "Stock and routes from PharmaGuard's sample Florida network (Sample Gulf Coast Health Network (synthetic)).",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "plan": {
+        "answer": "Proposed plan TP-d0fa1be0, not yet approved: 468 units (39 cases) Gator Regional → Lakeshore General, 2 h by temperature-controlled van; 396 units (33 cases) Citrus Ridge Community Hospital → Bayside Medical Center, 0.75 h by standard courier; 24 units (2 cases) Gator Regional → Bayside Medical Center, 2.5 h by temperature-controlled van; 48 units (4 cases) Gator Regional → Seabreeze Children's Hospital, 1.5 h by standard courier. Policy requires a temperature-controlled van on FL4 → FL2 (PG-CC §3.2), not the courier. A pharmacist must approve before anything moves (PG-TR §5.1).",
+        "status": "proposed",
+        "planId": "TP-d0fa1be0",
+        "region": {
+          "id": "FL",
+          "state": "Florida"
+        },
+        "approval": null,
+        "earlierPlan": null,
+        "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+        "legs": [
+          {
+            "from": "FL4",
+            "fromName": "Gator Regional",
+            "to": "FL1",
+            "toName": "Lakeshore General",
+            "units": 468,
+            "cases": 39,
+            "transitHours": 2,
+            "vehicle": "tc-van",
+            "cost": 561.6,
+            "vehicleLabel": "temperature-controlled van"
+          },
+          {
+            "from": "FL3",
+            "fromName": "Citrus Ridge Community Hospital",
+            "to": "FL2",
+            "toName": "Bayside Medical Center",
+            "units": 396,
+            "cases": 33,
+            "transitHours": 0.75,
+            "vehicle": "standard-courier",
+            "cost": 425.7,
+            "vehicleLabel": "standard courier"
+          },
+          {
+            "from": "FL4",
+            "fromName": "Gator Regional",
+            "to": "FL2",
+            "toName": "Bayside Medical Center",
+            "units": 24,
+            "cases": 2,
+            "transitHours": 2.5,
+            "vehicle": "tc-van",
+            "cost": 30,
+            "vehicleLabel": "temperature-controlled van"
+          },
+          {
+            "from": "FL4",
+            "fromName": "Gator Regional",
+            "to": "FL5",
+            "toName": "Seabreeze Children's Hospital",
+            "units": 48,
+            "cases": 4,
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "cost": 55.2,
+            "vehicleLabel": "standard courier"
+          }
+        ],
+        "outcome": [
+          {
+            "hospitalId": "FL1",
+            "hospitalName": "Lakeshore General",
+            "daysOfSupplyDoNothing": 1.5,
+            "daysOfSupplyWithPlan": 7
+          },
+          {
+            "hospitalId": "FL2",
+            "hospitalName": "Bayside Medical Center",
+            "daysOfSupplyDoNothing": 1.5,
+            "daysOfSupplyWithPlan": 7.1
+          },
+          {
+            "hospitalId": "FL5",
+            "hospitalName": "Seabreeze Children's Hospital",
+            "daysOfSupplyDoNothing": 6,
+            "daysOfSupplyWithPlan": 7.2
+          },
+          {
+            "hospitalId": "FL3",
+            "hospitalName": "Citrus Ridge Community Hospital",
+            "daysOfSupplyDoNothing": 13.5,
+            "daysOfSupplyWithPlan": 7.4
+          },
+          {
+            "hospitalId": "FL4",
+            "hospitalName": "Gator Regional",
+            "daysOfSupplyDoNothing": 13.7,
+            "daysOfSupplyWithPlan": 8
+          }
+        ],
+        "timeline": {
+          "horizonDays": 7,
+          "days": [
+            {
+              "day": 0,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 1,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 2,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 3,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 4,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 5,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 6,
+              "outWithPlan": 0,
+              "outDoingNothing": 3
+            },
+            {
+              "day": 7,
+              "outWithPlan": 0,
+              "outDoingNothing": 3
+            }
+          ],
+          "worseOn": [],
+          "soonerWithPlan": []
+        },
+        "shortfalls": [],
+        "blockedMovesAvoided": [],
+        "vehicleRules": [
+          {
+            "from": "FL4",
+            "to": "FL2",
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "ruleId": "CC-3.2",
+            "citation": "PG-CC §3.2",
+            "reason": "Standard courier for 2.5 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van."
+          }
+        ],
+        "rules": {
+          "safetyStockDays": "PG-TR §2.1",
+          "caseSize": "PG-TR §2.4",
+          "donorFloor": "PG-TR §2.2"
+        },
+        "approvalRequired": {
+          "text": "A pharmacist approves the plan before any Jira, JSM or Confluence record is written.",
+          "citation": "PG-TR §5.1"
+        },
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample Florida network (Sample Gulf Coast Health Network (synthetic)).",
+        "source": "PharmaGuard LP solver; days of supply from PharmaGuard's sample Florida network",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "policy": {
+        "region": "FL",
+        "answer": "No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: FL4 → FL2 (PG-CC §3.2).",
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample Florida network (Sample Gulf Coast Health Network (synthetic)).",
+        "blockedMoves": [],
+        "vehicleChanges": [
+          {
+            "from": "FL4",
+            "to": "FL2",
+            "drugId": "iv-sodium-chloride-0-9-1000ml",
+            "transitHours": 2.5,
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "reason": "Standard courier for 2.5 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        ],
+        "donorLimits": [
+          {
+            "hospitalId": "FL1",
+            "hospitalName": "Lakeshore General",
+            "maxDonateUnits": 0,
+            "floorUnits": 255,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "FL2",
+            "hospitalName": "Bayside Medical Center",
+            "maxDonateUnits": 0,
+            "floorUnits": 225,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "FL5",
+            "hospitalName": "Seabreeze Children's Hospital",
+            "maxDonateUnits": 120,
+            "floorUnits": 120,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "FL3",
+            "hospitalName": "Citrus Ridge Community Hospital",
+            "maxDonateUnits": 684,
+            "floorUnits": 195,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "FL4",
+            "hospitalName": "Gator Regional",
+            "maxDonateUnits": 1008,
+            "floorUnits": 285,
+            "citation": "PG-TR §2.2"
+          }
+        ],
+        "parameters": {
+          "safetyStockDays": {
+            "value": 3,
+            "ruleId": "TR-2.1",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.1",
+            "citation": "PG-TR §2.1",
+            "quote": "Safety stock. Each hospital holds a safety stock of 3 days of supply for every drug on the shortage formulary, where days of supply = units on hand ÷ average daily use over the last 14 days.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "handlingHours": {
+            "value": 2,
+            "ruleId": "TR-3.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "3.2",
+            "citation": "PG-TR §3.2",
+            "quote": "A transfer is not permitted when its transit time plus 2 hours of handling is longer than the recipient's remaining time to stock-out, because it would arrive too late to help.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "minExpiryDays": {
+            "value": 30,
+            "ruleId": "TR-4.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "caseSize": {
+            "value": 12,
+            "ruleId": "TR-2.4",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.4",
+            "citation": "PG-TR §2.4",
+            "quote": "Minimum quantity. Transfers move whole cases only. For the sample formulary, one case of sodium chloride 0.9% 1000 mL bags is 12 bags.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "courierMaxTransitHours": {
+            "value": 2,
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        },
+        "allowances": [
+          {
+            "kind": "substitution",
+            "option": "Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered",
+            "approvalNeeded": "Pharmacist",
+            "ruleId": "SUB-2.1",
+            "policyId": "PG-SUB",
+            "policyTitle": "Shortage Substitution and Conservation Guidelines",
+            "section": "2.1",
+            "citation": "PG-SUB §2.1",
+            "quote": "Shortage item: Sodium chloride 0.9% 1000 mL bag; Approved option: Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered; Approval needed: Pharmacist",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "guardrails": [
+          {
+            "ruleId": "SUB-1.2",
+            "citation": "PG-SUB §1.2",
+            "quote": "PharmaGuard may quote an option from this page, with its section number. It may not suggest any option that is not on this page, and it never decides that an option is right for a patient."
+          },
+          {
+            "ruleId": "SUB-4.1",
+            "citation": "PG-SUB §4.1",
+            "quote": "A different drug or solution is a therapeutic alternative, not a substitution. PharmaGuard never proposes one. Any therapeutic alternative needs a prescriber's order under the hospital's normal process."
+          }
+        ],
+        "requirements": [
+          {
+            "ruleId": "TR-5.1",
+            "citation": "PG-TR §5.1",
+            "quote": "Every transfer needs approval from a pharmacist at the donating hospital and a pharmacist at the receiving hospital. Approval in PharmaGuard (the map's Approve button or Rovo's confirmation card) counts as the donating pharmacist's approval; the receiving pharmacist confirms on the linked Jira task."
+          },
+          {
+            "ruleId": "TR-4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred."
+          }
+        ],
+        "notChecked": [
+          {
+            "ruleId": "CC-3.4",
+            "citation": "PG-CC §3.4",
+            "reason": "No weather forecast data yet; the courier checks the forecast before departure.",
+            "quote": "Weather. When the forecast outside temperature along a route is below 10 °C or above 30 °C, every transfer on that route uses a temperature-controlled van."
+          }
+        ],
+        "problems": [],
+        "policiesRead": [
+          {
+            "policyId": "PG-TR",
+            "title": "Inter-Hospital Drug Transfer Policy",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          {
+            "policyId": "PG-CC",
+            "title": "Cold-Chain and Temperature Limits for Drug Transport",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          },
+          {
+            "policyId": "PG-CS",
+            "title": "Controlled-Substance Transfer Restrictions",
+            "source": "Sample policy page \"Controlled-Substance Transfer Restrictions\" (PG-CS)"
+          },
+          {
+            "policyId": "PG-SUB",
+            "title": "Shortage Substitution and Conservation Guidelines",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      }
+    },
+    "NY": {
+      "network": {
+        "ok": true,
+        "region": "NY",
+        "state": "New York",
+        "network": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic regional networks (data/seed/regions.json). Not real hospitals; each sits in a real city whose drive times match its routes.",
+          "networkName": "Sample Empire Valley Health Network (synthetic)",
+          "safetyStockDays": 3,
+          "hospitals": [
+            {
+              "id": "NY1",
+              "name": "Mohawk Valley General",
+              "type": "hospital",
+              "beds": 360,
+              "city": "Utica",
+              "lon": -75.23,
+              "lat": 43.1
+            },
+            {
+              "id": "NY2",
+              "name": "Hudson Medical Center",
+              "type": "hospital",
+              "beds": 410,
+              "city": "Albany",
+              "lon": -73.76,
+              "lat": 42.65
+            },
+            {
+              "id": "NY3",
+              "name": "Finger Lakes Community Hospital",
+              "type": "hospital",
+              "beds": 280,
+              "city": "Syracuse",
+              "lon": -76.15,
+              "lat": 43.05
+            },
+            {
+              "id": "NY4",
+              "name": "Southern Tier Regional",
+              "type": "hospital",
+              "beds": 390,
+              "city": "Binghamton",
+              "lon": -75.92,
+              "lat": 42.1
+            },
+            {
+              "id": "NY5",
+              "name": "Adirondack Children's Hospital",
+              "type": "hospital",
+              "beds": 140,
+              "city": "Saratoga Springs",
+              "lon": -73.78,
+              "lat": 43.08
+            }
+          ],
+          "routes": [
+            {
+              "from": "NY3",
+              "to": "NY1",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "NY3",
+              "to": "NY2",
+              "transitHours": 2.5,
+              "vehicle": "tc-van",
+              "bothWays": false
+            },
+            {
+              "from": "NY4",
+              "to": "NY1",
+              "transitHours": 2,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "NY4",
+              "to": "NY2",
+              "transitHours": 2.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "NY5",
+              "to": "NY1",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "NY5",
+              "to": "NY2",
+              "transitHours": 0.75,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "NY1",
+              "to": "NY2",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            },
+            {
+              "from": "NY3",
+              "to": "NY4",
+              "transitHours": 1.25,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            }
+          ]
+        },
+        "inventory": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic seed inventory (data/seed/inventory.json). Not real stock levels.",
+          "drugs": [
+            {
+              "id": "iv-sodium-chloride-0-9-1000ml",
+              "name": "Sodium chloride 0.9% injection, 1000 mL bag",
+              "shortName": "IV saline 0.9% 1 L",
+              "fdaGenericName": "Sodium Chloride",
+              "unit": "bag",
+              "caseSize": 12,
+              "temperatureClass": "CRT",
+              "controlled": false,
+              "demoShortage": true
+            }
+          ],
+          "stock": [
+            {
+              "hospitalId": "NY1",
+              "stockUnits": 95,
+              "dailyUseUnits": 60,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "NY2",
+              "stockUnits": 125,
+              "dailyUseUnits": 80,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "NY3",
+              "stockUnits": 1000,
+              "dailyUseUnits": 80,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "NY4",
+              "stockUnits": 1250,
+              "dailyUseUnits": 90,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "NY5",
+              "stockUnits": 300,
+              "dailyUseUnits": 50,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            }
+          ]
+        }
+      },
+      "supply": {
+        "region": "NY",
+        "hospitals": [
+          {
+            "hospitalId": "NY1",
+            "hospitalName": "Mohawk Valley General",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 95,
+            "dailyUseUnits": 60,
+            "daysOfSupply": 1.6,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample New York network"
+          },
+          {
+            "hospitalId": "NY2",
+            "hospitalName": "Hudson Medical Center",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 125,
+            "dailyUseUnits": 80,
+            "daysOfSupply": 1.6,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample New York network"
+          },
+          {
+            "hospitalId": "NY5",
+            "hospitalName": "Adirondack Children's Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 300,
+            "dailyUseUnits": 50,
+            "daysOfSupply": 6,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample New York network"
+          },
+          {
+            "hospitalId": "NY3",
+            "hospitalName": "Finger Lakes Community Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 1000,
+            "dailyUseUnits": 80,
+            "daysOfSupply": 12.5,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample New York network"
+          },
+          {
+            "hospitalId": "NY4",
+            "hospitalName": "Southern Tier Regional",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 1250,
+            "dailyUseUnits": 90,
+            "daysOfSupply": 13.9,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample New York network"
+          }
+        ],
+        "networkSource": "Stock and routes from PharmaGuard's sample New York network (Sample Empire Valley Health Network (synthetic)).",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "plan": {
+        "answer": "Proposed plan TP-2c0752bd, not yet approved: 336 units (28 cases) Finger Lakes Community Hospital → Mohawk Valley General, 1 h by standard courier; 444 units (37 cases) Southern Tier Regional → Hudson Medical Center, 2.5 h by temperature-controlled van. Policy requires a temperature-controlled van on NY4 → NY2 (PG-CC §3.2), not the courier. A pharmacist must approve before anything moves (PG-TR §5.1).",
+        "status": "proposed",
+        "planId": "TP-2c0752bd",
+        "region": {
+          "id": "NY",
+          "state": "New York"
+        },
+        "approval": null,
+        "earlierPlan": null,
+        "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+        "legs": [
+          {
+            "from": "NY3",
+            "fromName": "Finger Lakes Community Hospital",
+            "to": "NY1",
+            "toName": "Mohawk Valley General",
+            "units": 336,
+            "cases": 28,
+            "transitHours": 1,
+            "vehicle": "standard-courier",
+            "cost": 369.6,
+            "vehicleLabel": "standard courier"
+          },
+          {
+            "from": "NY4",
+            "fromName": "Southern Tier Regional",
+            "to": "NY2",
+            "toName": "Hudson Medical Center",
+            "units": 444,
+            "cases": 37,
+            "transitHours": 2.5,
+            "vehicle": "tc-van",
+            "cost": 555,
+            "vehicleLabel": "temperature-controlled van"
+          }
+        ],
+        "outcome": [
+          {
+            "hospitalId": "NY1",
+            "hospitalName": "Mohawk Valley General",
+            "daysOfSupplyDoNothing": 1.6,
+            "daysOfSupplyWithPlan": 7.2
+          },
+          {
+            "hospitalId": "NY2",
+            "hospitalName": "Hudson Medical Center",
+            "daysOfSupplyDoNothing": 1.6,
+            "daysOfSupplyWithPlan": 7.1
+          },
+          {
+            "hospitalId": "NY3",
+            "hospitalName": "Finger Lakes Community Hospital",
+            "daysOfSupplyDoNothing": 12.5,
+            "daysOfSupplyWithPlan": 8.3
+          },
+          {
+            "hospitalId": "NY4",
+            "hospitalName": "Southern Tier Regional",
+            "daysOfSupplyDoNothing": 13.9,
+            "daysOfSupplyWithPlan": 9
+          }
+        ],
+        "timeline": {
+          "horizonDays": 7,
+          "days": [
+            {
+              "day": 0,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 1,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 2,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 3,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 4,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 5,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 6,
+              "outWithPlan": 1,
+              "outDoingNothing": 3
+            },
+            {
+              "day": 7,
+              "outWithPlan": 1,
+              "outDoingNothing": 3
+            }
+          ],
+          "worseOn": [],
+          "soonerWithPlan": []
+        },
+        "shortfalls": [],
+        "blockedMovesAvoided": [],
+        "vehicleRules": [
+          {
+            "from": "NY4",
+            "to": "NY2",
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "ruleId": "CC-3.2",
+            "citation": "PG-CC §3.2",
+            "reason": "Standard courier for 2.5 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van."
+          }
+        ],
+        "rules": {
+          "safetyStockDays": "PG-TR §2.1",
+          "caseSize": "PG-TR §2.4",
+          "donorFloor": "PG-TR §2.2"
+        },
+        "approvalRequired": {
+          "text": "A pharmacist approves the plan before any Jira, JSM or Confluence record is written.",
+          "citation": "PG-TR §5.1"
+        },
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample New York network (Sample Empire Valley Health Network (synthetic)).",
+        "source": "PharmaGuard LP solver; days of supply from PharmaGuard's sample New York network",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "policy": {
+        "region": "NY",
+        "answer": "No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: NY4 → NY2 (PG-CC §3.2).",
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample New York network (Sample Empire Valley Health Network (synthetic)).",
+        "blockedMoves": [],
+        "vehicleChanges": [
+          {
+            "from": "NY4",
+            "to": "NY2",
+            "drugId": "iv-sodium-chloride-0-9-1000ml",
+            "transitHours": 2.5,
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "reason": "Standard courier for 2.5 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        ],
+        "donorLimits": [
+          {
+            "hospitalId": "NY1",
+            "hospitalName": "Mohawk Valley General",
+            "maxDonateUnits": 0,
+            "floorUnits": 180,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "NY2",
+            "hospitalName": "Hudson Medical Center",
+            "maxDonateUnits": 0,
+            "floorUnits": 240,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "NY5",
+            "hospitalName": "Adirondack Children's Hospital",
+            "maxDonateUnits": 144,
+            "floorUnits": 150,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "NY3",
+            "hospitalName": "Finger Lakes Community Hospital",
+            "maxDonateUnits": 756,
+            "floorUnits": 240,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "NY4",
+            "hospitalName": "Southern Tier Regional",
+            "maxDonateUnits": 972,
+            "floorUnits": 270,
+            "citation": "PG-TR §2.2"
+          }
+        ],
+        "parameters": {
+          "safetyStockDays": {
+            "value": 3,
+            "ruleId": "TR-2.1",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.1",
+            "citation": "PG-TR §2.1",
+            "quote": "Safety stock. Each hospital holds a safety stock of 3 days of supply for every drug on the shortage formulary, where days of supply = units on hand ÷ average daily use over the last 14 days.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "handlingHours": {
+            "value": 2,
+            "ruleId": "TR-3.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "3.2",
+            "citation": "PG-TR §3.2",
+            "quote": "A transfer is not permitted when its transit time plus 2 hours of handling is longer than the recipient's remaining time to stock-out, because it would arrive too late to help.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "minExpiryDays": {
+            "value": 30,
+            "ruleId": "TR-4.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "caseSize": {
+            "value": 12,
+            "ruleId": "TR-2.4",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.4",
+            "citation": "PG-TR §2.4",
+            "quote": "Minimum quantity. Transfers move whole cases only. For the sample formulary, one case of sodium chloride 0.9% 1000 mL bags is 12 bags.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "courierMaxTransitHours": {
+            "value": 2,
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        },
+        "allowances": [
+          {
+            "kind": "substitution",
+            "option": "Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered",
+            "approvalNeeded": "Pharmacist",
+            "ruleId": "SUB-2.1",
+            "policyId": "PG-SUB",
+            "policyTitle": "Shortage Substitution and Conservation Guidelines",
+            "section": "2.1",
+            "citation": "PG-SUB §2.1",
+            "quote": "Shortage item: Sodium chloride 0.9% 1000 mL bag; Approved option: Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered; Approval needed: Pharmacist",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "guardrails": [
+          {
+            "ruleId": "SUB-1.2",
+            "citation": "PG-SUB §1.2",
+            "quote": "PharmaGuard may quote an option from this page, with its section number. It may not suggest any option that is not on this page, and it never decides that an option is right for a patient."
+          },
+          {
+            "ruleId": "SUB-4.1",
+            "citation": "PG-SUB §4.1",
+            "quote": "A different drug or solution is a therapeutic alternative, not a substitution. PharmaGuard never proposes one. Any therapeutic alternative needs a prescriber's order under the hospital's normal process."
+          }
+        ],
+        "requirements": [
+          {
+            "ruleId": "TR-5.1",
+            "citation": "PG-TR §5.1",
+            "quote": "Every transfer needs approval from a pharmacist at the donating hospital and a pharmacist at the receiving hospital. Approval in PharmaGuard (the map's Approve button or Rovo's confirmation card) counts as the donating pharmacist's approval; the receiving pharmacist confirms on the linked Jira task."
+          },
+          {
+            "ruleId": "TR-4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred."
+          }
+        ],
+        "notChecked": [
+          {
+            "ruleId": "CC-3.4",
+            "citation": "PG-CC §3.4",
+            "reason": "No weather forecast data yet; the courier checks the forecast before departure.",
+            "quote": "Weather. When the forecast outside temperature along a route is below 10 °C or above 30 °C, every transfer on that route uses a temperature-controlled van."
+          }
+        ],
+        "problems": [],
+        "policiesRead": [
+          {
+            "policyId": "PG-TR",
+            "title": "Inter-Hospital Drug Transfer Policy",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          {
+            "policyId": "PG-CC",
+            "title": "Cold-Chain and Temperature Limits for Drug Transport",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          },
+          {
+            "policyId": "PG-CS",
+            "title": "Controlled-Substance Transfer Restrictions",
+            "source": "Sample policy page \"Controlled-Substance Transfer Restrictions\" (PG-CS)"
+          },
+          {
+            "policyId": "PG-SUB",
+            "title": "Shortage Substitution and Conservation Guidelines",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      }
+    },
+    "CA": {
+      "network": {
+        "ok": true,
+        "region": "CA",
+        "state": "California",
+        "network": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic regional networks (data/seed/regions.json). Not real hospitals; each sits in a real city whose drive times match its routes.",
+          "networkName": "Sample Golden Valley Health Network (synthetic)",
+          "safetyStockDays": 3,
+          "hospitals": [
+            {
+              "id": "CA1",
+              "name": "Capitol General",
+              "type": "hospital",
+              "beds": 440,
+              "city": "Sacramento",
+              "lon": -121.49,
+              "lat": 38.58
+            },
+            {
+              "id": "CA2",
+              "name": "Delta Medical Center",
+              "type": "hospital",
+              "beds": 290,
+              "city": "Stockton",
+              "lon": -121.29,
+              "lat": 37.96
+            },
+            {
+              "id": "CA3",
+              "name": "Bayview Community Hospital",
+              "type": "hospital",
+              "beds": 320,
+              "city": "Oakland",
+              "lon": -122.27,
+              "lat": 37.8
+            },
+            {
+              "id": "CA4",
+              "name": "Sierra Regional",
+              "type": "hospital",
+              "beds": 410,
+              "city": "Fresno",
+              "lon": -119.79,
+              "lat": 36.74
+            },
+            {
+              "id": "CA5",
+              "name": "Orchard Children's Hospital",
+              "type": "hospital",
+              "beds": 150,
+              "city": "Modesto",
+              "lon": -120.99,
+              "lat": 37.64
+            }
+          ],
+          "routes": [
+            {
+              "from": "CA3",
+              "to": "CA1",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "CA3",
+              "to": "CA2",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "CA4",
+              "to": "CA1",
+              "transitHours": 3,
+              "vehicle": "tc-van",
+              "bothWays": false
+            },
+            {
+              "from": "CA4",
+              "to": "CA2",
+              "transitHours": 2.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "CA5",
+              "to": "CA1",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "CA5",
+              "to": "CA2",
+              "transitHours": 0.75,
+              "vehicle": "standard-courier",
+              "bothWays": false
+            },
+            {
+              "from": "CA1",
+              "to": "CA2",
+              "transitHours": 1,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            },
+            {
+              "from": "CA4",
+              "to": "CA5",
+              "transitHours": 1.5,
+              "vehicle": "standard-courier",
+              "bothWays": true
+            }
+          ]
+        },
+        "inventory": {
+          "version": 1,
+          "synthetic": true,
+          "source": "Synthetic seed inventory (data/seed/inventory.json). Not real stock levels.",
+          "drugs": [
+            {
+              "id": "iv-sodium-chloride-0-9-1000ml",
+              "name": "Sodium chloride 0.9% injection, 1000 mL bag",
+              "shortName": "IV saline 0.9% 1 L",
+              "fdaGenericName": "Sodium Chloride",
+              "unit": "bag",
+              "caseSize": 12,
+              "temperatureClass": "CRT",
+              "controlled": false,
+              "demoShortage": true
+            }
+          ],
+          "stock": [
+            {
+              "hospitalId": "CA1",
+              "stockUnits": 160,
+              "dailyUseUnits": 100,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "CA2",
+              "stockUnits": 85,
+              "dailyUseUnits": 55,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "CA3",
+              "stockUnits": 1100,
+              "dailyUseUnits": 85,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "CA4",
+              "stockUnits": 1350,
+              "dailyUseUnits": 100,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            },
+            {
+              "hospitalId": "CA5",
+              "stockUnits": 270,
+              "dailyUseUnits": 45,
+              "drugId": "iv-sodium-chloride-0-9-1000ml"
+            }
+          ]
+        }
+      },
+      "supply": {
+        "region": "CA",
+        "hospitals": [
+          {
+            "hospitalId": "CA2",
+            "hospitalName": "Delta Medical Center",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 85,
+            "dailyUseUnits": 55,
+            "daysOfSupply": 1.5,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample California network"
+          },
+          {
+            "hospitalId": "CA1",
+            "hospitalName": "Capitol General",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 160,
+            "dailyUseUnits": 100,
+            "daysOfSupply": 1.6,
+            "safetyStockDays": 3,
+            "status": "red",
+            "source": "PharmaGuard's sample California network"
+          },
+          {
+            "hospitalId": "CA5",
+            "hospitalName": "Orchard Children's Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 270,
+            "dailyUseUnits": 45,
+            "daysOfSupply": 6,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample California network"
+          },
+          {
+            "hospitalId": "CA3",
+            "hospitalName": "Bayview Community Hospital",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 1100,
+            "dailyUseUnits": 85,
+            "daysOfSupply": 12.9,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample California network"
+          },
+          {
+            "hospitalId": "CA4",
+            "hospitalName": "Sierra Regional",
+            "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+            "stockUnits": 1350,
+            "dailyUseUnits": 100,
+            "daysOfSupply": 13.5,
+            "safetyStockDays": 3,
+            "status": "green",
+            "source": "PharmaGuard's sample California network"
+          }
+        ],
+        "networkSource": "Stock and routes from PharmaGuard's sample California network (Sample Golden Valley Health Network (synthetic)).",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "plan": {
+        "answer": "Proposed plan TP-c888a615, not yet approved: 420 units (35 cases) Bayview Community Hospital → Capitol General, 1.5 h by standard courier; 120 units (10 cases) Sierra Regional → Capitol General, 3 h by temperature-controlled van; 300 units (25 cases) Sierra Regional → Delta Medical Center, 2.5 h by temperature-controlled van; 48 units (4 cases) Sierra Regional → Orchard Children's Hospital, 1.5 h by standard courier. Policy requires a temperature-controlled van on CA4 → CA2 (PG-CC §3.2), not the courier. A pharmacist must approve before anything moves (PG-TR §5.1).",
+        "status": "proposed",
+        "planId": "TP-c888a615",
+        "region": {
+          "id": "CA",
+          "state": "California"
+        },
+        "approval": null,
+        "earlierPlan": null,
+        "drug": "Sodium chloride 0.9% injection, 1000 mL bag",
+        "legs": [
+          {
+            "from": "CA3",
+            "fromName": "Bayview Community Hospital",
+            "to": "CA1",
+            "toName": "Capitol General",
+            "units": 420,
+            "cases": 35,
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "cost": 483,
+            "vehicleLabel": "standard courier"
+          },
+          {
+            "from": "CA4",
+            "fromName": "Sierra Regional",
+            "to": "CA1",
+            "toName": "Capitol General",
+            "units": 120,
+            "cases": 10,
+            "transitHours": 3,
+            "vehicle": "tc-van",
+            "cost": 156,
+            "vehicleLabel": "temperature-controlled van"
+          },
+          {
+            "from": "CA4",
+            "fromName": "Sierra Regional",
+            "to": "CA2",
+            "toName": "Delta Medical Center",
+            "units": 300,
+            "cases": 25,
+            "transitHours": 2.5,
+            "vehicle": "tc-van",
+            "cost": 375,
+            "vehicleLabel": "temperature-controlled van"
+          },
+          {
+            "from": "CA4",
+            "fromName": "Sierra Regional",
+            "to": "CA5",
+            "toName": "Orchard Children's Hospital",
+            "units": 48,
+            "cases": 4,
+            "transitHours": 1.5,
+            "vehicle": "standard-courier",
+            "cost": 55.2,
+            "vehicleLabel": "standard courier"
+          }
+        ],
+        "outcome": [
+          {
+            "hospitalId": "CA2",
+            "hospitalName": "Delta Medical Center",
+            "daysOfSupplyDoNothing": 1.5,
+            "daysOfSupplyWithPlan": 7
+          },
+          {
+            "hospitalId": "CA1",
+            "hospitalName": "Capitol General",
+            "daysOfSupplyDoNothing": 1.6,
+            "daysOfSupplyWithPlan": 7
+          },
+          {
+            "hospitalId": "CA5",
+            "hospitalName": "Orchard Children's Hospital",
+            "daysOfSupplyDoNothing": 6,
+            "daysOfSupplyWithPlan": 7.1
+          },
+          {
+            "hospitalId": "CA3",
+            "hospitalName": "Bayview Community Hospital",
+            "daysOfSupplyDoNothing": 12.9,
+            "daysOfSupplyWithPlan": 8
+          },
+          {
+            "hospitalId": "CA4",
+            "hospitalName": "Sierra Regional",
+            "daysOfSupplyDoNothing": 13.5,
+            "daysOfSupplyWithPlan": 8.8
+          }
+        ],
+        "timeline": {
+          "horizonDays": 7,
+          "days": [
+            {
+              "day": 0,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 1,
+              "outWithPlan": 0,
+              "outDoingNothing": 0
+            },
+            {
+              "day": 2,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 3,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 4,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 5,
+              "outWithPlan": 0,
+              "outDoingNothing": 2
+            },
+            {
+              "day": 6,
+              "outWithPlan": 0,
+              "outDoingNothing": 3
+            },
+            {
+              "day": 7,
+              "outWithPlan": 2,
+              "outDoingNothing": 3
+            }
+          ],
+          "worseOn": [],
+          "soonerWithPlan": []
+        },
+        "shortfalls": [],
+        "blockedMovesAvoided": [],
+        "vehicleRules": [
+          {
+            "from": "CA4",
+            "to": "CA2",
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "ruleId": "CC-3.2",
+            "citation": "PG-CC §3.2",
+            "reason": "Standard courier for 2.5 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van."
+          }
+        ],
+        "rules": {
+          "safetyStockDays": "PG-TR §2.1",
+          "caseSize": "PG-TR §2.4",
+          "donorFloor": "PG-TR §2.2"
+        },
+        "approvalRequired": {
+          "text": "A pharmacist approves the plan before any Jira, JSM or Confluence record is written.",
+          "citation": "PG-TR §5.1"
+        },
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample California network (Sample Golden Valley Health Network (synthetic)).",
+        "source": "PharmaGuard LP solver; days of supply from PharmaGuard's sample California network",
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      },
+      "policy": {
+        "region": "CA",
+        "answer": "No move in the network is blocked by policy. 1 route(s) must use a temperature-controlled van instead of the courier: CA4 → CA2 (PG-CC §3.2).",
+        "policySources": {
+          "summary": "Policies read from the bundled sample pages (mock data).",
+          "policies": []
+        },
+        "networkSource": "Stock and routes from PharmaGuard's sample California network (Sample Golden Valley Health Network (synthetic)).",
+        "blockedMoves": [],
+        "vehicleChanges": [
+          {
+            "from": "CA4",
+            "to": "CA2",
+            "drugId": "iv-sodium-chloride-0-9-1000ml",
+            "transitHours": 2.5,
+            "instead": "standard-courier",
+            "insteadLabel": "standard courier",
+            "vehicle": "tc-van",
+            "vehicleLabel": "temperature-controlled van",
+            "reason": "Standard courier for 2.5 h; room-temperature products may use the courier only up to 2 h, so this route uses a temperature-controlled van.",
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        ],
+        "donorLimits": [
+          {
+            "hospitalId": "CA2",
+            "hospitalName": "Delta Medical Center",
+            "maxDonateUnits": 0,
+            "floorUnits": 165,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "CA1",
+            "hospitalName": "Capitol General",
+            "maxDonateUnits": 0,
+            "floorUnits": 300,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "CA5",
+            "hospitalName": "Orchard Children's Hospital",
+            "maxDonateUnits": 132,
+            "floorUnits": 135,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "CA3",
+            "hospitalName": "Bayview Community Hospital",
+            "maxDonateUnits": 840,
+            "floorUnits": 255,
+            "citation": "PG-TR §2.2"
+          },
+          {
+            "hospitalId": "CA4",
+            "hospitalName": "Sierra Regional",
+            "maxDonateUnits": 1044,
+            "floorUnits": 300,
+            "citation": "PG-TR §2.2"
+          }
+        ],
+        "parameters": {
+          "safetyStockDays": {
+            "value": 3,
+            "ruleId": "TR-2.1",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.1",
+            "citation": "PG-TR §2.1",
+            "quote": "Safety stock. Each hospital holds a safety stock of 3 days of supply for every drug on the shortage formulary, where days of supply = units on hand ÷ average daily use over the last 14 days.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "handlingHours": {
+            "value": 2,
+            "ruleId": "TR-3.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "3.2",
+            "citation": "PG-TR §3.2",
+            "quote": "A transfer is not permitted when its transit time plus 2 hours of handling is longer than the recipient's remaining time to stock-out, because it would arrive too late to help.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "minExpiryDays": {
+            "value": 30,
+            "ruleId": "TR-4.2",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "caseSize": {
+            "value": 12,
+            "ruleId": "TR-2.4",
+            "policyId": "PG-TR",
+            "policyTitle": "Inter-Hospital Drug Transfer Policy",
+            "section": "2.4",
+            "citation": "PG-TR §2.4",
+            "quote": "Minimum quantity. Transfers move whole cases only. For the sample formulary, one case of sodium chloride 0.9% 1000 mL bags is 12 bags.",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          "courierMaxTransitHours": {
+            "value": 2,
+            "ruleId": "CC-3.2",
+            "policyId": "PG-CC",
+            "policyTitle": "Cold-Chain and Temperature Limits for Drug Transport",
+            "section": "3.2",
+            "citation": "PG-CC §3.2",
+            "quote": "Standard courier limit. CRT products may travel by standard courier only when the transit time is 2 hours or less. Longer transits must use a temperature-controlled van.",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          }
+        },
+        "allowances": [
+          {
+            "kind": "substitution",
+            "option": "Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered",
+            "approvalNeeded": "Pharmacist",
+            "ruleId": "SUB-2.1",
+            "policyId": "PG-SUB",
+            "policyTitle": "Shortage Substitution and Conservation Guidelines",
+            "section": "2.1",
+            "citation": "PG-SUB §2.1",
+            "quote": "Shortage item: Sodium chloride 0.9% 1000 mL bag; Approved option: Sodium chloride 0.9% 500 mL bags, two per 1000 mL ordered; Approval needed: Pharmacist",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "guardrails": [
+          {
+            "ruleId": "SUB-1.2",
+            "citation": "PG-SUB §1.2",
+            "quote": "PharmaGuard may quote an option from this page, with its section number. It may not suggest any option that is not on this page, and it never decides that an option is right for a patient."
+          },
+          {
+            "ruleId": "SUB-4.1",
+            "citation": "PG-SUB §4.1",
+            "quote": "A different drug or solution is a therapeutic alternative, not a substitution. PharmaGuard never proposes one. Any therapeutic alternative needs a prescriber's order under the hospital's normal process."
+          }
+        ],
+        "requirements": [
+          {
+            "ruleId": "TR-5.1",
+            "citation": "PG-TR §5.1",
+            "quote": "Every transfer needs approval from a pharmacist at the donating hospital and a pharmacist at the receiving hospital. Approval in PharmaGuard (the map's Approve button or Rovo's confirmation card) counts as the donating pharmacist's approval; the receiving pharmacist confirms on the linked Jira task."
+          },
+          {
+            "ruleId": "TR-4.2",
+            "citation": "PG-TR §4.2",
+            "quote": "Product that expires within 30 days of the transfer date may not be transferred."
+          }
+        ],
+        "notChecked": [
+          {
+            "ruleId": "CC-3.4",
+            "citation": "PG-CC §3.4",
+            "reason": "No weather forecast data yet; the courier checks the forecast before departure.",
+            "quote": "Weather. When the forecast outside temperature along a route is below 10 °C or above 30 °C, every transfer on that route uses a temperature-controlled van."
+          }
+        ],
+        "problems": [],
+        "policiesRead": [
+          {
+            "policyId": "PG-TR",
+            "title": "Inter-Hospital Drug Transfer Policy",
+            "source": "Sample policy page \"Inter-Hospital Drug Transfer Policy\" (PG-TR)"
+          },
+          {
+            "policyId": "PG-CC",
+            "title": "Cold-Chain and Temperature Limits for Drug Transport",
+            "source": "Sample policy page \"Cold-Chain and Temperature Limits for Drug Transport\" (PG-CC)"
+          },
+          {
+            "policyId": "PG-CS",
+            "title": "Controlled-Substance Transfer Restrictions",
+            "source": "Sample policy page \"Controlled-Substance Transfer Restrictions\" (PG-CS)"
+          },
+          {
+            "policyId": "PG-SUB",
+            "title": "Shortage Substitution and Conservation Guidelines",
+            "source": "Sample policy page \"Shortage Substitution and Conservation Guidelines\" (PG-SUB)"
+          }
+        ],
+        "notice": "Synthetic demo hospital network. PharmaGuard supports operations only and never makes clinical decisions; a pharmacist approves every change."
+      }
+    }
   }
 }

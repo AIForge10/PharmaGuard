@@ -8,6 +8,7 @@ import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/polic
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
+import { regionInfo, regionOfHospitalRef as regionOfHospitalQuery, resolveRegion, unknownRegion } from '../network/regions.js';
 
 const brief = ({ ruleId, citation, quote, reason, vehicle, vehicleLabel: label, instead, insteadLabel }) => ({
   ruleId,
@@ -19,7 +20,10 @@ const brief = ({ ruleId, citation, quote, reason, vehicle, vehicleLabel: label, 
 });
 
 export async function checkPolicy(payload = {}, context, { load = loadPolicies, loadNet = loadNetwork } = {}) {
-  const net = await loadNet();
+  // A named hospital picks its region when no region is given ("Can Pecan Creek send to Trinity General?").
+  const region = resolveRegion(payload.region || resolveRegion(payload.from || payload.to || ''));
+  if (!region) return unknownRegion(payload.region);
+  const net = await loadNet({ region });
   const input = networkInput(net);
   const networkSource = net.summary;
   const policies = await load();
@@ -34,6 +38,7 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
     const routes = v.blockedMoves.map((m) => `${m.from} → ${m.to} (${m.citation})`);
     const vans = v.vehicleChanges.map((c) => `${c.from} → ${c.to} (${c.citation})`);
     return {
+      region,
       answer: warn(
         (routes.length ? `${routes.length} move(s) blocked by policy: ${routes.join('; ')}.` : 'No move in the network is blocked by policy.') +
           (vans.length ? ` ${vans.length} route(s) must use a ${vehicleLabel('tc-van')} instead of the courier: ${vans.join('; ')}.` : ''),
@@ -63,6 +68,15 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
   if (!from || !to) {
     return { error: 'Give both a donor (from) and a recipient (to), or neither for a network-wide check.' };
   }
+  const [fromRegion, toRegion] = [regionOfHospitalQuery(from), regionOfHospitalQuery(to)];
+  if (fromRegion && toRegion && fromRegion !== toRegion) {
+    const [a, b] = [regionInfo(fromRegion), regionInfo(toRegion)];
+    return {
+      allowed: false,
+      answer: `${from} (${a.state}) → ${to} (${b.state}) is not a transfer route: PharmaGuard moves stock only between hospitals in the same region, a few hours' drive apart, so the cold-chain limits (PG-CC §3.2) can be met.`,
+      notice: SYNTHETIC_NOTICE,
+    };
+  }
   const donor = findHospital(from, net);
   const recipient = findHospital(to, net);
   if (!donor || !recipient) {
@@ -88,6 +102,7 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
   const allowed = reasons.length === 0;
 
   return {
+    region,
     allowed,
     answer: warn(
       allowed

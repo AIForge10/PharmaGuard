@@ -16,6 +16,7 @@ export function renderSeedData() {
     '// Regenerate with: npm run build:seed',
     `export const SEED_NETWORK = ${JSON.stringify(read('network.json'), null, 2)};`,
     `export const SEED_INVENTORY = ${JSON.stringify(read('inventory.json'), null, 2)};`,
+    `export const SEED_REGIONS = ${JSON.stringify(read('regions.json'), null, 2)};`,
     '',
   ].join('\n');
 }

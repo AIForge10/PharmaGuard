@@ -23,6 +23,8 @@ export default function MapCamera({ network, bounds, focus = null, usView = fals
   const aspect = useThree((s) => Math.round((s.size.width / s.size.height) * 20) / 20);
   const us = useMemo(() => usViewFor(aspect), [aspect]);
   const region = useMemo(() => cameraLimitsFor(bounds), [bounds]);
+  // Each region replays the fly-in; only a Reset view pressed during that shot cuts it short.
+  const shotResets = useMemo(() => resets, [region.position.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <CameraRig network={network} bounds={bounds} maxDistance={us.fit * 1.1} />
@@ -42,7 +44,7 @@ export default function MapCamera({ network, bounds, focus = null, usView = fals
         target={region.target}
         paused={paused}
         enabled={enabled}
-        interrupted={Boolean(focus) || usView || resets > 0}
+        interrupted={Boolean(focus) || usView || resets > shotResets}
       />
     </>
   );
