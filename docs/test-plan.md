@@ -14,7 +14,7 @@ All expected values come from the deployed build (production, app version 2.5.0)
 | --- | --- |
 | Site | `one-atlas-gkxd.atlassian.net` (production, installed in Jira and Confluence) |
 | Open the app | Jira → **Apps** → **PharmaGuard** |
-| Rovo | Open Rovo chat and pick **PharmaGuard** in the agent picker |
+| Rovo | Open Rovo chat and pick **PharmaGuard** in the agent picker. It is listed **twice** on a site where the app is installed in both Jira and Confluence (Forge registers one agent per installation); both give the same answers, so either is fine |
 | User 1 | A **Jira admin** (needed to seed) |
 | User 2 | A **non-admin** user, for the permission tests (section 9) |
 | Browser | Chrome, window at least 1280 px wide. A private window shows the first-visit tour again |
@@ -49,7 +49,7 @@ Arizona's plan TP-59b1babc:
 | --- | --- | --- | --- |
 | 1.1 | Jira → Apps | **PharmaGuard** is in the list | |
 | 1.2 | Open it | The **US inventory** page loads within a few seconds, with no error box | |
-| 1.3 | Rovo chat → agent picker | **PharmaGuard** is listed; its starters include "Propose a transfer plan for Texas" | |
+| 1.3 | Rovo chat → agent picker | **PharmaGuard** is listed (twice if installed in Jira and Confluence); its starters include "Propose a transfer plan for Texas" | |
 | 1.4 | Open the app in a private window | The guided tour starts on its own | |
 | 1.5 | Reload the page | It loads again without errors | |
 
@@ -61,7 +61,7 @@ Arizona's plan TP-59b1babc:
 | 2.2 | Look at the legend | **16 below 3 days** (orange) and 3+ days (green) | |
 | 2.3 | Read the note under the panel | "25 hospitals in 5 transfer regions (Arizona, Texas, Florida, New York, California) … The other 45 sites are monitoring only." | |
 | 2.4 | Look at the map | Dots in every state, with clusters around Phoenix, Dallas–Austin, central Florida, upstate New York and Sacramento | |
-| 2.5 | Drag to rotate, scroll to zoom | The map moves smoothly | |
+| 2.5 | Drag to rotate, scroll to zoom | The US fills most of its box with both coasts visible; each scroll step zooms noticeably toward the cursor | |
 | 2.6 | Click **Reset view** | The camera returns to the whole US | |
 | 2.7 | Click **AK · Anchorage**, then **HI · Honolulu** (bottom left) | The panel shows that hospital, its days and "Monitoring only" | |
 | 2.8 | "Inspect a hospital" → **UT · Salt Lake City Demo Hospital** | "Monitoring only"; button **Open 3D transfer demo · Arizona** | |
@@ -78,7 +78,8 @@ Skip 3.1 if the site is already seeded; then the checklist is already all ticked
 | 3.1 | Select an Arizona hospital → **Open 3D transfer demo · Arizona**, before seeding | Five preview hospitals and "Sample preview · Open Demo setup to seed this installation." | |
 | 3.2 | Click **Seed demo hospital network** | "Seeding…", then all five ticked: Hospital network (synthetic), Policy space in Confluence, Sample policy pages, Shortage project in Jira Service Management, Incident and task types | |
 | 3.3 | Open Confluence | A policy space with the parent page **PharmaGuard Sample Policies** and **4** policy pages, including "Cold-Chain and Temperature Limits for Drug Transport" | |
-| 3.4 | Open PG-CC, section 3.2 and Appendix A | The 2-hour courier rule and the Arizona route table | |
+| 3.4 | Open PG-CC, section 3.2 and Appendix A | The 2-hour courier rule; the Arizona route table with full hospital names (IDs in brackets); a note that the other regions follow the same rules; no developer notes such as "data/seed" | |
+| 3.4a | If the setup panel shows **Update sample policy pages** | Click it; the policy pages are rewritten with the current text | |
 | 3.5 | Open Jira projects | Shortage project **PGS** exists | |
 | 3.6 | Reload the map and look at the setup panel | Still all ticked; the Seed button is gone; **Trigger shortage** shows | |
 | 3.7 | Check Confluence and Jira again | Nothing created twice | |
@@ -105,7 +106,7 @@ Skip 3.1 if the site is already seeded; then the checklist is already all ticked
 | 5.7 | Click **With plan TP-59b1babc** | 4 arcs labelled **444, 276, 60, 24 units**; no hospital runs out within 7 days | |
 | 5.8 | Move the slider with the plan on | The rings update; no ring hits zero | |
 | 5.9 | Click a red ring | The evidence box opens with the inputs (stock, daily use) and the policy section | |
-| 5.10 | Click an arc | The evidence box for that transfer: units, cases, vehicle, citation | |
+| 5.10 | Click an arc, then click its **"N units"** label | Both open the evidence box for that transfer: units, cases, vehicle, citation | |
 | 5.11 | Side panel plan table → click a row | The evidence box for that leg | |
 | 5.12 | Side panel policy checks → click the van rule | Hillcrest → Riverside, temperature-controlled van, **PG-CC §3.2** | |
 | 5.13 | Click a hospital on the map | The camera flies to it; click it again to go back | |
@@ -163,7 +164,7 @@ maths), say the network is synthetic, and say where the data and policies came f
 | 8.2 | Rovo: *Approve plan TP-59b1babc* | A confirmation card first; nothing is written before you confirm | |
 | 8.3 | Confirm | Approved; it lists the Jira incident, 4 tasks and the Confluence brief; it says stock moves only when the receiving pharmacists confirm | |
 | 8.4 | Open the incident PGS-n | A comment with the plan and **4 linked tasks**, one per leg (from, to, units, vehicle) | |
-| 8.5 | Look at the incident's side panel | **PharmaGuard linked work items** lists the 4 tasks | |
+| 8.5 | On the incident, expand **PharmaGuard linked work items** in the details sidebar on the right (below the fields) | It lists the 4 linked tasks. Users who can edit the issue (JSM agents) can also add it as a panel from the issue's Apps button | |
 | 8.6 | Open Confluence | A new incident brief page for TP-59b1babc | |
 | 8.7 | Reload the map (Arizona) | **Plan approved**; the Approve button no longer offers to approve | |
 | 8.8 | Live agent feed | The approval and the written records, with links | |

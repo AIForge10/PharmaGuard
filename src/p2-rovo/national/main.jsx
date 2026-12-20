@@ -52,9 +52,16 @@ function Marker({ row, active, choose }) {
   );
 }
 
+// The 3D map's US view leaves margin around the country; this page fills its box with it.
+const NATIONAL_FIT = 0.85;
+function closer(view, k) {
+  const position = view.position.map((v, i) => view.target[i] + (v - view.target[i]) * k);
+  return { ...view, position, fit: view.fit * k };
+}
+
 function Landscape({ selected, choose, reset }) {
   const aspect = useThree((s) => s.size.width / s.size.height);
-  const home = usViewFor(aspect);
+  const home = closer(usViewFor(aspect), NATIONAL_FIT);
   const camera = useThree((s) => s.camera);
   React.useLayoutEffect(() => {
     camera.position.set(...home.position);
@@ -62,8 +69,8 @@ function Landscape({ selected, choose, reset }) {
   }, [aspect, reset, camera]);
   return <>
     <color attach="background" args={[WATER]} />
-    <OrbitControls key={reset} makeDefault target={home.target} minDistance={42} maxDistance={home.fit * 1.3}
-      maxPolarAngle={1.15} zoomToCursor screenSpacePanning={false} />
+    <OrbitControls key={reset} makeDefault target={home.target} minDistance={42} maxDistance={home.fit * 1.6}
+      maxPolarAngle={1.15} zoomToCursor zoomSpeed={2} screenSpacePanning={false} />
     <ViewScale />
     <USTerrain />
     {rows.filter((r) => !inset(r)).map((row) =>

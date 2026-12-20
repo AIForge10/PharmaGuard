@@ -1,6 +1,6 @@
 # Linked work items on PGS issues
 
-Open an issue in the PGS project and choose **PharmaGuard linked work items** from the issue’s app actions. The panel shows the titles of linked Jira work items visible to the signed-in user, including transfer tasks created by PharmaGuard. Choose **Show more** to load another page of up to 25 items.
+Open an issue in the PGS project and expand **PharmaGuard linked work items** in the details sidebar on the right (`jira:issueContext`). Users who can edit the issue can also add it as a panel from the issue's app actions (`jira:issuePanel`); Jira shows that button only to users with edit permission, which on a JSM project means licensed agents. The panel shows the titles of linked Jira work items visible to the signed-in user, including transfer tasks created by PharmaGuard. Choose **Show more** to load another page of up to 25 items.
 
 The UI Kit panel calls the `incidentLinks` resolver. The resolver takes the site and issue ID from the Forge invocation context and calls the curated `jiraWorkItemHierarchy` query with the `LINKED` relationship as the user. It uses the existing `read:graph:issue:jira` scope. An empty successful result has its own message. Access errors, rate limits and service failures offer a retry.
 

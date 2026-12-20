@@ -53,19 +53,19 @@
 
 ## Appendix A. Network routes (sample)
 
-Transit times and vehicles for the synthetic network. The seed data (`data/seed/`) must use the same values.
+Transit times and vehicles for the synthetic Arizona network. The IDs in brackets are the ones PharmaGuard shows on its map and records. The Texas, Florida, New York and California sample regions follow the same rules on their own routes; stock never moves between regions.
 
 | Route | Transit (h) | Vehicle | CRT under 3.2 |
 | --- | --- | --- | --- |
-| H3 Lakeview → H1 Northside | 1.5 | TC van | Yes |
-| H3 Lakeview → H2 Riverside | 2.5 | TC van | Yes |
-| H4 Hillcrest → H1 Northside | 3.0 | TC van | Yes |
-| H4 Hillcrest → H2 Riverside | 4.0 | Standard courier | **Only by TC van (CC-3.2)** |
-| H5 Eastbrook → H1 Northside | 1.0 | Standard courier | Yes |
-| H5 Eastbrook → H2 Riverside | 1.5 | Standard courier | Yes |
-| H1 Northside ↔ H2 Riverside | 1.0 | Standard courier | Yes |
-| H3 Lakeview ↔ H4 Hillcrest | 2.0 | TC van | Yes |
-| H3 Lakeview ↔ H5 Eastbrook | 2.0 | Standard courier | Yes |
-| H4 Hillcrest ↔ H5 Eastbrook | 3.5 | TC van | Yes |
+| Lakeview Community Hospital (H3) → Northside General (H1) | 1.5 | TC van | Yes |
+| Lakeview Community Hospital (H3) → Riverside Medical Center (H2) | 2.5 | TC van | Yes |
+| Hillcrest Regional (H4) → Northside General (H1) | 3.0 | TC van | Yes |
+| Hillcrest Regional (H4) → Riverside Medical Center (H2) | 4.0 | Standard courier | **Only by TC van (CC-3.2)** |
+| Eastbrook Children's Hospital (H5) → Northside General (H1) | 1.0 | Standard courier | Yes |
+| Eastbrook Children's Hospital (H5) → Riverside Medical Center (H2) | 1.5 | Standard courier | Yes |
+| Northside General (H1) ↔ Riverside Medical Center (H2) | 1.0 | Standard courier | Yes |
+| Lakeview Community Hospital (H3) ↔ Hillcrest Regional (H4) | 2.0 | TC van | Yes |
+| Lakeview Community Hospital (H3) ↔ Eastbrook Children's Hospital (H5) | 2.0 | Standard courier | Yes |
+| Hillcrest Regional (H4) ↔ Eastbrook Children's Hospital (H5) | 3.5 | TC van | Yes |
 
 Routes listed one way apply in that direction only; routes marked ↔ apply both ways.

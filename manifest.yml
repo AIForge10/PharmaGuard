@@ -39,6 +39,20 @@ modules:
       displayConditions:
         projectKey: PGS
 
+  # The issue panel's button shows only to users who can edit the issue (on a JSM project, licensed agents). The same
+  # view in the details sidebar shows to everyone who can see the issue.
+  jira:issueContext:
+    - key: pharmaguard-incident-links-context
+      title: PharmaGuard linked work items
+      label: PharmaGuard linked work items
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: incident-links-ui
+      render: native
+      resolver:
+        function: incident-links
+      displayConditions:
+        projectKey: PGS
+
   # ---- P2 · Rovo agent -------------------------------------------------------
   # Forge registers this agent once per installation. A site with PharmaGuard installed in Jira and in Confluence
   # lists two agents with this name (#82); both answer the same (src/p2-rovo/README.md, "Seeded network").

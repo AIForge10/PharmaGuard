@@ -14,6 +14,14 @@
   color: #ccfbf1;
   background: rgba(11, 18, 32, 0.8);
   border: 1px solid #2dd4bf;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pg-arc-label:hover,
+.pg-arc-label:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
 }
 
 .pg-arc-tooltip {

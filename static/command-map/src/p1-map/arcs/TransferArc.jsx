@@ -62,7 +62,15 @@ export default function TransferArc({
       ))}
       {showLabel && Number.isFinite(units) && (
         <Html position={[labelAt.x, labelAt.y + 0.4, labelAt.z]} center className="pg-arc-label-anchor">
-          <span className="pg-arc-label">{units} units</span>
+          <button
+            type="button"
+            className="pg-arc-label"
+            data-testid={`pg-arc-label-${from}-${to}`}
+            aria-label={`Transfer ${from} to ${to}: ${units} units. Show where this number comes from`}
+            onClick={handleClick}
+          >
+            {units} units
+          </button>
         </Html>
       )}
     </group>
