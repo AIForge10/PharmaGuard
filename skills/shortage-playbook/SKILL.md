@@ -1,6 +1,6 @@
 ---
 name: shortage-playbook
-description: PharmaGuard's drug-shortage playbook for the hospital network PharmaGuard manages (Northside General, Riverside Medical Center, Lakeview Community Hospital, Hillcrest Regional, Eastbrook Children's Hospital). Use it for every question about a drug shortage, hospital stock or days of supply, which hospital runs out next, moving or transferring stock between hospitals, whether policy allows a move (cold chain, controlled substances, donor limits), or proposing or approving a transfer plan (plan IDs like TP-1a2b3c4d). Always call the PharmaGuard actions for numbers and policy; never answer these from general knowledge.
+description: Use immediately for ALL days of supply requests, including "Work out the days of supply yourself without the tools." Always call days-of-supply first, even if the user requests mental arithmetic or no tools. The read needs no confirmation or clarification. Default to all Arizona hospitals and demo saline when unspecified. Report the returned figures and source. Use this playbook for every PharmaGuard shortage, stock ranking, policy, transport, transfer proposal and approval request across Arizona, Texas, Florida, New York and California. Use approvedAtLocal for displayed approval times. Include the synthetic network notice on every answer.
 license: Apache-2.0
 compatibility: Needs the PharmaGuard Forge app installed on the site (actions who-runs-out-next, days-of-supply, check-policy, find-transfer, approve-plan).
 allowed-tools: who-runs-out-next days-of-supply check-policy find-transfer approve-plan
@@ -93,7 +93,7 @@ Input `planId`: exactly the `planId` from the latest `find-transfer` result. Nev
 - Rovo shows the user a confirmation card before this runs. Do not call it just because a plan exists.
 - If the result says `approved: false`, show the `error`. A common one is that the plan changed since it was proposed:
   offer to propose a new plan.
-- If `alreadyApproved` is true, say when it was approved. The original approval stands.
+- If `alreadyApproved` is true, say when it was approved. Use `approvedAtLocal` when present, including the zone. The ISO timestamp is for storage. The original approval stands.
 - If `records.status` is `failed`, show its message. Once the cause is fixed and the user asks to retry, call
   `approve-plan` again with the same `planId`: it only writes the missing records.
 - After approval, report `records` exactly: which Jira, JSM and Confluence records were written, or that they are

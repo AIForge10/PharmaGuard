@@ -70,3 +70,9 @@ test('app.rovo metadata stays within Forge limits', () => {
   assert.ok(description.length <= 100);
   assert.ok(listAfter('  rovo:\n    tag:', 'keywords').join('').length <= 50);
 });
+
+test('skill discovery covers tool opt-out wording and the default supply query', () => {
+  const description = field('description');
+  assert.match(description, /without the tools.*call days-of-supply first/i);
+  assert.match(description, /all Arizona hospitals and demo saline/i);
+});
