@@ -91,7 +91,9 @@ export async function incidentLinks(
       answer = await ask(false);
     }
     const { data, errors } = answer;
-    const partial = answer.ok && errors?.length > 0 && errors.every(itemError) &&
+    // A deleted work item arrives as the item error plus a 404 for the missing record.
+    const partial = answer.ok && errors?.length > 0 && errors.some(itemError) &&
+      errors.every((e) => itemError(e) || Number(e?.extensions?.statusCode) === 404) &&
       Array.isArray(data?.jiraWorkItemHierarchy?.edges);
     if (partial) logFailure(`Teamwork Graph could not resolve ${errors.length} linked item(s); showing the rest`);
     if (!partial && (!answer.ok || errors?.length)) {
@@ -100,6 +102,10 @@ export async function incidentLinks(
       if (denied) return failure(denied);
       const messages = (errors ?? []).map(e => e?.message).filter(Boolean).join(' | ');
       logFailure('Teamwork Graph request failed', [codes.map(code => Number.isFinite(code) ? code : 'unknown').join(', '), messages].filter(Boolean).join(' — '));
+      const edges = data?.jiraWorkItemHierarchy?.edges;
+      logFailure('Teamwork Graph answer shape', Array.isArray(edges)
+        ? `${edges.length} edge(s), ${edges.filter((e) => !e?.node?.id).length} without an item`
+        : `no edge list (data: ${data === undefined ? 'missing' : data === null ? 'null' : `keys ${Object.keys(data)}, jiraWorkItemHierarchy ${data.jiraWorkItemHierarchy === null ? 'null' : typeof data.jiraWorkItemHierarchy}`})`);
       // Atlassian's busy answer carries a 503 *and* a follow-on 500 (a null-field error caused by the 503), so one
       // busy code is enough. A missing graph node (404) can also break the whole list after a deletion.
       // Keep the same user permissions and never mix Jira links into a later graph page.
