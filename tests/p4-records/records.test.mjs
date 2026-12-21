@@ -91,9 +91,19 @@ test('seed is idempotent: re-running after a reset creates nothing new', async (
   assert.deepEqual([site.spaces.length, site.pages.length, site.projects.length], before);
 });
 
+test('a site that rejects the simplified JSM templates still gets a JSM project from the classic ITSM template', async () => {
+  const { site, kv } = await seeded({
+    rejectTemplates: ['com.atlassian.servicedesk:simplified-it-service-management', 'com.atlassian.servicedesk:simplified-general-service-desk-it'],
+  });
+  const state = await kv.get(P4_KEYS.seedState);
+  assert.equal(state.project.kind, 'jsm');
+  assert.equal(state.project.templateKey, 'com.atlassian.servicedesk:itil-v2-service-desk-project');
+  assert.equal(site.projects.length, 1);
+});
+
 test('falls back to a Jira project when JSM templates are rejected', async () => {
   const { kv } = await seeded({
-    rejectTemplates: ['com.atlassian.servicedesk:simplified-it-service-management', 'com.atlassian.servicedesk:simplified-general-service-desk-it'],
+    rejectTemplates: ['com.atlassian.servicedesk:simplified-it-service-management', 'com.atlassian.servicedesk:simplified-general-service-desk-it', 'com.atlassian.servicedesk:itil-v2-service-desk-project'],
     issueTypes: [{ id: '2', name: 'Task', subtask: false }],
   });
   const state = await kv.get(P4_KEYS.seedState);

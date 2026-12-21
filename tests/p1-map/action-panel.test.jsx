@@ -4,7 +4,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import ActionPanel, { AGENT, ROVO_PROMPT, localTime, recordLinks } from '../../static/command-map/src/p1-map/panel/ActionPanel.jsx';
+import ActionPanel, { AGENT, ROVO_OFF_MESSAGE, ROVO_PROMPT, localTime, recordLinks } from '../../static/command-map/src/p1-map/panel/ActionPanel.jsx';
 import { createMapStore } from '../../static/command-map/src/store/useMapStore.js';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';
 
@@ -57,6 +57,14 @@ describe('ActionPanel', () => {
     expect(AGENT).toEqual({ type: 'forge', agentKey: 'pharmaguard-agent', agentName: 'PharmaGuard' });
     expect(ROVO_PROMPT).toBe('Which hospital runs out next?');
   });
+  it('says plainly when Rovo is off for the site instead of doing nothing', async () => {
+    const open = vi.fn().mockRejectedValue(new Error(ROVO_OFF_MESSAGE));
+    render(<ActionPanel store={storeWithPlan()} api={{ mode: 'live', approvePlan: vi.fn() }} open={open} />);
+    fireEvent.click(screen.getByTestId('pg-ask-rovo'));
+    await waitFor(() => expect(screen.getByTestId('pg-approve-result').textContent).toBe(ROVO_OFF_MESSAGE));
+    expect(ROVO_OFF_MESSAGE).toMatch(/AI and Rovo/);
+  });
+
   it('knows a saved approval when the page opens: Approved, disabled, with the Jira records', () => {
     const store = storeWithPlan();
     const records = {

@@ -24,8 +24,14 @@ export function recordLinks(records) {
   return links;
 }
 
+export const ROVO_OFF_MESSAGE =
+  "Rovo is not turned on for this site, so its chat can't open. A site admin can turn it on in Atlassian Administration → AI and Rovo; meanwhile the map works on its own.";
+
+// On a site without Rovo, rovo.open() resolves without opening anything, so check first and say why.
 async function openRovo() {
   const { rovo } = await import('@forge/bridge');
+  const enabled = typeof rovo.isEnabled === 'function' ? await rovo.isEnabled().catch(() => true) : true;
+  if (!enabled) throw new Error(ROVO_OFF_MESSAGE);
   await rovo.open({ ...AGENT, prompt: ROVO_PROMPT });
 }
 
@@ -102,7 +108,8 @@ export default function ActionPanel({ store, api, open = openRovo }) {
       await open();
     } catch (err) {
       setPhase('error');
-      setMessage(`Rovo chat could not open here: ${err?.message ?? err}`);
+      const text = err?.message ?? String(err);
+      setMessage(text === ROVO_OFF_MESSAGE ? text : `Rovo chat could not open here: ${text}`);
     }
   }
 

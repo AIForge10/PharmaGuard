@@ -6,10 +6,13 @@ export const JIRA_PROJECT = {
   description: 'Drug-shortage incidents and transfer tasks created by PharmaGuard. Sample data for a synthetic hospital network.',
 };
 
-// Tried in order: JSM IT service management, generic JSM, then plain Jira for sites without JSM.
+// Tried in order: JSM IT service management, generic JSM, classic JSM ITSM, then plain Jira for sites without JSM.
+// New sites on the Service Collection plans reject both "simplified" JSM templates ("The project template specified
+// does not exist") but accept the classic ITSM one, which has an Incident type; without it they fell back to plain Jira.
 export const PROJECT_TEMPLATES = [
   { projectTypeKey: 'service_desk', projectTemplateKey: 'com.atlassian.servicedesk:simplified-it-service-management', kind: 'jsm' },
   { projectTypeKey: 'service_desk', projectTemplateKey: 'com.atlassian.servicedesk:simplified-general-service-desk-it', kind: 'jsm' },
+  { projectTypeKey: 'service_desk', projectTemplateKey: 'com.atlassian.servicedesk:itil-v2-service-desk-project', kind: 'jsm' },
   { projectTypeKey: 'business', projectTemplateKey: 'com.atlassian.jira-core-project-templates:jira-core-simplified-task-tracking', kind: 'jira' },
   { projectTypeKey: 'software', projectTemplateKey: 'com.pyxis.greenhopper.jira:gh-simplified-kanban-classic', kind: 'jira' },
 ];
