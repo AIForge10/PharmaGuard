@@ -9,13 +9,15 @@ account that is an **organization admin** for that site. About 15 minutes.
 
 ## Judge demo path
 
-1. Open Jira → **Apps → PharmaGuard**. Pick a hospital in Arizona, Texas, Florida, New York or California. A monitoring-only state such as Kentucky has no transfer demo.
-2. Ask the **PharmaGuard** Rovo agent a few questions. Two agents with that name are expected: Forge lists one per Jira and Confluence installation, and both give the same answers.
-3. To approve a fresh plan on the demo site, use New York or California. Arizona, Texas and Florida are already approved.
-4. Open the PGS incident, its transfer tasks, the linked-work-items panel, and the Confluence brief.
-5. If Rovo says openFDA lists no current shortage for sodium chloride 0.9%, that is today's live feed. The map shortage is simulated.
+1. Install **PharmaGuard Judges** from the install link below, in Jira and then Confluence, on a site with Rovo turned on.
+2. Open Jira → **Apps → PharmaGuard**. Pick a hospital in Arizona, Texas, Florida, New York or California and open its 3D transfer demo. A monitoring-only state such as Kentucky has no transfer demo.
+3. Under **Setup**, click **Seed demo hospital network** (needs a Jira admin). If the first run times out, click it again: it continues where it stopped and creates nothing twice.
+4. Ask the **PharmaGuard** Rovo agent a few questions. Two agents with that name are expected: Forge lists one per Jira and Confluence installation, and both give the same answers.
+5. Approve a plan, in Rovo or with the map's **Approve** button. On a fresh install every region starts unapproved.
+6. After approval, open the PGS incident, the transfer tasks the approval created, the linked-work-items panel, and the Confluence brief. **Trigger shortage** can open the incident before any approval, but transfer tasks and the brief exist only after a plan is approved.
+7. If Rovo says openFDA lists no current shortage for sodium chloride 0.9%, that is today's live feed. The map shortage is simulated.
 
-**Install link:** [Install PharmaGuard](https://developer.atlassian.com/console/install/6269ff1d-b395-46c1-95bf-6dfcd83342f0?signature=AYABeBIWGCmzasBlgxTgZJYWvOYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEWPo3%2BiOgcDXk3%2F1ZRGiGb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9K9rzZXLKxTo%2F2WvHp1HlxGyUVFpt7%2FQEWhXu818PPv7SrMpQLA3bqqbvDxWEy9xtIqGoiDqNRrn1inOrcGxXWos%3D&product=jira&product=confluence) (choose Jira, then Confluence, on the same site).
+**Install link:** [Install PharmaGuard Judges](https://developer.atlassian.com/console/install/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9?signature=AYABeFlvP16lgf0MYRgdbnMRxbQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAADrW9%2FKYUnmJXIkE28o95P7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKABnVEiPnSQzVBa1gUUFryp%2F2q9IlGwVQYqOhEOi5IjMYZIW9ze0pTdm1GN31fW6kLuj8Pr27iccpNKmypD8wrA2k%3D&product=confluence&product=jira) (choose Jira, then Confluence, on the same site).
 
 ## 1. Install in both Jira and Confluence (as an organization admin)
 
@@ -78,7 +80,7 @@ first", and nothing is written.
 **Or seed from the command map.** In Jira, open **Apps → PharmaGuard**.
 
 1. On your first visit a **guided tour** starts. Follow it or skip it; **Tour** in the page header starts it again.
-2. In the side panel, under **Demo setup**, click **Seed demo hospital network**. A checklist ticks off five steps:
+2. In the side panel, under **Setup**, click **Seed demo hospital network**. A checklist ticks off five steps:
    hospital network, policy space in Confluence, sample policy pages, shortage project, incident and task types.
    Without the Confluence installation, the two Confluence steps show **Skipped** and a **Retry Confluence setup**
    button appears for later.
@@ -163,7 +165,7 @@ here: before the seed, the tools answer from the built-in demo network (same num
 2. **Connect your MCP client.** Add a remote MCP server with this URL:
 
    ```
-   https://mcp.atlassian.com/forge/6269ff1d-b395-46c1-95bf-6dfcd83342f0
+   https://mcp.atlassian.com/forge/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9
    ```
 
    Atlassian's sign-in (OAuth 2.1) opens: pick your site, review the tools and approve. Tools run with your own
