@@ -23,6 +23,8 @@ const STATUS_RANK = { current: 0, 'to be discontinued': 1 };
 
 const norm = (s) => (s ?? '').toString().trim().toLowerCase();
 const day = (d) => d?.slice(0, 10);
+// Refresh times are stored in UTC; say so, or an evening refresh in the Americas reads as tomorrow's date.
+const utcDay = (d) => (d ? `${day(d)} (UTC)` : d);
 
 // How the bundled offline copy is named on screen. P3 rebuilds it from Backfill's archive (data/fda-snapshot/).
 export const archivedCopy = (bundledAt = CACHED_SNAPSHOT?.bundledAt) =>
@@ -60,8 +62,8 @@ export async function loadFdaSnapshot({ get = (key) => kvs.get(key) } = {}) {
         asOf,
         matches: snap.matches,
         summary: live
-          ? `the live openFDA drug shortages feed, refreshed ${day(asOf)}`
-          : `${archivedCopy(snap.cachedBundledAt)}, because the live openFDA feed could not be read at the ${day(asOf)} refresh`,
+          ? `the live openFDA drug shortages feed, refreshed ${utcDay(asOf)}`
+          : `${archivedCopy(snap.cachedBundledAt)}, because the live openFDA feed could not be read at the ${utcDay(asOf)} refresh`,
       };
     }
     if (snap) why = 'the saved openFDA snapshot is unreadable';

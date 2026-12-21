@@ -63,7 +63,7 @@ test("reads P3's snapshot from storage, and falls back to the bundled snapshot w
     get: async () => ({ asOf: '2026-12-18T10:00:00.000Z', sourceKind: 'openfda-cached', cachedBundledAt: '2026-12-17T05:39:15Z', matches: [] }),
   });
   assert.equal(cached.source, 'cached');
-  assert.match(cached.summary, /offline copy of the FDA shortage list as archived on 2026-12-17 \(Backfill, from Internet Archive captures\), not today's list, because the live openFDA feed could not be read at the 2026-12-18 refresh/);
+  assert.match(cached.summary, /offline copy of the FDA shortage list as archived on 2026-12-17 \(Backfill, from Internet Archive captures\), not today's list, because the live openFDA feed could not be read at the 2026-12-18 \(UTC\) refresh/);
 
   const never = await loadFdaSnapshot({ get: async () => undefined });
   assert.equal(never.source, 'cached');
@@ -85,7 +85,7 @@ test("uses P3's tiny last-refresh key for the answer date when the stored snapsh
         : '2026-12-20T11:00:00.000Z',
   });
   assert.equal(snap.asOf, '2026-12-20T11:00:00.000Z');
-  assert.match(snap.summary, /live openFDA drug shortages feed, refreshed 2026-12-20/);
+  assert.match(snap.summary, /live openFDA drug shortages feed, refreshed 2026-12-20 \(UTC\)/);
 });
 
 test('cites the most pressing, most recent record for the drug, never a resolved one or another drug', () => {
@@ -148,7 +148,7 @@ test('the testing instructions quote both FDA answers a judge can see, word for 
 
   // Today's openFDA feed lists no plain 0.9% saline record (only combination products), so the live answer is "none".
   const live = await fdaShortageStatus({}, ctx, { getSnapshot: async () => liveSnapshot([]) });
-  const liveQuote = live.answer.replace(/refreshed \d{4}-\d{2}-\d{2}/, 'refreshed …');
+  const liveQuote = live.answer.replace(/refreshed \d{4}-\d{2}-\d{2}( \(UTC\))?/, 'refreshed …');
   assert.ok(doc.includes(liveQuote), `testing instructions should quote: ${liveQuote}`);
 });
 
