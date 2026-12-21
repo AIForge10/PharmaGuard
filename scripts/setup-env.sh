@@ -13,4 +13,4 @@ if [ -f static/command-map/package.json ]; then
   (cd static/command-map && npm install)
 fi
 sh scripts/setup-hooks.sh
-echo "Done. Next: forge login, then see README.md > Getting started."
+echo "Done. Next: forge login, then see README.md > Build and deploy from source, and docs/forge-setup.md."
