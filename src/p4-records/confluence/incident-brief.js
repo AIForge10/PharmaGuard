@@ -30,8 +30,13 @@ export function briefStorage({ approval, incident, tasks }) {
     tasks[i] ? a(tasks[i].url, tasks[i].key) : '',
   ]);
   const outcome = (approval.outcome ?? []).map((o) => [esc(o.hospitalName), esc(o.daysOfSupplyDoNothing), esc(o.daysOfSupplyWithPlan)]);
-  const blocked = (approval.blockedMovesAvoided ?? []).map((b) => `<li>${esc(`${b.from} → ${b.to}`)}: blocked by <strong>${esc(b.citation)}</strong>. ${esc(b.reason)}</li>`);
-  const vans = (approval.vehicleRules ?? []).map((v) => `<li>${esc(`${v.from} → ${v.to}`)}: temperature-controlled van only, by <strong>${esc(v.citation)}</strong>. ${esc(v.reason)}</li>`);
+  // Hospital names for the policy lists, whose entries carry only IDs (never show "H4 → H2" to a reader).
+  const names = new Map();
+  for (const l of approval.legs) names.set(l.from, l.fromName).set(l.to, l.toName);
+  for (const o of approval.outcome ?? []) if (o.hospitalId && o.hospitalName) names.set(o.hospitalId, o.hospitalName);
+  const route = (from, to) => `${names.get(from) ?? from} → ${names.get(to) ?? to}`;
+  const blocked = (approval.blockedMovesAvoided ?? []).map((b) => `<li>${esc(route(b.from, b.to))}: blocked by <strong>${esc(b.citation)}</strong>. ${esc(b.reason)}</li>`);
+  const vans = (approval.vehicleRules ?? []).map((v) => `<li>${esc(route(v.from, v.to))}: temperature-controlled van only, by <strong>${esc(v.citation)}</strong>. ${esc(v.reason)}</li>`);
 
   return [
     '<ac:structured-macro ac:name="info"><ac:rich-text-body><p>Written by PharmaGuard from an approved plan. ',
