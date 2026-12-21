@@ -10,11 +10,19 @@ Built for **Atlassian Codegeist 2026**. Category: **Apps for Specialized Industr
 
 ## Judge demo path
 
-1. Open Jira → **Apps → PharmaGuard**. Pick a hospital in Arizona, Texas, Florida, New York or California. A monitoring-only state such as Kentucky has no transfer demo.
-2. Ask the **PharmaGuard** Rovo agent a few questions. Two agents with that name are expected: Forge lists one per Jira and Confluence installation, and both give the same answers.
-3. To approve a fresh plan on the demo site, use New York or California. Arizona, Texas and Florida are already approved.
-4. Open the PGS incident, its transfer tasks, the linked-work-items panel, and the Confluence brief.
-5. If Rovo says openFDA lists no current shortage for sodium chloride 0.9%, that is today's live feed. The map shortage is simulated.
+1. **Install PharmaGuard Judges** from the [install link](https://developer.atlassian.com/console/install/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9?signature=AYABeFlvP16lgf0MYRgdbnMRxbQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAADrW9%2FKYUnmJXIkE28o95P7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKABnVEiPnSQzVBa1gUUFryp%2F2q9IlGwVQYqOhEOi5IjMYZIW9ze0pTdm1GN31fW6kLuj8Pr27iccpNKmypD8wrA2k%3D&product=confluence&product=jira) as an organization admin, in **Jira** and then
+   **Confluence**, on the same site. The site needs **Rovo** turned on. Forge demo sites (`forge site provision`)
+   include it.
+2. Open Jira → **Apps → PharmaGuard**. Pick a hospital in Arizona, Texas, Florida, New York or California and open its
+   3D transfer demo. A monitoring-only state such as Kentucky has no transfer demo.
+3. Under **Demo setup**, click **Seed demo hospital network** (needs a Jira admin). If the first run times out, click it
+   again: it continues where it stopped and creates nothing twice.
+4. Ask the **PharmaGuard** Rovo agent a few questions. Two agents with that name are expected: Forge lists one per Jira
+   and Confluence installation, and both give the same answers.
+5. Approve a plan, in Rovo or with the map's **Approve** button. On a fresh install every region starts unapproved.
+6. Open the PGS incident, its transfer tasks, the linked-work-items panel, and the Confluence brief.
+7. If Rovo says openFDA lists no current shortage for sodium chloride 0.9%, that is today's live feed. The map
+   shortage is simulated.
 
 > **Safety.** PharmaGuard supports operations only. It never makes clinical decisions, suggests substitutes only from
 > the hospital's own Confluence guidelines, and a pharmacist approves every change. The hospital network, stock levels
@@ -23,10 +31,21 @@ Built for **Atlassian Codegeist 2026**. Category: **Apps for Specialized Industr
 | | |
 | --- | --- |
 | 🎬 **Demo video** | _Link coming soon_ |
-| 🔗 **Install PharmaGuard** (Jira + Confluence) | [Install link](https://developer.atlassian.com/console/install/6269ff1d-b395-46c1-95bf-6dfcd83342f0?signature=AYABeBIWGCmzasBlgxTgZJYWvOYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEWPo3%2BiOgcDXk3%2F1ZRGiGb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9K9rzZXLKxTo%2F2WvHp1HlxGyUVFpt7%2FQEWhXu818PPv7SrMpQLA3bqqbvDxWEy9xtIqGoiDqNRrn1inOrcGxXWos%3D&product=jira&product=confluence) |
+| 🔗 **Install PharmaGuard Judges** (Jira + Confluence) | [Install link](https://developer.atlassian.com/console/install/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9?signature=AYABeFlvP16lgf0MYRgdbnMRxbQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAADrW9%2FKYUnmJXIkE28o95P7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKABnVEiPnSQzVBa1gUUFryp%2F2q9IlGwVQYqOhEOi5IjMYZIW9ze0pTdm1GN31fW6kLuj8Pr27iccpNKmypD8wrA2k%3D&product=confluence&product=jira) |
 | 🧪 **Testing instructions for judges** | [launch/testing-instructions.md](launch/testing-instructions.md) |
 | 🏆 **Devpost entry** | _Link coming soon_ |
-| 🛒 **Marketplace listing** | _Link coming soon_ |
+| 🛒 **Marketplace listing** | Not submitted yet. [Why](#why-the-judges-install-pharmaguard-judges) |
+
+### Why the judges install "PharmaGuard Judges"
+
+- **Original app:** PharmaGuard's original Forge app (`6269ff1d-b395-46c1-95bf-6dfcd83342f0`) holds our
+  Marketplace listing draft. Saving a Marketplace listing turns off an app's sharing install link, and Atlassian
+  doesn't turn it back on.
+- **Judges' app:** judges install **PharmaGuard Judges** (`5ce02ccf-4986-41df-9ddf-f524bb9a6ed9`) instead. It's a
+  separate Forge registration of the same code from this repository's `main` branch, and it's not listed on the
+  Marketplace, so its install link keeps working. Atlassian's install screen shows it as "PharmaGuard Judges"; inside
+  Jira the page and the Rovo agent are named **PharmaGuard**.
+- **Marketplace listing:** the listing for the original app will be submitted for Marketplace review after judging.
 
 ---
 
@@ -66,7 +85,7 @@ tools the health system already uses.
 You need an Atlassian Cloud site with Jira (Jira Service Management if you have it), Confluence and Rovo, and an
 **organization admin** account on it.
 
-1. **Install** PharmaGuard from the [install link](https://developer.atlassian.com/console/install/6269ff1d-b395-46c1-95bf-6dfcd83342f0?signature=AYABeBIWGCmzasBlgxTgZJYWvOYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEWPo3%2BiOgcDXk3%2F1ZRGiGb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9K9rzZXLKxTo%2F2WvHp1HlxGyUVFpt7%2FQEWhXu818PPv7SrMpQLA3bqqbvDxWEy9xtIqGoiDqNRrn1inOrcGxXWos%3D&product=jira&product=confluence), in **Jira** and then in **Confluence**, on the same site.
+1. **Install** PharmaGuard Judges from the [install link](https://developer.atlassian.com/console/install/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9?signature=AYABeFlvP16lgf0MYRgdbnMRxbQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAADrW9%2FKYUnmJXIkE28o95P7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKABnVEiPnSQzVBa1gUUFryp%2F2q9IlGwVQYqOhEOi5IjMYZIW9ze0pTdm1GN31fW6kLuj8Pr27iccpNKmypD8wrA2k%3D&product=confluence&product=jira), in **Jira** and then in **Confluence**, on the same site.
 2. **Seed the demo network** (as a Jira admin). In Jira, open **Apps → PharmaGuard**, pick an Arizona hospital, click
    **Open 3D transfer demo · Arizona**, then **Seed demo hospital network** under **Demo setup**. Or ask the
    PharmaGuard agent in Rovo: "Seed the demo network." This creates the shortage project **PGS** and the policy space
@@ -83,9 +102,9 @@ Expected answers for every step, and the optional MCP and Teamwork Graph checks,
 | Prize | Where to find it |
 | --- | --- |
 | **Best Agents** | The `rovo:agent` with eight actions (`who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy`, `fda-shortage-status`, and the three that write only after Rovo's confirmation card: `seed-demo-network`, `open-shortage-incident`, `approve-plan`) and the open-source `rovo:skill` [shortage-playbook](skills/shortage-playbook/SKILL.md). All declared in [manifest.yml](manifest.yml). |
-| **Best app with Atlassian MCP** | Four read-only tools exposed through `rovo:mcp`. Setup and expected answers: [testing instructions, section 7](launch/testing-instructions.md#7-mcp-tools-optional). |
+| **Best app with Atlassian MCP** | Four read-only tools exposed through `rovo:mcp`. Setup and expected answers: [testing instructions, section 7](launch/testing-instructions.md#7-mcp-tools-optional). For the judges' app, the MCP server URL is `https://mcp.atlassian.com/forge/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9`. |
 | **Best apps with Teamwork Graph integration** | The **PharmaGuard linked work items** panel on each shortage incident (`src/p2-rovo/teamwork-graph/`), filtered to what the viewer can see, with a fallback to Jira's own links. |
-| **Best Marketplace published app** | Listing text, privacy policy, support and security answers in [launch/marketplace/](launch/marketplace/). |
+| **Best Marketplace published app** | Not submitted yet: the listing for the original app is drafted, and it goes to Marketplace review after judging ([why](#why-the-judges-install-pharmaguard-judges)). Listing text, privacy policy, support and security answers are in [launch/marketplace/](launch/marketplace/). |
 
 ## How it's built
 
