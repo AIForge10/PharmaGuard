@@ -13,7 +13,7 @@ import { SYNTHETIC_NOTICE } from '../safety.js';
 import { planIdFor } from '../approval/plan-id.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
-import { regionInfo, resolveRegion, unknownRegion } from '../network/regions.js';
+import { isUnsupportedState, regionInfo, resolveRegion, unknownRegion } from '../network/regions.js';
 import { kvsStore } from '../approval/kvs-store.js';
 import { approvalKey } from '../../shared/storage-keys.js';
 import { compareToDoNothing, worseDaySentence } from '../verifier/do-nothing-check.js';
@@ -129,7 +129,10 @@ export async function findTransfer(
   let focus;
   if (payload.hospital) {
     focus = findHospital(payload.hospital, net);
-    if (!focus) return { error: `No hospital matches "${payload.hospital}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
+    if (!focus) {
+      if (isUnsupportedState(payload.hospital)) return unknownRegion(payload.hospital);
+      return { error: `No hospital matches "${payload.hospital}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
+    }
     legs = legs.filter((l) => l.to === focus.id || l.from === focus.id);
   }
 
