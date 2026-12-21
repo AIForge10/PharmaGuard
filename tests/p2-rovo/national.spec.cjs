@@ -9,11 +9,16 @@ test('inspect stock, reset, enter the transfer simulation and return to the US',
   await page.locator('#site').selectOption('UT');
   await expect(page.getByRole('heading', { name: 'Salt Lake City Demo Hospital' })).toBeVisible();
   await expect(page.getByText('Monitoring only', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Monitoring only · no transfer demo' })).toBeDisabled();
+  await page.locator('#site').selectOption('KY');
+  await expect(page.getByRole('heading', { name: 'Lexington Demo Hospital' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Monitoring only · no transfer demo' })).toBeDisabled();
   await page.getByRole('button', { name: /Honolulu/ }).click();
   await expect(page.getByRole('heading', { name: 'Honolulu Demo Hospital' })).toBeVisible();
   await page.getByRole('button', { name: 'Reset view' }).click();
   await page.screenshot({ path: info.outputPath('national.png') });
-  await page.getByRole('button', { name: /Open 3D transfer/ }).click();
+  await page.locator('#site').selectOption('H1');
+  await page.getByRole('button', { name: /Open 3D transfer demo · Arizona/ }).click();
   await expect(page.getByTestId('pg-us-view')).toBeEnabled();
   await expect(page.getByTestId('pg-reset-view')).toBeEnabled();
   await expect(page.getByTestId('pg-empty')).toHaveCount(0);

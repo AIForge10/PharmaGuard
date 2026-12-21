@@ -19,6 +19,10 @@ All expected values come from the deployed production build. All hospitals and s
 | User 2 | A **non-admin** user, for the permission tests (section 9) |
 | Browser | Chrome, window at least 1280 px wide. A private window shows the first-visit tour again |
 
+**Judge demo path.** Open Apps → PharmaGuard, pick a transfer-region hospital, ask Rovo, approve New York or California
+if you need a fresh approval, then check the incident, tasks and Confluence brief. Two PharmaGuard agents are expected.
+A live "no current shortage" answer is today's openFDA feed.
+
 **Test in this order.** Approving a plan is permanent, so the approval tests (section 8) come after everything that
 needs an unapproved plan. On gkxd, Arizona, Texas and Florida are already approved; use New York or California for a
 fresh approval.
@@ -65,7 +69,7 @@ Arizona's plan TP-59b1babc:
 | 2.5 | Drag to rotate, scroll to zoom | The US fills most of its box with both coasts visible; each scroll step zooms noticeably toward the cursor | |
 | 2.6 | Click **Reset view** | The camera returns to the whole US | |
 | 2.7 | Click **AK · Anchorage**, then **HI · Honolulu** (bottom left) | The panel shows that hospital, its days and "Monitoring only" | |
-| 2.8 | "Inspect a hospital" → **UT · Salt Lake City Demo Hospital** | "Monitoring only"; button **Open 3D transfer demo · Arizona** | |
+| 2.8 | "Inspect a hospital" → **UT · Salt Lake City Demo Hospital**, then **KY · Lexington Demo Hospital** | "Monitoring only"; the transfer button is disabled and says **Monitoring only · no transfer demo**. It does not open another state | |
 | 2.9 | Select **TX · Trinity General** | "Transfer region: Texas", **1.7 days**, **150 bags ÷ 90 per day**, button **Open 3D transfer demo · Texas** | |
 | 2.10 | Click any dot on the map | That hospital is selected in the panel | |
 | 2.11 | Check the hospital list | No duplicate hospitals; Texas, Florida, New York and California show their 5 region hospitals | |
