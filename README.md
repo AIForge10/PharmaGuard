@@ -15,12 +15,14 @@ Built for **Atlassian Codegeist 2026**. Category: **Apps for Specialized Industr
    include it.
 2. Open Jira → **Apps → PharmaGuard**. Pick a hospital in Arizona, Texas, Florida, New York or California and open its
    3D transfer demo. A monitoring-only state such as Kentucky has no transfer demo.
-3. Under **Demo setup**, click **Seed demo hospital network** (needs a Jira admin). If the first run times out, click it
+3. Under **Setup**, click **Seed demo hospital network** (needs a Jira admin). If the first run times out, click it
    again: it continues where it stopped and creates nothing twice.
 4. Ask the **PharmaGuard** Rovo agent a few questions. Two agents with that name are expected: Forge lists one per Jira
    and Confluence installation, and both give the same answers.
 5. Approve a plan, in Rovo or with the map's **Approve** button. On a fresh install every region starts unapproved.
-6. Open the PGS incident, its transfer tasks, the linked-work-items panel, and the Confluence brief.
+6. After approval, open the PGS incident, the transfer tasks the approval created, the linked-work-items panel, and the
+   Confluence brief. **Trigger shortage** can open the incident earlier, but transfer tasks and the brief exist only
+   after a plan is approved.
 7. If Rovo says openFDA lists no current shortage for sodium chloride 0.9%, that is today's live feed. The map
    shortage is simulated.
 
@@ -87,7 +89,7 @@ You need an Atlassian Cloud site with Jira (Jira Service Management if you have 
 
 1. **Install** PharmaGuard Judges from the [install link](https://developer.atlassian.com/console/install/5ce02ccf-4986-41df-9ddf-f524bb9a6ed9?signature=AYABeFlvP16lgf0MYRgdbnMRxbQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBar9IN%2BIoTpHEDQZ66KcZZAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDL2WMWWr7RyDeJ%2BkkAIBEIA73WduRQ7qczqypsXlU%2FXe1w%2BsWXx%2BcrVPKtaeshDB%2FIiM%2BcfQmpG7hjC%2FQZVmLKHL2xWapQTzeu%2F%2FiyUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFXJ1cWDi2LV02Koq5EkvsMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIy58d9lSUNrnC%2BVDAgEQgDun1ZbhegfKxLI2SQMUXIG5oU5swZd%2B9DwBHnuuS1jBRUS%2BY%2Ff17U%2BMPYOigTcSdDpFJB%2BD14KuviVLYgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARRtOO4ElymIjkQs%2FoumbwYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwKLqcEFTZvRGIAsIcCARCAO0UNBZ4x8PHMO44NJXHxtV1E045diSbgXYNU%2FyiHTAw8yOCP2TJFuHdbg8HBw7hJtR1hTya0pW%2FCG5yaAgAAAAAMAAAQAAAAAAAAAAAAAAAAADrW9%2FKYUnmJXIkE28o95P7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKABnVEiPnSQzVBa1gUUFryp%2F2q9IlGwVQYqOhEOi5IjMYZIW9ze0pTdm1GN31fW6kLuj8Pr27iccpNKmypD8wrA2k%3D&product=confluence&product=jira), in **Jira** and then in **Confluence**, on the same site.
 2. **Seed the demo network** (as a Jira admin). In Jira, open **Apps → PharmaGuard**, pick an Arizona hospital, click
-   **Open 3D transfer demo · Arizona**, then **Seed demo hospital network** under **Demo setup**. Or ask the
+   **Open 3D transfer demo · Arizona**, then **Seed demo hospital network** under **Setup**. Or ask the
    PharmaGuard agent in Rovo: "Seed the demo network." This creates the shortage project **PGS** and the policy space
    **PGPOL** with sample policy pages. Nothing is created on your site before this step.
 3. **Ask Rovo** (pick the **PharmaGuard** agent): "Which hospital runs out next?" → "Propose a transfer plan."
