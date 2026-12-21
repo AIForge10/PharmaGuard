@@ -170,7 +170,7 @@ test('one unresolvable item keeps the rest of the Teamwork Graph page instead of
     : success({ data: { jiraWorkItemHierarchy: {
       edges: [{ node: { id: 'a', key: 'PGS-2', summary: 'Transfer A' } }, { node: { id: 'b', key: 'PGS-3', summary: 'Transfer B' } }, null],
       pageInfo: { hasNextPage: false },
-    } }, errors: [broken] });
+    } }, errors: [broken, { message: 'Not found', extensions: { statusCode: 404 } }] });
   let reads = 0;
   const result = await incidentLinks({ context }, graph, { readJira: async () => { reads++; } });
   assert.deepEqual(result, { status: 'ready', nextCursor: null,
