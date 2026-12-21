@@ -1,100 +1,180 @@
 # PharmaGuard
 
-A 3D command map of a hospital network where a real FDA drug shortage triggers a supply crisis. Four agents check stock,
-read hospital policy in Confluence, compute the best transfer plan with a solver, and turn the approved plan into JSM and
-Jira work. Built as a Forge app for **Atlassian Codegeist 2026**: Apps for Specialized Industries, plus all four bonus prizes
-(Best Agents as main target). **Submit Dec 21** (deadline Dec 22, 2026, 12:00 PM PT).
+**Drug-shortage operations for multi-hospital pharmacy teams, built on Atlassian Forge and Rovo.**
 
-> PharmaGuard supports operations only. It never makes clinical decisions, suggests substitutes only from the hospital's own
-> Confluence guidelines, and a pharmacist approves every change. The hospital network is synthetic; no patient data is used.
+When an IV saline shortage hits, PharmaGuard shows which hospitals run out first, reads the hospital's own transfer
+policies in Confluence, computes a transfer plan with a deterministic solver, and, once a pharmacist approves, writes
+the incident, the transfer tasks and a brief into Jira Service Management, Jira and Confluence.
 
-Full plan: [docs/PharmaGuard-Codegeist-2026-Build-Plan.pdf](docs/PharmaGuard-Codegeist-2026-Build-Plan.pdf) · Docs index: [docs/](docs/README.md)
+Built for **Atlassian Codegeist 2026**. Category: **Apps for Specialized Industries** (healthcare).
 
-## Team and ownership
+> **Safety.** PharmaGuard supports operations only. It never makes clinical decisions, suggests substitutes only from
+> the hospital's own Confluence guidelines, and a pharmacist approves every change. The hospital network, stock levels
+> and policies are **synthetic** and labelled on screen. No patient data is used.
 
-| Person | Workstream | Start here | Branch prefix |
-| --- | --- | --- | --- |
-| P1 | 3D map | [static/command-map/README.md](static/command-map/README.md) | `p1/` |
-| P2 | Rovo agents (+ app setup, manifest, policies) | [src/p2-rovo/README.md](src/p2-rovo/README.md) | `p2/` |
-| P3 | Data and solver (+ Devpost, Backfill credit) | [src/p3-data-solver/README.md](src/p3-data-solver/README.md) | `p3/` |
-| P4 | Atlassian records and launch (+ Marketplace) | [src/p4-records/README.md](src/p4-records/README.md) | `p4/` |
+| | |
+| --- | --- |
+| 🎬 **Demo video** | _Link coming soon_ |
+| 🔗 **Install PharmaGuard** (sharing link) | _Link coming soon_ |
+| 🧪 **Testing instructions for judges** | [launch/testing-instructions.md](launch/testing-instructions.md) |
+| 🏆 **Devpost entry** | _Link coming soon_ |
+| 🛒 **Marketplace listing** | _Link coming soon_ |
 
-Gates: **Dec 13** prove it · **Dec 16** core loop (scopes locked) · **Dec 18** feature freeze · **Dec 21** ship.
-See [docs/schedule-and-gates.md](docs/schedule-and-gates.md) and [docs/handoffs.md](docs/handoffs.md).
+---
 
-## Project structure
+## What it does
+
+A drug shortage reaches every hospital in a health system at once, and each pharmacy team works out on its own who has
+stock to spare and whether policy even allows a transfer. PharmaGuard puts that work into one place, on the Atlassian
+tools the health system already uses.
+
+**Four agents, one loop:**
+
+| Agent | What it does |
+| --- | --- |
+| **FDA & Inventory Scout** | Reads the live openFDA drug-shortage feed every hour, matches it to the formulary, and works out each hospital's days of supply. Falls back to an archived FDA snapshot when the live feed can't be read, and says so. |
+| **Policy & Evidence Verifier** | Reads the hospital's transfer and cold-chain policies from Confluence and cites the exact section behind every block or allowance (for example **PG-CC §3.2**: a 4-hour courier trip is too long for room-temperature stock, so that route needs a temperature-controlled van). Fails closed: a broken policy page can't switch a safety rule off. |
+| **Redistribution Optimizer** | A deterministic linear program (`javascript-lp-solver`), never LLM arithmetic. It moves whole cases only, never takes a donor below its own safety stock, never uses a blocked route, and keeps every hospital stocked for the whole week. The same inputs always give the same plan. |
+| **Ops Coordinator** | After a pharmacist approves, writes a JSM shortage incident, one linked Jira task per transfer and a Confluence incident brief. Nothing is written before approval. |
+
+**Three ways to drive it:**
+
+- **Rovo agent.** Ask the PharmaGuard agent "Which hospital runs out next?", "Can Hillcrest Regional send stock to
+  Riverside Medical Center?" or "Propose a transfer plan." Every answer cites its sources. Opening an incident and
+  approving a plan both go through Rovo's confirmation card.
+- **3D command map** (Jira → **Apps → PharmaGuard**):
+  - **US inventory page:** 70 synthetic hospitals across all 50 states, with five transfer regions (Arizona, Texas,
+    Florida, New York, California).
+  - **Region view:** opens any of the five regions in 3D, with supply rings, a do-nothing vs. with-plan timeline,
+    transfer arcs and the policy checks.
+  - **Approve button:** runs the same approval checks as Rovo.
+  - **Live agent feed and guided tour:** the feed shows every agent step as it happens.
+- **MCP tools.** Four read-only tools (`who-runs-out-next`, `days-of-supply`, `check-policy`, `find-transfer`) let any
+  MCP client ask the same questions. Approving a plan is deliberately **not** an MCP tool: outside clients can propose a
+  plan but never approve one.
+
+## Try it (about 15 minutes)
+
+You need an Atlassian Cloud site with Jira (Jira Service Management if you have it), Confluence and Rovo, and an
+**organization admin** account on it.
+
+1. **Install** PharmaGuard from the sharing link above, in **Jira** and then in **Confluence**, on the same site.
+2. **Seed the demo network** (as a Jira admin). In Jira, open **Apps → PharmaGuard**, pick an Arizona hospital, click
+   **Open 3D transfer demo · Arizona**, then **Seed demo hospital network** under **Demo setup**. Or ask the
+   PharmaGuard agent in Rovo: "Seed the demo network." This creates the shortage project **PGS** and the policy space
+   **PGPOL** with sample policy pages. Nothing is created on your site before this step.
+3. **Ask Rovo** (pick the **PharmaGuard** agent): "Which hospital runs out next?" → "Propose a transfer plan."
+4. **Approve the plan** in Rovo or with the map's **Approve** button. Then open the incident in PGS, its transfer tasks
+   and the Confluence brief.
+
+Expected answers for every step, and the optional MCP and Teamwork Graph checks, are in the
+**[testing instructions](launch/testing-instructions.md)**.
+
+## Codegeist bonus prizes
+
+| Prize | Where to find it |
+| --- | --- |
+| **Best Agents** | The `rovo:agent` with eight actions (`who-runs-out-next`, `days-of-supply`, `find-transfer`, `check-policy`, `fda-shortage-status`, and the three that write only after Rovo's confirmation card: `seed-demo-network`, `open-shortage-incident`, `approve-plan`) and the open-source `rovo:skill` [shortage-playbook](skills/shortage-playbook/SKILL.md). All declared in [manifest.yml](manifest.yml). |
+| **Best app with Atlassian MCP** | Four read-only tools exposed through `rovo:mcp`. Setup and expected answers: [testing instructions, section 7](launch/testing-instructions.md#7-mcp-tools-optional). |
+| **Best apps with Teamwork Graph integration** | The **PharmaGuard linked work items** panel on each shortage incident (`src/p2-rovo/teamwork-graph/`), filtered to what the viewer can see, with a fallback to Jira's own links. |
+| **Best Marketplace published app** | Listing text, privacy policy, support and security answers in [launch/marketplace/](launch/marketplace/). |
+
+## How it's built
+
+Everything runs on Atlassian. No external servers, so a judge's install needs nothing else configured.
 
 ```
-PharmaGuard/
-├── manifest.yml                 Forge manifest blueprint (P2 owns; scopes lock Dec 16)
-├── package.json                 Root scripts (deploy, lint); Forge backend deps go here
-├── environment.yml              Conda env: Node 22 + Python 3.12 (everyone uses this)
-├── src/                         Forge backend functions
-│   ├── index.js                 Wiring only: exports every handler
-│   ├── shared/                  Storage keys, event log, JSON Schema contracts
-│   ├── p2-rovo/                 P2: agent, actions, approval, Policy Verifier, MCP (agentConnector: no-go)
-│   ├── p3-data-solver/          P3: Scout (openFDA), archive, days of supply, LP solver, X-ray data
-│   └── p4-records/              P4: seed, JSM incidents, Jira tasks, Confluence brief, Realtime
-├── static/command-map/          Custom UI (React Three Fiber) in jira:globalPage
-│   └── src/
-│       ├── p1-map/              P1: scene, rings, arcs, sliders, Time Machine
-│       ├── p3-xray/             P3: X-ray panel
-│       ├── p4-panels/           P4: seed button, guided tour, live feed, Teamwork Graph
-│       └── shared/              Bridge + Realtime clients
-├── skills/shortage-playbook/    P2: open-source rovo:skill SKILL.md
-├── data/
-│   ├── seed/                    P4: synthetic network spec + JSON
-│   ├── policies/                P2: sample Confluence policies
-│   ├── fda-snapshot/            P3: cached openFDA snapshot
-│   └── backfill-archive/        P3: Backfill export + Apache 2.0 notice
-├── scripts/
-│   ├── data/                    P3: Python export jobs (conda env, never shipped)
-│   ├── setup-env.sh             Forge CLI + npm deps + git hooks, inside the conda env
-│   ├── setup-hooks.sh           Installs .githooks
-│   └── check-agent-commits.sh   Blocks AI-agent authors / co-author trailers
-├── tests/{p1-map,p2-rovo,p3-data-solver,p4-records}/
-├── launch/                      Video, Devpost, Marketplace, testing instructions, submission checklist
-├── docs/                        Plan PDF, architecture, gates, hand-offs, contracts, platform rules, risks
-├── .githooks/                   commit-msg (strip agent trailers), pre-push (block agent commits)
-├── .github/                     CODEOWNERS, PR/issue templates, CI: block agent contributors
-├── AGENTS.md                    Rules for every AI coding tool (also .claude/CLAUDE.md, .github/copilot-instructions.md)
-├── LICENSE                      Apache License 2.0
-└── NOTICE                       Attributions (Backfill, Apache 2.0)
+     Rovo chat · MCP clients · 3D command map (Custom UI in jira:globalPage)
+                              │
+                              ▼
+   ┌───────────────────────────────────────────────────────────┐        ┌──────────────────────┐
+   │ Forge functions (Node 22)                                 │◀───────│ openFDA shortages    │
+   │ Scout · Verifier · Optimizer (LP) · Coordinator           │ hourly │ (scheduled refresh   │
+   │ Every write waits for a pharmacist's approval.            │        │ into Forge storage)  │
+   └───────┬───────────────────────┬───────────────────────┬───┘        └──────────────────────┘
+           │ publishes steps       │ reads policy pages    │ writes approved records
+           ▼                       ▼                       ▼
+     Forge Realtime          Confluence (PGPOL)      JSM incident · Jira tasks · Confluence brief
+     (live agent feed)
 ```
 
-## Getting started (every teammate)
+**Key decisions**
+
+- **Deterministic solver, not LLM arithmetic.** The LLM explains; the LP decides. Solver inputs are frozen per plan, so
+  any number in a plan can be traced to its source.
+- **Every number carries its source:** solver inputs, the Confluence page and section, or the FDA record. Click any
+  ring, arc or table row on the map to see it.
+- **Fail-closed policies.** Policies are read only from the trusted space the seed creates. A copy in another space is
+  ignored, and an incomplete page falls back to the bundled sample with a warning.
+- **Fast, predictable Rovo actions.** FDA data is cached in Forge storage by an hourly job, so no action waits on an
+  outside call.
+- **One colour rule everywhere:** red below the 3-day safety stock, amber under 6 days, green above, in Rovo, on the
+  map and on the incident.
+
+Built with: Atlassian Forge (Node 22), Rovo agents, actions, skills and MCP, Jira Service Management, Jira, Confluence,
+Forge Realtime, Teamwork Graph, openFDA, `javascript-lp-solver`, React and React Three Fiber.
+
+More detail: [docs/architecture.md](docs/architecture.md).
+
+## Data and provenance
+
+- **Synthetic:** hospitals, stock, daily use, routes and policy pages. They are labelled as synthetic everywhere they
+  appear.
+- **Real:** FDA shortage records, live from [openFDA](https://open.fda.gov/apis/drug/drugshortages/) and archived from
+  Internet Archive captures of the FDA shortage pages, through [Backfill](https://github.com/AIForge10/Backfill)
+  (Apache 2.0). Manufacturer names appear as Supplier A, B, C.
+- **What PharmaGuard sends out:** nothing from your site. Its one outbound call reads the public openFDA feed.
+
+## Repository layout
+
+```
+manifest.yml               Forge app: Rovo agent, actions, MCP tools, skill, pages, scopes
+src/
+  index.js                 Entry point: exports every Forge handler
+  p2-rovo/                 Rovo agent actions, approval, Policy Verifier, Teamwork Graph panel, US inventory page
+  p3-data-solver/          FDA Scout (openFDA), archive, days of supply, LP solver
+  p4-records/              Seed, JSM incident, Jira tasks, Confluence brief, Realtime feed
+  shared/                  Storage keys, event log, data contracts
+static/command-map/        3D command map (React Three Fiber): rings, arcs, timeline, evidence box, panels
+skills/shortage-playbook/  Open-source rovo:skill
+data/                      Synthetic seed network and regions, sample policies, FDA snapshot, Backfill export
+tests/                     Unit, contract and browser tests for every part
+launch/                    Testing instructions, Devpost write-up, Marketplace listing, video
+docs/                      Architecture, data contracts, data sources, platform rules, test plan
+```
+
+## Build and deploy from source
 
 ```sh
 git clone https://github.com/AIForge10/PharmaGuard.git && cd PharmaGuard
-conda env create -f environment.yml        # once; later: conda env update -f environment.yml --prune
-conda activate pharmaguard
-git config user.name  "Your Name"          # YOUR identity, never an agent's
-git config user.email "you@example.com"
-sh scripts/setup-env.sh                    # Forge CLI, npm deps, git hooks
+conda env create -f environment.yml && conda activate pharmaguard   # Node 22 (+ Python for offline data jobs)
+sh scripts/setup-env.sh                                              # Forge CLI, npm dependencies, git hooks
 forge login
-forge site provision                       # your own demo site with Jira, Confluence, JSM, Rovo (90 days)
-git switch -c p1/command-map               # use your own prefix: p1/ p2/ p3/ p4/
+
+npm test                                      # backend tests
+npm --prefix static/command-map test          # map tests
+sh src/p2-rovo/national/release.sh            # every test, both page builds and forge lint
+sh src/p2-rovo/national/release.sh production # the same checks, then deploy to production (clean, merged main only)
 ```
 
-P2 has registered the app in the **PharmaGuard Developer Space**. Accept P2's invite, create your own environment
-and deploy to it: see [docs/forge-setup.md](docs/forge-setup.md). Never run `forge register` or `forge create` again.
+Use `release.sh` to deploy. It builds the US inventory page and the region map together; `npm run deploy:prod` alone
+would leave the US page out. Team setup and environments: [docs/forge-setup.md](docs/forge-setup.md).
 
-## AI tools and the contributor list
+## Team
 
-You can use Claude Code, Copilot, Cursor, Codex, Aider or any other agent, but **no agent ever appears as a GitHub
-contributor**. Three layers enforce it:
+| | Area |
+| --- | --- |
+| **Abi** | 3D command map ([static/command-map](static/command-map/README.md)) |
+| **Satyabrata** | Rovo agent and actions, MCP, Teamwork Graph panel, app setup ([src/p2-rovo](src/p2-rovo/README.md)) |
+| **Saswata** | FDA data and LP solver ([src/p3-data-solver](src/p3-data-solver/README.md)) |
+| **Riddhi** | Atlassian records, Marketplace, launch ([src/p4-records](src/p4-records/README.md)) |
 
-1. **`.githooks/commit-msg`** strips agent `Co-authored-by:` trailers and "Generated with …" lines from every commit.
-2. **`.githooks/pre-push`** refuses to push commits whose author or committer is an agent or bot.
-3. **CI `Block agent contributors`** checks every PR and push to `main`. Make it a required check in branch protection.
+Contributing rules, including for AI coding tools: [AGENTS.md](AGENTS.md).
 
-Agent instruction files (`AGENTS.md`, `.claude/CLAUDE.md`, `.github/copilot-instructions.md`) and
-`.claude/settings.json` (attribution off) tell the tools not to add attribution in the first place.
-The list of agent names lives in one place: `.githooks/agent-patterns.sh`.
+## License and credits
 
-## License
-Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions.
+Licensed under the [Apache License 2.0](LICENSE).
 
-## Credits
-Built on Backfill (Apache 2.0) for archived FDA shortage history and one supplier rule; see [NOTICE](NOTICE).
-Everything else built after Oct 27, 2026.
+PharmaGuard builds on [Backfill](https://github.com/AIForge10/Backfill) (Apache 2.0) for archived FDA shortage history
+and one supplier-availability rule; see [NOTICE](NOTICE). Everything else was built after Oct 27, 2026 for Codegeist
+2026.
