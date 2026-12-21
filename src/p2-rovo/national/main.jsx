@@ -70,7 +70,7 @@ function Landscape({ selected, choose, reset }) {
   return <>
     <color attach="background" args={[WATER]} />
     <OrbitControls key={reset} makeDefault target={home.target} minDistance={42} maxDistance={home.fit * 1.6}
-      maxPolarAngle={1.15} zoomToCursor zoomSpeed={2} screenSpacePanning={false} />
+      maxPolarAngle={1.15} zoomToCursor zoomSpeed={3.5} screenSpacePanning={false} />
     <ViewScale />
     <USTerrain />
     {rows.filter((r) => !inset(r)).map((row) =>
