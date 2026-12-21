@@ -9,5 +9,5 @@
 - [ ] Marketplace listing submitted by Dec 20, ticket link saved
 - [ ] Testing instructions for MCP tools + Teamwork Graph (org admin, external MCP)
 - [ ] Backfill credited in repo, README, Devpost with Apache 2.0 notice; written OK from non-team authors
-- [ ] `forge deploy -e production`, sharing on, openFDA key as encrypted production variable, then install link
+- [x] `forge deploy -e production`, sharing on, openFDA key as encrypted production variable, then install link
 - [ ] Submitted Dec 21
