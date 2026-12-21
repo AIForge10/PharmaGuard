@@ -108,9 +108,11 @@ function National() {
   const national = store((s) => s.usView);
   const preview = store((s) => s.network?.preview);
   const plan = store((s) => s.plan);
-  // A transfer hospital opens its own region; a monitoring site opens the region the map last showed.
-  const demoRegion = selected.region ?? store.getState().region;
+  // Only a transfer-region hospital opens the 3D demo. A monitoring site has no transfer routes, so the button stays
+  // disabled instead of opening another state and looking like the wrong hospital was chosen.
+  const demoRegion = selected.region;
   function openDemo() {
+    if (!demoRegion) return;
     setEnteredDemo(true);
     store.getState().chooseRegion(demoRegion);
     store.getState().resetView();
@@ -131,7 +133,9 @@ function National() {
       <button onClick={() => enteredDemo ? store.getState().resetView() : setReset((n) => n + 1)}>
         Reset view
       </button>
-      <button className="primary" onClick={openDemo}>Open 3D transfer demo · {regionName(demoRegion)} →</button>
+      <button className="primary" onClick={openDemo} disabled={!demoRegion} title={demoRegion ? undefined : 'This hospital is monitoring only. Choose a hospital in Arizona, Texas, Florida, New York or California.'}>
+        {demoRegion ? `Open 3D transfer demo · ${regionName(demoRegion)} →` : 'Monitoring only · no transfer demo'}
+      </button>
     </header>
     <div className="us-layout">
       <section className="us-terrain" aria-label="US hospital stock map">
@@ -160,6 +164,7 @@ function National() {
           <strong className={low(selected) ? 'low' : ''}>{selected.days.toFixed(1)} days</strong>
           <p>{selected.stockUnits} bags ÷ {selected.dailyUseUnits} per day</p>
           <p>{selected.region ? `Transfer region: ${regionName(selected.region)}` : 'Monitoring only'}</p>
+          {!selected.region && <p>This hospital has no transfer routes. Choose a hospital in Arizona, Texas, Florida, New York or California to open the 3D transfer demo.</p>}
         </section>
         <p>Sample opening stock. {transferRows.length} hospitals in {transferStates.length} transfer regions ({transferStates.join(', ')}) take part in the transfer simulation; stock moves only between hospitals in the same region. The other {rows.length - transferRows.length} sites are monitoring only.</p>
         <p>Drag to rotate. Scroll to zoom. Use the hospital list to select overlapping sites.</p>

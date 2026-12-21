@@ -7,6 +7,7 @@
 .us-nav button,.national button,.national select {background:#11293b; color:white; border:1px solid #416378; border-radius:7px; padding:10px; font:inherit; cursor:pointer}
 .us-nav button:hover,.national button:hover,.national button[aria-pressed=true] {border-color:#57efcd}
 .us-nav .primary {background:#57efcd; color:#051c24; font-weight:700}
+.us-nav .primary:disabled {background:#1a3344; color:#8ab3c9; border-color:#416378; cursor:not-allowed; font-weight:600}
 .us-layout {display:grid; grid-template-columns:minmax(0,1fr) 314px; flex:1; min-height:0}
 .us-terrain {position:relative; min-height:0}
 .us-insets {position:absolute; bottom:0; font-size:12px}

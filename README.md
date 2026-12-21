@@ -8,6 +8,14 @@ the incident, the transfer tasks and a brief into Jira Service Management, Jira 
 
 Built for **Atlassian Codegeist 2026**. Category: **Apps for Specialized Industries** (healthcare).
 
+## Judge demo path
+
+1. Open Jira → **Apps → PharmaGuard**. Pick a hospital in Arizona, Texas, Florida, New York or California. A monitoring-only state such as Kentucky has no transfer demo.
+2. Ask the **PharmaGuard** Rovo agent a few questions. Two agents with that name are expected: Forge lists one per Jira and Confluence installation, and both give the same answers.
+3. To approve a fresh plan on the demo site, use New York or California. Arizona, Texas and Florida are already approved.
+4. Open the PGS incident, its transfer tasks, the linked-work-items panel, and the Confluence brief.
+5. If Rovo says openFDA lists no current shortage for sodium chloride 0.9%, that is today's live feed. The map shortage is simulated.
+
 > **Safety.** PharmaGuard supports operations only. It never makes clinical decisions, suggests substitutes only from
 > the hospital's own Confluence guidelines, and a pharmacist approves every change. The hospital network, stock levels
 > and policies are **synthetic** and labelled on screen. No patient data is used.
