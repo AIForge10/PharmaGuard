@@ -6,6 +6,7 @@ import { ensurePage, findPage } from '../seed/seed-network.js';
 import { expectOk } from '../http.js';
 import { pageUrl } from '../site.js';
 import { formatLocalTime } from '../../p2-rovo/approval/local-time.js';
+import { vehicleLabel } from '../../p2-rovo/verifier/policy-verifier.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tableHtml = (head, rows) =>
@@ -13,6 +14,9 @@ const tableHtml = (head, rows) =>
     .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>`;
 const a = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`;
+
+// A brief rebuilt from Jira (repair-brief.js) doesn't know how the plan was approved, so it names no channel.
+const channelText = (channel) => (channel === 'map' ? ' via the PharmaGuard map' : channel === 'rovo' ? ' via Rovo' : '');
 
 export const briefTitle = (approval, incident) => `Incident brief ${incident.key}: ${approval.drugName} (${approval.planId})`;
 
@@ -22,7 +26,7 @@ export function briefStorage({ approval, incident, tasks }) {
     esc(`${l.fromName} → ${l.toName}`),
     esc(`${l.units} (${l.cases} cases)`),
     esc(`${l.transitHours} h`),
-    esc(l.vehicle),
+    esc(l.vehicleLabel ?? vehicleLabel(l.vehicle)), // plain words, never IDs like "tc-van"
     tasks[i] ? a(tasks[i].url, tasks[i].key) : '',
   ]);
   const outcome = (approval.outcome ?? []).map((o) => [esc(o.hospitalName), esc(o.daysOfSupplyDoNothing), esc(o.daysOfSupplyWithPlan)]);
@@ -34,7 +38,7 @@ export function briefStorage({ approval, incident, tasks }) {
     'The hospital network is synthetic. PharmaGuard supports operations only and never makes clinical decisions.</p>',
     '</ac:rich-text-body></ac:structured-macro>',
     `<p><strong>Incident:</strong> ${a(incident.url, incident.key)} · <strong>Plan:</strong> ${esc(approval.planId)} · <strong>Drug:</strong> ${esc(approval.drugName)}</p>`,
-    `<p><strong>Approved by</strong> ${approver} via ${approval.channel === 'map' ? 'the PharmaGuard map' : 'Rovo'} at ${esc(formatLocalTime(approval.approvedAt, approval.timeZone))}.</p>`,
+    `<p><strong>Approved by</strong> ${approver}${channelText(approval.channel)} at ${esc(formatLocalTime(approval.approvedAt, approval.timeZone))}.</p>`,
     supersedesHtml(approval.supersedes),
     '<h2>Transfers</h2>',
     tableHtml(['Route', 'Bags', 'Transit', 'Vehicle', 'Jira task'], legs),

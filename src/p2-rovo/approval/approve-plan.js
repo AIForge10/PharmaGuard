@@ -74,6 +74,19 @@ function currentPlan(network, policies) {
 }
 
 /**
+ * The region and current plan whose ID is `planId`, or null when no region's current plan has it (stock or policy
+ * changed since). Read-only. Used by repair-brief.js to rebuild a brief for a plan this installation never saved.
+ */
+export async function currentPlanWithId(planId, { load = loadPolicies, loadNet = loadNetwork } = {}) {
+  const policies = await load();
+  for (const r of [DEFAULT_REGION, ...REGIONS.map((x) => x.id).filter((id) => id !== DEFAULT_REGION)]) {
+    const candidate = currentPlan(await loadNet({ region: r }), policies);
+    if (!candidate.error && candidate.id === planId) return { ...candidate, policies };
+  }
+  return null;
+}
+
+/**
  * What is already on the drug's shortage incident (P4), for this region's hospitals only: a plan in another region moves
  * other stock, so it is never superseded or blocking. Writers without the check (tests, PENDING_WRITERS) find nothing.
  */

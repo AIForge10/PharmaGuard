@@ -83,7 +83,8 @@ function BriefRepair({ plan }) {
   const [busy, setBusy] = useState(false);
   const records = plan?.approval?.records;
   if (api.mode !== 'live' || plan?.status !== 'approved' || records?.status !== 'written' || records.brief) return null;
-  if (!plan.approval.channel) return <span>{records.message || "Jira tasks confirmed. No Confluence brief link is available."}</span>;
+  // No channel means this installation never saved the approval (#82); the repair rebuilds the brief from the current
+  // plan and its Jira tasks (repair-brief.js), so the button is offered either way.
   async function repair() {
     setBusy(true);
     try {
