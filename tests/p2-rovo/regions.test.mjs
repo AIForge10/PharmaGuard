@@ -196,3 +196,20 @@ test('Ohio has an explicit synthetic source and all available regions', async ()
   assert.match(r.notice, /Synthetic/);
   assert.equal(r.regions.length, 5);
 });
+
+test('an unsupported state named as a hospital or move lists the five regions', async () => {
+  const { findTransfer } = await import('../../src/p2-rovo/actions/find-transfer.js');
+  const { checkPolicy } = await import('../../src/p2-rovo/actions/check-policy.js');
+  for (const r of [
+    await daysOfSupply({ hospital: 'Ohio' }, undefined, { loadNet }),
+    await findTransfer({ hospital: 'Ohio' }),
+    await checkPolicy({ from: 'Ohio', to: 'Northside General' }),
+    await checkPolicy({ from: 'Northside General', to: 'Ohio' }),
+  ]) {
+    assert.match(r.error, /No transfer region matches "Ohio"/);
+    assert.match(r.error, /Arizona \(AZ\).*Texas \(TX\).*Florida \(FL\).*New York \(NY\).*California \(CA\)/);
+    assert.equal(r.regions.length, 5);
+  }
+  assert.match((await daysOfSupply({ hospital: 'Nowhere' }, undefined, { loadNet })).error, /No hospital matches/);
+  assert.equal((await daysOfSupply({ hospital: 'Riverside' }, undefined, { loadNet })).hospitalName, 'Riverside Medical Center');
+});

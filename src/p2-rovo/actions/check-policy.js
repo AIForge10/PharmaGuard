@@ -8,7 +8,7 @@ import { plannableRoutes, vehicleLabel, verifyPolicies } from '../verifier/polic
 import { SYNTHETIC_NOTICE } from '../safety.js';
 import { loadPolicies } from '../verifier/policy-source.js';
 import { loadNetwork } from '../network/network-source.js';
-import { regionInfo, regionOfHospitalRef as regionOfHospitalQuery, resolveRegion, unknownRegion } from '../network/regions.js';
+import { isUnsupportedState, regionInfo, regionOfHospitalRef as regionOfHospitalQuery, resolveRegion, unknownRegion } from '../network/regions.js';
 
 const brief = ({ ruleId, citation, quote, reason, vehicle, vehicleLabel: label, instead, insteadLabel }) => ({
   ruleId,
@@ -82,7 +82,9 @@ export async function checkPolicy(payload = {}, context, { load = loadPolicies, 
   const donor = findHospital(from, net);
   const recipient = findHospital(to, net);
   if (!donor || !recipient) {
-    return { error: `No hospital matches "${donor ? to : from}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
+    const missing = donor ? to : from;
+    if (isUnsupportedState(missing)) return unknownRegion(missing);
+    return { error: `No hospital matches "${missing}".`, hospitals: input.hospitals.map((h) => h.hospitalName) };
   }
 
   const route = plannableRoutes(input.routes, v).find((r) => r.from === donor.id && r.to === recipient.id);

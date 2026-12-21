@@ -3,7 +3,7 @@
 // Read-only (actionVerb GET). Also exposed as an MCP tool through rovo:mcp.
 import { daysOfSupplyFor, findHospital, networkSupply } from '../spike/supply-view.js';
 import { loadNetwork } from '../network/network-source.js';
-import { resolveRegion, unknownRegion } from '../network/regions.js';
+import { isUnsupportedState, resolveRegion, unknownRegion } from '../network/regions.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
 
 export async function daysOfSupply(payload = {}, context, { loadNet = loadNetwork } = {}) {
@@ -18,6 +18,7 @@ export async function daysOfSupply(payload = {}, context, { loadNet = loadNetwor
   }
   const hospital = findHospital(query, net);
   if (!hospital) {
+    if (isUnsupportedState(query)) return unknownRegion(query);
     return { error: `No hospital matches "${query}".`, hospitals: networkSupply(net).map((h) => h.hospitalName), networkSource };
   }
   return { region, ...daysOfSupplyFor(hospital, net), networkSource, notice: SYNTHETIC_NOTICE };

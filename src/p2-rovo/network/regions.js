@@ -101,6 +101,23 @@ export function regionSeed(id) {
   };
 }
 
+// Judges ask about places outside the five sample regions ("Ohio", "Phoenix to Dallas"). A US state that is not one
+// of those regions is an unknown region, not a mistyped hospital name.
+const US_STATES = new Set([
+  'alabama', 'alaska', 'arizona', 'arkansas', 'california', 'colorado', 'connecticut', 'delaware', 'florida',
+  'georgia', 'hawaii', 'idaho', 'illinois', 'indiana', 'iowa', 'kansas', 'kentucky', 'louisiana', 'maine',
+  'maryland', 'massachusetts', 'michigan', 'minnesota', 'mississippi', 'missouri', 'montana', 'nebraska',
+  'nevada', 'new hampshire', 'new jersey', 'new mexico', 'new york', 'north carolina', 'north dakota', 'ohio',
+  'oklahoma', 'oregon', 'pennsylvania', 'rhode island', 'south carolina', 'south dakota', 'tennessee', 'texas',
+  'utah', 'vermont', 'virginia', 'washington', 'west virginia', 'wisconsin', 'wyoming',
+]);
+
+/** True when `query` is a US state that is not one of PharmaGuard's transfer regions. */
+export function isUnsupportedState(query) {
+  const q = norm(query);
+  return US_STATES.has(q) && !resolveRegion(query);
+}
+
 /** The error an action returns when its `region` input names no region. */
 export const unknownRegion = (query) => ({
   error: `No transfer region matches "${query}". PharmaGuard's regions are ${regionList()}. Source: PharmaGuard synthetic hospital network.`,
