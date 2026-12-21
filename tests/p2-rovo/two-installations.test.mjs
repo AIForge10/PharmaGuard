@@ -78,7 +78,7 @@ async function siteWithTwoInstallations({ seed = true } = {}) {
         },
         checkApprover: makeApproverCheck({ client, kv }),
       });
-    return { name, kv, store, ask, approve };
+    return { name, kv, store, ask, approve, loadNet: deps.loadNet };
   };
   const jira = install('jira');
   const confluence = install('confluence');
@@ -245,8 +245,9 @@ test('a written local approval cannot hide a replacement in the other installati
   }
 });
 
-test('brief repair requires the original approval and writes no Jira records', async () => {
+test('brief repair writes only the Confluence brief, from either installation, and never Jira records', async () => {
   const { repairBrief } = await import('../../src/p2-rovo/approval/repair-brief.js');
+  const { currentPlanWithId } = await import('../../src/p2-rovo/approval/approve-plan.js');
   const { site, client, jira, confluence } = await siteWithTwoInstallations();
   const { planId } = await jira.ask();
   site.confluenceStatus = 403;
@@ -255,14 +256,23 @@ test('brief repair requires the original approval and writes no Jira records', a
   site.confluenceStatus = null;
   const counts = () => [site.issues.length, site.links.length, site.comments.length];
   const before = counts();
-  const repair = (install) => repairBrief({ client, kv: install.store, accountId: 'acc-pharmacist', planId });
-  assert.equal((await repair(confluence)).approved, false);
+  const repair = (install, id = planId) => repairBrief({
+    client, kv: install.store, accountId: 'acc-pharmacist', planId: id,
+    planFor: (pid) => currentPlanWithId(pid, { loadNet: install.loadNet }),
+  });
+  // No saved approval in the Confluence installation: it rebuilds the brief from the current plan and Jira's tasks.
+  const rebuilt = await repair(confluence);
+  assert.ok(rebuilt.records?.brief?.url, rebuilt.error);
+  assert.equal(await confluence.store.get(`approval:${planId}`), undefined, 'the repair saves no approval');
+  // The installation that saved the approval finds the same page (ensurePage by title), never a second one.
   const result = await repair(jira);
-  assert.ok(result.records?.brief?.url, result.error);
+  assert.equal(result.records.brief.id, rebuilt.records.brief.id);
   assert.equal((await repair(jira)).records.brief.url, result.records.brief.url);
   assert.deepEqual(counts(), before);
   assert.equal((await jira.ask()).approval.records.brief.id, result.records.brief.id);
   assert.deepEqual((await confluence.ask()).approval.records.brief, { id: result.records.brief.id, url: result.records.brief.url });
+  // A plan that isn't the current one is refused, and nothing is written.
+  assert.equal((await repair(confluence, 'TP-00000000')).approved, false);
   site.confluenceStatus = 503;
   const unavailable = await confluence.ask();
   assert.equal(unavailable.status, 'approved');
