@@ -25,3 +25,18 @@ test('a brief rebuilt from Jira names no channel and no approver', () => {
   assert.match(html, /Approved by<\/strong> a pharmacist at 20 Dec 2026/);
   assert.doesNotMatch(html, /via Rovo|via the PharmaGuard map/);
 });
+
+test('the policy lists name hospitals, never their IDs', () => {
+  const approval = {
+    ...base,
+    channel: 'map',
+    legs: [{ from: 'FL4', fromName: 'Gator Regional', to: 'FL2', toName: 'Bayside Medical Center', units: 24, cases: 2, transitHours: 2.5, vehicle: 'tc-van' }],
+    outcome: [{ hospitalId: 'FL3', hospitalName: 'Citrus Ridge Community Hospital', daysOfSupplyDoNothing: 13.5, daysOfSupplyWithPlan: 12 }],
+    vehicleRules: [{ from: 'FL4', to: 'FL2', citation: 'PG-CC §3.2', reason: 'Standard courier for 2.5 h.' }],
+    blockedMovesAvoided: [{ from: 'FL3', to: 'FL2', citation: 'PG-TR §2.2', reason: 'Donor floor.' }],
+  };
+  const html = briefStorage({ approval, incident, tasks: [] });
+  assert.match(html, /Gator Regional → Bayside Medical Center: temperature-controlled van only/);
+  assert.match(html, /Citrus Ridge Community Hospital → Bayside Medical Center: blocked/);
+  assert.doesNotMatch(html, /FL\d →|→ FL\d/);
+});
