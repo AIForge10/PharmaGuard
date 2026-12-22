@@ -1,4 +1,4 @@
-// Owner: P3 · Data and solver
+// Area: Data and solver
 // What the X-ray (evidence box) shows for the number the user clicked: the value, the inputs behind it and the
 // policy sections that set them. Pure: reads the map store's `selected`, `supply`, `plan`, `policy`, `day` and `mode`.
 // Returns { title, value, rows: [{ label, text, citation?, quote? }], source } or null when nothing is selected.

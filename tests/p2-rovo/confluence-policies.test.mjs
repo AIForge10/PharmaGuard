@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. Run: npm test
+// Area: Rovo agents. Run: npm test
 // The Verifier reading policy pages from Confluence, with a fake Confluence (no network).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -188,7 +188,7 @@ test('only the trusted policy space is read; a same-title page in another space 
   assert.match(missingSpace.sources[0].note, /no Confluence space with key NOPE/);
 });
 
-test("P4's seed converter produces pages the Verifier reads exactly like the originals", async () => {
+test("the records module's seed converter produces pages the Verifier reads exactly like the originals", async () => {
   const { markdownToStorage: p4ToStorage } = await import('../../src/p4-records/confluence/markdown-to-storage.js');
   for (const { file, markdown } of POLICY_PAGES) {
     const viaP4 = parsePolicyMarkdown(storageToMarkdown(p4ToStorage(markdown), titleOf(markdown)));

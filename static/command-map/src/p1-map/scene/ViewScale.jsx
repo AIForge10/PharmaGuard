@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The map is read at two scales: the demo region (about 35 units away) and the whole US (about 800). This keeps the
 // fog and the near plane in proportion (a near plane of 0.5 at 800 units leaves too little depth precision, and the
 // US slab flickers through Arizona), and tells the page which scale is on screen, so ring and arc numbers hide when the whole region

@@ -1,7 +1,7 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Reads one policy page (Markdown, the format in data/policies/) into plain data: policy ID, numbered sections
 // (what the Verifier quotes), the Rules table (what it applies) and, for PG-CC, the Appendix A route table.
-// A Confluence storage-format reader goes next to this one once P4's seed publishes the pages.
+// A Confluence storage-format reader goes next to this one once the records module's seed publishes the pages.
 
 const clean = (s) => String(s).replace(/\*\*/g, '').replace(/`/g, '').trim();
 

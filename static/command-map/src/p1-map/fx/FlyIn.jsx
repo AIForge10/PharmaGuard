@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Opening shot: hold on the whole US for a moment, then glide down to the demo region and hand over to the orbit
 // controls. Skipped (jumps straight to the end) when animations are paused; `interrupted` (the user picked another
 // view during the shot) ends it where it is, so two flights never fight over the camera.

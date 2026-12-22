@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Approval times read in the reader's time zone, with the zone named; hospital names instead of IDs in the records.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

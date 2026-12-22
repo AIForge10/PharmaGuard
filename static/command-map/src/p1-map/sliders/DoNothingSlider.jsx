@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Do-nothing slider: scrub 0..7 days ahead and compare "do nothing" with the proposed transfer plan.
 // When each hospital runs out is listed per hospital in the Hospitals section (panel/HospitalList.jsx).
 import React, { useMemo } from 'react';

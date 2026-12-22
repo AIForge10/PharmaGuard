@@ -1,6 +1,6 @@
-// Owner: P2 · Rovo agents
-// SPIKE-ONLY transfer planner so `find-transfer` works end to end before P3's LP solver exists.
-// Replace with P3's solver (src/p3-data-solver/solver/transfer-solver.js) once it lands: it takes the same Verifier
+// Area: Rovo agents
+// SPIKE-ONLY transfer planner so `find-transfer` works end to end before the data module's LP solver exists.
+// Replace with the data module's solver (src/p3-data-solver/solver/transfer-solver.js) once it lands: it takes the same Verifier
 // output (blockedMoves, donorLimits, parameters) and returns the same plan shape.
 //
 // Method, deterministic and policy-bound:
@@ -11,7 +11,7 @@
 import { expandRoutes, routeKey } from '../verifier/policy-verifier.js';
 
 const round1 = (n) => Math.round(n * 10) / 10;
-export const SPIKE_PLANNER = 'spike greedy planner (src/p2-rovo/spike/greedy-plan.js); P3 LP solver replaces it';
+export const SPIKE_PLANNER = 'spike greedy planner (src/p2-rovo/spike/greedy-plan.js); data LP solver replaces it';
 
 export function proposeTransfers({ hospitals, routes, verification }) {
   const safetyStockDays = verification.parameters.safetyStockDays?.value;

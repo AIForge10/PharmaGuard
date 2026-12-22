@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Camera-facing 3D label (drei Billboard + Text) in the bundled Inter font. Never fetches a font from another origin.
 import { LABEL_FONT_URL } from './textConfig.js'; // side effect: configures troika before the first Text request
 import React, { Suspense } from 'react';

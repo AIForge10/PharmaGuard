@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Pure selectors over the map store state (no React). Every selector returns a safe empty value while the store is
 // still loading (network / supply / plan / policy are null), so panels can render before data arrives.
 import { MAX_DAY, projectSupply, stockOutDay } from '../shared/supply.js';
@@ -58,7 +58,7 @@ export function selectBlockedMoves(state) {
   return Array.isArray(blocked) ? blocked : EMPTY;
 }
 
-// Routes policy allows only with another vehicle (P2's check-policy `vehicleChanges`, PG-CC §3.2).
+// Routes policy allows only with another vehicle (the Rovo agent's check-policy `vehicleChanges`, PG-CC §3.2).
 export function selectVehicleRules(state) {
   const rules = state?.policy?.vehicleChanges;
   return Array.isArray(rules) ? rules : EMPTY;

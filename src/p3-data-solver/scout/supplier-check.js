@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Supplier check, ported from Backfill's winner rule (backfill/events.py line ~115):
 // a company is a "winner" for a drug on a date iff EVERY listed presentation for that company
 // is available AND not on allocation AND has a nonempty presentation string.

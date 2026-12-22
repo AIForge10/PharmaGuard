@@ -1,9 +1,9 @@
-// Owner: P2 · shared wiring
+// Area: shared wiring
 // Forge entry point: re-exports every handler named in manifest.yml (`handler: index.<name>`).
 // Wiring only, no logic. Each owner adds their exports in their own section.
 
-// ---- P2 · Rovo actions ----
-// Each action also posts what it found to the map's live feed (P4, src/p4-records/realtime/). withAgentEvent passes
+// ---- Rovo actions ----
+// Each action also posts what it found to the map's live feed (records, src/p4-records/realtime/). withAgentEvent passes
 // the same arguments and returns the same result; a feed failure never changes the answer.
 import { whoRunsOutNext as whoRunsOutNextAction } from './p2-rovo/actions/who-runs-out-next.js';
 import { daysOfSupply as daysOfSupplyAction } from './p2-rovo/actions/days-of-supply.js';
@@ -24,17 +24,17 @@ export const fdaShortageStatus = withAgentEvent(fdaShortageStatusAction, AGENT_E
 export const openShortageIncident = withAgentEvent(openShortageIncidentAction, AGENT_EVENTS.openShortageIncident);
 export const seedDemoNetwork = withAgentEvent(seedDemoNetworkAction, AGENT_EVENTS.seedDemo);
 
-// ---- P3 · data and solver ----
+// ---- data and solver ----
 export { default as fdaRefresh, refreshFdaSnapshot } from './p3-data-solver/scout/fda-refresh.js';
 export { p3DevWebtrigger } from './p3-data-solver/scout/dev-webtrigger.js';
-// Solver, days-of-supply and X-ray are imported by P2's actions directly from the p3-data-solver
+// Solver, days-of-supply and X-ray are imported by the Rovo agent's actions directly from the p3-data-solver
 // modules; they don't need top-level Forge handlers of their own.
 
-// ---- P4 · Atlassian records ----
+// ---- Atlassian records ----
 export { recordApprovedPlan, P4_WRITERS, P4_RESOLVER_FUNCTIONS, p4DevWebtrigger } from './p4-records/handlers.js';
 
-// ---- P1 · command map resolver ----
-// Resolver for jira:globalPage (manifest `resolver` function): P4's functions, approvePlan and P2's read actions.
+// ---- command map resolver ----
+// Resolver for jira:globalPage (manifest `resolver` function): the records module's functions, approvePlan and the Rovo agent's read actions.
 import { makeMapResolver } from './p1-map/resolver.js';
 
 export const resolver = makeMapResolver({ approvePlan: approvePlanForResolver });

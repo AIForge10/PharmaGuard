@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/inventory.schema.json",
   "title": "Inventory (seed shape, all drugs on one object)",
-  "description": "Current stock and 24-hour use for each hospital/drug pair. Produced by P4's seed (`data/seed/inventory.json`) and stored alongside `network` inside `p4:network`. Shape agreed Dec 18 (P3+P4): one `stock[]` array indexed by (hospitalId, drugId), fixed once seeded.",
+  "description": "Current stock and 24-hour use for each hospital/drug pair. Produced by the records module's seed (`data/seed/inventory.json`) and stored alongside `network` inside `p4:network`. Shape agreed Dec 18 (data+records): one `stock[]` array indexed by (hospitalId, drugId), fixed once seeded.",
   "type": "object",
   "required": ["version", "drugs", "stock"],
   "properties": {

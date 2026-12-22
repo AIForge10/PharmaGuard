@@ -1,6 +1,6 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // The transfer regions. Hospitals share stock only within a region: a few hours' drive, so the cold-chain rules
-// (PG-CC §3.2) can be met. Arizona is the seeded demo network (data/seed/network.json, stored by P4's seed); the other
+// (PG-CC §3.2) can be met. Arizona is the seeded demo network (data/seed/network.json, stored by the records module's seed); the other
 // regions are synthetic sample networks bundled with the app (data/seed/regions.json). Every action defaults to Arizona.
 import { SEED_INVENTORY, SEED_NETWORK, SEED_REGIONS } from '../../p4-records/seed/seed-data.generated.js';
 import { SYNTHETIC_NOTICE } from '../safety.js';
@@ -9,7 +9,7 @@ export const DEFAULT_REGION = 'AZ';
 
 const hospitalsOf = (network) => (network.hospitals ?? []).filter((h) => (h.type ?? 'hospital') === 'hospital');
 
-// Arizona's seed has no city field; the map places each hospital in a real city (P1 arizona.js). Other regions
+// Arizona's seed has no city field; the map places each hospital in a real city (map arizona.js). Other regions
 // already store `city` on the hospital. Judges ask by city ("Phoenix to Dallas"), so those names must resolve.
 const AZ_CITY = Object.freeze({
   H1: 'Phoenix',
@@ -89,7 +89,7 @@ export const regionInfo = (id) => REGIONS.find((r) => r.id === id) ?? null;
 
 export const regionList = () => REGIONS.map((r) => `${r.state} (${r.id})`).join(', ');
 
-/** The seed record ({ network, inventory }, the shape P4's seed stores) of a bundled region. */
+/** The seed record ({ network, inventory }, the shape the records module's seed stores) of a bundled region. */
 export function regionSeed(id) {
   if (id === DEFAULT_REGION) return { network: SEED_NETWORK, inventory: SEED_INVENTORY };
   const region = SEED_REGIONS.regions.find((r) => r.id === id);

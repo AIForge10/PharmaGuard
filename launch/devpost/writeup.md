@@ -1,6 +1,6 @@
 # PharmaGuard — Devpost submission checklist
 
-Draft owner: P3 (Saswata). Final sign-off: full team.
+Draft owner: data (Saswata). Final sign-off: full team.
 Submission deadline: Dec 21 2026 (one day before the Dec 22 12:00 PM PT deadline).
 
 > **Project Story** (the seven "Inspiration → What's next" sections you paste into Devpost's long box) lives in **[`project-story.md`](./project-story.md)**. This file holds everything else the Devpost form asks for.

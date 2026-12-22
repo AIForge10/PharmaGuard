@@ -1,5 +1,5 @@
-// Owner: P2 · Rovo agents. The seed-demo-network Rovo action, the fallback for the map's Seed button (#35).
-// Runs P4's real seed against P4's in-memory fake site. Run: npm test
+// Area: Rovo agents. The seed-demo-network Rovo action, the fallback for the map's Seed button (#35).
+// Runs the records module's real seed against the records module's in-memory fake site. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

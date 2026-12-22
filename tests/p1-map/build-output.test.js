@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The production build must work as Forge Custom UI: index.html at the root of the resource folder, relative asset
 // URLs (the iframe serves build/ from a sub-path), and nothing loaded from another origin (Forge's CSP blocks it).
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Forge CSP guard: every request the page makes stays on its own origin (or is data:/blob:). CDNs are blocked in Jira.
 import { test, expect } from '@playwright/test';
 import { waitForCanvas } from './helpers.js';

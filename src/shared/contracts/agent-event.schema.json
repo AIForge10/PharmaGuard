@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/agent-event.schema.json",
   "title": "Agent event (Realtime + event log)",
-  "description": "A single event emitted by any worker (P2 action, P3 refresh, P4 writer) onto Forge Realtime and the event log. P1's map listens for these to animate rings and arcs; P4 also persists them.",
+  "description": "A single event emitted by any worker (Rovo action, data refresh, records writer) onto Forge Realtime and the event log. The map listens for these to animate rings and arcs; records also persists them.",
   "type": "object",
   "required": ["id", "at", "actor", "kind"],
   "properties": {

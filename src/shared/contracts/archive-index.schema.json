@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/archive-index.schema.json",
   "title": "Archive date index (Backfill → Time Machine)",
-  "description": "Dates for which the Backfill archive has a shortage record for a given drug. Produced by P3's archive loader, consumed by P1's Time Machine slider.",
+  "description": "Dates for which the Backfill archive has a shortage record for a given drug. Produced by the data module's archive loader, consumed by the map's Time Machine slider.",
   "type": "object",
   "required": ["drugId", "source", "dates"],
   "properties": {

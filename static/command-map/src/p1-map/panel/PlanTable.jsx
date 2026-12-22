@@ -1,7 +1,7 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Transfers section: every leg of the proposed plan with labelled fields (bags, cases, travel time, vehicle) and why
 // its hospital receives stock.
-// Display only: every value is P2's find-transfer output as returned. Clicking a transfer sends it to the evidence
+// Display only: every value is the Rovo agent's find-transfer output as returned. Clicking a transfer sends it to the evidence
 // panel (same evidence as clicking its arc); hovering highlights both hospitals. Blocked routes: PolicyChecks.jsx.
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
@@ -9,7 +9,7 @@ import { legReason } from '../../store/selectors.js';
 import { legEvidence } from '../arcs/arc-geometry.js';
 import './plan-table.css';
 
-// Vehicle ids from P2's network, in words.
+// Vehicle ids from the Rovo agent's network, in words.
 export const VEHICLE_LABELS = Object.freeze({
   'tc-van': 'Temperature-controlled van',
   'standard-courier': 'Standard courier',
@@ -37,7 +37,7 @@ export function hospitalNames(state) {
 // Short names keep rows narrow: "Northside General" → "Northside".
 export const shortName = (name) => String(name ?? '').split(' ')[0];
 
-// The labelled fields of one transfer, only those P2 returned.
+// The labelled fields of one transfer, only those Rovo returned.
 export function legFields(leg) {
   return [
     Number.isFinite(leg?.units) && { label: 'Bags', value: String(leg.units) },

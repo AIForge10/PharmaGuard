@@ -1,13 +1,13 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // The FDA → JSM step, from Rovo:
 //   fda-shortage-status    (actionVerb GET) what the latest openFDA snapshot says about the shortage drug. Read-only.
 //   open-shortage-incident (actionVerb CREATE: Rovo asks the user to confirm before it runs) opens the drug's JSM
 //                          shortage incident, or returns the one already open, citing that FDA record.
-// The FDA record comes from P3's Scout snapshot in Forge storage (refreshed hourly), never from a call to openFDA
-// during the action; without a usable snapshot it uses P3's bundled offline copy and says so. That copy is historical:
+// The FDA record comes from the data module's Scout snapshot in Forge storage (refreshed hourly), never from a call to openFDA
+// during the action; without a usable snapshot it uses the data module's bundled offline copy and says so. That copy is historical:
 // FDA shortage pages as archived on one date (Backfill, from Internet Archive captures), so answers built on it say
 // "archived" and never present it as today's list. The incident is
-// opened by P4's "Trigger shortage", which first checks that the signed-in user may browse and create issues in the
+// opened by the records module's "Trigger shortage", which first checks that the signed-in user may browse and create issues in the
 // shortage project (fails closed). The user always comes from Forge's context, never from the inputs.
 import { kvs } from '@forge/kvs';
 import { P3_KEYS } from '../../shared/storage-keys.js';
@@ -26,7 +26,7 @@ const day = (d) => d?.slice(0, 10);
 // Refresh times are stored in UTC; say so, or an evening refresh in the Americas reads as tomorrow's date.
 const utcDay = (d) => (d ? `${day(d)} (UTC)` : d);
 
-// How the bundled offline copy is named on screen. P3 rebuilds it from Backfill's archive (data/fda-snapshot/).
+// How the bundled offline copy is named on screen. Data rebuilds it from Backfill's archive (data/fda-snapshot/).
 export const archivedCopy = (bundledAt = CACHED_SNAPSHOT?.bundledAt) =>
   `PharmaGuard's offline copy of the FDA shortage list as archived on ${day(bundledAt) ?? 'an earlier date'} (Backfill, from Internet Archive captures), not today's list`;
 
@@ -39,7 +39,7 @@ export function findDrug(query, drugs = SEED_INVENTORY.drugs) {
 }
 
 /**
- * The FDA snapshot to cite: P3's latest refresh from Forge storage, else P3's bundled offline snapshot.
+ * The FDA snapshot to cite: the data module's latest refresh from Forge storage, else the data module's bundled offline snapshot.
  * The snapshot itself is only rewritten when its content changes, so the separate tiny last-refresh key gives the
  * time of the latest successful hourly check.
  * @returns { source: 'live'|'cached', asOf, matches: [{ drug, record }], summary }
@@ -150,7 +150,7 @@ export async function openShortageIncident(payload = {}, context, { getSnapshot 
   if (found.error) return found;
   const { drug, snap, fda } = found;
 
-  // P4 shows an FDA status only for 'live' | 'cached' records; without one the incident is labelled a demo trigger.
+  // Records shows an FDA status only for 'live' | 'cached' records; without one the incident is labelled a demo trigger.
   const shortage = fda
     ? { drugId: drug.id, source: snap.source, fdaStatus: fda.status, recordDate: fda.updated, fdaUrl: fda.url }
     : { drugId: drug.id };

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Arizona stage: projection, placements inside the state, no overlaps, input never mutated, context data sane.
 import { describe, expect, it } from 'vitest';
 import {

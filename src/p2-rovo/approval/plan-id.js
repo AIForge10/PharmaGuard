@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // A short, deterministic ID for a transfer plan ("TP-1a2b3c4d"), built from the drug and the legs. find-transfer
 // returns it; approve-plan recomputes the current plan and only approves when the IDs match, so nobody approves a
 // plan that changed after the pharmacist reviewed it.

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Visual regression (fixme until the scene lands): golden screenshots of day 0, day 2 do nothing, and day 0 with the plan.
 // Needs the integrator's store flag `paused` (stops useFrame animation) so frames are deterministic.
 import { test, expect } from '@playwright/test';

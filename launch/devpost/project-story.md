@@ -70,7 +70,7 @@ Key technical decisions:
 ## What we learned
 
 - Deploy early, deploy often. The two biggest bugs (`@forge/kvs` and the webpack bundling trap) were invisible in unit tests. We only caught them by cutting a dev webtrigger and actually curling the deployed Forge functions.
-- Context files beat chat archaeology. We adopted per-owner `context/P1.md ... context/P4.md` midway through the build so each teammate's agent could pick up state without re-reading three days of Discord.
+- Context files beat chat archaeology. We adopted per-owner `docs/team/map.md ... docs/team/records.md` midway through the build so each teammate's agent could pick up state without re-reading three days of Discord.
 - Scopes really do lock. Treat the manifest permissions block like a database migration — change it before the deadline or change it in a new major version.
 - A smaller, honest scope ships. We made the core loop solid in Rovo first, then built the 3D map on top of it as a view of the same backend: it shows the solver's numbers and approves through the same check as Rovo, so it never becomes a second source of truth.
 

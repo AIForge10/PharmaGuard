@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The bridge: exact resolver keys and payloads in live mode, the snapshot in mock mode, never a throw.
 import { describe, expect, it, vi } from 'vitest';
 import bridgeApi, {
@@ -34,7 +34,7 @@ describe('RESOLVER_KEYS', () => {
     });
   });
   it('is frozen', () => expect(Object.isFrozen(RESOLVER_KEYS)).toBe(true));
-  it('SEED_STEPS mirrors P4', () => expect([...SEED_STEPS]).toEqual(P4_SEED_STEPS));
+  it('SEED_STEPS mirrors records', () => expect([...SEED_STEPS]).toEqual(P4_SEED_STEPS));
 });
 
 describe('createBridgeApi (live)', () => {

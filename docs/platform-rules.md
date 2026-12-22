@@ -2,7 +2,7 @@
 
 Checked against Atlassian docs and the official rules in December 2026 (see the PDF's Sources).
 
-1. **Develop on a Forge demo site** (`forge site provision`): free developer sites lack Rovo chat. Each of P1–P4 gets one for 90 days. Judges test on the same kind of site.
+1. **Develop on a Forge demo site** (`forge site provision`): free developer sites lack Rovo chat. Each of all four areas gets one for 90 days. Judges test on the same kind of site.
 2. **Ship `rovo:agent` and `action` modules first**: they secure Best Agents with no external server.
 3. **No backend API to run a Rovo agent.** The map opens chat with `rovo.open()`; background steps are our own Forge functions.
 4. **Rovo's confirmation card is the approval step**; the map's Approve button calls the same function.

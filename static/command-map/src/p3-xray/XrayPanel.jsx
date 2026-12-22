@@ -1,4 +1,4 @@
-// Owner: P3 · Data and solver
+// Area: Data and solver
 // The evidence box: click any number on the map → the inputs behind it and the policy sections that set them.
 import React from 'react';
 import { xrayView } from './xray-view.js';

@@ -1,4 +1,4 @@
-/* Owner: P1 · 3D map. Plain CSS (no CSS-in-JS) so Forge's style-src policy needs no unsafe-inline. */
+/* Area: 3D map. Plain CSS (no CSS-in-JS) so Forge's style-src policy needs no unsafe-inline. */
 html,
 body,
 #root {
@@ -445,7 +445,7 @@ body {
   }
 }
 
-/* Guided tour card (P4): docked, dark like the panel; the action row is its bottom edge, so Next never moves. */
+/* Guided tour card (records): docked, dark like the panel; the action row is its bottom edge, so Next never moves. */
 .pg-tour-card {
   box-sizing: border-box;
   padding: 14px 16px;
@@ -489,7 +489,7 @@ body {
   min-width: 76px;
 }
 
-/* Demo setup (P4's seed checklist). */
+/* Demo setup (the records module's seed checklist). */
 .pg-setup-steps {
   list-style: none;
   margin: 10px 0;
@@ -513,7 +513,7 @@ body {
   margin-left: 4px;
 }
 
-/* Links to the records P4 wrote after an approval (incident, tasks, brief). */
+/* Links to the records the records module wrote after an approval (incident, tasks, brief). */
 .pg-record-links {
   margin: 8px 0 0;
   padding-left: 18px;

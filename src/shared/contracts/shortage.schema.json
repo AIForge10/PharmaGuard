@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/shortage.schema.json",
   "title": "Shortage record (live openFDA or archived Backfill snapshot)",
-  "description": "One drug's shortage state on one date. Produced by P3's Scout from either the live openFDA call, the bundled fda-snapshot fallback, or a Backfill archive date (Time Machine). Consumed by P1 (map badge), P2 (agent context), P4 (JSM incident fields).",
+  "description": "One drug's shortage state on one date. Produced by the data module's Scout from either the live openFDA call, the bundled fda-snapshot fallback, or a Backfill archive date (Time Machine). Consumed by map (map badge), Rovo (agent context), records (JSM incident fields).",
   "type": "object",
   "required": ["drugId", "drugName", "asOf", "source", "status", "suppliers"],
   "properties": {

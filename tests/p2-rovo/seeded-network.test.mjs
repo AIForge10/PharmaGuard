@@ -1,5 +1,5 @@
-// Owner: P2 · Rovo agents. Run: npm test
-// The agent reads the network P4's seed saved in Forge storage, and falls back to the built-in demo copy until then.
+// Area: Rovo agents. Run: npm test
+// The agent reads the network the records module's seed saved in Forge storage, and falls back to the built-in demo copy until then.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadNetwork, networkFromSeed } from '../../src/p2-rovo/network/network-source.js';
@@ -36,7 +36,7 @@ function memoryStore() {
   };
 }
 
-test("P4's real seed is read back as the same network the agent used before", async () => {
+test("the records module's real seed is read back as the same network the agent used before", async () => {
   const { client } = fakeSite();
   const kv = memoryKv();
   await runSeed({ client, kv, accountId: 'acc-lead' });

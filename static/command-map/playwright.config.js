@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Playwright browser tests for the command map: builds with mock data, serves the production build, runs Chromium with software WebGL.
 import { defineConfig, devices } from '@playwright/test';
 import Module from 'node:module';

@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. Run: npm test
+// Area: Rovo agents. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { whoRunsOutNext, daysOfSupply } from '../../src/index.js';

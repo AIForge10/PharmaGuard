@@ -1,3 +1,3 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Purpose: Timeline slider 2014→today replaying archived FDA records (one preset replay never gets cut).
-// TODO(P1): not implemented yet. See the README.md in this area.
+// TODO(map): not implemented yet. See the README.md in this area.

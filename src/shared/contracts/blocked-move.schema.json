@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/blocked-move.schema.json",
-  "title": "Policy Verifier output (draft, P2 → P3)",
-  "description": "What verifyPolicies() in src/p2-rovo/verifier/policy-verifier.js returns for one drug. P3's solver must never use a move listed in blockedMoves, must use the vehicle vehicleChanges names for a route (P2 applies it with plannableRoutes() before the solver runs), must not take more than donorLimits[].maxDonateUnits from a donor, and reads its numbers from parameters. Every entry carries a citation for the X-ray.",
+  "title": "Policy Verifier output (draft, Rovo → data)",
+  "description": "What verifyPolicies() in src/p2-rovo/verifier/policy-verifier.js returns for one drug. The data module's solver must never use a move listed in blockedMoves, must use the vehicle vehicleChanges names for a route (Rovo applies it with plannableRoutes() before the solver runs), must not take more than donorLimits[].maxDonateUnits from a donor, and reads its numbers from parameters. Every entry carries a citation for the X-ray.",
   "type": "object",
   "required": ["drugId", "parameters", "blockedMoves", "donorLimits"],
   "$defs": {

@@ -1,5 +1,5 @@
-// Owner: P1 · 3D map
-// Page shell: map canvas + panel slots for P3 (X-ray) and P4 (seed, tour, live feed, Teamwork Graph).
+// Area: 3D map
+// Page shell: map canvas + panel slots for data (X-ray) and records (seed, tour, live feed, Teamwork Graph).
 // App fetches through shared/bridge-api.js into the store and hands plain props to the 3D pieces; children never
 // fetch. Mock mode (browser dev, tests) shows the offline snapshot; inside Jira it calls the resolver.
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
@@ -27,7 +27,7 @@ import SidePanel from './p1-map/panel/SidePanel.jsx';
 import XrayPanel from './p3-xray/XrayPanel.jsx';
 import { displayDays } from './p1-map/display.js';
 
-// P4's seed panel and live feed import @forge/bridge at module load, which throws outside Jira, so load them only in
+// The records module's seed panel and live feed import @forge/bridge at module load, which throws outside Jira, so load them only in
 // live mode. The guided tour has no bridge import; it starts on its own only inside Jira (first visit).
 import GuidedTour, { shouldStartTour } from './p4-panels/tour/GuidedTour.jsx';
 import { sidePanelHidden, tourFocus, tourReset } from './p4-panels/tour/tour-map.js';

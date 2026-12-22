@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // A move the hospital's policy blocks: red dashed arc with an X at the apex; hover shows the citation, click opens the X-ray.
 // Handlers sit on the contract-named group, so events on the line or the X bubble up to it.
 import React, { useMemo, useState } from 'react';

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/network.schema.json",
   "title": "Hospital network (synthetic, seed shape)",
-  "description": "Hospitals, depot, suppliers and routes. Produced by P4's seed (`data/seed/network.json`) and stored under `p4:network` as `{ network, inventory, seededAt }`. Shape agreed Dec 18 (P3+P4): hospital/depot/supplier nodes all use `id`/`name`/`pos.{x,z}`. The spike (`src/p2-rovo/spike/demo-network.js`) emits the same shape.",
+  "description": "Hospitals, depot, suppliers and routes. Produced by the records module's seed (`data/seed/network.json`) and stored under `p4:network` as `{ network, inventory, seededAt }`. Shape agreed Dec 18 (data+records): hospital/depot/supplier nodes all use `id`/`name`/`pos.{x,z}`. The spike (`src/p2-rovo/spike/demo-network.js`) emits the same shape.",
   "type": "object",
   "required": ["version", "safetyStockDays", "hospitals", "routes"],
   "properties": {

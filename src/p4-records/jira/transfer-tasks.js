@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // One Jira task per approved transfer leg, linked to the shortage incident (PG-TR §5.2). The receiving pharmacist
 // confirms on the task (PG-TR §5.1) and records vehicle times (PG-CC §4.1); the donating pharmacist records lots and
 // expiry dates (PG-TR §4.3).

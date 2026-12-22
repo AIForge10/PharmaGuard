@@ -1,8 +1,8 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Rovo action `seed-demo-network` (actionVerb CREATE: Rovo asks the user to confirm before it runs). The fallback for
 // #35: judges can seed the synthetic demo network from Rovo chat when the map's "Seed demo hospital network" button
-// isn't available. It runs P4's seed, the same one the map runs, so:
-//   - only a Jira admin can seed (P4 checks it before anything is created on the site; fails closed),
+// isn't available. It runs the records module's seed, the same one the map runs, so:
+//   - only a Jira admin can seed (records checks it before anything is created on the site; fails closed),
 //   - running it again is safe: it continues where it stopped and reuses what already exists,
 //   - the user always comes from Forge's context, never from the inputs.
 // Rovo actions should finish in about 10 s (docs/platform-rules.md rule 12), so one call seeds for at most
@@ -23,7 +23,7 @@ const STEP_NAMES = {
 
 const accountIdOf = (context) => context?.accountId ?? context?.principal?.accountId;
 
-/** What the seed created, in words and links, from P4's seed state. */
+/** What the seed created, in words and links, from the records module's seed state. */
 function created(state = {}) {
   const parts = [];
   if (state.project?.key) {
@@ -34,7 +34,7 @@ function created(state = {}) {
   return parts;
 }
 
-/** Turns P4's seed result into the action's answer. Pure, so it is tested without Forge. */
+/** Turns the records module's seed result into the action's answer. Pure, so it is tested without Forge. */
 export function seedAnswer(r) {
   const state = r?.state ?? {};
   const progress = r?.progress ?? { completed: 0, total: SEED_STEPS.length };

@@ -1,6 +1,6 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // X-ray trace: given any number the user clicks on the map, return the inputs and sources that produced it.
-// Keeps the lookup cheap and purely in-memory on the plan/DoS objects P3 already computes.
+// Keeps the lookup cheap and purely in-memory on the plan/DoS objects data already computes.
 //
 // Context can be either live objects (`plan`, `dos`, `verification`) or a frozen solver-inputs
 // snapshot (`solverInputs`, built by src/p3-data-solver/xray/solver-inputs.js). The panel will

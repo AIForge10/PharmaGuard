@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Accessibility: axe-core finds no serious or critical violations on the map page.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';

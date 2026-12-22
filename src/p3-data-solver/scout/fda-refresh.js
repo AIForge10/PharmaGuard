@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Scheduled trigger handler: refresh the openFDA snapshot into Forge storage.
 // Also used as a manual admin trigger during the demo (the map's Trigger shortage button can invoke it).
 // Stays well under the Rovo 10s action timeout; the Rovo action reads the snapshot from storage, never openFDA.

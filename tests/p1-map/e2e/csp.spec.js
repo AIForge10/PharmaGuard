@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Serves the page under a Forge-like Content-Security-Policy and checks nothing is blocked and the map still draws.
 import { test, expect } from '@playwright/test';
 import { collectErrors, waitForCanvas, canvasPixels } from './helpers.js';

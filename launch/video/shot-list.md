@@ -1,4 +1,4 @@
-# Demo video shot list (P1 edits, under 5 min, opens on the map)
+# Demo video shot list (map edits, under 5 min, opens on the map)
 1. Hook 0:00–0:20: map rewinds to Oct 2024, Helene IV fluid supply tightening
 2. Incident 0:20–0:50: Scout matches drug, checks suppliers, opens JSM incident; two rings turn red
 3. Policy 0:50–1:30: Verifier blocks one move for cold chain, cites the section

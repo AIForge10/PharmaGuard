@@ -1,10 +1,10 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Live agent feed: what the Scout, Verifier, Optimizer, pharmacist and Coordinator just did, newest first.
 //
 // On open it loads the last events from the shared event log (resolver p4.agentEvents), then listens on Forge
 // Realtime for new ones. Rovo chat, outside MCP clients and the map's own buttons all show up here.
 //
-// P1, in App.jsx:
+// Map, in App.jsx:
 //   <LiveAgentFeed onEvent={(e) => { if (e.kind === 'plan.proposed') showArcs(e.detail.legs); }} />
 // onEvent fires only for events that arrive live (not for the history loaded on open), so the map can animate rings and
 // arcs without replaying old moves. Add data-tour="feed" on the wrapper if the tour should point here (it does by default).

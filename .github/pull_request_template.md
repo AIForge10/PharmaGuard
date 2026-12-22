@@ -1,10 +1,10 @@
 ## What this PR does
 
 ## Owner area
-- [ ] P1 · 3D map
-- [ ] P2 · Rovo agents
-- [ ] P3 · Data and solver
-- [ ] P4 · Atlassian records and launch
+- [ ] 3D map
+- [ ] Rovo agents
+- [ ] Data and solver
+- [ ] Atlassian records and launch
 - [ ] Shared (manifest / src/index.js / src/shared / data contracts): the other owners have agreed
 
 ## Gate

@@ -1,6 +1,6 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // First-run panel: "Seed demo hospital network", then "Trigger shortage".
-// Backend: P4_RESOLVER_FUNCTIONS in src/p4-records/handlers.js. P1 registers them on the global page's resolver:
+// Backend: P4_RESOLVER_FUNCTIONS in src/p4-records/handlers.js. Map registers them on the global page's resolver:
 //   for (const [name, fn] of Object.entries(P4_RESOLVER_FUNCTIONS)) resolver.define(name, fn);
 // Every invoke is wrapped: a thrown error (network, resolver crash) is shown and the buttons stay usable.
 // The safety notice is the page footer's (App.jsx); the panel doesn't repeat it.

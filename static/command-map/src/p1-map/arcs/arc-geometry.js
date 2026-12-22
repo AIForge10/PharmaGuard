@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Pure helpers for transfer arcs: curve shape, tube thickness, flow phase, X-ray evidence and plan/blocked arc lists.
 import * as THREE from 'three';
 
@@ -38,7 +38,7 @@ export function arcHeight(distance) {
 }
 
 // Quadratic Bezier from `from` to `to`. The visible apex (t = 0.5) sits arcHeight(distance) × lift above the
-// midpoint, so the control point is placed at twice that height (B(0.5) = P0/4 + C/2 + P1/4).
+// midpoint, so the control point is placed at twice that height (B(0.5) = P0/4 + C/2 + map/4).
 export function arcCurve(from, to, { lift = 1 } = {}) {
   const a = new THREE.Vector3(...(toVec3(from) ?? [0, 0, 0]));
   const b = new THREE.Vector3(...(toVec3(to) ?? [0, 0, 0]));

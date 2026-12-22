@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // Side panel: Timeline, Hospitals, Transfers, Policy checks, Approval. Labelled fields only (no "·" separators),
-// every value as P2 returned it, rows feed the evidence panel, highlights and camera focus.
+// every value as Rovo returned it, rows feed the evidence panel, highlights and camera focus.
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -42,7 +42,7 @@ describe('helpers', () => {
     expect(hoursText(1)).toBe('1 h');
     expect(hoursText(undefined)).toBe('');
   });
-  it('leg fields are labelled and list only what P2 returned', () => {
+  it('leg fields are labelled and list only what Rovo returned', () => {
     expect(legFields({ units: 84, cases: 7, transitHours: 1.5, vehicle: 'tc-van' })).toEqual([
       { label: 'Bags', value: '84' },
       { label: 'Cases', value: '7' },
@@ -63,7 +63,7 @@ describe('helpers', () => {
     expect(runsOutText(3.04)).toBe('Day 3.0');
     expect(runsOutText(null)).toBe('Not within 7 days');
   });
-  it('hospital rows: lowest supply first, with P2 stock and daily use', () => {
+  it('hospital rows: lowest supply first, with Rovo stock and daily use', () => {
     const rows = hospitalRows(loadedStore().getState());
     expect(rows.map((r) => r.id)).toEqual(['H1', 'H2', 'H5', 'H3', 'H4']);
     expect(rows[0]).toMatchObject({ name: 'Northside General', status: 'red', stockUnits: 120, dailyUseUnits: 80, runsOut: 1.5 });
@@ -92,7 +92,7 @@ describe('SidePanel', () => {
     const { container } = render(<SidePanel store={loadedStore()} api={api} />);
     const titles = [...container.querySelectorAll('.pg-section-title')].map((h) => h.textContent);
     expect(titles).toEqual(['Timeline', 'Hospitals', 'Transfers', 'Policy checks', 'Approval']);
-    const text = container.textContent.replace(/Owner: P1 · 3D map/g, '');
+    const text = container.textContent.replace(/Area: 3D map/g, '');
     expect(text).not.toContain(' · ');
     expect(container.querySelector('[data-tour="do-nothing"]')).not.toBeNull();
     expect(container.querySelector('[data-tour="approve"]')).not.toBeNull();

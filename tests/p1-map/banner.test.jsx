@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // The shortage banner collapses to one line; on a narrow screen it starts collapsed so it doesn't cover the map.
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';

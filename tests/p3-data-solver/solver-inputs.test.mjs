@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver · X-ray
+// Area: data and solver · X-ray
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 

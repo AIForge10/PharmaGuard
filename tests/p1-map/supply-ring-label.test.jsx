@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // The ring's clickable day-of-supply value (rendered inside drei <Html>), tested in a real DOM.
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

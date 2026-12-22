@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Bundles data/seed/*.json into a JS module the Forge functions can import (Forge only ships code it can reach
 // through imports). The JSON files stay the single source of truth. Run: npm run build:seed
 // tests/p4-records/seed-data.test.mjs fails when the generated file is out of date.

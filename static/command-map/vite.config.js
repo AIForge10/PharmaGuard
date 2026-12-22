@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Forge Custom UI serves build/ from a sub-path inside an iframe, so asset URLs must be relative (base: './').
 // Everything is bundled: Forge's content security policy blocks CDNs.
 import { fileURLToPath } from 'node:url';

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Time machine slider and do-nothing / plan toggle (fixme until the integrator lands the slider and mode buttons).
 import { test, expect } from '@playwright/test';
 import { waitForCanvas, waitForStoreReady, storeState } from './helpers.js';

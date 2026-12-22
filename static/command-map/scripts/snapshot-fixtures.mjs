@@ -1,9 +1,9 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Builds the map's mock data from the real backend code, so browser dev mode shows exactly what the resolver returns:
-//   network  ← P4 seed data (what `p4.network` serves after seeding)
-//   supply   ← P2 `daysOfSupply` action
-//   plan     ← P2 `findTransfer` action (P3's LP solver, bundled sample policies)
-//   policy   ← P2 `checkPolicy` action (bundled sample policies)
+//   network  ← records seed data (what `p4.network` serves after seeding)
+//   supply   ← Rovo `daysOfSupply` action
+//   plan     ← Rovo `findTransfer` action (the data module's LP solver, bundled sample policies)
+//   policy   ← Rovo `checkPolicy` action (bundled sample policies)
 // The actions read the seed exactly as a seeded site's Forge storage holds it ({ network, inventory, seededAt }).
 // Run from the repo root: node static/command-map/scripts/snapshot-fixtures.mjs
 // tests/p1-map/fixtures-drift.test.js fails if the committed snapshot no longer matches this output.

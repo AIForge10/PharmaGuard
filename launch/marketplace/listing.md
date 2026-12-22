@@ -1,4 +1,4 @@
-# Marketplace listing (P4)
+# Marketplace listing (records)
 
 Draft for the Marketplace partner portal: **Publish a new app → Forge → PharmaGuard**. Field limits are Atlassian's.
 Items marked **[TEAM]** need a decision or a real value before submitting.
@@ -17,7 +17,7 @@ the app inside Jira or Confluence and has a caption; exactly three highlights; n
 | Categories **[TEAM: pick the exact option names in the form]** | IT & helpdesk · Workflow & automation · Project management |
 | Keywords | drug shortage, pharmacy, hospital, supply chain, incident management, Rovo agent, transfer planning |
 | Languages | English |
-| Partner / vendor | PharmaGuard team (partner account: P2, who owns the PharmaGuard Developer Space and the app) |
+| Partner / vendor | PharmaGuard team (partner account: Rovo, who owns the PharmaGuard Developer Space and the app) |
 | Privacy policy URL | https://drive.google.com/file/d/1Pmsb4p03W00ujV-b3SzJjkl8e5FykqGO/view |
 | Support URL / email | satyabratadas996@gmail.com (see `support.md`) |
 | Documentation URL | **[TEAM: public link to the README / testing instructions]** |
@@ -121,12 +121,12 @@ the same site. **[TEAM: confirm how a Marketplace customer adds that, or keep th
 
 > **On hold: don't submit until the team decides (#42).** The developer console says an app submitted for a
 > Marketplace listing can no longer be shared through its installation link, and the judges install PharmaGuard from
-> that link. The partner account is P2's, which owns the PharmaGuard Developer Space and the app.
+> that link. The partner account is the Rovo agent's, which owns the PharmaGuard Developer Space and the app.
 
 - [ ] Partner verification complete on the partner account linked to the app's Developer Space (business entity question)
 - [ ] App deployed to production and **sharing/distribution enabled** for the production app
 - [x] Privacy policy at a **public** URL: https://drive.google.com/file/d/1Pmsb4p03W00ujV-b3SzJjkl8e5FykqGO/view
-      (a PDF on P2's Google Drive; keep it in step with `privacy-policy.md`)
+      (a PDF on the Rovo agent's Google Drive; keep it in step with `privacy-policy.md`)
 - [x] Support contact that someone actually reads until Feb 3, 2027: satyabratadas996@gmail.com
 - [ ] Security questionnaire answered (`security-questionnaire.md`), including the open items flagged there
 - [ ] Install notes say what works on a Jira-only install (see "Jira and Confluence" above)

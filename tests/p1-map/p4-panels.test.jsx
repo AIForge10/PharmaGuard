@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P4 · Records and launch (tests run with the map's vitest)
+// Area: Records and launch (tests run with the map's vitest)
 // Guided tour: six steps, docked card whose Next button never moves. Live feed and Demo setup: readable on the dark
 // panel, styled buttons, no second safety notice (the page footer has it).
 import React from 'react';

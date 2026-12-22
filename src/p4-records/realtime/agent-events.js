@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Turns what each agent step returned into live-feed events (agent-event.schema.json), and wraps Forge handlers so they
 // publish those events without any change to the handlers themselves.
 //
@@ -11,9 +11,9 @@
 //   Verifier     check-policy                                            policy.checked
 //   Optimizer    find-transfer                                           plan.proposed
 //   Pharmacist   approve-plan (Rovo card or the map's Approve button)     plan.approved
-//   Coordinator  the records P4 wrote for the approval                   records.written
+//   Coordinator  the records the records module wrote for the approval                   records.written
 //   System       seed finished                                           info
-// P3's scheduled openFDA refresh can add `shortage.refreshed` with one publishAgentEvent call.
+// The data module's scheduled openFDA refresh can add `shortage.refreshed` with one publishAgentEvent call.
 import { publishAgentEvent, PUBLISH_TIMEOUT_MS } from './publish-event.js';
 
 const ACTIONS = 'p2-rovo/actions';
@@ -153,7 +153,7 @@ export const AGENT_EVENTS = {
     ];
   },
 
-  /** Rovo action open-shortage-incident: P4's trigger with the FDA record, behind Rovo's confirmation card. */
+  /** Rovo action open-shortage-incident: the records module's trigger with the FDA record, behind Rovo's confirmation card. */
   openShortageIncident(r) {
     const source = `${ACTIONS}/open-shortage-incident`;
     if (r?.error || !r?.incident?.key) return failed('scout', 'Could not open the shortage incident', { error: r?.error ?? 'no incident returned' }, source);
@@ -174,7 +174,7 @@ export const AGENT_EVENTS = {
     ];
   },
 
-  /** P4 resolver p4.triggerShortage: { ok, incident } or { ok: false, error }. */
+  /** Records resolver p4.triggerShortage: { ok, incident } or { ok: false, error }. */
   triggerShortage(r) {
     const source = 'p4-records/jsm/trigger-shortage';
     if (!r?.ok) return failed('scout', 'Could not open the shortage incident', r, source);
@@ -191,7 +191,7 @@ export const AGENT_EVENTS = {
     ];
   },
 
-  /** P4 resolver p4.seedDemo: emits once, when the seed reports done. */
+  /** Records resolver p4.seedDemo: emits once, when the seed reports done. */
   seedDemo(r) {
     if (!r?.ok || !r.done) return [];
     return [{ actor: 'system', kind: 'info', subject: 'Demo hospital network seeded (synthetic data).', source: 'p4-records/seed/seed-network' }];

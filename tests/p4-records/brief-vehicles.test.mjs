@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Run: npm test
+// Area: Records and launch. Run: npm test
 // The incident brief names vehicles in plain words, never their IDs (test plan 7.3), and names no approval channel
 // when the brief was rebuilt from Jira (repair-brief.js).
 import { test } from 'node:test';

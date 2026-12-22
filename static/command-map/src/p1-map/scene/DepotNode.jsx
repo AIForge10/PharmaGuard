@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The central pharmacy depot: a squat hexagonal prism with its name above.
 import React from 'react';
 import Label from './Label.jsx';

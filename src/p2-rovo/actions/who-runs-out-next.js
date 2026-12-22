@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Rovo action `who-runs-out-next`: ranks hospitals by days of supply, lowest first, with evidence.
 // Read-only (actionVerb GET). Must stay well under ~10 s, so it never calls outside services.
 import { networkSupply } from '../spike/supply-view.js';

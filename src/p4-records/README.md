@@ -1,4 +1,4 @@
-# P4 · Atlassian records and launch
+# Atlassian records and launch
 
 Owns: seed button, JSM incidents, linked Jira tasks, Confluence incident brief, live feed via Forge Realtime,
 guided tour, Teamwork Graph panel, Marketplace account + listing + security questionnaire, video script + narration.
@@ -14,20 +14,20 @@ Branch prefix: `p4/`.
 | `jira/transfer-tasks.js` | One Jira task per approved leg, linked to the incident; comment on the incident | ✅ |
 | `jira/earlier-plans.js` | Before an approval: what is already on the drug's incident. Supersedes an earlier plan with no transfer done (closes its tasks), blocks while one is partly carried out | ✅ |
 | `confluence/incident-brief.js` | Confluence incident brief for an approved plan | ✅ |
-| `record-approved-plan.js` | `recordApprovedPlan(approval)`: the P2 → P4 hand-off. Saves progress, so retries never duplicate | ✅ |
+| `record-approved-plan.js` | `recordApprovedPlan(approval)`: the Rovo → records hand-off. Saves progress, so retries never duplicate | ✅ |
 | `handlers.js` | Forge entry points: `recordApprovedPlan`, `P4_WRITERS`, `P4_RESOLVER_FUNCTIONS`, `p4DevWebtrigger` | ✅ |
 | `forge-client.js` | The only file that calls `@forge/api` / `@forge/kvs`; everything else is tested with a fake site | ✅ |
 | `realtime/publish-event.js` | `publishAgentEvent(event)`: Forge Realtime (global channel) + shared event log. Best effort: never throws, waits at most 2 s | ✅ |
-| `realtime/agent-events.js` | Events per agent step, and `withAgentEvent(handler, toEvents)`, which wraps the Rovo actions in `src/index.js` and P4's resolvers | ✅ |
-| `/static/command-map/src/p4-panels/live-feed/LiveAgentFeed.jsx` | Live agent feed: history from `p4.agentEvents`, then Realtime | ✅ (needs P1's page) |
-| `/static/command-map/src/p4-panels/tour/GuidedTour.jsx` | Guided tour of the demo moments, Skip always visible | ✅ (needs P1's page) |
+| `realtime/agent-events.js` | Events per agent step, and `withAgentEvent(handler, toEvents)`, which wraps the Rovo actions in `src/index.js` and the records module's resolvers | ✅ |
+| `/static/command-map/src/p4-panels/live-feed/LiveAgentFeed.jsx` | Live agent feed: history from `p4.agentEvents`, then Realtime | ✅ (needs the map's page) |
+| `/static/command-map/src/p4-panels/tour/GuidedTour.jsx` | Guided tour of the demo moments, Skip always visible | ✅ (needs the map's page) |
 | `confluence/supplier-escalation.js` | Could, cut first | cut |
-| `/static/command-map/src/p4-panels/seed/SeedButton.jsx` | Seed + Trigger shortage panel | ✅ (needs P1's page) |
+| `/static/command-map/src/p4-panels/seed/SeedButton.jsx` | Seed + Trigger shortage panel | ✅ (needs the map's page) |
 
 Tests: `npm test` (`tests/p4-records/`).
 
 ## Hand-offs
-- **P2:** `src/p2-rovo/actions/approve-plan.js` passes `writers: P4_WRITERS`, so Rovo approvals and the map's Approve
+- **Rovo:** `src/p2-rovo/actions/approve-plan.js` passes `writers: P4_WRITERS`, so Rovo approvals and the map's Approve
   button now write the incident, tasks and brief. `approval.records` holds
   `{ status: 'written', incident: { key, url }, tasks: [{ key, url, from, to }], brief: { id, url } | null, message }`.
   When Confluence is unavailable, Jira records still get written. Retry Confluence setup on the map when access
@@ -40,14 +40,14 @@ can reuse a confirmed incident or retry later. The app uses its existing `manage
 If a create request has an uncertain outcome, its claim stays in place and retries search for the incident
 until it is visible. If no incident was created and the claim remains, a project admin can reconcile the
 previous request and clear that generation's claim only after confirming it did not create an issue.
-- **P1:** register P4's resolver functions on the global page's resolver:
+- **Map:** register the records module's resolver functions on the global page's resolver:
   ```js
   import { P4_RESOLVER_FUNCTIONS } from './index.js';
   for (const [name, fn] of Object.entries(P4_RESOLVER_FUNCTIONS)) resolver.define(name, fn);
   ```
   `p4.seedDemo` (call until `done`), `p4.seedStatus`, `p4.network` (hospitals with `pos`, routes, stock), `p4.triggerShortage`,
   `p4.agentEvents` (live feed history + channel name).
-- **P1, live feed and tour on the page** (both work without anything else from the map):
+- **Map, live feed and tour on the page** (both work without anything else from the map):
   ```jsx
   import LiveAgentFeed from './p4-panels/live-feed/LiveAgentFeed.jsx';
   import GuidedTour, { shouldStartTour } from './p4-panels/tour/GuidedTour.jsx';
@@ -57,10 +57,10 @@ previous request and clear that generation's claim only after confirming it did 
   {touring && <GuidedTour onClose={() => setTouring(false)} onStep={(step) => focusCamera(step.focus)} />}
   ```
   `onEvent` fires only for live events, not the history. The tour points at elements by `data-tour`: add
-  `data-tour="map"` (canvas wrapper), `"do-nothing"`, `"approve"` and `"time-machine"`; P3 adds `"xray"`. `seed`,
+  `data-tour="map"` (canvas wrapper), `"do-nothing"`, `"approve"` and `"time-machine"`; data adds `"xray"`. `seed`,
   `trigger` and `feed` are already set. A step whose element is missing shows as a centred card.
   Dependencies: `@forge/bridge`, `react`, `react-dom`.
-- **P3:** the Trigger shortage button calls `p4.triggerShortage` with `{ drugId, source, fdaStatus, recordDate, fdaUrl, supply }`
+- **Data:** the Trigger shortage button calls `p4.triggerShortage` with `{ drugId, source, fdaStatus, recordDate, fdaUrl, supply }`
   from the Scout. Without a payload it opens the demo drug's incident. To show the hourly FDA refresh in the feed, add
   one line at the end of `fdaRefresh`:
   `await publishAgentEvent({ actor: 'scout', kind: 'shortage.refreshed', subject: '…', source: 'p3-data-solver/scout/fda-refresh' })`

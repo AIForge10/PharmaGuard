@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Run: npm test
+// Area: Records and launch. Run: npm test
 // #85: a site seeded before a policy change keeps the old pages unless the seed updates them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

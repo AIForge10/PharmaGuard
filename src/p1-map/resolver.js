@@ -1,12 +1,12 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Resolver for the command map page (jira:globalPage `pharmaguard-command-map`). Wiring only: every function here is
 // another owner's code, registered under the keys the map calls (static/command-map/src/shared/bridge-api.js
 // RESOLVER_KEYS). No numbers are computed here.
 //
 //   p4.seedDemo, p4.seedStatus, p4.network,      P4_RESOLVER_FUNCTIONS (src/p4-records/handlers.js)
 //   p4.triggerShortage, p4.agentEvents
-//   approvePlan                                   P2 approvePlanForResolver (approver comes from Forge's context)
-//   p2.daysOfSupply, p2.findTransfer,             P2's read-only Rovo actions, called with the resolver's payload.
+//   approvePlan                                   Rovo approvePlanForResolver (approver comes from Forge's context)
+//   p2.daysOfSupply, p2.findTransfer,             the Rovo agent's read-only Rovo actions, called with the resolver's payload.
 //   p2.checkPolicy                                The map's page loads don't post to the live feed (only Rovo does).
 //   p2.regionNetwork                              A sample transfer region's network (Texas, Florida, …).
 import { makeResolver } from '@forge/resolver';
@@ -31,5 +31,5 @@ export function mapResolverFunctions({ approvePlan }) {
   };
 }
 
-// Same @forge/resolver style as P2's Teamwork Graph panel (src/p2-rovo/teamwork-graph/resolver.js).
+// Same @forge/resolver style as the Rovo agent's Teamwork Graph panel (src/p2-rovo/teamwork-graph/resolver.js).
 export const makeMapResolver = (deps) => makeResolver(mapResolverFunctions(deps));

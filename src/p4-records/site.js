@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// Site URLs for links returned to P2 / the map.
+// Area: Records and launch
+// Site URLs for links returned to Rovo / the map.
 import { expectOk } from './http.js';
 
 export async function siteBaseUrl(client) {

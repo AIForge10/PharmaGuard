@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// "Trigger shortage" (map button and P3's Scout). Opens the shortage incident as the app, so it first checks that the
+// Area: Records and launch
+// "Trigger shortage" (map button and the data module's Scout). Opens the shortage incident as the app, so it first checks that the
 // person who clicked may browse and create issues in the shortage project (Marketplace security Q3). Fails closed.
 import { ensureShortageIncident } from './shortage-incident.js';
 import { requireTriggerAccess } from '../permissions.js';
@@ -10,7 +10,7 @@ const FDA_SOURCES = ['live', 'cached', 'archive'];
 export const demoDrugId = () => SEED_INVENTORY.drugs.find((d) => d.demoShortage)?.id ?? SEED_INVENTORY.drugs[0].id;
 
 /**
- * P3's Scout passes the matched FDA record with source 'live' | 'cached' | 'archive'.
+ * The data module's Scout passes the matched FDA record with source 'live' | 'cached' | 'archive'.
  * Anything else becomes a "Demo trigger" with no FDA status.
  */
 export function shortageFromPayload(payload) {

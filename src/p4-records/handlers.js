@@ -1,7 +1,7 @@
-// Owner: P4 · Records and launch
-// Forge-facing P4 entry points, re-exported from src/index.js.
-//   recordApprovedPlan        P2's approve-plan writers (swap PENDING_WRITERS for P4_WRITERS)
-//   P4_RESOLVER_FUNCTIONS     resolver functions for the map (P1 registers them on the global page's resolver)
+// Area: Records and launch
+// Forge-facing records entry points, re-exported from src/index.js.
+//   recordApprovedPlan        the Rovo agent's approve-plan writers (swap PENDING_WRITERS for P4_WRITERS)
+//   P4_RESOLVER_FUNCTIONS     resolver functions for the map (map registers them on the global page's resolver)
 //   p4.agentEvents            recent live-feed events for the map (src/p4-records/realtime/)
 //   p4DevWebtrigger           DEV ONLY: run the seed / open an incident without the map. Never in the merged manifest.
 import { P4_KEYS } from '../shared/storage-keys.js';
@@ -50,7 +50,7 @@ export async function seededNetwork() {
 }
 
 /**
- * "Trigger shortage" button. P3's Scout passes the matched FDA record with source 'live' | 'cached' | 'archive'.
+ * "Trigger shortage" button. The data module's Scout passes the matched FDA record with source 'live' | 'cached' | 'archive'.
  * Without one, it opens the demo drug's incident labelled "Demo trigger". The clicker needs BROWSE_PROJECTS and
  * CREATE_ISSUES in the shortage project (checked in jsm/trigger-shortage.js).
  */

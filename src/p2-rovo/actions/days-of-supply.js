@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Rovo action `days-of-supply`: days of supply for one hospital, or the whole network when no hospital is given.
 // Read-only (actionVerb GET). Also exposed as an MCP tool through rovo:mcp.
 import { daysOfSupplyFor, findHospital, networkSupply } from '../spike/supply-view.js';

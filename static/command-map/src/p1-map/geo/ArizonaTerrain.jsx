@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The stage: Arizona as a low slab of painted desert relief with a glowing border, faint interstates, and dimmed dots for
 // other hospitals in the state (context only: no data behind them). Top face sits at y = 0 so the network stands on it.
 import React, { useEffect, useMemo } from 'react';

@@ -1,6 +1,6 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The map's single store. Its state and actions are the integration contract for every panel on the page:
-// P1 scene/slider, P3 X-ray (reads `selected`), P4 seed/tour/live feed (call `refresh`, `focusHospital`, `setDay`…).
+// Map scene/slider, data X-ray (reads `selected`), records seed/tour/live feed (call `refresh`, `focusHospital`, `setDay`…).
 // Document any change in static/command-map/README.md ("Store API").
 import { create } from 'zustand';
 import { MAX_DAY } from '../shared/supply.js';

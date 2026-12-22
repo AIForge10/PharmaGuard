@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Pure layout helpers for the network scene: node positions, framing bounds, camera limits, building sizes, glow.
 // No React or three.js here so every rule is unit-tested (tests/p1-map/layout.test.js).
 

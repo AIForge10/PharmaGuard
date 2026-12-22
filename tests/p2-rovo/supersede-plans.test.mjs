@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents (with P4's record writers). Run: npm test
+// Area: Rovo agents (with the records module's record writers). Run: npm test
 // One shortage incident must never carry two live plans: approving a new plan supersedes an earlier plan that has no
 // transfer done yet (its tasks are closed first) and is refused while an earlier plan is partly carried out.
 import { test } from 'node:test';

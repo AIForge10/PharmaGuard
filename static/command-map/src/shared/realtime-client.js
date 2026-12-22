@@ -1,4 +1,4 @@
-// Owner: Shared (P1+P4)
+// Owner: Shared (map+records)
 // Subscribes to the agent events PharmaGuard publishes over Forge Realtime (backend: src/p4-records/realtime/).
 //
 //   const stop = await subscribeAgentEvents(onEvent, { channel, onError });

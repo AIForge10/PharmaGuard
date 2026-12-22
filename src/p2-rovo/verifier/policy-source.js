@@ -1,6 +1,6 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Where the Verifier gets its policy pages.
-//   1. Confluence first, from ONE trusted space only: the space P4's seed creates (PGPOL, src/p4-records/config.js),
+//   1. Confluence first, from ONE trusted space only: the space the records module's seed creates (PGPOL, src/p4-records/config.js),
 //      or the space named by the Forge variable POLICY_SPACE_KEY. Pages with the same title in any other space are
 //      ignored, so a copy in a personal or test space can't change what PharmaGuard blocks.
 //   2. A Confluence page is used only if it is complete: it is the right policy, still has every rule the bundled

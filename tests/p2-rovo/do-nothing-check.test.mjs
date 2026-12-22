@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents (Policy Verifier). Run: npm test
+// Area: Rovo agents (Policy Verifier). Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compareToDoNothing, worseDaySentence } from '../../src/p2-rovo/verifier/do-nothing-check.js';

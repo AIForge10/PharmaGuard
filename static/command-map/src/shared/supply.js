@@ -1,8 +1,8 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Pure supply math for the map. No React, no Forge, no rounding surprises: every value here is display-only and is
 // derived from the backend's own numbers (stock, daily use, plan legs), never invented.
 //
-// supplyStatus mirrors P2's rule in src/p2-rovo/spike/supply-view.js exactly (a test keeps them identical):
+// supplyStatus mirrors the Rovo agent's rule in src/p2-rovo/spike/supply-view.js exactly (a test keeps them identical):
 //   red below safety stock · amber below 2× safety stock · green otherwise.
 
 export const MAX_DAY = 7;

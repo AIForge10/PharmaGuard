@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Dark ground plane with a subtle grid under the network. Not clickable.
 import React from 'react';
 

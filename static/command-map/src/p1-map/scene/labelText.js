@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Keeps 3D label text inside the glyphs of the bundled Inter latin font, so troika never asks its CDN for a fallback.
 // SAFE_RANGES is the cmap of @fontsource/inter/files/inter-latin-600-normal.woff (checked glyph by glyph): printable
 // ASCII, Latin-1 except the soft hyphen, Œœ, and the punctuation Inter actually ships (– — ‘ ’ ‚ “ ” „ • … ′ ″ ‹ › ⁄ € ™ −).

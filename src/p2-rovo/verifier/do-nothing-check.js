@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents (Policy Verifier)
+// Area: Rovo agents (Policy Verifier)
 // Re-checks a plan against doing nothing, over the do-nothing timeline (7 days ahead, like the map's slider): on which
 // days would the plan leave more hospitals out of stock than doing nothing? A transfer moves stock, it can't make
 // more, so a donor always runs out a little sooner; this check says whether that happens inside the timeline.

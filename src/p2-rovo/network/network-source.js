@@ -1,13 +1,13 @@
-// Owner: P2 · Rovo agents
-// Where the agent's hospitals, stock and routes come from: the network P4's "Seed demo hospital network" saved in
+// Area: Rovo agents
+// Where the agent's hospitals, stock and routes come from: the network the records module's "Seed demo hospital network" saved in
 // Forge storage (P4_KEYS.network, shape { network, inventory, seededAt }), so Rovo, the solver and the map use the
 // same numbers. Before the site is seeded (or if the saved data can't be read) it falls back to the built-in demo
-// network and says so. Read-only: never writes P4's keys.
+// network and says so. Read-only: never writes the records module's keys.
 //
 // The app is installed twice on a site, in Jira and in Confluence, and each installation has its own Rovo agent and its
 // own Forge storage (#82). The seed runs in one of them (usually Jira, from the map), so the other has no saved network.
 // When the site's shortage project exists the site has been seeded, and the seed stores exactly the app's bundled seed
-// data (P4's seed-data.generated.js, written once and never changed), so that installation uses the same data and
+// data (the records module's seed-data.generated.js, written once and never changed), so that installation uses the same data and
 // both agents give the same answers.
 import { kvs } from '@forge/kvs';
 import { P4_KEYS } from '../../shared/storage-keys.js';
@@ -22,7 +22,7 @@ const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
 /** Evidence-box and plan source: the same wording for every transfer region. */
 export const sampleNetworkSource = (region = DEFAULT_REGION) => `PharmaGuard's sample ${regionInfo(region).state} network`;
 
-// Turns P4's saved seed into the network the actions use, or { error } naming the first thing that is wrong.
+// Turns the records module's saved seed into the network the actions use, or { error } naming the first thing that is wrong.
 export function networkFromSeed(record) {
   const network = record?.network;
   const inventory = record?.inventory;

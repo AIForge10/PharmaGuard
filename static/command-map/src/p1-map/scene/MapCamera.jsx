@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Everything that moves the camera, for the two places it rests: the demo region and the whole US. The US view is
 // fitted to the canvas shape, so both coasts stay in frame with the side panel open.
 import React, { useMemo } from 'react';

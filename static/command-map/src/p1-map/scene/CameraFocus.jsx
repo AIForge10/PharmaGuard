@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Clicking a hospital (on the map or its card in the panel) flies the camera to it in ~1.2 s, keeping the current
 // viewing angle; clearing the focus (click it again, Reset view, or zooming well out) flies back to the overview.
 // `wide` (the US view, or null) is the third place it flies to; zooming in from there stays wherever the user zoomed to.

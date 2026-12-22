@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. Run: npm test
+// Area: Rovo agents. Run: npm test
 // Keeps skills/shortage-playbook/SKILL.md inside Forge's rovo:skill rules and in step with manifest.yml.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

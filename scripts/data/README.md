@@ -1,4 +1,4 @@
-# Offline data jobs (P3, Python, conda env `pharmaguard`)
+# Offline data jobs (data, Python, conda env `pharmaguard`)
 Never shipped in the Forge app. Planned scripts:
 - `export_backfill.py`: export demo-formulary drugs from Backfill to `data/backfill-archive/*.json`
 - `check_drill_data.py`: confirm IV fluid coverage around Oct 2024 (else Sept 2017 Maria), **by Dec 13**

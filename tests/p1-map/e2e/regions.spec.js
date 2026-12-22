@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Switching transfer regions in a real browser: the banner, hospital names and plan all follow the picked region.
 import { expect, test } from '@playwright/test';
 

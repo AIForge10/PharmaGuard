@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// Permission checks before P4 writes as the app (Marketplace Forge security questionnaire, question 3).
+// Area: Records and launch
+// Permission checks before records writes as the app (Marketplace Forge security questionnaire, question 3).
 // The writers run asApp(), so Jira would not stop a user without access; we check that user first with Jira's bulk
 // permissions API (POST /rest/api/3/permissions/check, scope read:permission:jira). Checks fail closed: if Jira can't
 // answer, nothing is written.

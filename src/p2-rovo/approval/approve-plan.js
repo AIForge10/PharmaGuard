@@ -1,15 +1,15 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Approval flow, shared by Rovo's confirmation card (actions/approve-plan.js) and the map's Approve button
-// (approvePlanForResolver in actions/approve-plan.js, handed to P1). Steps:
+// (approvePlanForResolver in actions/approve-plan.js, handed to map). Steps:
 //   1. recompute the current plan; refuse if its ID differs from the one the pharmacist reviewed
 //   2. re-check every leg against the Policy Verifier (never approve a blocked move or a donor below its floor)
 //   3. check the user may approve (approver-check.js); if not, save nothing, so the plan stays open for someone who may
-//   3b. ask P4 what is already on the drug's shortage incident (writers.checkEarlierPlans): refuse while an earlier plan
+//   3b. ask records what is already on the drug's shortage incident (writers.checkEarlierPlans): refuse while an earlier plan
 //       is partly carried out or this plan's tasks are already open; an earlier plan with no transfer done yet is
-//       superseded (approval.supersedes) and P4 closes its tasks before writing the new ones. One incident never
+//       superseded (approval.supersedes) and records closes its tasks before writing the new ones. One incident never
 //       carries two live plans, so confirming every open task can't move stock twice.
 //   4. save the approval once (FAIL_IF_EXISTS): who approved, when, through which channel, with citations
-//   5. hand the approval to P4's record writers; their result is stored with the approval. Approvals of the superseded
+//   5. hand the approval to the records module's record writers; their result is stored with the approval. Approvals of the superseded
 //      plans saved in this installation are marked status 'superseded'.
 // Approving an already approved plan never changes who approved it or when. If its records were not written (a writer
 // failed, the site wasn't seeded yet, the function timed out), it checks this user too, then runs step 5 again with the saved
@@ -87,7 +87,7 @@ export async function currentPlanWithId(planId, { load = loadPolicies, loadNet =
 }
 
 /**
- * What is already on the drug's shortage incident (P4), for this region's hospitals only: a plan in another region moves
+ * What is already on the drug's shortage incident (records), for this region's hospitals only: a plan in another region moves
  * other stock, so it is never superseded or blocking. Writers without the check (tests, PENDING_WRITERS) find nothing.
  */
 async function earlierPlans(writers, drugId, planId, hospitalIds) {

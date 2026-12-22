@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Run: npm test
+// Area: Records and launch. Run: npm test
 // Two real-site situations found on Dec 17:
 //  - a Jira-only install (free Marketplace listings can't add Confluence): seed and records must work without Confluence
 //  - two installations (Jira + Confluence), each with its own storage: the unseeded one must still write records

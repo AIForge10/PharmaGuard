@@ -1,8 +1,8 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Converts between our policy Markdown and Confluence's storage format (the XHTML Confluence keeps page bodies in).
 //   storageToMarkdown: a Confluence policy page → the Markdown shape parse-policy.js reads (headings, numbered
 //                      paragraphs, pipe tables). Used by the Verifier when it reads pages from Confluence.
-//   markdownToStorage: data/policies/*.md → a Confluence page body. For P4's seed and scripts/publish-sample-policies.mjs.
+//   markdownToStorage: data/policies/*.md → a Confluence page body. For the records module's seed and scripts/publish-sample-policies.mjs.
 // A round-trip test (tests/p2-rovo/confluence-policies.test.mjs) proves a page published one way reads back the same.
 
 const ENTITIES = {

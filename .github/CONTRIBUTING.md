@@ -9,7 +9,7 @@
 - Edit only your own folders (see `.github/CODEOWNERS` and the README in your area).
 - Shared files need the other owners' OK: `manifest.yml`, `src/index.js`, `src/shared/`, `static/command-map/src/App.jsx`,
   `static/command-map/src/shared/`, `docs/data-contracts.md`.
-- Need a scope or module? Open a PR to `manifest.yml` and tag P2. **No scope changes after Dec 16.**
+- Need a scope or module? Open a PR to `manifest.yml` and tag Rovo. **No scope changes after Dec 16.**
 
 ## Commits
 - Your own git identity only. Agents may write code, but you are the author.

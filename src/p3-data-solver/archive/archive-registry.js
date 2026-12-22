@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Static registry of bundled Backfill archive exports. Add a new entry when you export a new drug.
 // JSON import attributes require Node 22+ (matches app.runtime: nodejs22.x in manifest.yml).
 

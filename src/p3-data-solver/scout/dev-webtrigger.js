@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // DEV ONLY webtrigger: run the Scout refresh and inspect its output without going through Rovo or the map.
 // Never merged into manifest.yml — devs uncomment the webtrigger module on their p3/ branch when needed.
 //
