@@ -6,7 +6,7 @@
 - [x] Remote agent service: not applicable (`rovo:agentConnector` no-go, Dec 14)
 - [x] Video < 5 min, public on YouTube, royalty-free music, no third-party trademarks
 - [ ] Devpost names Apps for Specialized Industries + all four bonus prizes with materials
-- [ ] Marketplace listing submitted by Dec 20, ticket link saved
+- [x] Marketplace listing submitted (Dec 22): https://marketplace.atlassian.com/apps/1787142714, awaiting approval
 - [ ] Testing instructions for MCP tools + Teamwork Graph (org admin, external MCP)
 - [ ] Backfill credited in repo, README, Devpost with Apache 2.0 notice; written OK from non-team authors
 - [x] `forge deploy -e production`, sharing on, openFDA key as encrypted production variable, then install link
