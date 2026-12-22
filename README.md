@@ -1,3 +1,5 @@
+![PharmaGuard: from shortage to action. Five hospitals on a 3D map of Arizona, linked by transfer routes.](launch/assets/PharmaGuard-Devpost-Arizona.png)
+
 # PharmaGuard
 
 **Drug-shortage operations for multi-hospital pharmacy teams, built on Atlassian Forge and Rovo.**
