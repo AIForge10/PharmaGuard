@@ -40,16 +40,9 @@ Built for **Atlassian Codegeist 2026**. Category: **Apps for Specialized Industr
 
 ### Why the judges install "PharmaGuard Judges"
 
-- **Original app:** PharmaGuard's original Forge app (`6269ff1d-b395-46c1-95bf-6dfcd83342f0`) holds our
-  Marketplace listing. Saving a Marketplace listing turns off an app's sharing install link, and Atlassian
-  doesn't turn it back on.
-- **Judges' app:** judges install **PharmaGuard Judges** (`5ce02ccf-4986-41df-9ddf-f524bb9a6ed9`) instead. It's a
-  separate Forge registration of the same code from this repository's `main` branch, and it's not listed on the
-  Marketplace, so its install link keeps working. Atlassian's install screen shows it as "PharmaGuard Judges"; inside
-  Jira the page and the Rovo agent are named **PharmaGuard**.
-- **Marketplace listing:** the original app is submitted to the Marketplace as
-  [PharmaGuard – Drug Shortage Management](https://marketplace.atlassian.com/apps/1787142714) (version 2.23.0, free) and is awaiting Atlassian's approval.
-  Until then only our team and Atlassian can open that page.
+Saving a Marketplace listing turns off an app's install link, so the original app (`6269ff1d…`) holds the
+[Marketplace listing](https://marketplace.atlassian.com/apps/1787142714) and judges install **PharmaGuard Judges**
+(`5ce02ccf…`), a separate registration of the same code from `main`. Inside Jira both are named **PharmaGuard**.
 
 ---
 
