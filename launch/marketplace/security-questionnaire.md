@@ -8,7 +8,7 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 | # | Item | Why it matters | Owner |
 | --- | --- | --- | --- |
 | 1 | ✅ **Done.** Permission checks before writing as the app are on main, with `read:permission:jira`: seed needs ADMINISTER; approval needs BROWSE_PROJECTS, CREATE_ISSUES, LINK_ISSUES, ADD_COMMENTS in PGS; Trigger shortage needs BROWSE_PROJECTS, CREATE_ISSUES. Fail closed. Tested live Dec 17 with a user without PGS access (nothing written). | Question 3 (fail signal) | Done |
-| 2 | **Unused scopes.** `read:servicedesk-request` / `write:servicedesk-request` are unused (incidents go through the Jira API): P2 agreed to remove them. The six `read:graph:*` scopes are only needed if the Teamwork Graph panel ships (team decision pending; the Devpost draft claims that bonus). | Question 7 (least privilege, warning). | P2 removes; team decides on graph |
+| 2 | ✅ **Done.** The unused `read:servicedesk-request` / `write:servicedesk-request` scopes were removed in PR #26 (incidents go through the Jira API), so the Marketplace version 2.23.0 doesn't request them. The six `read:graph:*` scopes stay: the Teamwork Graph panel shipped. | Question 7 (least privilege, warning). | P2 |
 | 3 | **Dependency scanning.** `npm audit` shows 0 vulnerabilities (Dec 16). Turn on GitHub Dependabot alerts for the repo so there is an ongoing process. | Question 10 is a **fail** signal without a plan. | Repo owner (P2) |
 | 4 | **Security contact.** Create an account on ecosystem.atlassian.net for whoever is the security contact, and set up a monitored email. | Questions 15–17 and Privacy & Security tab question 21. | Team |
 | 5 | **No dev webtrigger in the production manifest.** P4's `p4DevWebtrigger` handler exists for local testing only; its manifest block must never be merged. | Keeps the answer to question 4 "No". | P4 |
@@ -30,7 +30,7 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 | 6b | All remote communication over TLS 1.2+? (fail) | Yes | HTTPS to api.fda.gov through Forge fetch. |
 | 6c | Plan to renew egress domains and certificates? (warning) | Not applicable | We don't own api.fda.gov; if it changes, we update the manifest. |
 | 6d | Controls for customer data at rest on the remote host? (warning) | Not applicable | No customer data is sent or stored outside Atlassian. |
-| 7 | Scopes limited to what the app needs? (warning) | **Yes, after open item 2** | Reasons per scope below. |
+| 7 | Scopes limited to what the app needs? (warning) | Yes | Unused service desk scopes removed (open item 2). Reasons per scope below. |
 | 8 | Does the app log sensitive information? (warning) | No | No `console.log` of user data in `src/` (checked Dec 16). Keep it that way. |
 | 9 | Input validation against injection? (warning) | Yes | See "Input handling" below. |
 | 10 | Dependencies scanned automatically, with an update plan? (fail) | **Yes, after open item 3** | `npm audit`: 0 vulnerabilities on Dec 16. |
@@ -89,10 +89,9 @@ scanning (open item 3), secrets in Forge encrypted variables.
 | `read:jira-user` | **[TEAM: confirm a use or say so honestly]** Reserved for showing approver details. |
 | `manage:jira-project` | The seed creates the PGS shortage project and reads its configuration. |
 | `manage:jira-configuration` | Needed by Jira to create a project from a template during the seed. |
-| `read:servicedesk-request` / `write:servicedesk-request` | **Being removed (open item 2).** Not used. |
 | `read:page:confluence` / `write:page:confluence` | Writes the sample policy pages and incident briefs; the Verifier reads policy pages. |
 | `read:space:confluence` / `write:space:confluence` | The seed creates and finds the PGPOL policy space. |
 | `search:confluence` | **[P2: confirm]** Finding policy pages by title. |
 | `read:app-global-channel:realtime` | The map subscribes to live agent events over Forge Realtime. |
 | `read:chat:rovo` | The map opens Rovo chat with a prefilled prompt (`rovo.open()`). |
-| `read:graph:*` (6 scopes) | **Open item 2.** Teamwork Graph panel showing work items, pages, teams and people related to an incident. |
+| `read:graph:*` (6 scopes) | The Teamwork Graph panel on each shortage incident, showing the work items, pages, teams and people related to it. |
