@@ -2,32 +2,16 @@
 
 Live FDA data comes in, approved Jira work goes out. Atlassian holds the truth; the map shows it.
 
-```
-                 ┌────────────────────────────┐
-     ┌──────────▶│ 3D command map (map)        │  React Three Fiber in jira:globalPage
-     │           └──┬──────────────┬──────────┘
-     │   rovo.open()│              │ run a check / approve a plan
-     │              ▼              │
-     │   ┌──────────────────┐      │          ┌─────────────────────────────┐
-     │   │ Rovo chat (Rovo)   │      │          │ openFDA shortages (data)      │
-     │   │ our rovo:agent   │      │          │ scheduled refresh + cached  │
-     │   └────────┬─────────┘      │          │ snapshot                    │
-     │ agent calls│ our actions    │          └──────────────┬──────────────┘
-     │            ▼                ▼                         │ new shortage
-     │   ┌──────────────────────────────────────────────┐    │
-     │   │ Four agent workers (Forge functions)         │◀───┘
-     │   │ Scout (data) · Verifier (Rovo) · Optimizer (data)  │
-     │   │ · Coordinator (records). Every write waits for    │
-     │   │ approval.                                    │
-     │   └───┬──────────────────┬─────────────────┬─────┘
-     │       │ publishes        │ records it      │ reads and writes
-     │       ▼                  ▼                 ▼
-     │  ┌────────────────┐ ┌──────────────┐ ┌──────────────────────────┐
-     └──┤ Forge Realtime │ │ Event log    │ │ Jira, JSM, Confluence    │
-        │ (records)           │ │ (shared)     │ │ (records writes, Rovo reads     │
-        └────────────────┘ └──────────────┘ │ policy pages)            │
-                                            └──────────────────────────┘
-```
+<p align="center">
+  <img src="assets/architecture.svg" width="100%" alt="How PharmaGuard works: openFDA, Confluence policies and Forge storage feed four Forge agents (Scout, Verifier, Optimizer, Coordinator), called from Rovo chat, the 3D command map and MCP clients. Nothing is written until a pharmacist approves; then the Coordinator writes a JSM incident, one Jira task per transfer and a Confluence brief, and a Teamwork Graph panel shows the linked work items.">
+</p>
+
+Details the diagram leaves out:
+
+- The 3D command map opens Rovo chat with a prefilled question (`rovo.open()`), and runs checks and approvals through
+  its own resolver, the same code Rovo calls.
+- Every agent step is published to Forge Realtime (the map's live feed) and recorded in the event log in Forge storage.
+- The Coordinator writes as the app, after checking the approving user's Jira permissions in the shortage project.
 
 No remote service: `rovo:agentConnector` is a no-go (decided Dec 14), so everything runs on Forge.
 Backfill's exported FDA history sits in Forge storage next to the seeded network, so replay needs no outside server.
