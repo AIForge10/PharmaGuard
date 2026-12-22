@@ -1,5 +1,5 @@
-// Owner: P2 · Rovo agents
-// The map's network for a sample region (resolver key p2.regionNetwork), in the shape P4's p4.network returns:
+// Area: Rovo agents
+// The map's network for a sample region (resolver key p2.regionNetwork), in the shape the records module's p4.network returns:
 // { ok, region, network, inventory }. Arizona stays on p4.network: it is the network this site's seed stored.
 import { regionInfo, regionSeed, resolveRegion } from './regions.js';
 

@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Tiny Atlassian Document Format builders for Jira descriptions and comments.
 export const text = (t, marks) => (marks ? { type: 'text', text: String(t), marks } : { type: 'text', text: String(t) });
 export const strong = (t) => text(t, [{ type: 'strong' }]);

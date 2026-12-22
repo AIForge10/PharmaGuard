@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/transfer-plan.schema.json",
   "title": "Transfer plan (deterministic LP output)",
-  "description": "Output of P3's LP solver, drop-in replacement for the spike greedy planner (src/p2-rovo/spike/greedy-plan.js). Consumed by P2 (find-transfer), P1 (arcs + do-nothing-vs-optimized slider), P4 (record-approved-plan). planId built by src/p2-rovo/approval/plan-id.js from (drugId, sorted legs). Every number traces to solverInputs via the X-ray.",
+  "description": "Output of the data module's LP solver, drop-in replacement for the spike greedy planner (src/p2-rovo/spike/greedy-plan.js). Consumed by Rovo (find-transfer), map (arcs + do-nothing-vs-optimized slider), records (record-approved-plan). planId built by src/p2-rovo/approval/plan-id.js from (drugId, sorted legs). Every number traces to solverInputs via the X-ray.",
   "type": "object",
   "required": ["planId", "drugId", "planner", "safetyStockDays", "caseSize", "legs", "shortfalls", "outcome"],
   "properties": {
@@ -44,7 +44,7 @@
     },
     "outcome": {
       "type": "array",
-      "description": "Per-hospital comparison of 'do nothing' vs the plan; drives P1's slider.",
+      "description": "Per-hospital comparison of 'do nothing' vs the plan; drives the map's slider.",
       "items": {
         "type": "object",
         "required": ["hospitalId", "hospitalName", "daysOfSupplyDoNothing", "daysOfSupplyWithPlan"],

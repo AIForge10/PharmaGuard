@@ -1,5 +1,5 @@
-// Owner: P1 · 3D map
-// Supply math against the golden demo values, plus parity with P2's supplyStatus.
+// Area: 3D map
+// Supply math against the golden demo values, plus parity with the Rovo agent's supplyStatus.
 import { describe, expect, it } from 'vitest';
 import {
   MAX_DAY,
@@ -48,7 +48,7 @@ describe('supplyStatus', () => {
     expect(supplyStatus(10, 5)).toBe('green');
   });
 
-  it('matches P2 supplyStatus for every day 0..20 in 0.1 steps (parity)', () => {
+  it('matches Rovo supplyStatus for every day 0..20 in 0.1 steps (parity)', () => {
     for (let i = 0; i <= 200; i += 1) {
       const d = i / 10;
       expect(supplyStatus(d, 3), `day ${d}`).toBe(p2SupplyStatus(d, 3));
@@ -123,7 +123,7 @@ describe('projectSupply (do nothing)', () => {
     expect(p.H3).toMatchObject({ stockUnits: 900, daysOfSupply: 12.9, status: 'green' });
     expect(p.H4).toMatchObject({ stockUnits: 1400, daysOfSupply: 14, status: 'green' });
   });
-  it('day 0 agrees with P2 daysOfSupply for every hospital', () => {
+  it('day 0 agrees with Rovo daysOfSupply for every hospital', () => {
     const p = project(0);
     for (const row of snapshot.supply.hospitals) {
       expect(p[row.hospitalId].daysOfSupply).toBe(row.daysOfSupply);
@@ -156,14 +156,14 @@ describe('projectSupply (do nothing)', () => {
 describe('projectSupply (plan)', () => {
   it('day 0: donors give at departure, recipients still in transit', () => {
     const p = project(0, 'plan');
-    // Plan TP-59b1babc: H4 → H1 444, H3 → H2 276, H4 → H2 60 by van, H3 → H5 24 (P3's LP solver). All still on the way.
+    // Plan TP-59b1babc: H4 → H1 444, H3 → H2 276, H4 → H2 60 by van, H3 → H5 24 (the data module's LP solver). All still on the way.
     expect(p.H3).toMatchObject({ stockUnits: 600, daysOfSupply: 8.6, status: 'green' });
     expect(p.H4).toMatchObject({ stockUnits: 896, daysOfSupply: 9, status: 'green' });
     expect(p.H5).toMatchObject({ stockUnits: 260, daysOfSupply: 6.5, status: 'green' });
     expect(p.H1).toMatchObject({ daysOfSupply: 1.5, status: 'red' });
     expect(p.H2).toMatchObject({ daysOfSupply: 1.5, status: 'red' });
   });
-  it('day 0 donors match P2 outcome daysOfSupplyWithPlan', () => {
+  it('day 0 donors match Rovo outcome daysOfSupplyWithPlan', () => {
     const p = project(0, 'plan');
     const outcome = byId(snapshot.plan.outcome);
     expect(p.H3.daysOfSupply).toBe(outcome.H3.daysOfSupplyWithPlan);

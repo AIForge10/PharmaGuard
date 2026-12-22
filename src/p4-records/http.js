@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// Error helpers shared by the P4 writers. A client call returns { ok, status, data }.
+// Area: Records and launch
+// Error helpers shared by the records writers. A client call returns { ok, status, data }.
 
 /** Pull a readable message out of Jira/Confluence error bodies. */
 export function errorMessage(res) {

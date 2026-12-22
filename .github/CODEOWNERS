@@ -1,25 +1,25 @@
 # Each folder has one owner; PRs touching it request that owner's review.
-# P1 = Abishek1801, P2 = Satyabratadas, P3 = SD170, P4 = sabaneriddhi.
+# Map = Abishek1801, Rovo = Satyabratadas, data = SD170, records = sabaneriddhi.
 
-# Shared / app-wide (P2 owns setup; any change needs the owner + one more person)
+# Shared / app-wide (Rovo owns setup; any change needs the owner + one more person)
 *                         @Satyabratadas
 /manifest.yml             @Satyabratadas
 /src/index.js             @Satyabratadas
 /src/shared/              @Satyabratadas @SD170
 /docs/data-contracts.md   @SD170 @Abishek1801
 
-# P1 · 3D map
+# 3D map
 /static/command-map/                    @Abishek1801
 /tests/p1-map/                          @Abishek1801
 /launch/video/shot-list.md              @Abishek1801
 
-# P2 · Rovo agents
+# Rovo agents
 /src/p2-rovo/                           @Satyabratadas
 /skills/                                @Satyabratadas
 /data/policies/                         @Satyabratadas
 /tests/p2-rovo/                         @Satyabratadas
 
-# P3 · Data and solver
+# Data and solver
 /src/p3-data-solver/                    @SD170
 /static/command-map/src/p3-xray/        @SD170
 /data/fda-snapshot/                     @SD170
@@ -29,7 +29,7 @@
 /launch/devpost/                        @SD170
 /NOTICE                                 @SD170
 
-# P4 · Atlassian records and launch
+# Atlassian records and launch
 /src/p4-records/                        @sabaneriddhi
 /static/command-map/src/p4-panels/      @sabaneriddhi
 /data/seed/                             @sabaneriddhi

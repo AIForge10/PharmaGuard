@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // #81: the map says why each hospital receives stock, and that red hospitals late in the 7-day plan mean the network
 // needs resupply, not that the plan failed.
 import React from 'react';

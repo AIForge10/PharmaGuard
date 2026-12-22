@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Writes the Confluence incident brief for an approved plan (PG-TR §5.3), under "PharmaGuard Incident Briefs" in the
 // seeded space. Re-running for the same plan finds the existing page instead of making a second one.
 import { BRIEF_PARENT_TITLE } from '../config.js';

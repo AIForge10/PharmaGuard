@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Bundles data/policies/*.md into a JS module the Forge functions can import (Forge only ships code it can reach
 // through imports). The Markdown stays the single source of truth. Run: npm run build:policies
 // tests/p2-rovo/verifier.test.mjs fails when the generated file is out of date.

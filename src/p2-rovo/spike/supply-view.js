@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Days of supply for the agent's answers, over a network object: the seeded one from network/network-source.js,
 // or DEMO_NETWORK (the built-in demo copy) before the site is seeded. Every function defaults to DEMO_NETWORK.
 import { DEMO_DRUG, DEMO_HOSPITALS, DEMO_ROUTES, SAFETY_STOCK_DAYS, SPIKE_SOURCE } from './demo-network.js';

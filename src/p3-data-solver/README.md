@@ -1,4 +1,4 @@
-# P3 · Data and solver
+# Data and solver
 
 Owns: FDA & Inventory Scout, cached snapshot, Backfill export + drill check, archive in Forge storage, supplier check,
 days-of-supply model, LP solver, X-ray (data + UI), eligibility & Backfill credit, Devpost write-up. Branch prefix: `p3/`.
@@ -13,7 +13,7 @@ days-of-supply model, LP solver, X-ray (data + UI), eligibility & Backfill credi
 | `/static/command-map/src/p3-xray/` | X-ray UI panel |
 | `/scripts/data/` | Python export jobs (conda env) |
 | `/data/fda-snapshot/`, `/data/backfill-archive/` | Data files |
-| `/docs/data-contracts.md` | Contracts you own with P1 |
+| `/docs/data-contracts.md` | Contracts you own with map |
 | `/launch/devpost/` | Devpost write-up |
 | `/tests/p3-data-solver/` | Tests |
 
@@ -35,8 +35,8 @@ days-of-supply model, LP solver, X-ray (data + UI), eligibility & Backfill credi
 - **Dec 21:** every number checked through X-ray; Devpost entry and Backfill credit
 
 ## Hand-offs
-- Out: data format for days of supply, plans and archive dates to P1 (**Dec 14**)
-- In: blocked moves with citations from P2's Verifier
+- Out: data format for days of supply, plans and archive dates to map (**Dec 14**)
+- In: blocked moves with citations from the Rovo agent's Verifier
 
 ## Eligibility (by Dec 13)
 - [ ] New Forge app in a new repo; Backfill credited (NOTICE, README, Devpost)

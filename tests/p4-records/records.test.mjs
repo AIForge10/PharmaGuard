@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Run: npm test
+// Area: Records and launch. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ async function seeded(opts) {
   return { site, client, kv };
 }
 
-/** A real approval, produced by P2's approve-plan with P4's writers plugged in. */
+/** A real approval, produced by the Rovo agent's approve-plan with the records module's writers plugged in. */
 async function approveWith(writers) {
   const { planId } = await findTransfer({});
   const data = new Map();
@@ -39,7 +39,7 @@ test('generated seed module is up to date with data/seed/*.json', () => {
   assert.equal(generated, renderSeedData(), 'run: npm run build:seed');
 });
 
-test("seed network matches P2's hospitals, routes and drug (same ids, names, transit times, vehicles)", () => {
+test("seed network matches the Rovo agent's hospitals, routes and drug (same ids, names, transit times, vehicles)", () => {
   assert.deepEqual(
     SEED_NETWORK.hospitals.map(({ id, name }) => ({ id, name })),
     DEMO_HOSPITALS.map(({ id, name }) => ({ id, name }))
@@ -171,14 +171,14 @@ test('incident refuses unknown drugs and unseeded sites', async () => {
   await assert.rejects(ensureShortageIncident({ client, kv: memoryKv(), shortage: { drugId: DEMO_DRUG.id } }), /Seed the demo/);
 });
 
-// ---------- recordApprovedPlan (P2 -> P4 hand-off) ----------
-test("P2's approval flow with P4's writers writes the incident, linked tasks, a comment and the brief", async () => {
+// ---------- recordApprovedPlan (Rovo -> records hand-off) ----------
+test("the Rovo agent's approval flow with the records module's writers writes the incident, linked tasks, a comment and the brief", async () => {
   const { site, client, kv } = await seeded();
   const r = await approveWith({ recordApprovedPlan: makeRecordApprovedPlan({ client, kv }) });
   assert.equal(r.approved, true, r.error);
   assert.equal(r.records.status, 'written', r.records.message);
 
-  // the shape P2's README asks for
+  // the shape the Rovo agent's README asks for
   assert.match(r.records.incident.key, /^PGS-\d+$/);
   assert.match(r.records.incident.url, /^https:\/\/demo\.atlassian\.net\/browse\/PGS-/);
   assert.equal(r.records.tasks.length, r.legs.length);
@@ -266,7 +266,7 @@ test('recordApprovedPlan on an unseeded site fails clearly, and the approval sta
   assert.match(r.records.message, /Seed the demo hospital network first/);
 });
 
-// approvePlan's return value carries legs but not the full approval record; rebuild what P2 stores.
+// approvePlan's return value carries legs but not the full approval record; rebuild what Rovo stores.
 function approvalFrom(result) {
   return {
     planId: result.planId,

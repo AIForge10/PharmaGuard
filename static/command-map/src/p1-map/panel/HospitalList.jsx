@@ -1,7 +1,7 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Hospitals section: every hospital at the slider's day and scenario, with labelled fields (on shelf, daily use, days
-// left) and when it runs out with and without the plan. Stock and daily use are P2's days-of-supply output; the day
-// projection is shared/supply.js (same rule as P2/P3/P4). Clicking a hospital flies the camera to it.
+// left) and when it runs out with and without the plan. Stock and daily use are the Rovo agent's days-of-supply output; the day
+// projection is shared/supply.js (same rule as Rovo/data/records). Clicking a hospital flies the camera to it.
 import React, { useMemo } from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
 import { selectProjection, selectSafetyStockDays, selectStockOutComparison } from '../../store/selectors.js';

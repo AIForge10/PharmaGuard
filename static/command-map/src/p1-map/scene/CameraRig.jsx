@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Orbit camera framed on the network. Zoom goes to the cursor, so any part of the map can be looked at up close; the
 // camera cannot dip under the ground, enter a mountain or leave the map.
 import React, { useEffect, useMemo, useRef } from 'react';

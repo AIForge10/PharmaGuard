@@ -12,7 +12,7 @@ npm-debug.log*
 .env.*
 !.env.example
 
-# Python (P3 data jobs)
+# Python (offline data jobs)
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -26,7 +26,7 @@ data/backfill-archive/raw/
 .nodeterm/
 .claude/settings.local.json
 
-# P1 map test output (mock-data build, Playwright results)
+# Map test output (mock-data build, Playwright results)
 static/command-map/build-e2e/
 static/command-map/test-results/
 static/command-map/playwright-report/

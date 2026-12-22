@@ -1,5 +1,5 @@
-// Owner: P1 · 3D map
-// The mock snapshot (real backend output) against the shared JSON Schemas in src/shared/contracts/ (P3 owns them).
+// Area: 3D map
+// The mock snapshot (real backend output) against the shared JSON Schemas in src/shared/contracts/ (data owns them).
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +30,7 @@ const expectValid = (file, data) => {
 };
 const expectInvalid = (file, data) => expect(check(file, data).ok).toBe(false);
 
-// Shared schemas the map relies on (agreed Dec 18, P3 owns them).
+// Shared schemas the map relies on (agreed Dec 18, data owns them).
 const MAP_SCHEMAS = [
   'network.schema.json',
   'inventory.schema.json',
@@ -49,7 +49,7 @@ describe('schema files', () => {
   });
 });
 
-// p4.network returns { ok, network, inventory, seededAt }: the seed shape P3 and P4 agreed on.
+// p4.network returns { ok, network, inventory, seededAt }: the seed shape data and records agreed on.
 describe('network (p4.network) against network + inventory schemas', () => {
   it('the snapshot network validates', () => expectValid('network.schema.json', snapshot.network.network));
   it('the snapshot inventory validates', () => expectValid('inventory.schema.json', snapshot.network.inventory));
@@ -68,7 +68,7 @@ describe('network (p4.network) against network + inventory schemas', () => {
   });
 });
 
-// P2's action results have no shared schema (P3's days-of-supply / transfer-plan schemas describe P3's own outputs),
+// The Rovo agent's action results have no shared schema (the data module's days-of-supply / transfer-plan schemas describe the data module's own outputs),
 // so these check the fields the map reads.
 describe('days of supply (p2.daysOfSupply): fields the map reads', () => {
   it('every row has hospitalId, days, status and a source', () => {
@@ -122,7 +122,7 @@ describe('policy (p2.checkPolicy) against blocked-move.schema.json', () => {
   });
 });
 
-describe('archive index (P3 Time Machine)', () => {
+describe('archive index (data Time Machine)', () => {
   const valid = {
     drugId: 'iv-sodium-chloride-0-9-1000ml',
     source: { kind: 'backfill-archive', label: 'Backfill archive' },

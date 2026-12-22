@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // One plan leg as a teal tube arc with glowing particles flowing donor -> recipient; click opens the X-ray.
 import React, { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';

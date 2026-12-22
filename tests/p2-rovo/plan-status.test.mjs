@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. Run: npm test
+// Area: Rovo agents. Run: npm test
 // find-transfer reads the plan's saved approval, so the map and Rovo say "approved" as soon as they ask, not only
 // after someone clicks Approve again.
 import { test } from 'node:test';

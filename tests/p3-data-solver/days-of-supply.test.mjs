@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -14,7 +14,7 @@ test('daysOfSupply rejects bad inputs', () => {
   assert.throws(() => daysOfSupply(-1, 10));
 });
 
-test('statusFor matches the rule used by P2 and P4 (red < safety, amber < 2×, green ≥ 2×)', () => {
+test('statusFor matches the rule used by Rovo and records (red < safety, amber < 2×, green ≥ 2×)', () => {
   // Riverside at 1.5 days with safety 3 → red (the point of the Dec 18 alignment)
   assert.equal(statusFor(1.5, 3), 'red');
   assert.equal(statusFor(0, 3), 'red');
@@ -28,7 +28,7 @@ test('statusFor matches the rule used by P2 and P4 (red < safety, amber < 2×, g
   assert.equal(statusFor(14, 3), 'green');
 });
 
-test('perHospital accepts P4 seed shape (hospitals[].id + inventory.stock filtered by drugId)', () => {
+test('perHospital accepts records seed shape (hospitals[].id + inventory.stock filtered by drugId)', () => {
   const network = {
     safetyStockDays: 3,
     hospitals: [
@@ -59,7 +59,7 @@ test('perHospital accepts P4 seed shape (hospitals[].id + inventory.stock filter
   assert.equal(h3.status, 'green');                  // 12.9 ≥ 2 × 3
 });
 
-test('perHospital still accepts P3 draft shape (hospitalId + inventory.rows)', () => {
+test('perHospital still accepts data draft shape (hospitalId + inventory.rows)', () => {
   const network = {
     safetyStockDays: 3,
     hospitals: [
@@ -77,7 +77,7 @@ test('perHospital still accepts P3 draft shape (hospitalId + inventory.rows)', (
   assert.equal(out.rows[0].status, 'red');
 });
 
-test('perHospital accepts an explicit drugId to filter P4 seed inventory', () => {
+test('perHospital accepts an explicit drugId to filter records seed inventory', () => {
   const network = { safetyStockDays: 3, hospitals: [{ id: 'H1', name: 'N' }] };
   const inventory = {
     stock: [

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The map's transfer regions: the list matches the backend, switching loads that region only, and its hospitals are
 // placed on their own cities.
 import { describe, expect, it, vi } from 'vitest';

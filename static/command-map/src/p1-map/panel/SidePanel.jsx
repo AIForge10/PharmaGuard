@@ -1,12 +1,12 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The side panel: one place with everything a pharmacy lead needs to decide, in the order they decide it.
 //   1 Timeline        what happens over the next days, with and without the plan (DoNothingSlider)
 //   2 Hospitals       who runs out and when (HospitalList)
 //   3 Transfers       what the plan moves (PlanTable)
 //   4 Policy checks   why the plan looks like this: blocked routes, rules, sources (PolicyChecks)
 //   5 Approval        what approving does, and the Approve button (ApprovalSection)
-//   (live mode)       Setup: P4's seed checklist and Trigger shortage, passed in as `setup`
-//   (live mode)       Live agent feed: P4's feed, passed in as `feed`
+//   (live mode)       Setup: the records module's seed checklist and Trigger shortage, passed in as `setup`
+//   (live mode)       Live agent feed: the records module's feed, passed in as `feed`
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
 import DoNothingSlider from '../sliders/DoNothingSlider.jsx';

@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. Run: npm test
+// Area: Rovo agents. Run: npm test
 // Transfer regions: Arizona (the seeded demo network) plus four bundled sample regions. Stock moves only within a
 // region, Arizona stays the default (same plan as before), and approving one region's plan never touches another's.
 import { test } from 'node:test';

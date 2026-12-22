@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Network map (fixme until the integrator lands NetworkScene + window.__PG_STORE__): five hospitals, ring values, X-ray selection, empty state.
 import { test, expect } from '@playwright/test';
 import { collectErrors, waitForCanvas, waitForStoreReady, storeState } from './helpers.js';

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // NetworkScene in the R3F test renderer: node counts, golden positions, click → onSelectHospital, glow, labels, text setup.
 // drei <Text> needs a real font load + WebGL, so textPrimitives.js is mocked: Text becomes a stub group that records
 // its props; Billboard, groups and meshes are real. (Mocking '@react-three/drei' directly does not work: in node it

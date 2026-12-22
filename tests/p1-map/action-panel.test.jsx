@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // The map's own Approve button: one approval per plan, errors shown, Rovo opens only inside Jira.
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -94,7 +94,7 @@ describe('ActionPanel', () => {
     expect(localTime('2026-12-19T07:52:29.073Z')).not.toMatch(/T07:52|Z$/);
     expect(localTime(undefined)).toBe('');
   });
-  it('task links use hospital IDs only when P2 sent no names', () => {
+  it('task links use hospital IDs only when Rovo sent no names', () => {
     const records = { status: 'written', tasks: [{ key: 'PGS-6', url: 'u', from: 'H4', to: 'H1' }] };
     expect(recordLinks(records).map((l) => l.label)).toEqual(['Task PGS-6 (H4 → H1)']);
   });

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Pure helpers for the days-of-supply rings: colour, fill arc, red pulse, label text and X-ray evidence.
 import { ringFill, supplyStatus } from '../../shared/supply.js';
 
@@ -6,7 +6,7 @@ export const RING_COLORS = Object.freeze({ red: '#ef4444', amber: '#f59e0b', gre
 export const PULSE_AMPLITUDE = 0.12; // red rings grow up to 12% larger
 export const PULSE_HZ = 1.2; // pulses per second
 
-// Status comes from the backend; if it is missing we derive it with the same rule P2 uses.
+// Status comes from the backend; if it is missing we derive it with the same rule Rovo uses.
 export function ringVisual({ daysOfSupply, safetyStockDays, status }) {
   const days = typeof daysOfSupply === 'number' && !Number.isNaN(daysOfSupply) ? daysOfSupply : 0;
   const s = RING_COLORS[status] ? status : supplyStatus(days, safetyStockDays);

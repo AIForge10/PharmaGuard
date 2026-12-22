@@ -1,6 +1,6 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Converts the policy Markdown in data/policies/ to Confluence storage format, so the seeded pages read like the
-// Markdown P2 maintains. Supports what those pages use: # headings, > blockquote (shown as an info panel),
+// Markdown Rovo maintains. Supports what those pages use: # headings, > blockquote (shown as an info panel),
 // pipe tables, paragraphs, **bold**, `code` and [links](url).
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

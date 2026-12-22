@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Purpose: Low-poly hospitals, central depot, suppliers built from the seeded network. No walking characters.
 // Lights + ground + nodes; rings and arcs come in as children from App. Put <CameraRig> next to it in the Canvas.
 import React, { useMemo } from 'react';

@@ -1,14 +1,14 @@
-// Owner: P1 · 3D map
-// Policy checks section: the routes policy blocked (P2's check-policy reason + citation), routes that must use a
+// Area: 3D map
+// Policy checks section: the routes policy blocked (the Rovo agent's check-policy reason + citation), routes that must use a
 // temperature-controlled van instead of the courier (check-policy `vehicleChanges`), the rules the plan follows
-// (P2's find-transfer `rules` citations), and where the policies and network were read from. Display only.
+// (the Rovo agent's find-transfer `rules` citations), and where the policies and network were read from. Display only.
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
 import { selectBlockedMoves, selectSafetyStockDays, selectVehicleRules } from '../../store/selectors.js';
 import { blockedEvidence, vehicleEvidence } from '../arcs/arc-geometry.js';
 import { hospitalNames, shortName } from './PlanTable.jsx';
 
-// What each rule in find-transfer's `rules` means, in words. The citation comes from P2's result.
+// What each rule in find-transfer's `rules` means, in words. The citation comes from the Rovo agent's result.
 export function ruleRows(rules, safetyStockDays) {
   if (!rules || typeof rules !== 'object') return [];
   const text = {

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Clicking a hospital flies the camera there; clicking it again flies back to the overview; paused jumps at once.
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';

@@ -1,7 +1,7 @@
-// Owner: P1 · 3D map
-// The map's own buttons, so a site without Rovo chat still runs the loop: approve the current plan (P2's
+// Area: 3D map
+// The map's own buttons, so a site without Rovo chat still runs the loop: approve the current plan (the Rovo agent's
 // approvePlanForResolver, the same path as Rovo's confirmation card) and open Rovo chat with a prompt. After an
-// approval it links the records P4 wrote (JSM incident, Jira tasks, Confluence brief) exactly as returned.
+// approval it links the records the records module wrote (JSM incident, Jira tasks, Confluence brief) exactly as returned.
 import React, { useEffect, useState } from 'react';
 import { selectPlanId } from '../../store/selectors.js';
 
@@ -53,7 +53,7 @@ export function localTime(iso, timeZone) {
   }).format(d);
 }
 
-// What the page already knows when it opens: find-transfer returns the plan's saved approval (P2).
+// What the page already knows when it opens: find-transfer returns the plan's saved approval (Rovo).
 export function savedApproval(plan) {
   if (plan?.status !== 'approved' || !plan.approval) return null;
   const records = plan.approval.records;

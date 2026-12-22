@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The land as a raised-relief model: the lower 48, with southern Canada and northern Mexico fading out around it.
 // Mountains follow the real ranges (ridge lines by hand from public geography) with noise for texture, and are drawn
 // far taller than life, as relief maps do. Decorative: no elevation data, nothing fetched, no data behind it.

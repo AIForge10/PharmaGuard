@@ -1,6 +1,6 @@
-# Video script and narration (P4)
+# Video script and narration (records)
 
-Narration for each shot in `shot-list.md` (P1 edits). Written ahead and fact-checked against the app on Dec 18; never
+Narration for each shot in `shot-list.md` (map edits). Written ahead and fact-checked against the app on Dec 18; never
 improvised live. Target: **4:40 total**. Narration is about 420 words, roughly 2:46 spoken at 150 words a minute, which leaves about two minutes for clicks and screens (word counts in brackets). Read it calmly; leave a
 beat of silence where a shot changes.
 
@@ -33,7 +33,7 @@ Riverside Medical Center turn red.
 
 **Fact check:** seed data: Northside 120 bags / 80 a day = 1.5 days; Riverside 90 / 60 = 1.5 days; safety stock 3 days
 (PG-TR §2.1). Incident title: *Drug shortage: IV saline 0.9% 1 L (2 hospitals below safety stock)*.
-**Depends on:** P1 map + Time Machine, P3 Scout passing `source: 'archive'`. **Fallback:** click *Trigger shortage* and
+**Depends on:** the map + Time Machine, the data module's Scout passing `source: 'archive'`. **Fallback:** click *Trigger shortage* and
 show the incident; it is then labelled *Demo trigger (no FDA record read)*. In that case, change the first sentence to
 "When a shortage is declared, the Scout opens…".
 
@@ -61,7 +61,7 @@ not "cold chain". The policy pages are sample policies for the synthetic network
 
 > Do nothing, and both hospitals run dry in about thirty-six hours. The Optimizer doesn't guess. It solves a linear program for the whole week: whole cases of twelve bags only, the vehicle each route's policy requires, and the donor with the most to spare gives first. Four hundred and forty-four bags from Hillcrest to Northside. Two hundred and seventy-six from Lakeview to Riverside, and sixty more from Hillcrest by temperature-controlled van. Twenty-four from Lakeview to Eastbrook Children's. Every hospital now lasts the full seven days, and both donors keep more than a week. [93 words]
 
-**Fact check (P3 solver; plan TP-59b1babc, Dec 19):** 444 bags (37 cases) H4 → H1; 276 bags (23 cases) H3 → H2;
+**Fact check (data solver; plan TP-59b1babc, Dec 19):** 444 bags (37 cases) H4 → H1; 276 bags (23 cases) H3 → H2;
 60 bags (5 cases) H4 → H2 by temperature-controlled van; 24 bags (2 cases) H3 → H5 by courier; total 804 bags. Days of
 supply with plan: Northside 7.1, Riverside 7.1, Eastbrook 7.1, Lakeview 8.6, Hillcrest 9.0; safety stock is 3 days, so
 neither donor goes near its floor. The slider shows 0 hospitals out
@@ -70,7 +70,7 @@ of stock on every day 0–7 with the plan (2 from day 2 doing nothing, 3 on day 
 room-temperature limit (PG-CC §3.2). Longest trip 4 h (Hillcrest → Riverside, van).
 1.5 days ≈ 36 hours. Case size 12 (PG-TR §2.4). Earlier plans: TP-6a6acb7d stopped at safety stock (both recipients
 out on day 3), TP-4a34a76c drained Eastbrook, TP-575a6d66 took 408 bags from Lakeview and 228 from Hillcrest.
-**Depends on:** P1 do-nothing slider and arcs. **Fallback:** show Rovo's plan answer with its outcome table.
+**Depends on:** map do-nothing slider and arcs. **Fallback:** show Rovo's plan answer with its outcome table.
 
 ---
 
@@ -105,7 +105,7 @@ approve-plan is deliberately not an MCP tool. **Use Rovo opened from Jira** so t
 
 > Every number can be traced. Open the X-ray on any figure and you see where it came from: the stock and daily use behind it, the policy section that shaped the plan, and the FDA record that started it all. [40 words]
 
-**Depends on:** P3 X-ray data and P1 panel. **Fallback:** show the Confluence incident brief (it lists the plan, the
+**Depends on:** data X-ray data and map panel. **Fallback:** show the Confluence incident brief (it lists the plan, the
 do-nothing comparison and the van requirement with its citation) and change the line to "Every decision is written down. The
 incident brief shows…".
 
@@ -119,7 +119,7 @@ incident brief shows…".
 
 **Fact check:** after the plan every hospital has about 7 days or more (red below 3 days, amber below 6), so once the
 deliveries arrive (3.5 h at most) all five rings are **green**; on day 2 of the slider the three recipients are amber
-(5.1 days). "Out of the red" stays true either way. Only say "live" if P3's Scout is on the live openFDA feed when
+(5.1 days). "Out of the red" stays true either way. Only say "live" if the data module's Scout is on the live openFDA feed when
 filming; otherwise say "is already watching the FDA feed".
 
 ---

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // An upstream supplier near the map edge: a small grey warehouse box, labelled with its name ("Supplier A").
 import React from 'react';
 import Label from './Label.jsx';

@@ -14,9 +14,9 @@ Other dates: `rovo:agentConnector` **no-go, decided Dec 14** · Marketplace iden
 
 ## Gate deliverables per person
 
-| Gate | P1 · 3D map | P2 · Rovo agents | P3 · Data and solver | P4 · Records and launch |
+| Gate | 3D map | Rovo agents | Data and solver | Records and launch |
 | --- | --- | --- | --- | --- |
 | Dec 13 | Map shows seeded hospitals in jira:globalPage on a second site | App created with all planned scopes, teammates added as contributors; one Rovo action runs on a demo site; policy pages drafted | One live openFDA call with our key; solver plan for the seeded network; Helene drill data checked | Seed data spec written; first JSM incident created from code; Marketplace vendor account opened |
-| Dec 16 | Rings and arcs on real data; do-nothing slider works | Agent answers "who runs out next?"; Verifier cites sections; approval calls P4's write functions; scopes locked | Backfill export in Forge storage; supplier check and days of supply feed the map | Seed works on a fresh site; approved plans write JSM incidents, Jira tasks and a Confluence brief; identity verification done |
+| Dec 16 | Rings and arcs on real data; do-nothing slider works | Agent answers "who runs out next?"; Verifier cites sections; approval calls the records module's write functions; scopes locked | Backfill export in Forge storage; supplier check and days of supply feed the map | Seed works on a fresh site; approved plans write JSM incidents, Jira tasks and a Confluence brief; identity verification done |
 | Dec 18 | Time Machine slider with replay on archived data | rovo:mcp tools and rovo:skill | X-ray view; offline fallback tested with network off | Live agent feed, guided tour, Teamwork Graph panel; listing submitted on the frozen build |
 | Dec 21 | Performance pass, screen captures, edited video | MCP testing instructions, production install link | Every number checked through X-ray; Devpost entry and Backfill credit | Narration recorded; final fresh-site test of the whole app |

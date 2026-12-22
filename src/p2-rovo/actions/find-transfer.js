@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Rovo action `find-transfer`: proposes a transfer plan that keeps every hospital at safety stock, inside the policy
 // rules (the Verifier runs first; the planner never uses a blocked move). Read-only (actionVerb GET): it proposes,
 // it never records anything. Approval and records come from approve-plan. Also an MCP tool.

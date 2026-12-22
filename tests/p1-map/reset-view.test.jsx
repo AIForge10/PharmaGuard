@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // #86: always a way back to the overview after focusing a hospital (click it again, Reset view), and a click on a
 // label never reaches the 3D object behind it. The camera side is in camera-focus.test.jsx.
 import React from 'react';

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // One-time troika text setup for 3D labels: bundled Inter font, typesetting on the main thread, no CDN fonts.
 // Import this module (for its side effect) before the first <Text> renders; Label.jsx does so.
 //

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // One hospital: low-poly building (height from beds), a teal plus marker on the roof, and its name above.
 // No red cross (protected emblem); the plus is the accent colour.
 import React from 'react';

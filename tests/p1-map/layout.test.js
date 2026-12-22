@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Scene layout: golden node positions from the seed network, scaling, deterministic fallback, framing, sizing, glow.
 import { describe, expect, it } from 'vitest';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';

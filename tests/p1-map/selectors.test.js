@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Store selectors against the real backend snapshot: golden projection values, summaries, comparisons, null safety.
 import { describe, expect, it } from 'vitest';
 import snapshot from '../../static/command-map/src/fixtures/demo-snapshot.json';

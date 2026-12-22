@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // SupplyRing in the R3F test renderer: track + fill meshes, arc length, colour, red pulse, prop updates.
 // drei <Html> needs a real DOM (document) that the node test renderer lacks, so it is mocked here as a plain group
 // that keeps its children. The label button is tested below with react-dom/server markup and a direct onClick call

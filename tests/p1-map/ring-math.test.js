@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Ring math: colour and fill at every threshold boundary (golden demo values), pulse bounds, labels, evidence.
 import { describe, expect, it } from 'vitest';
 import {

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Arizona as the stage for the synthetic network: a simplified state outline, real city and interstate coordinates
 // (public geography, bundled, nothing fetched), and where each synthetic hospital sits.
 //
@@ -93,7 +93,7 @@ export const contextDots = () => CONTEXT_CITIES.map((c) => ({ ...c, pos: project
 
 // The network with every placed node moved onto the map (pos in scene units) and its city attached: Arizona's
 // hospitals by PLACEMENTS, the other regions' hospitals by the city they carry (lon, lat). Nodes with neither keep
-// P4's position; the input is never mutated.
+// The records module's position; the input is never mutated.
 export function placeOnArizona(response) {
   const inner = response?.network;
   if (!inner) return response;

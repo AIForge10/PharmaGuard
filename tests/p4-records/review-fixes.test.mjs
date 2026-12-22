@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Regression tests for the PR #5 review (Dec 16). Run: npm test
+// Area: Records and launch. Regression tests for the PR #5 review (Dec 16). Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeSite, memoryKv } from './fake-site.mjs';

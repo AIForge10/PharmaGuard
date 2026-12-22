@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The lower 48 states as the backdrop around the demo region (Arizona), in the same projection as arizona.js, so the
 // region sits where it really is. Outline and state borders are simplified by hand from public geography; nothing is
 // fetched.

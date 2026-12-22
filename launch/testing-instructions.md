@@ -1,4 +1,4 @@
-# Testing instructions for judges (P2 + P4)
+# Testing instructions for judges
 
 PharmaGuard turns a drug shortage into a policy-checked transfer plan that a pharmacist approves, with the records
 written to Jira Service Management, Jira and Confluence. Everything it sets up is **synthetic sample data**: no real

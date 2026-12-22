@@ -1,12 +1,12 @@
-# Seed data spec (P4)
+# Seed data spec (records)
 
 Synthetic data for the fictional **Sample Valley Health Network**. Same hospital IDs, names, routes, transit times
-and vehicles as P2's policies (`data/policies/02-cold-chain-limits.md`, Appendix A) and `src/p2-rovo/spike/demo-network.js`.
+and vehicles as the Rovo agent's policies (`data/policies/02-cold-chain-limits.md`, Appendix A) and `src/p2-rovo/spike/demo-network.js`.
 `tests/p4-records/records.test.mjs` fails if they drift apart.
 
 | File | What |
 | --- | --- |
-| `network.json` | 5 hospitals (with map positions `pos.x/z` for P1), central depot, Suppliers A–C, 10 routes |
+| `network.json` | 5 hospitals (with map positions `pos.x/z` for map), central depot, Suppliers A–C, 10 routes |
 | `inventory.json` | Formulary (sodium chloride 0.9% 1000 mL, case size 12 per PG-TR §2.4) and stock + daily use per hospital |
 | `regions.json` | Four more transfer regions (Texas, Florida, New York, California): 5 hospitals each with city and lon/lat, routes inside the region, and stock + daily use of the same drug |
 

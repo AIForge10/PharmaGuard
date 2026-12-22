@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // A plan approved from the other PharmaGuard installation on the site (#82). The app is installed twice, in Jira and in
 // Confluence, and each installation has its own Rovo agent and its own Forge storage, so this installation may have no
 // saved approval of a plan the other one approved. Jira has the records either way: the plan's transfer tasks on the
@@ -12,7 +12,7 @@ import { issueUrl, pageUrl, siteBaseUrl } from '../../p4-records/site.js';
 import { regionHospitalIds } from '../network/regions.js';
 import { forgeClient, kvStore } from '../../p4-records/forge-client.js';
 
-// P4's task summary: "Transfer 444 bags (37 cases): Hillcrest Regional → Northside General" (transfer-tasks.js).
+// The records module's task summary: "Transfer 444 bags (37 cases): Hillcrest Regional → Northside General" (transfer-tasks.js).
 const SUMMARY = /^Transfer \d+ bags \(\d+ cases\): (.+) → (.+)$/;
 
 /** Jira's "2026-12-19T09:30:12.345+0000" as ISO 8601, or null. */

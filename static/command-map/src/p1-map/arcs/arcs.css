@@ -1,4 +1,4 @@
-/* Owner: P1 · 3D map. Labels and tooltips drawn over the transfer arcs (drei <Html>). */
+/* Area: 3D map. Labels and tooltips drawn over the transfer arcs (drei <Html>). */
 .pg-arc-label,
 .pg-arc-tooltip {
   display: inline-block;

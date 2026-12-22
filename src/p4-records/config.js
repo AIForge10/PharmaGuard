@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Names and keys for what the seed creates on a site. Change here, nowhere else.
 export const JIRA_PROJECT = {
   key: 'PGS',

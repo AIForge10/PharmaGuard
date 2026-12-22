@@ -1,6 +1,6 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The command map's resolver registers every key the map calls (static/command-map/src/shared/bridge-api.js), and the
-// P2 read adapters pass the payload through. Runs with the root `npm test` (node:test), not vitest.
+// Rovo read adapters pass the payload through. Runs with the root `npm test` (node:test), not vitest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mapResolverFunctions } from '../../src/p1-map/resolver.js';
@@ -21,7 +21,7 @@ test('every key the map calls is registered', () => {
   for (const key of Object.values(RESOLVER_KEYS)) assert.equal(typeof fns[key], 'function', key);
 });
 
-test("all of P4's resolver functions are registered, and approvePlan is the one passed in", () => {
+test("all of the records module's resolver functions are registered, and approvePlan is the one passed in", () => {
   for (const key of Object.keys(P4_RESOLVER_FUNCTIONS)) assert.equal(fns[key], P4_RESOLVER_FUNCTIONS[key], key);
   assert.equal(fns.approvePlan, approvePlan);
 });

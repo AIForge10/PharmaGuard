@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Every store action, with the mock bridge and with failing bridges (load never throws).
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createMapStore, initialState, useMapStore } from '../../static/command-map/src/store/useMapStore.js';

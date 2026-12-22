@@ -1,4 +1,4 @@
-# rovo:mcp and rovo:skill (P2)
+# rovo:mcp and rovo:skill (Rovo)
 
 Both are manifest-only modules (Preview) that reuse the existing actions. No new scopes.
 

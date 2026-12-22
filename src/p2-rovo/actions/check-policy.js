@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Rovo action `check-policy`: runs the Policy Verifier. With a donor and a recipient it answers "may this move
 // happen?" with citations (and which vehicle it must use); with no input it lists every blocked move, vehicle rule,
 // donor limit and allowed option in the network.

@@ -1,5 +1,5 @@
-// Owner: P3 · data and solver
-// Core solver test: run against the SAME inputs the P2 spike greedy planner uses, prove it:
+// Area: data and solver
+// Core solver test: run against the SAME inputs the Rovo spike greedy planner uses, prove it:
 //   (a) produces whole-case legs, (b) respects donor floors, (c) never uses blocked moves,
 //   (d) keeps every hospital at or above safety stock when feasible, (e) is deterministic.
 import { test } from 'node:test';
@@ -43,7 +43,7 @@ function hospitalsForSolver() {
   }));
 }
 
-test('solver returns the P2-compatible plan shape', () => {
+test('solver returns the Rovo-compatible plan shape', () => {
   const plan = proposeTransfers({
     hospitals: hospitalsForSolver(),
     routes: DEMO_ROUTES,
@@ -179,7 +179,7 @@ test('a donor keeps 7 days unless another hospital is below safety stock; then i
   // gives 120 (ending at 6.9 days), not the 252 that would level all three hospitals at about 5 days.
   assert.deepEqual(plan.legs.map((l) => `${l.from}->${l.to} ${l.units}`), ['H3->H1 120']);
   assert.deepEqual(plan.shortfalls, []);
-  // Safety stock comes first, so Lakeview now runs out inside the week (day 6.9); P2's Verifier says so in the answer.
+  // Safety stock comes first, so Lakeview now runs out inside the week (day 6.9); the Rovo agent's Verifier says so in the answer.
   const check = compareToDoNothing({ hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   assert.deepEqual(check.worseOn.map((w) => [w.day, w.hospitals]), [[6.9, ['Lakeview Community Hospital']]]);
 
@@ -204,7 +204,7 @@ test('when no hospital lasts 7 days, safety stock still comes first: hospitals a
   const plan = proposeTransfers({ hospitals, routes: DEMO_ROUTES, verification });
   assert.deepEqual(plan.shortfalls, [], 'every hospital reaches safety stock');
   for (const o of plan.outcome) assert.ok(o.daysOfSupplyWithPlan >= SAFETY_STOCK_DAYS, o.hospitalName);
-  // Here a donor has to run out sooner than it would doing nothing; P2's check reports it instead of hiding it.
+  // Here a donor has to run out sooner than it would doing nothing; the Rovo agent's check reports it instead of hiding it.
   const check = compareToDoNothing({ hospitals, legs: plan.legs, horizonDays: HORIZON_DAYS });
   assert.ok(check.soonerWithPlan.length > 0);
 });

@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // The Backfill export keeps its upstream Apache 2.0 license and attribution next to the data (#80).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

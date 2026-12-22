@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Days-of-supply ring per hospital: a flat track plus a coloured arc (green / amber / red) that pulses when red.
 import React, { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';

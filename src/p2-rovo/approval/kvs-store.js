@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Forge key-value storage (scope storage:app) behind the small { get, set } interface approve-plan uses.
 import { kvs } from '@forge/kvs';
 

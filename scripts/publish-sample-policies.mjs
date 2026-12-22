@@ -1,7 +1,7 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Dev helper: publishes the four sample policies (data/policies/*.md) to a Confluence space, so the Policy Verifier
 // can read them from Confluence. Safe to re-run: existing pages with the same title are updated, not duplicated.
-// P4's seed button does the same for judges; this is for testing before the seed exists.
+// The records module's seed button does the same for judges; this is for testing before the seed exists.
 //
 // Run it yourself: `npm run publish:policies`. It asks for the site, space key, your Atlassian email and an API token
 // (hidden while you paste). The token is only used for these requests; it never goes into git or chat.
@@ -43,7 +43,7 @@ async function ask(question, { hidden = false, fallback = '' } = {}) {
 
 const env = process.env;
 const CONFLUENCE_SITE = env.CONFLUENCE_SITE || (await ask('Site address: ', { fallback: 'one-atlas-gkxd.atlassian.net' }));
-// The app reads policies only from its trusted space: POLICY_SPACE_KEY (development: PG) or P4's seeded PGPOL.
+// The app reads policies only from its trusted space: POLICY_SPACE_KEY (development: PG) or the records module's seeded PGPOL.
 const CONFLUENCE_SPACE_KEY = env.CONFLUENCE_SPACE_KEY || (await ask('Confluence space key: ', { fallback: 'PG' }));
 const CONFLUENCE_EMAIL = env.CONFLUENCE_EMAIL || (await ask('Your Atlassian email: '));
 const CONFLUENCE_API_TOKEN = env.CONFLUENCE_API_TOKEN || (await ask('Your API token (hidden while you paste): ', { hidden: true }));

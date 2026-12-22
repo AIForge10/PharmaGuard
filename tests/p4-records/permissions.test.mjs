@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Permission checks before writing as the app (Marketplace security Q3). Run: npm test
+// Area: Records and launch. Permission checks before writing as the app (Marketplace security Q3). Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeSite, memoryKv } from './fake-site.mjs';

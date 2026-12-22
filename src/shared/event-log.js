@@ -1,4 +1,4 @@
-// Owner: Shared (P2+P3)
+// Owner: Shared (Rovo+data)
 // Append-only log of agent events (shape: src/shared/contracts/agent-event.schema.json), written by every worker
 // through src/p4-records/realtime/publish-event.js and read by the live feed when the map opens.
 // Realtime only reaches pages that are open right now; this log lets a page opened later show what already happened.

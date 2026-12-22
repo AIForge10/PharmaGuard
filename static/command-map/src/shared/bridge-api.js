@@ -1,11 +1,11 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Every resolver call the map makes, in one place. Inside Jira (live) it calls invoke(); in the browser (mock) it
 // serves the committed backend snapshot (src/fixtures/demo-snapshot.json). Every method resolves and never throws:
 // a failed call comes back as { ok: false, error }, which the store shows in its error state.
 import demoSnapshot from '../fixtures/demo-snapshot.json';
 import { DEFAULT_REGION } from './regions.js';
 
-// Resolver function keys. approvePlan and p4.* are the names P2/P4 documented; the p2.* read keys are P1's proposal.
+// Resolver function keys. approvePlan and p4.* are the names Rovo/records documented; the p2.* read keys are the map's proposal.
 export const RESOLVER_KEYS = Object.freeze({
   network: 'p4.network',
   seedStatus: 'p4.seedStatus',

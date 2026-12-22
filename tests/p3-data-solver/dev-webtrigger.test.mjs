@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Tests for the dev webtrigger. We fake Forge storage + openFDA; no network, no @forge/api.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

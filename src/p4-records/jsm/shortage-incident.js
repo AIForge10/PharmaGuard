@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Opens the JSM shortage incident for a drug. One open incident per drug: triggering the same shortage again while
 // its incident is open returns that incident; once it is resolved, the next trigger opens a new one.
 // Created through the Jira issue API in the seeded project, so it lands in the JSM queue (no portal request type).
@@ -18,7 +18,7 @@ const SOURCE_LABEL = {
   demo: 'Demo trigger (no FDA record read)',
 };
 
-/** Days of supply per hospital from the seeded inventory, lowest first. Red = below safety stock (same as P2). */
+/** Days of supply per hospital from the seeded inventory, lowest first. Red = below safety stock (same as Rovo). */
 export function seededSupply(drugId) {
   const safety = SEED_NETWORK.safetyStockDays;
   return SEED_INVENTORY.stock

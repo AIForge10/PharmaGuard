@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/solver-inputs.schema.json",
   "title": "Frozen solver inputs for one plan (X-ray source of truth)",
-  "description": "Everything the LP solver saw when it produced a plan, plus every policy citation driving it. P2's find-transfer builds this with buildSolverInputs(...) and stores it under `p3:solver-inputs:<planId>`. The X-ray panel reads it to trace any number back to its source.",
+  "description": "Everything the LP solver saw when it produced a plan, plus every policy citation driving it. The Rovo agent's find-transfer builds this with buildSolverInputs(...) and stores it under `p3:solver-inputs:<planId>`. The X-ray panel reads it to trace any number back to its source.",
   "type": "object",
   "required": ["version", "planId", "drugId", "savedAt", "safetyStockDays", "caseSize", "hospitals", "donorLimits", "blockedMoves", "plan"],
   "properties": {

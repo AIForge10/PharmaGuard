@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// The only P4 file that talks to Forge directly. Everything else takes a `client` so tests run without Forge.
+// Area: Records and launch
+// The only records file that talks to Forge directly. Everything else takes a `client` so tests run without Forge.
 //   client.route`...`                      Forge's safe URL builder
 //   client.jira(path, { method, body })     -> { ok, status, data }
 //   client.confluence(path, { method, body })

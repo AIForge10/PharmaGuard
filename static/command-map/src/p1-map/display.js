@@ -1,5 +1,5 @@
-// Owner: P1 · 3D map
-// What the map prints for a projected hospital. Days are rounded to one decimal like P2's answers, except when rounding
+// Area: 3D map
+// What the map prints for a projected hospital. Days are rounded to one decimal like the Rovo agent's answers, except when rounding
 // would cross the threshold that decides the colour (2.975 d is red, but rounds to "3.0"): then round down, so the
 // number on screen never contradicts its ring.
 const floor1 = (n) => Math.floor(n * 10) / 10;

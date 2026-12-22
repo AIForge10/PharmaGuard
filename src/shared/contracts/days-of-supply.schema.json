@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pharmaguard/days-of-supply.schema.json",
   "title": "Days of supply per hospital",
-  "description": "What P3's model returns to P1 (rings) and P2 (who-runs-out-next). Status: green ≥ safetyStockDays, amber between 0 and safetyStockDays, red = 0 or below.",
+  "description": "What the data module's model returns to map (rings) and Rovo (who-runs-out-next). Status: green ≥ safetyStockDays, amber between 0 and safetyStockDays, red = 0 or below.",
   "type": "object",
   "required": ["drugId", "safetyStockDays", "asOf", "rows"],
   "properties": {

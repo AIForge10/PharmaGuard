@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// In-memory Atlassian site + Forge KVS for P4 tests. Implements only the endpoints P4 calls.
+// Area: Records and launch
+// In-memory Atlassian site + Forge KVS for records tests. Implements only the endpoints records calls.
 export function memoryKv() {
   const data = new Map();
   return {

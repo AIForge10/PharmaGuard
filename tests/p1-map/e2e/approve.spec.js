@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Approve button (fixme until the integrator lands it): shows the plan ID, approves once in mock mode, ignores a double click.
 import { test, expect } from '@playwright/test';
 import { collectErrors, waitForCanvas, waitForStoreReady } from './helpers.js';
@@ -31,7 +31,7 @@ test.describe('approve plan', () => {
     await button.dblclick();
     const answer = page.getByTestId('pg-approve-result');
     await expect(answer).toHaveCount(1);
-    // P2's approvePlan is idempotent per plan ID, so an enabled button is allowed as long as only one approval shows.
+    // The Rovo agent's approvePlan is idempotent per plan ID, so an enabled button is allowed as long as only one approval shows.
     // Assumes the plan ID and "approved" share one text node in the answer (the button itself does not say "approved").
     // If the mock bridge counts calls (recommended: window.__PG_MOCK_CALLS__), approvePlan ran exactly once.
     const calls = await page.evaluate(() => window.__PG_MOCK_CALLS__?.approvePlan);

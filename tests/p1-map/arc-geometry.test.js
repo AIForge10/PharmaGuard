@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Arc geometry helpers: curve shape, thickness, flow phase, evidence and plan/blocked arc lists on the demo snapshot.
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';

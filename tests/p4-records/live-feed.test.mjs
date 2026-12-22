@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Run: npm test
+// Area: Records and launch. Run: npm test
 // Live agent feed: event log, Realtime publisher and the events each agent step emits.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

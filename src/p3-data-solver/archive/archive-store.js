@@ -1,6 +1,6 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Serve the bundled Backfill archive by date. Data lives in src/.../archive/archive-registry.js so
-// webpack inlines it into the Forge bundle. Used by the Time Machine (P1) and the X-ray trace (P3).
+// webpack inlines it into the Forge bundle. Used by the Time Machine (map) and the X-ray trace (data).
 
 import { ARCHIVE } from './archive-registry.js';
 

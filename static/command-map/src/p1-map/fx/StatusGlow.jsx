@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // A soft coloured pool of light on the ground under a hospital, in its supply colour; red pools breathe.
 // The radial gradient is drawn once into a canvas texture at runtime (no image files, nothing fetched).
 import React, { useMemo, useRef } from 'react';

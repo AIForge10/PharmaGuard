@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Thin client for openFDA drug shortages. In Forge we call via @forge/api's fetch (backend fetch, api.fda.gov
 // declared in manifest with inScopeEUD: false). In Node (tests / scripts) we use the global fetch. No customer
 // data is ever sent; the only query parameter is our API key and the search filter.

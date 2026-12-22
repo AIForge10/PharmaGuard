@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Performance floor: frame rate in headless swiftshader and the gzipped size of the main JS bundle.
 import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';

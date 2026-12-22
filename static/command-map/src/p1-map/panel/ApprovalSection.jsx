@@ -1,7 +1,7 @@
-// Owner: P1 · 3D map
-// Approval section: what a pharmacist is approving (P2's approvalRequired rule + citation), which records PharmaGuard
-// writes once approved (P4's recordApprovedPlan: JSM incident, one Jira task per transfer, Confluence brief), and the
-// Approve / Ask Rovo buttons (ActionPanel). Project PGS and space PGPOL are P4's names (src/p4-records/config.js).
+// Area: 3D map
+// Approval section: what a pharmacist is approving (the Rovo agent's approvalRequired rule + citation), which records PharmaGuard
+// writes once approved (the records module's recordApprovedPlan: JSM incident, one Jira task per transfer, Confluence brief), and the
+// Approve / Ask Rovo buttons (ActionPanel). Project PGS and space PGPOL are the records module's names (src/p4-records/config.js).
 import React from 'react';
 import { useMapStore } from '../../store/useMapStore.js';
 import ActionPanel from './ActionPanel.jsx';

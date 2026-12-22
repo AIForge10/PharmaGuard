@@ -1,6 +1,6 @@
-// Owner: P4 · Records and launch (written with P2 for the approval check)
+// Area: Records and launch (written with Rovo for the approval check)
 // One shortage incident must never carry two live plans: confirming both sets of transfer tasks would move stock twice.
-// Before a new plan is approved, P2's approve-plan asks findEarlierPlans() what is already on the drug's open incident:
+// Before a new plan is approved, the Rovo agent's approve-plan asks findEarlierPlans() what is already on the drug's open incident:
 //   - an earlier plan whose tasks are all still open        → superseded: the new approval closes its tasks
 //   - an earlier plan with some tasks done and some open    → blocks the approval (stock has partly moved under it)
 //   - an earlier plan whose tasks are all done              → finished, nothing to do

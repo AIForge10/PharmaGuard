@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch (with P1's map store)
+// Area: Records and launch (with the map's store)
 // What the guided tour does to the map. Pure store calls, so it is tested without a WebGL canvas.
 //   tourFocus(store, focus)  on each step: 'red' shows the do-nothing story on the red hospitals, 'arcs' shows the plan,
 //                            anything else clears the highlights. Every step starts from the overview (no hospital

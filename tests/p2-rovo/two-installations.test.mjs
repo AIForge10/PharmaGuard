@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents (with P4's seed and record writers). Run: npm test
+// Area: Rovo agents (with the records module's seed and record writers). Run: npm test
 // #82: PharmaGuard is installed twice on a site, in Jira and in Confluence. Each installation has its own Rovo agent
 // (both named after the same manifest entry) and its own Forge storage, but they share the site's Jira. Testers can't
 // tell the two agents apart, so both must give the same answers: the same seeded network, and the same approval status
@@ -51,7 +51,7 @@ function memoryStore() {
   };
 }
 
-/** One site, two installations: each has its own Forge storage (kv for P4, store for approvals), one shared Jira. */
+/** One site, two installations: each has its own Forge storage (kv for records, store for approvals), one shared Jira. */
 async function siteWithTwoInstallations({ seed = true } = {}) {
   const { site, client } = fakeSite();
   const install = (name) => {

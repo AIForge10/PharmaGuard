@@ -1,5 +1,5 @@
-// Owner: P3 · data and solver · X-ray
-// Build the "solver inputs" snapshot that P2's find-transfer stores under `p3:solver-inputs:<planId>`.
+// Area: data and solver · X-ray
+// Build the "solver inputs" snapshot that the Rovo agent's find-transfer stores under `p3:solver-inputs:<planId>`.
 // The X-ray panel reads this later to show, for any number in the plan, exactly which inputs the solver
 // used and which policy section drove them. Pure, deterministic, no I/O.
 //

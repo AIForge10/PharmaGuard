@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs the PharmaGuard Forge app installed on the site (actions who-runs-out-next, days-of-supply, check-policy, find-transfer, approve-plan).
 allowed-tools: who-runs-out-next days-of-supply check-policy find-transfer approve-plan
 metadata:
-  owner: PharmaGuard team (P2)
+  owner: PharmaGuard team (Rovo)
   source: https://github.com/AIForge10/PharmaGuard
 ---
 

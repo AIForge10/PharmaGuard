@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P3 · Data and solver
+// Area: Data and solver
 // The evidence box shows the inputs and policy sections behind a clicked number, not raw kind/id/value (#87).
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

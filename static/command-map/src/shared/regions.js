@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The transfer regions the map can show (src/p2-rovo/network/regions.js has the data; tests/p1-map/regions.test.jsx
 // fails if this list drifts from it). Arizona is the seeded demo network and the default.
 export const DEFAULT_REGION = 'AZ';

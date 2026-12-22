@@ -1,6 +1,6 @@
-// Owner: P2 · Rovo agents
-// SPIKE-ONLY synthetic data so the first Rovo actions run before P4's seed (data/seed/) and
-// P3's days-of-supply model exist. Delete this file once both land (target: Dec 16 gate).
+// Area: Rovo agents
+// SPIKE-ONLY synthetic data so the first Rovo actions run before the records module's seed (data/seed/) and
+// The data module's days-of-supply model exist. Delete this file once both land (target: Dec 16 gate).
 // Synthetic: these hospitals are not real. Shaped so two hospitals run out within 48 h (plan, Data section).
 
 export const SPIKE_SOURCE = "PharmaGuard's built-in synthetic demo network";

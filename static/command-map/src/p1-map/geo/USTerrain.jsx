@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The raised-relief US around the network's region: land cut from a height grid, white state borders laid over it,
 // and a dark cut edge down to the water (the scene's background). Built at load from relief.js; no images, nothing
 // fetched. Light is baked into the colours and the land is split into tiles, so up close only a few are drawn.

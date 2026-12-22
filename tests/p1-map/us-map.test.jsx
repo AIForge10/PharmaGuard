@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // The US around the demo region: geography joins up, the opening shot and the US view frame it, and there is always a
 // way back down to the region.
 import React from 'react';

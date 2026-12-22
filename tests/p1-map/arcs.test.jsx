@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // TransferArc and BlockedArc in the R3F test renderer: names, userData, thickness, particle motion, click evidence.
 // drei <Html> needs a real DOM (react-dom portal), so it is mocked to a plain group; its children are kept so the
 // label and tooltip text can still be asserted. drei <Line> is mocked to a named group that records its props.

@@ -1,5 +1,5 @@
 # PharmaGuard Forge manifest
-# Owner: P2 (app setup, scopes, install link). Other owners request module/scope changes via PR.
+# Owner: Rovo (app setup, scopes, install link). Other owners request module/scope changes via PR.
 #
 # RULE (plan, platform rule 11): scopes lock at the Dec 16 gate. A scope change after that is a
 # new major version: every site must upgrade and the Marketplace listing goes back through review.
@@ -53,7 +53,7 @@ modules:
       displayConditions:
         projectKey: PGS
 
-  # ---- P2 · Rovo agent -------------------------------------------------------
+  # ---- Rovo agent -------------------------------------------------------
   # Forge registers this agent once per installation. A site with PharmaGuard installed in Jira and in Confluence
   # lists two agents with this name (#82); both answer the same (src/p2-rovo/README.md, "Seeded network").
   # One shared installation would need app.compatibility (Jira required, Confluence optional), which Marketplace
@@ -156,7 +156,7 @@ modules:
       skills:
         - shortage-playbook
 
-  # ---- P2 · Rovo actions -----------------------------------------------------
+  # ---- Rovo actions -----------------------------------------------------
   action:
     - key: who-runs-out-next
       name: Who runs out next
@@ -293,7 +293,7 @@ modules:
           required: false
           description: Drug name or ID. Leave empty for the network's shortage drug.
 
-    # Fallback for the map's Seed button (#35). P4's seed: Jira admins only, safe to run again.
+    # Fallback for the map's Seed button (#35). The records module's seed: Jira admins only, safe to run again.
     - key: seed-demo-network
       name: Seed demo network
       function: seed-demo-network-fn
@@ -303,7 +303,7 @@ modules:
         sample policy pages in Confluence. Jira admins only. Use only when the user asks
         to seed or set up the demo. Call again while done is false.
 
-  # ---- P2 · MCP server and skill (Preview modules; no new scopes) --------------
+  # ---- MCP server and skill (Preview modules; no new scopes) --------------
   # MCP tools are read-only on purpose: approvals happen only inside Rovo, behind its confirmation card.
   rovo:mcp:
     - key: pharmaguard-mcp
@@ -350,17 +350,17 @@ modules:
       handler: index.seedDemoNetwork
     - key: fda-refresh-fn
       handler: index.fdaRefresh
-    # P1 · resolver for the command map page (registers P4's functions, approvePlan and the map's read calls)
+    # resolver for the command map page (registers the records module's functions, approvePlan and the map's read calls)
     - key: resolver
       handler: index.resolver
 
-  # ---- P3 · scheduled openFDA refresh (reads into Forge storage, never during a Rovo action) ----
+  # ---- scheduled openFDA refresh (reads into Forge storage, never during a Rovo action) ----
   scheduledTrigger:
     - key: fda-refresh
       function: fda-refresh-fn
       interval: hour
 
-  # ---- P1 · 3D command map ------------------------------------------------------
+  # ---- 3D command map ------------------------------------------------------
   jira:globalPage:
     - key: pharmaguard-command-map
       title: PharmaGuard
@@ -368,7 +368,7 @@ modules:
       resolver:
         function: resolver
 
-  # ---- P3 · scheduled openFDA refresh -----------------------------------------
+  # ---- scheduled openFDA refresh -----------------------------------------
   # scheduledTrigger:
   #   - key: fda-refresh
   #     function: fda-refresh-fn
@@ -382,27 +382,27 @@ resources:
 
 permissions:
   scopes:
-    # Forge storage: network, FDA snapshot, Backfill archive, plans, event log (P3, P4)
+    # Forge storage: network, FDA snapshot, Backfill archive, plans, event log (data, records)
     - storage:app
-    # Jira: transfer tasks, links, project lookups (P4); seed creates a project (P4)
+    # Jira: transfer tasks, links, project lookups (records); seed creates a project (records)
     - read:jira-work
     - write:jira-work
     - read:jira-user
     - manage:jira-project
     - manage:jira-configuration
-    # Jira permission checks before the app writes (P4)
+    # Jira permission checks before the app writes (records)
     - read:permission:jira
-    # Confluence: policy pages read by the Verifier (P2); seed space, pages and incident brief (P4)
+    # Confluence: policy pages read by the Verifier (Rovo); seed space, pages and incident brief (records)
     - read:page:confluence
     - write:page:confluence
     - read:space:confluence
     - write:space:confluence
     - search:confluence
-    # Forge Realtime: live agent events on the map (P4, P1)
+    # Forge Realtime: live agent events on the map (records, map)
     - read:app-global-channel:realtime
-    # Rovo chat opened from the map with rovo.open() (P1)
+    # Rovo chat opened from the map with rovo.open() (map)
     - read:chat:rovo
-    # Teamwork Graph panel (P4): incident → related work items, pages, projects, spaces, teams, people
+    # Teamwork Graph panel (records): incident → related work items, pages, projects, spaces, teams, people
     - read:graph:issue:jira
     - read:graph:project:jira
     - read:graph:page:confluence
@@ -412,6 +412,6 @@ permissions:
   external:
     fetch:
       backend:
-        # openFDA drug shortages (P3). No customer data is sent.
+        # openFDA drug shortages (data). No customer data is sent.
         - address: api.fda.gov
           inScopeEUD: false

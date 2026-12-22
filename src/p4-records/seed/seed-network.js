@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Seed button backend. Sets up a fresh site in idempotent, resumable steps:
 //   network     -> data/seed network + inventory into Forge storage (p4:network)
 //   space       -> Confluence space PGPOL
@@ -273,7 +273,7 @@ export async function resolveProject({ client, kv }) {
 }
 
 /**
- * Where P4 writes: the shortage project, its issue types and the policy space (null when Confluence isn't available).
+ * Where records writes: the shortage project, its issue types and the policy space (null when Confluence isn't available).
  * Uses this installation's seed state when it has one. Otherwise (for example the Confluence installation, which has
  * its own storage) it finds what the seed created on the site by key, so either PharmaGuard agent can write records.
  */

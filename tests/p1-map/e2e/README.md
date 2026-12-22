@@ -1,6 +1,6 @@
-# P1 map: browser tests (Playwright)
+# Map: browser tests (Playwright)
 
-Owner: P1 · 3D map. These specs drive the **production build** of `static/command-map/` in Chromium with software
+Area: 3D map. These specs drive the **production build** of `static/command-map/` in Chromium with software
 WebGL (swiftshader), using mock data (`VITE_PG_MOCK=1`). Files end in `.spec.js` so Vitest does not collect them.
 
 ## Run

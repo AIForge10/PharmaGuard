@@ -1,6 +1,6 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Deterministic LP transfer solver using javascript-lp-solver (pure JS, no deps).
-// Drop-in replacement for the P2 spike greedy planner (src/p2-rovo/spike/greedy-plan.js);
+// Drop-in replacement for the Rovo spike greedy planner (src/p2-rovo/spike/greedy-plan.js);
 // returns the same shape: { legs, shortfalls, outcome, caseSize, safetyStockDays, planner, objective, inputsRef }.
 //
 // Model, with s_j the stock hospital j has, b_j its daily use, a_j = s_j + Σ_i x_ij − Σ_k x_jk the stock it ends with,
@@ -20,7 +20,7 @@
 //   1. every hospital reaches safety stock if the network can do it;
 //   2. a donor keeps 7 days of supply; it goes below that only to bring another hospital up to safety stock (1). So the
 //      plan leaves no more hospitals out of stock than doing nothing on any day of the timeline, unless safety stock
-//      needed a donor's week (P2's Verifier then says on which day, compareToDoNothing);
+//      needed a donor's week (the Rovo agent's Verifier then says on which day, compareToDoNothing);
 //   3. every other hospital lasts the whole 7 days if donors can spare it. Each day short is a band, so the hospital
 //      with the fewest days is raised first (it is short in the most bands);
 //   4. the donor with the most spare stock gives first: a unit taken from a donor at d days costs one band for every

@@ -8,4 +8,4 @@ labels: bug
 **Steps:**
 **Expected:**
 **Actual:**
-**Owner area:** P1 / P2 / P3 / P4
+**Owner area:** Map / Rovo / Data and solver / Records

@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Smoke: the production build loads cleanly, WebGL draws real content, and the safety notice is on screen.
 import { test, expect } from '@playwright/test';
 import { CANVAS, NOTICE, collectErrors, waitForCanvas, canvasPixels } from './helpers.js';

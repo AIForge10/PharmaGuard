@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch. Issue #64: the approval's writes that don't depend on each other run at the same
+// Area: Records and launch. Issue #64: the approval's writes that don't depend on each other run at the same
 // time, so the approve-plan Rovo action stays well under 10 s. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Rovo action `approve-plan` (actionVerb CREATE: Rovo asks the user to confirm before it runs) and the same approval
 // for the map's Approve button. The approving user always comes from Forge's context, never from the inputs.
 import { repairBrief } from '../approval/repair-brief.js';
@@ -7,7 +7,7 @@ import { makeApproverCheck } from '../approval/approver-check.js';
 import { userTimeZone } from '../approval/local-time.js';
 import { kvsStore } from '../approval/kvs-store.js';
 import { forgeClient } from '../../p4-records/forge-client.js';
-import { P4_WRITERS } from '../../p4-records/handlers.js'; // P4 hand-off: JSM incident, Jira tasks, Confluence brief
+import { P4_WRITERS } from '../../p4-records/handlers.js'; // records hand-off: JSM incident, Jira tasks, Confluence brief
 
 const accountIdOf = (context) => context?.accountId ?? context?.principal?.accountId;
 
@@ -23,7 +23,7 @@ export async function approvePlanAction(payload = {}, context) {
   return approve({ planId: payload.planId?.trim(), context, channel: 'rovo' });
 }
 
-// P1: in the map's resolver, `resolver.define('approvePlan', approvePlanForResolver)`; call it with { planId }.
+// Map: in the map's resolver, `resolver.define('approvePlan', approvePlanForResolver)`; call it with { planId }.
 export async function approvePlanForResolver({ payload, context }) {
   if (payload?.repairBrief === true) {
     return repairBrief({

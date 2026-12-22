@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Publishes each agent event to the open map over Forge Realtime and appends it to the shared event log.
 //
 //   publishAgentEvent({ actor, kind, subject, drugId?, planId?, detail?, source? })

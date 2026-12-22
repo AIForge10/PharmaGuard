@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Match an openFDA shortage record to our demo formulary. openFDA fields of interest:
 //   generic_name       "Sodium Chloride 0.9% Injection"
 //   proprietary_name   (optional brand)

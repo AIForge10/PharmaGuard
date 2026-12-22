@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Custom UI entry: mounts <App/>.
 import React from 'react';
 import { createRoot } from 'react-dom/client';

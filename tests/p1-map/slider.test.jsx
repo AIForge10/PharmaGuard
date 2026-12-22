@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Owner: P1 · 3D map
+// Area: 3D map
 // Do-nothing slider: range input drives store.day, mode buttons drive store.mode, summary is a live region.
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';

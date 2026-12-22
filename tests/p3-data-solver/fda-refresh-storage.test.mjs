@@ -1,4 +1,4 @@
-// Owner: P3 · data and solver
+// Area: data and solver
 // Tests for the Forge KV writes of the hourly openFDA refresh (#96).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

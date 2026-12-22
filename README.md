@@ -171,7 +171,7 @@ docs/                      Architecture, data contracts, data sources, platform 
 
 ```sh
 git clone https://github.com/AIForge10/PharmaGuard.git && cd PharmaGuard
-conda env create -f environment.yml && conda activate pharmaguard   # Node 22 (+ Python for offline data jobs)
+conda env create -f scripts/setup/environment.yml && conda activate pharmaguard   # Node 22 (+ Python for offline data jobs)
 sh scripts/setup-env.sh                                              # Forge CLI, npm dependencies, git hooks
 forge login
 

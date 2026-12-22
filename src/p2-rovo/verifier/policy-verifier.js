@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents
+// Area: Rovo agents
 // Policy & Evidence Verifier. Reads the hospital's policy pages and returns, for one drug:
 //   blockedMoves   routes the solver must not use, each with the rule, page and section that blocks it
 //   vehicleChanges routes allowed only with a different vehicle (PG-CC §3.2: a room-temperature drug on a courier trip

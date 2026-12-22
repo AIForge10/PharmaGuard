@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. The FDA → JSM step from Rovo (fda-shortage-status, open-shortage-incident). Run: npm test
+// Area: Rovo agents. The FDA → JSM step from Rovo (fda-shortage-status, open-shortage-incident). Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -47,7 +47,7 @@ test('finds the seeded drug by ID, name or a common name, and defaults to the sh
   assert.equal(findDrug('aspirin'), undefined);
 });
 
-test("reads P3's snapshot from storage, and falls back to the bundled snapshot with the reason", async () => {
+test("reads the data module's snapshot from storage, and falls back to the bundled snapshot with the reason", async () => {
   const keys = [];
   const live = await loadFdaSnapshot({
     get: async (key) => {
@@ -77,7 +77,7 @@ test("reads P3's snapshot from storage, and falls back to the bundled snapshot w
   assert.match(broken.summary, /saved openFDA snapshot is unreadable/);
 });
 
-test("uses P3's tiny last-refresh key for the answer date when the stored snapshot was reused", async () => {
+test("uses the data module's tiny last-refresh key for the answer date when the stored snapshot was reused", async () => {
   const snap = await loadFdaSnapshot({
     get: async (key) =>
       key === P3_KEYS.fdaSnapshot
@@ -152,7 +152,7 @@ test('the testing instructions quote both FDA answers a judge can see, word for 
   assert.ok(doc.includes(liveQuote), `testing instructions should quote: ${liveQuote}`);
 });
 
-test('open-shortage-incident passes the FDA record and the signed-in user to P4, and reports the new incident', async () => {
+test('open-shortage-incident passes the FDA record and the signed-in user to records, and reports the new incident', async () => {
   let call;
   const trigger = async (args) => {
     call = args;
@@ -200,7 +200,7 @@ test('open-shortage-incident reports a refusal plainly and claims no incident', 
   assert.match(unknown.error, /not on PharmaGuard's formulary/);
 });
 
-// The same wrapper as P4's `triggerShortage` resolver, against P4's fake seeded site.
+// The same wrapper as the records module's `triggerShortage` resolver, against the records module's fake seeded site.
 async function seededSite() {
   const { site, client } = fakeSite();
   const kv = memoryKv();
@@ -215,7 +215,7 @@ async function seededSite() {
   return { site, trigger };
 }
 
-test("with P4's real trigger: the incident carries the FDA source and status, and a user without access opens nothing", async () => {
+test("with the records module's real trigger: the incident carries the FDA source and status, and a user without access opens nothing", async () => {
   const { site, trigger } = await seededSite();
   const getSnapshot = async () => liveSnapshot([record()]);
 

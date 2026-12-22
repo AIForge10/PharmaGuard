@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // Shared helpers for the Playwright specs: tolerant selectors, error collection, and a minimal PNG decoder for pixel checks.
 import { inflateSync } from 'node:zlib';
 

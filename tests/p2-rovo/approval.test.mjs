@@ -1,4 +1,4 @@
-// Owner: P2 · Rovo agents. Run: npm test
+// Area: Rovo agents. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { approvePlan } from '../../src/p2-rovo/approval/approve-plan.js';
@@ -103,7 +103,7 @@ test('when the record writers fail, the approval stays saved and the failure is 
   assert.match(store.data.get(`approval:${planId}`).records.message, /JSM unavailable/);
 });
 
-test("P4's writers receive the saved approval and their result is stored", async () => {
+test("the records module's writers receive the saved approval and their result is stored", async () => {
   const store = memoryStore();
   const planId = await current();
   let received;
@@ -155,7 +155,7 @@ test('approving again after the records failed retries the writers and keeps the
   assert.equal(received.length, 3, 'records already written are not written again');
 });
 
-test("a plan approved before P4's writers existed gets its records on the next approval", async () => {
+test("a plan approved before the records module's writers existed gets its records on the next approval", async () => {
   const store = memoryStore();
   const planId = await current();
   await approvePlan({ planId, approverAccountId: 'acc', channel: 'rovo', store, now: NOW });
@@ -188,7 +188,7 @@ test('a second click waits while records are being written, but a write that was
   await first;
 });
 
-// ---- Who may approve (P4's real permission rule and writers, on P4's fake site) ----
+// ---- Who may approve (the records module's real permission rule and writers, on the records module's fake site) ----
 async function seededSite() {
   const { site, client } = fakeSite();
   const kv = memoryKv();

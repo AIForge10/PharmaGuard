@@ -1,5 +1,5 @@
-// Owner: P1 · 3D map (test fixture)
-// What P2's Verifier returns for Hillcrest → Riverside when the Confluence PG-CC page still says "Block the route" for
+// Area: 3D map (test fixture)
+// What the Rovo agent's Verifier returns for Hillcrest → Riverside when the Confluence PG-CC page still says "Block the route" for
 // CC-3.2. The bundled pages now send that trip by temperature-controlled van instead (vehicleChanges), so the demo
 // snapshot has no blocked move; the blocked-route UI is tested with this one. Same shape as blockedMoves items.
 export const BLOCKED_MOVE = Object.freeze({

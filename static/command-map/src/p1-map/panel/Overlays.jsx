@@ -1,4 +1,4 @@
-// Owner: P1 · 3D map
+// Area: 3D map
 // HTML over the canvas: what is happening (shortage banner) and how to read the map (legend).
 // The shortage source is named only when there is a real record; "synthetic" always stays on screen (safety rule).
 // The banner can be collapsed to one line (tag, drug, "2 of 5 below safety stock"); on a narrow screen it starts that way
@@ -15,7 +15,7 @@ export function bannerFacts(state) {
   const projection = selectProjection(state);
   const atRisk = projection.filter((h) => h.status === 'red').length;
   const out = projection.filter((h) => h.stockedOut).length;
-  // First hospital to run out if nobody acts (P2's stock and daily use, projected by shared/supply.js).
+  // First hospital to run out if nobody acts (the Rovo agent's stock and daily use, projected by shared/supply.js).
   const first = selectStockOutComparison(state)
     .filter((r) => r.doNothing != null)
     .sort((x, y) => x.doNothing - y.doNothing)[0];

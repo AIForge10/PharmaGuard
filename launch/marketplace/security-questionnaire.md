@@ -1,4 +1,4 @@
-# Security questionnaires and Privacy & Security tab (P4)
+# Security questionnaires and Privacy & Security tab (records)
 
 Draft answers for the three forms Marketplace asks for, checked against the code on Dec 17. Signals in brackets are
 Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informational.
@@ -8,12 +8,12 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 | # | Item | Why it matters | Owner |
 | --- | --- | --- | --- |
 | 1 | ✅ **Done.** Permission checks before writing as the app are on main, with `read:permission:jira`: seed needs ADMINISTER; approval needs BROWSE_PROJECTS, CREATE_ISSUES, LINK_ISSUES, ADD_COMMENTS in PGS; Trigger shortage needs BROWSE_PROJECTS, CREATE_ISSUES. Fail closed. Tested live Dec 17 with a user without PGS access (nothing written). | Question 3 (fail signal) | Done |
-| 2 | ✅ **Done.** The unused `read:servicedesk-request` / `write:servicedesk-request` scopes were removed in PR #26 (incidents go through the Jira API), so the Marketplace version 2.23.0 doesn't request them. The six `read:graph:*` scopes stay: the Teamwork Graph panel shipped. | Question 7 (least privilege, warning). | P2 |
-| 3 | **Dependency scanning.** `npm audit` shows 0 vulnerabilities (Dec 16). Turn on GitHub Dependabot alerts for the repo so there is an ongoing process. | Question 10 is a **fail** signal without a plan. | Repo owner (P2) |
+| 2 | ✅ **Done.** The unused `read:servicedesk-request` / `write:servicedesk-request` scopes were removed in PR #26 (incidents go through the Jira API), so the Marketplace version 2.23.0 doesn't request them. The six `read:graph:*` scopes stay: the Teamwork Graph panel shipped. | Question 7 (least privilege, warning). | Rovo |
+| 3 | **Dependency scanning.** `npm audit` shows 0 vulnerabilities (Dec 16). Turn on GitHub Dependabot alerts for the repo so there is an ongoing process. | Question 10 is a **fail** signal without a plan. | Repo owner (Rovo) |
 | 4 | **Security contact.** Create an account on ecosystem.atlassian.net for whoever is the security contact, and set up a monitored email. | Questions 15–17 and Privacy & Security tab question 21. | Team |
-| 5 | **No dev webtrigger in the production manifest.** P4's `p4DevWebtrigger` handler exists for local testing only; its manifest block must never be merged. | Keeps the answer to question 4 "No". | P4 |
+| 5 | **No dev webtrigger in the production manifest.** the records module's `p4DevWebtrigger` handler exists for local testing only; its manifest block must never be merged. | Keeps the answer to question 4 "No". | Records |
 | 6 | **Account closures.** Approval records retain Atlassian account IDs. Before submission, implement and verify a process for reporting stored personal data and handling erasure instructions, then update the privacy policy. | Privacy policy §6 | Team |
-| 7 | **openFDA key in request URLs.** Review question 13 before submission. The client puts the app key in the HTTPS query string. | Question 13 (fail signal) | P3 and submission owner |
+| 7 | **openFDA key in request URLs.** Review question 13 before submission. The client puts the app key in the HTTPS query string. | Question 13 (fail signal) | Data and submission owner |
 
 ## 1. Forge app security questionnaire
 
@@ -52,7 +52,7 @@ Atlassian's: (fail) blocks the listing, (warning) is reviewed, (info) is informa
 
 ## 2. Partner security questionnaire
 
-Answered once per partner account by whoever owns it (P2, who owns the PharmaGuard Developer Space and the app). It covers company security practices,
+Answered once per partner account by whoever owns it (Rovo, who owns the PharmaGuard Developer Space and the app). It covers company security practices,
 infrastructure, development process, policies and vulnerability management. For a student hackathon team, answer
 plainly: no separate infrastructure (everything runs on Forge), code review through pull requests, dependency
 scanning (open item 3), secrets in Forge encrypted variables.
@@ -91,7 +91,7 @@ scanning (open item 3), secrets in Forge encrypted variables.
 | `manage:jira-configuration` | Needed by Jira to create a project from a template during the seed. |
 | `read:page:confluence` / `write:page:confluence` | Writes the sample policy pages and incident briefs; the Verifier reads policy pages. |
 | `read:space:confluence` / `write:space:confluence` | The seed creates and finds the PGPOL policy space. |
-| `search:confluence` | **[P2: confirm]** Finding policy pages by title. |
+| `search:confluence` | **[Rovo: confirm]** Finding policy pages by title. |
 | `read:app-global-channel:realtime` | The map subscribes to live agent events over Forge Realtime. |
 | `read:chat:rovo` | The map opens Rovo chat with a prefilled prompt (`rovo.open()`). |
 | `read:graph:*` (6 scopes) | The Teamwork Graph panel on each shortage incident, showing the work items, pages, teams and people related to it. |

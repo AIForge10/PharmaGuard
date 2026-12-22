@@ -1,5 +1,5 @@
-// Owner: P4 · Records and launch
-// The Ops Coordinator's writers: P2's approve-plan calls recordApprovedPlan(approval) once, after the approval is saved
+// Area: Records and launch
+// The Ops Coordinator's writers: the Rovo agent's approve-plan calls recordApprovedPlan(approval) once, after the approval is saved
 // (src/p2-rovo/approval/README.md). It saves progress after each record so a retry never duplicates anything:
 //   0. checks the approver may create, link and comment on issues in the shortage project
 //   1. the JSM shortage incident for the drug (reuses the open one)

@@ -1,4 +1,4 @@
-// Owner: P4 · Records and launch
+// Area: Records and launch
 // Guided tour of the demo moments. Skip is always visible; Esc skips, ← and → move between steps.
 //
 // It needs nothing from the map's internals. Each step points at an element by its data-tour attribute (a list: the
@@ -6,14 +6,14 @@
 // along the bottom on a narrow screen) and grows upwards, so Next and Back never move between steps. It sits just above
 // the page's safety notice (data-testid="pg-notice"), so that stays readable during the tour.
 //
-//   data-tour="map"           the 3D canvas wrapper                       (P1)
-//   data-tour="seed"          Seed demo hospital network button           (P4, SeedButton)
-//   data-tour="trigger"       Trigger shortage button                     (P4, SeedButton)
-//   data-tour="do-nothing"    do-nothing slider                           (P1)
-//   data-tour="approve"       the map's Approve button                    (P1)
-//   data-tour="feed"          live agent feed                             (P4, set by LiveAgentFeed)
+//   data-tour="map"           the 3D canvas wrapper                       (map)
+//   data-tour="seed"          Seed demo hospital network button           (records, SeedButton)
+//   data-tour="trigger"       Trigger shortage button                     (records, SeedButton)
+//   data-tour="do-nothing"    do-nothing slider                           (map)
+//   data-tour="approve"       the map's Approve button                    (map)
+//   data-tour="feed"          live agent feed                             (records, set by LiveAgentFeed)
 //
-// P1, in App.jsx:
+// Map, in App.jsx:
 //   const [touring, setTouring] = useState(shouldStartTour());
 //   <button onClick={() => setTouring(true)}>Tour</button>
 //   {touring && <GuidedTour onClose={() => setTouring(false)} onStep={(step) => focusCamera(step.focus)} />}
