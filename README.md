@@ -50,6 +50,11 @@ Saving a Marketplace listing turns off an app's install link, so the original ap
 
 ## What it does
 
+<p align="center">
+  <img src="docs/assets/plan-arcs.gif" width="860" alt="The 3D command map: two Arizona hospitals are red; switching to the plan draws the transfer arcs, with 444, 276, 60 and 24 units, and the Transfers list.">
+  <br><em>Two hospitals are below safety stock. Switch to the plan, and the solver's transfers appear on the 3D map (from the demo video).</em>
+</p>
+
 A drug shortage reaches every hospital in a health system at once, and each pharmacy team works out on its own who has
 stock to spare and whether policy even allows a transfer. PharmaGuard puts that work into one place, on the Atlassian
 tools the health system already uses.
@@ -109,20 +114,9 @@ Expected answers for every step, and the optional MCP and Teamwork Graph checks,
 
 Everything runs on Atlassian. No external servers, so a judge's install needs nothing else configured.
 
-```
-     Rovo chat · MCP clients · 3D command map (Custom UI in jira:globalPage)
-                              │
-                              ▼
-   ┌───────────────────────────────────────────────────────────┐        ┌──────────────────────┐
-   │ Forge functions (Node 22)                                 │◀───────│ openFDA shortages    │
-   │ Scout · Verifier · Optimizer (LP) · Coordinator           │ hourly │ (scheduled refresh   │
-   │ Every write waits for a pharmacist's approval.            │        │ into Forge storage)  │
-   └───────┬───────────────────────┬───────────────────────┬───┘        └──────────────────────┘
-           │ publishes steps       │ reads policy pages    │ writes approved records
-           ▼                       ▼                       ▼
-     Forge Realtime          Confluence (PGPOL)      JSM incident · Jira tasks · Confluence brief
-     (live agent feed)
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" width="100%" alt="How PharmaGuard works: openFDA, Confluence policies and Forge storage feed four Forge agents (Scout, Verifier, Optimizer, Coordinator), called from Rovo chat, the 3D command map and MCP clients. Nothing is written until a pharmacist approves; then the Coordinator writes a JSM incident, one Jira task per transfer and a Confluence brief, and a Teamwork Graph panel shows the linked work items.">
+</p>
 
 **Key decisions**
 

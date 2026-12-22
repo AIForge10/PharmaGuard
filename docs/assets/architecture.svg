@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920" role="img" aria-labelledby="t d">
+  <title id="t">How PharmaGuard works</title>
+  <desc id="d">The openFDA feed, Confluence policies and Forge storage feed four Forge agents: Scout, Verifier, Optimizer and Coordinator. Rovo chat, the 3D command map and MCP clients call them. Nothing is written until a pharmacist approves; then the Coordinator writes a JSM incident, one Jira task per transfer and a Confluence brief.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a2b"/>
+      <stop offset="1" stop-color="#0d2236"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11293f"/>
+      <stop offset="1" stop-color="#0f2338"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3dd9b8"/>
+    </marker>
+    <marker id="arrowO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff9f43"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h1 { font-size: 26px; font-weight: 700; fill: #f2f7fa; }
+      .h2 { font-size: 15px; fill: #8fb0c2; }
+      .title { font-size: 18px; font-weight: 700; fill: #f2f7fa; }
+      .sub { font-size: 13.5px; fill: #9dbccc; }
+      .tag { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; fill: #3dd9b8; }
+      .num { font-size: 15px; font-weight: 700; fill: #0b1a2b; }
+      .card { fill: #132f48; stroke: #2a5f7c; stroke-width: 1.5; }
+      .chip { fill: #16344f; stroke: #2f6a89; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #3dd9b8; stroke-width: 2.2; stroke-dasharray: 7 7; animation: dash 1.1s linear infinite; }
+      .flowO { fill: none; stroke: #ff9f43; stroke-width: 2.2; stroke-dasharray: 7 7; animation: dash 1.1s linear infinite; }
+      .gate { animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes dash { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+      @keyframes pulse { 0%, 100% { stroke-opacity: 0.35; } 50% { stroke-opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .flow, .flowO, .gate { animation: none; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="920" rx="22" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="600" y="50" text-anchor="middle" class="h1">From an FDA shortage to approved transfers, all on Atlassian</text>
+  <text x="600" y="80" text-anchor="middle" class="h2">Four Forge agents · one Rovo assistant · a pharmacist approves every change</text>
+
+  <!-- Surfaces -->
+  <g>
+    <rect x="330" y="102" width="170" height="58" rx="29" class="card"/>
+    <text x="415" y="127" text-anchor="middle" class="title" style="font-size:16px">Rovo chat</text>
+    <text x="415" y="147" text-anchor="middle" class="sub" style="font-size:12.5px">PharmaGuard agent</text>
+    <rect x="515" y="102" width="170" height="58" rx="29" class="card"/>
+    <text x="600" y="127" text-anchor="middle" class="title" style="font-size:16px">3D command map</text>
+    <text x="600" y="147" text-anchor="middle" class="sub" style="font-size:12.5px">Jira global page</text>
+    <rect x="700" y="102" width="170" height="58" rx="29" class="card"/>
+    <text x="785" y="127" text-anchor="middle" class="title" style="font-size:16px">MCP clients</text>
+    <text x="785" y="147" text-anchor="middle" class="sub" style="font-size:12.5px">4 read-only tools</text>
+    <path d="M415,160 L415,188" class="flow" marker-end="url(#arrow)"/>
+    <path d="M600,160 L600,188" class="flow" marker-end="url(#arrow)"/>
+    <path d="M785,160 L785,188" class="flow" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Forge app panel -->
+  <rect x="330" y="192" width="540" height="560" rx="20" fill="url(#panel)" stroke="#2a5f7c" stroke-width="2"/>
+  <text x="352" y="220" class="tag">PHARMAGUARD · FORGE APP (NODE 22)</text>
+
+  <!-- Spine with moving packets -->
+  <path id="spine" d="M346,275 L346,371 L346,467 L346,559 L346,647" fill="none" stroke="#2f6a89" stroke-width="2"/>
+  <circle r="5" fill="#3dd9b8" filter="url(#glow)"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#spine"/></animateMotion></circle>
+  <circle r="5" fill="#3dd9b8" filter="url(#glow)"><animateMotion dur="6s" begin="2s" repeatCount="indefinite"><mpath href="#spine"/></animateMotion></circle>
+  <circle r="5" fill="#3dd9b8" filter="url(#glow)"><animateMotion dur="6s" begin="4s" repeatCount="indefinite"><mpath href="#spine"/></animateMotion></circle>
+
+  <!-- 1 Scout -->
+  <rect x="360" y="238" width="480" height="74" rx="14" class="chip"/>
+  <circle cx="392" cy="275" r="15" fill="#3dd9b8"/><text x="392" y="280" text-anchor="middle" class="num">1</text>
+  <text x="420" y="268" class="title">Scout</text>
+  <text x="420" y="291" class="sub">Matches the FDA shortage list to the hospital formulary</text>
+
+  <!-- 2 Verifier -->
+  <rect x="360" y="334" width="480" height="74" rx="14" class="chip"/>
+  <circle cx="392" cy="371" r="15" fill="#3dd9b8"/><text x="392" y="376" text-anchor="middle" class="num">2</text>
+  <text x="420" y="364" class="title">Verifier</text>
+  <text x="420" y="387" class="sub">Checks every move against your policy and cites the section</text>
+
+  <!-- 3 Optimizer -->
+  <rect x="360" y="430" width="480" height="74" rx="14" class="chip"/>
+  <circle cx="392" cy="467" r="15" fill="#3dd9b8"/><text x="392" y="472" text-anchor="middle" class="num">3</text>
+  <text x="420" y="460" class="title">Optimizer</text>
+  <text x="420" y="483" class="sub">Deterministic LP solver: whole cases, donors keep a week</text>
+
+  <!-- Approval gate -->
+  <rect x="360" y="530" width="480" height="58" rx="29" fill="#2a1d10" stroke="#ff9f43" stroke-width="2.5" class="gate"/>
+  <g transform="translate(386,543)">
+    <path d="M16,0 L30,6 L30,16 C30,25 24,31 16,34 C8,31 2,25 2,16 L2,6 Z" fill="#ff9f43"/>
+    <path d="M10,17 L14,21 L22,12" fill="none" stroke="#2a1d10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="430" y="555" class="title" style="fill:#ffb766">Pharmacist approval</text>
+  <text x="430" y="576" class="sub" style="fill:#e7c59f">Nothing is written until a pharmacist approves</text>
+
+  <!-- 4 Coordinator -->
+  <rect x="360" y="610" width="480" height="74" rx="14" class="chip"/>
+  <circle cx="392" cy="647" r="15" fill="#3dd9b8"/><text x="392" y="652" text-anchor="middle" class="num">4</text>
+  <text x="420" y="640" class="title">Coordinator</text>
+  <text x="420" y="663" class="sub">Writes the incident, the transfer tasks and the brief</text>
+
+  <text x="600" y="728" text-anchor="middle" class="sub" style="font-size:13px">Every step is published live through Forge Realtime</text>
+
+  <!-- Left column: inputs -->
+  <text x="30" y="226" class="tag">WHAT IT READS</text>
+  <rect x="30" y="238" width="260" height="74" rx="14" class="card" style="stroke:#7a4e24"/>
+  <text x="48" y="268" class="title">openFDA shortages</text>
+  <text x="48" y="291" class="sub">Public API · refreshed hourly</text>
+  <path d="M290,275 L356,275" class="flowO" marker-end="url(#arrowO)"/>
+
+  <rect x="30" y="334" width="260" height="74" rx="14" class="card"/>
+  <text x="48" y="364" class="title">Confluence policies</text>
+  <text x="48" y="387" class="sub">Your space · fails closed to samples</text>
+  <path d="M290,371 L356,371" class="flow" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="430" width="260" height="74" rx="14" class="card"/>
+  <text x="48" y="460" class="title">Forge storage</text>
+  <text x="48" y="483" class="sub">Network · FDA snapshot · plan inputs</text>
+  <path d="M294,467 L356,467" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="530" width="260" height="74" rx="14" class="card"/>
+  <text x="48" y="560" class="title">FDA history archive</text>
+  <text x="48" y="583" class="sub">Bundled offline fallback</text>
+  <path d="M160,530 L160,508" class="flow" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="620" width="260" height="74" rx="14" class="card" style="stroke:#7a4e24"/>
+  <g transform="translate(48,636)">
+    <circle cx="12" cy="10" r="8" fill="#ff9f43"/>
+    <path d="M0,40 C0,26 24,26 24,40 Z" fill="#ff9f43"/>
+  </g>
+  <text x="84" y="650" class="title">Pharmacist</text>
+  <text x="84" y="673" class="sub">Approves in Rovo or on the map</text>
+  <path d="M290,640 C322,640 326,560 356,559" class="flowO" marker-end="url(#arrowO)"/>
+
+  <!-- Right column: live feed and records -->
+  <text x="910" y="226" class="tag">LIVE</text>
+  <rect x="910" y="238" width="260" height="74" rx="14" class="card"/>
+  <text x="928" y="268" class="title">Forge Realtime</text>
+  <text x="928" y="291" class="sub">Live agent feed on the map</text>
+  <path d="M870,275 L906,275" class="flow" marker-end="url(#arrow)"/>
+
+  <text x="910" y="562" class="tag">WRITTEN AFTER APPROVAL</text>
+  <rect x="910" y="574" width="260" height="52" rx="12" class="card"/>
+  <text x="928" y="606" class="title" style="font-size:16px">JSM shortage incident</text>
+  <rect x="910" y="636" width="260" height="52" rx="12" class="card"/>
+  <text x="928" y="668" class="title" style="font-size:16px">Jira task per transfer</text>
+  <rect x="910" y="698" width="260" height="52" rx="12" class="card"/>
+  <text x="928" y="730" class="title" style="font-size:16px">Confluence incident brief</text>
+  <path d="M840,647 C875,647 880,600 906,600" class="flow" marker-end="url(#arrow)"/>
+  <path d="M840,647 C875,647 880,662 906,662" class="flow" marker-end="url(#arrow)"/>
+  <path d="M840,647 C875,647 880,724 906,724" class="flow" marker-end="url(#arrow)"/>
+
+  <rect x="910" y="770" width="260" height="58" rx="12" class="card" style="stroke:#3dd9b8"/>
+  <text x="928" y="795" class="title" style="font-size:16px">Teamwork Graph panel</text>
+  <text x="928" y="815" class="sub" style="font-size:12.5px">Linked work items on the incident</text>
+  <path d="M1170,600 C1196,600 1196,799 1174,799" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Key decisions -->
+  <g>
+    <rect x="182" y="848" width="200" height="44" rx="22" fill="#0f2a40" stroke="#2a5f7c"/>
+    <text x="282" y="876" text-anchor="middle" class="sub" style="fill:#d6ebf2">No LLM arithmetic</text>
+    <rect x="394" y="848" width="200" height="44" rx="22" fill="#0f2a40" stroke="#2a5f7c"/>
+    <text x="494" y="876" text-anchor="middle" class="sub" style="fill:#d6ebf2">Every number traceable</text>
+    <rect x="606" y="848" width="200" height="44" rx="22" fill="#0f2a40" stroke="#2a5f7c"/>
+    <text x="706" y="876" text-anchor="middle" class="sub" style="fill:#d6ebf2">Policies fail closed</text>
+    <rect x="818" y="848" width="200" height="44" rx="22" fill="#0f2a40" stroke="#2a5f7c"/>
+    <text x="918" y="876" text-anchor="middle" class="sub" style="fill:#d6ebf2">No external servers</text>
+  </g>
+</svg>
